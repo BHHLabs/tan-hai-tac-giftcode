@@ -14,3 +14,5 @@
 .support-sticker-chosen .support-sticker{width:52px;height:52px}
 .support-sticker-option:focus-visible,.support-sticker-toggle:focus-visible{outline:2px solid #d29b33;outline-offset:2px}
 .support-minimize{font-size:22px}.support-fallback.support-minimized{border-color:#d9a63c;box-shadow:0 1px 6px #d9a63c44;min-width:38px}.support-fallback.support-minimized span{display:inline;font-size:10px}
+
+.support-ai-form{margin-bottom:7px}.support-ai-question{width:100%}.support-ai-consent{display:flex;align-items:flex-start;gap:7px;font-size:12px;color:var(--muted);line-height:1.4}.support-ai-consent input{width:18px;height:18px;flex:0 0 18px;accent-color:#176d94}.support-ai-answer{white-space:pre-wrap;overflow-wrap:break-word;border:1px solid var(--line);background:var(--paper);border-radius:8px;padding:10px;font-size:13px;line-height:1.5}.support-ai-answer[hidden]{display:none}.support-ai-links{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 10px;font-size:12px}

@@ -12,5 +12,8 @@
       "database_name": "bhh-giftcode-stats",
       "database_id": "56026d96-3f13-49e3-9517-249449c3918f"
     }
-  ]
+  ],
+  "ai": {
+    "binding": "AI"
+  }
 }
