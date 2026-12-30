@@ -1,0 +1,2507 @@
+{
+  "game": "Tân Hải Tặc Đại Chiến",
+  "sourceNote": "Dữ liệu danh mục Guragon của đúng game, tên giữ nguyên nguồn. Chưa có chỉ số/tác dụng được xác minh ở danh mục này.",
+  "sources": [
+    {
+      "key": "equipment",
+      "label": "Trang bị",
+      "url": "https://guragon.com/tan-hai-tac-dai-chien/equipment",
+      "count": 100
+    },
+    {
+      "key": "artifacts",
+      "label": "Bảo vật",
+      "url": "https://guragon.com/tan-hai-tac-dai-chien/artifacts",
+      "count": 115
+    },
+    {
+      "key": "stones",
+      "label": "Đá",
+      "url": "https://guragon.com/tan-hai-tac-dai-chien/stones",
+      "count": 26
+    },
+    {
+      "key": "pets",
+      "label": "Thú cưng",
+      "url": "https://guragon.com/tan-hai-tac-dai-chien/pets",
+      "count": 34
+    }
+  ],
+  "items": [
+    {
+      "id": "equipment-equipment-1",
+      "category": "equipment",
+      "name": "Trainee Pants",
+      "type": "pants",
+      "rarity": "Blue 1★",
+      "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/itemequipment/1.png",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/equipment/equipment-1"
+    },
+    {
+      "id": "equipment-equipment-2",
+      "category": "equipment",
+      "name": "Trainee Pants 2",
+      "type": "pants",
+      "rarity": "Blue 2★",
+      "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/itemequipment/2.png",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/equipment/equipment-2"
+    },
+    {
+      "id": "equipment-equipment-3",
+      "category": "equipment",
+      "name": "Cook Pants 1",
+      "type": "pants",
+      "rarity": "Yellow 1★",
+      "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/itemequipment/3.png",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/equipment/equipment-3"
+    },
+    {
+      "id": "equipment-equipment-4",
+      "category": "equipment",
+      "name": "Cook Pants 2",
+      "type": "pants",
+      "rarity": "Yellow 2★",
+      "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/itemequipment/4.png",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/equipment/equipment-4"
+    },
+    {
+      "id": "equipment-equipment-5",
+      "category": "equipment",
+      "name": "Outdoor Pants 1",
+      "type": "pants",
+      "rarity": "Purple 1★",
+      "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/itemequipment/5.png",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/equipment/equipment-5"
+    },
+    {
+      "id": "equipment-equipment-6",
+      "category": "equipment",
+      "name": "Outdoor Pants 2",
+      "type": "pants",
+      "rarity": "Purple 2★",
+      "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/itemequipment/6.png",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/equipment/equipment-6"
+    },
+    {
+      "id": "equipment-equipment-7",
+      "category": "equipment",
+      "name": "Seafarer Pants 1",
+      "type": "pants",
+      "rarity": "Green 1★",
+      "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/itemequipment/7.png",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/equipment/equipment-7"
+    },
+    {
+      "id": "equipment-equipment-8",
+      "category": "equipment",
+      "name": "Seafarer Pants 2",
+      "type": "pants",
+      "rarity": "Green 2★",
+      "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/itemequipment/8.png",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/equipment/equipment-8"
+    },
+    {
+      "id": "equipment-equipment-9",
+      "category": "equipment",
+      "name": "Hoodlum Pants",
+      "type": "pants",
+      "rarity": "Green 3★",
+      "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/itemequipment/9.png",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/equipment/equipment-9"
+    },
+    {
+      "id": "equipment-equipment-10",
+      "category": "equipment",
+      "name": "Fighter Pants",
+      "type": "pants",
+      "rarity": "Green 4★",
+      "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/itemequipment/10.png",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/equipment/equipment-10"
+    },
+    {
+      "id": "equipment-equipment-11",
+      "category": "equipment",
+      "name": "Street Pants",
+      "type": "pants",
+      "rarity": "Red 1★",
+      "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/itemequipment/11.png",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/equipment/equipment-11"
+    },
+    {
+      "id": "equipment-equipment-12",
+      "category": "equipment",
+      "name": "Warrior Skirt",
+      "type": "skirt",
+      "rarity": "Red 2★",
+      "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/itemequipment/12.png",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/equipment/equipment-12"
+    },
+    {
+      "id": "equipment-equipment-13",
+      "category": "equipment",
+      "name": "Officer Pants",
+      "type": "pants",
+      "rarity": "Red 3★",
+      "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/itemequipment/13.png",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/equipment/equipment-13"
+    },
+    {
+      "id": "equipment-equipment-14",
+      "category": "equipment",
+      "name": "Sailor Pants",
+      "type": "pants",
+      "rarity": "Red 4★",
+      "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/itemequipment/14.png",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/equipment/equipment-14"
+    },
+    {
+      "id": "equipment-equipment-15",
+      "category": "equipment",
+      "name": "Captain Pants",
+      "type": "pants",
+      "rarity": "Orange 1★",
+      "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/itemequipment/15.png",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/equipment/equipment-15"
+    },
+    {
+      "id": "equipment-equipment-16",
+      "category": "equipment",
+      "name": "Pilot Pants",
+      "type": "pants",
+      "rarity": "Orange 2★",
+      "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/itemequipment/16.png",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/equipment/equipment-16"
+    },
+    {
+      "id": "equipment-equipment-17",
+      "category": "equipment",
+      "name": "Noble Pants",
+      "type": "pants",
+      "rarity": "Orange 3★",
+      "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/itemequipment/17.png",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/equipment/equipment-17"
+    },
+    {
+      "id": "equipment-equipment-18",
+      "category": "equipment",
+      "name": "Merchant Pants",
+      "type": "pants",
+      "rarity": "Orange 4★",
+      "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/itemequipment/18.png",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/equipment/equipment-18"
+    },
+    {
+      "id": "equipment-equipment-19",
+      "category": "equipment",
+      "name": "Blue Wolf Pants",
+      "type": "pants",
+      "rarity": "Orange 5★",
+      "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/itemequipment/19.png",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/equipment/equipment-19"
+    },
+    {
+      "id": "equipment-equipment-20",
+      "category": "equipment",
+      "name": "Seagull Pants",
+      "type": "pants",
+      "rarity": "Orange 6★",
+      "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/itemequipment/20.png",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/equipment/equipment-20"
+    },
+    {
+      "id": "equipment-equipment-21",
+      "category": "equipment",
+      "name": "Cowboy Pants",
+      "type": "pants",
+      "rarity": "Orange 6★",
+      "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/itemequipment/21.png",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/equipment/equipment-21"
+    },
+    {
+      "id": "equipment-equipment-22",
+      "category": "equipment",
+      "name": "Cloth Shirt",
+      "type": "shirt",
+      "rarity": "Blue 1★",
+      "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/itemequipment/22.png",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/equipment/equipment-22"
+    },
+    {
+      "id": "equipment-equipment-23",
+      "category": "equipment",
+      "name": "Cloth Shirt 2",
+      "type": "shirt",
+      "rarity": "Blue 2★",
+      "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/itemequipment/23.png",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/equipment/equipment-23"
+    },
+    {
+      "id": "equipment-equipment-24",
+      "category": "equipment",
+      "name": "Cook Shirt 1",
+      "type": "shirt",
+      "rarity": "Yellow 1★",
+      "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/itemequipment/24.png",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/equipment/equipment-24"
+    },
+    {
+      "id": "equipment-equipment-25",
+      "category": "equipment",
+      "name": "Cook Shirt 2",
+      "type": "shirt",
+      "rarity": "Yellow 2★",
+      "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/itemequipment/25.png",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/equipment/equipment-25"
+    },
+    {
+      "id": "equipment-equipment-26",
+      "category": "equipment",
+      "name": "Outdoor Shirt 1",
+      "type": "shirt",
+      "rarity": "Purple 1★",
+      "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/itemequipment/26.png",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/equipment/equipment-26"
+    },
+    {
+      "id": "equipment-equipment-27",
+      "category": "equipment",
+      "name": "Outdoor Shirt 2",
+      "type": "shirt",
+      "rarity": "Purple 2★",
+      "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/itemequipment/27.png",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/equipment/equipment-27"
+    },
+    {
+      "id": "equipment-equipment-28",
+      "category": "equipment",
+      "name": "Seafarer Shirt 1",
+      "type": "shirt",
+      "rarity": "Green 1★",
+      "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/itemequipment/28.png",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/equipment/equipment-28"
+    },
+    {
+      "id": "equipment-equipment-29",
+      "category": "equipment",
+      "name": "Seafarer Shirt 2",
+      "type": "shirt",
+      "rarity": "Green 2★",
+      "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/itemequipment/29.png",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/equipment/equipment-29"
+    },
+    {
+      "id": "equipment-equipment-30",
+      "category": "equipment",
+      "name": "Hoodlum Shirt",
+      "type": "shirt",
+      "rarity": "Green 3★",
+      "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/itemequipment/30.png",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/equipment/equipment-30"
+    },
+    {
+      "id": "equipment-equipment-31",
+      "category": "equipment",
+      "name": "Fighter Shirt",
+      "type": "shirt",
+      "rarity": "Green 4★",
+      "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/itemequipment/31.png",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/equipment/equipment-31"
+    },
+    {
+      "id": "equipment-equipment-32",
+      "category": "equipment",
+      "name": "Street Shirt",
+      "type": "shirt",
+      "rarity": "Red 1★",
+      "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/itemequipment/32.png",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/equipment/equipment-32"
+    },
+    {
+      "id": "equipment-equipment-33",
+      "category": "equipment",
+      "name": "Warrior Shirt",
+      "type": "shirt",
+      "rarity": "Red 2★",
+      "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/itemequipment/33.png",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/equipment/equipment-33"
+    },
+    {
+      "id": "equipment-equipment-34",
+      "category": "equipment",
+      "name": "Officer Shirt",
+      "type": "shirt",
+      "rarity": "Red 3★",
+      "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/itemequipment/34.png",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/equipment/equipment-34"
+    },
+    {
+      "id": "equipment-equipment-35",
+      "category": "equipment",
+      "name": "Sailor Shirt",
+      "type": "shirt",
+      "rarity": "Red 4★",
+      "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/itemequipment/35.png",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/equipment/equipment-35"
+    },
+    {
+      "id": "equipment-equipment-36",
+      "category": "equipment",
+      "name": "Captain Shirt",
+      "type": "shirt",
+      "rarity": "Orange 1★",
+      "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/itemequipment/36.png",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/equipment/equipment-36"
+    },
+    {
+      "id": "equipment-equipment-37",
+      "category": "equipment",
+      "name": "Pilot Shirt",
+      "type": "shirt",
+      "rarity": "Orange 2★",
+      "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/itemequipment/37.png",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/equipment/equipment-37"
+    },
+    {
+      "id": "equipment-equipment-38",
+      "category": "equipment",
+      "name": "Noble Shirt",
+      "type": "shirt",
+      "rarity": "Orange 3★",
+      "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/itemequipment/38.png",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/equipment/equipment-38"
+    },
+    {
+      "id": "equipment-equipment-39",
+      "category": "equipment",
+      "name": "Merchant Shirt",
+      "type": "shirt",
+      "rarity": "Orange 4★",
+      "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/itemequipment/39.png",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/equipment/equipment-39"
+    },
+    {
+      "id": "equipment-equipment-40",
+      "category": "equipment",
+      "name": "Blue Wolf Shirt",
+      "type": "shirt",
+      "rarity": "Orange 5★",
+      "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/itemequipment/40.png",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/equipment/equipment-40"
+    },
+    {
+      "id": "equipment-equipment-41",
+      "category": "equipment",
+      "name": "Seagull Shirt",
+      "type": "shirt",
+      "rarity": "Orange 6★",
+      "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/itemequipment/41.png",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/equipment/equipment-41"
+    },
+    {
+      "id": "equipment-equipment-42",
+      "category": "equipment",
+      "name": "Cowboy Shirt",
+      "type": "shirt",
+      "rarity": "Orange 6★",
+      "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/itemequipment/42.png",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/equipment/equipment-42"
+    },
+    {
+      "id": "equipment-equipment-43",
+      "category": "equipment",
+      "name": "Straw Shoes",
+      "type": "shoes",
+      "rarity": "Blue 1★",
+      "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/itemequipment/43.png",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/equipment/equipment-43"
+    },
+    {
+      "id": "equipment-equipment-44",
+      "category": "equipment",
+      "name": "Straw Shoes 2",
+      "type": "shoes",
+      "rarity": "Blue 2★",
+      "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/itemequipment/44.png",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/equipment/equipment-44"
+    },
+    {
+      "id": "equipment-equipment-45",
+      "category": "equipment",
+      "name": "Cook Shoes 1",
+      "type": "shoes",
+      "rarity": "Yellow 1★",
+      "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/itemequipment/45.png",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/equipment/equipment-45"
+    },
+    {
+      "id": "equipment-equipment-46",
+      "category": "equipment",
+      "name": "Cook Shoes 2",
+      "type": "shoes",
+      "rarity": "Yellow 2★",
+      "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/itemequipment/46.png",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/equipment/equipment-46"
+    },
+    {
+      "id": "equipment-equipment-47",
+      "category": "equipment",
+      "name": "Outdoor Shoes 1",
+      "type": "shoes",
+      "rarity": "Purple 1★",
+      "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/itemequipment/47.png",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/equipment/equipment-47"
+    },
+    {
+      "id": "equipment-equipment-48",
+      "category": "equipment",
+      "name": "Outdoor Shoes 2",
+      "type": "shoes",
+      "rarity": "Purple 2★",
+      "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/itemequipment/48.png",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/equipment/equipment-48"
+    },
+    {
+      "id": "equipment-equipment-49",
+      "category": "equipment",
+      "name": "Seafarer Sandals 1",
+      "type": "sandals",
+      "rarity": "Green 1★",
+      "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/itemequipment/49.png",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/equipment/equipment-49"
+    },
+    {
+      "id": "equipment-equipment-50",
+      "category": "equipment",
+      "name": "Seafarer Sandals 2",
+      "type": "sandals",
+      "rarity": "Green 2★",
+      "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/itemequipment/50.png",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/equipment/equipment-50"
+    },
+    {
+      "id": "equipment-equipment-51",
+      "category": "equipment",
+      "name": "Hoodlum Shoes",
+      "type": "shoes",
+      "rarity": "Green 3★",
+      "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/itemequipment/51.png",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/equipment/equipment-51"
+    },
+    {
+      "id": "equipment-equipment-52",
+      "category": "equipment",
+      "name": "Fighter Shoes",
+      "type": "shoes",
+      "rarity": "Green 4★",
+      "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/itemequipment/52.png",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/equipment/equipment-52"
+    },
+    {
+      "id": "equipment-equipment-53",
+      "category": "equipment",
+      "name": "Street Clogs",
+      "type": "clogs",
+      "rarity": "Red 1★",
+      "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/itemequipment/53.png",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/equipment/equipment-53"
+    },
+    {
+      "id": "equipment-equipment-54",
+      "category": "equipment",
+      "name": "Warrior Shoes",
+      "type": "shoes",
+      "rarity": "Red 2★",
+      "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/itemequipment/54.png",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/equipment/equipment-54"
+    },
+    {
+      "id": "equipment-equipment-55",
+      "category": "equipment",
+      "name": "Officer Shoes",
+      "type": "shoes",
+      "rarity": "Red 3★",
+      "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/itemequipment/55.png",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/equipment/equipment-55"
+    },
+    {
+      "id": "equipment-equipment-56",
+      "category": "equipment",
+      "name": "Sailor Shoes",
+      "type": "shoes",
+      "rarity": "Red 4★",
+      "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/itemequipment/56.png",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/equipment/equipment-56"
+    },
+    {
+      "id": "equipment-equipment-57",
+      "category": "equipment",
+      "name": "Captain Shoes",
+      "type": "shoes",
+      "rarity": "Orange 1★",
+      "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/itemequipment/57.png",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/equipment/equipment-57"
+    },
+    {
+      "id": "equipment-equipment-58",
+      "category": "equipment",
+      "name": "Pilot Shoes",
+      "type": "shoes",
+      "rarity": "Orange 2★",
+      "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/itemequipment/58.png",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/equipment/equipment-58"
+    },
+    {
+      "id": "equipment-equipment-59",
+      "category": "equipment",
+      "name": "Noble Shoes",
+      "type": "shoes",
+      "rarity": "Orange 3★",
+      "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/itemequipment/59.png",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/equipment/equipment-59"
+    },
+    {
+      "id": "equipment-equipment-60",
+      "category": "equipment",
+      "name": "Merchant Shoes",
+      "type": "shoes",
+      "rarity": "Orange 4★",
+      "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/itemequipment/60.png",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/equipment/equipment-60"
+    },
+    {
+      "id": "equipment-equipment-61",
+      "category": "equipment",
+      "name": "Blue Wolf Shoes",
+      "type": "shoes",
+      "rarity": "Orange 5★",
+      "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/itemequipment/61.png",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/equipment/equipment-61"
+    },
+    {
+      "id": "equipment-equipment-62",
+      "category": "equipment",
+      "name": "Seagull Shoes",
+      "type": "shoes",
+      "rarity": "Orange 6★",
+      "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/itemequipment/62.png",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/equipment/equipment-62"
+    },
+    {
+      "id": "equipment-equipment-63",
+      "category": "equipment",
+      "name": "Cowboy Shoes",
+      "type": "shoes",
+      "rarity": "Orange 6★",
+      "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/itemequipment/63.png",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/equipment/equipment-63"
+    },
+    {
+      "id": "equipment-equipment-64",
+      "category": "equipment",
+      "name": "Bronze Hat",
+      "type": "hat",
+      "rarity": "Blue 1★",
+      "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/itemequipment/64.png",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/equipment/equipment-64"
+    },
+    {
+      "id": "equipment-equipment-65",
+      "category": "equipment",
+      "name": "Bronze Hat 2",
+      "type": "hat",
+      "rarity": "Blue 2★",
+      "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/itemequipment/65.png",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/equipment/equipment-65"
+    },
+    {
+      "id": "equipment-equipment-66",
+      "category": "equipment",
+      "name": "Cook Hat 1",
+      "type": "hat",
+      "rarity": "Yellow 1★",
+      "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/itemequipment/66.png",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/equipment/equipment-66"
+    },
+    {
+      "id": "equipment-equipment-67",
+      "category": "equipment",
+      "name": "Cook Hat 2",
+      "type": "hat",
+      "rarity": "Yellow 2★",
+      "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/itemequipment/67.png",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/equipment/equipment-67"
+    },
+    {
+      "id": "equipment-equipment-68",
+      "category": "equipment",
+      "name": "Outdoor Hat 1",
+      "type": "hat",
+      "rarity": "Purple 1★",
+      "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/itemequipment/68.png",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/equipment/equipment-68"
+    },
+    {
+      "id": "equipment-equipment-69",
+      "category": "equipment",
+      "name": "Outdoor Hat 2",
+      "type": "hat",
+      "rarity": "Purple 2★",
+      "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/itemequipment/69.png",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/equipment/equipment-69"
+    },
+    {
+      "id": "equipment-equipment-70",
+      "category": "equipment",
+      "name": "Seafarer Hat 1",
+      "type": "hat",
+      "rarity": "Green 1★",
+      "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/itemequipment/70.png",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/equipment/equipment-70"
+    },
+    {
+      "id": "equipment-equipment-71",
+      "category": "equipment",
+      "name": "Seafarer Hat 2",
+      "type": "hat",
+      "rarity": "Green 2★",
+      "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/itemequipment/71.png",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/equipment/equipment-71"
+    },
+    {
+      "id": "equipment-equipment-72",
+      "category": "equipment",
+      "name": "Hoodlum Hat",
+      "type": "hat",
+      "rarity": "Green 3★",
+      "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/itemequipment/72.png",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/equipment/equipment-72"
+    },
+    {
+      "id": "equipment-equipment-73",
+      "category": "equipment",
+      "name": "Fighter Hat",
+      "type": "hat",
+      "rarity": "Green 4★",
+      "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/itemequipment/73.png",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/equipment/equipment-73"
+    },
+    {
+      "id": "equipment-equipment-74",
+      "category": "equipment",
+      "name": "Street Hat",
+      "type": "hat",
+      "rarity": "Red 1★",
+      "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/itemequipment/74.png",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/equipment/equipment-74"
+    },
+    {
+      "id": "equipment-equipment-75",
+      "category": "equipment",
+      "name": "Warrior Hat",
+      "type": "hat",
+      "rarity": "Red 2★",
+      "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/itemequipment/75.png",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/equipment/equipment-75"
+    },
+    {
+      "id": "equipment-equipment-76",
+      "category": "equipment",
+      "name": "Officer Hat",
+      "type": "hat",
+      "rarity": "Red 3★",
+      "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/itemequipment/76.png",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/equipment/equipment-76"
+    },
+    {
+      "id": "equipment-equipment-77",
+      "category": "equipment",
+      "name": "Sailor Hat",
+      "type": "hat",
+      "rarity": "Red 4★",
+      "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/itemequipment/77.png",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/equipment/equipment-77"
+    },
+    {
+      "id": "equipment-equipment-78",
+      "category": "equipment",
+      "name": "Captain Hat",
+      "type": "hat",
+      "rarity": "Orange 1★",
+      "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/itemequipment/78.png",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/equipment/equipment-78"
+    },
+    {
+      "id": "equipment-equipment-79",
+      "category": "equipment",
+      "name": "Pilot Hat",
+      "type": "hat",
+      "rarity": "Orange 2★",
+      "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/itemequipment/79.png",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/equipment/equipment-79"
+    },
+    {
+      "id": "equipment-equipment-80",
+      "category": "equipment",
+      "name": "Noble Hat",
+      "type": "hat",
+      "rarity": "Orange 3★",
+      "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/itemequipment/80.png",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/equipment/equipment-80"
+    },
+    {
+      "id": "equipment-equipment-81",
+      "category": "equipment",
+      "name": "Merchant Hat",
+      "type": "hat",
+      "rarity": "Orange 4★",
+      "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/itemequipment/81.png",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/equipment/equipment-81"
+    },
+    {
+      "id": "equipment-equipment-82",
+      "category": "equipment",
+      "name": "Blue Wolf Hat",
+      "type": "hat",
+      "rarity": "Orange 5★",
+      "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/itemequipment/82.png",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/equipment/equipment-82"
+    },
+    {
+      "id": "equipment-equipment-83",
+      "category": "equipment",
+      "name": "Seagull Hat",
+      "type": "hat",
+      "rarity": "Orange 6★",
+      "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/itemequipment/83.png",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/equipment/equipment-83"
+    },
+    {
+      "id": "equipment-equipment-84",
+      "category": "equipment",
+      "name": "Cowboy Hat",
+      "type": "hat",
+      "rarity": "Orange 6★",
+      "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/itemequipment/84.png",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/equipment/equipment-84"
+    },
+    {
+      "id": "equipment-equipment-85",
+      "category": "equipment",
+      "name": "Feather Pants",
+      "type": "pants",
+      "rarity": "Orange 6★",
+      "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/itemequipment/85.png",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/equipment/equipment-85"
+    },
+    {
+      "id": "equipment-equipment-86",
+      "category": "equipment",
+      "name": "Royal Pants",
+      "type": "pants",
+      "rarity": "Orange 6★",
+      "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/itemequipment/86.png",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/equipment/equipment-86"
+    },
+    {
+      "id": "equipment-equipment-87",
+      "category": "equipment",
+      "name": "Python Skirt",
+      "type": "skirt",
+      "rarity": "Orange 6★",
+      "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/itemequipment/87.png",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/equipment/equipment-87"
+    },
+    {
+      "id": "equipment-equipment-88",
+      "category": "equipment",
+      "name": "Bull King Pants",
+      "type": "pants",
+      "rarity": "Orange 6★",
+      "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/itemequipment/88.png",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/equipment/equipment-88"
+    },
+    {
+      "id": "equipment-equipment-89",
+      "category": "equipment",
+      "name": "Feather Shirt",
+      "type": "shirt",
+      "rarity": "Orange 6★",
+      "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/itemequipment/89.png",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/equipment/equipment-89"
+    },
+    {
+      "id": "equipment-equipment-90",
+      "category": "equipment",
+      "name": "Royal Shirt",
+      "type": "shirt",
+      "rarity": "Orange 6★",
+      "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/itemequipment/90.png",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/equipment/equipment-90"
+    },
+    {
+      "id": "equipment-equipment-91",
+      "category": "equipment",
+      "name": "Python Shirt",
+      "type": "shirt",
+      "rarity": "Orange 6★",
+      "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/itemequipment/91.png",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/equipment/equipment-91"
+    },
+    {
+      "id": "equipment-equipment-92",
+      "category": "equipment",
+      "name": "Bull King Shirt",
+      "type": "shirt",
+      "rarity": "Orange 6★",
+      "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/itemequipment/92.png",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/equipment/equipment-92"
+    },
+    {
+      "id": "equipment-equipment-93",
+      "category": "equipment",
+      "name": "Feather Shoes",
+      "type": "shoes",
+      "rarity": "Orange 6★",
+      "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/itemequipment/93.png",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/equipment/equipment-93"
+    },
+    {
+      "id": "equipment-equipment-94",
+      "category": "equipment",
+      "name": "Royal Shoes",
+      "type": "shoes",
+      "rarity": "Orange 6★",
+      "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/itemequipment/94.png",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/equipment/equipment-94"
+    },
+    {
+      "id": "equipment-equipment-95",
+      "category": "equipment",
+      "name": "Python Clogs",
+      "type": "clogs",
+      "rarity": "Orange 6★",
+      "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/itemequipment/95.png",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/equipment/equipment-95"
+    },
+    {
+      "id": "equipment-equipment-96",
+      "category": "equipment",
+      "name": "Bull King Shoes",
+      "type": "shoes",
+      "rarity": "Orange 6★",
+      "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/itemequipment/96.png",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/equipment/equipment-96"
+    },
+    {
+      "id": "equipment-equipment-97",
+      "category": "equipment",
+      "name": "Feather Hat",
+      "type": "hat",
+      "rarity": "Orange 6★",
+      "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/itemequipment/97.png",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/equipment/equipment-97"
+    },
+    {
+      "id": "equipment-equipment-98",
+      "category": "equipment",
+      "name": "Royal Hat",
+      "type": "hat",
+      "rarity": "Orange 6★",
+      "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/itemequipment/98.png",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/equipment/equipment-98"
+    },
+    {
+      "id": "equipment-equipment-99",
+      "category": "equipment",
+      "name": "Python Hat",
+      "type": "hat",
+      "rarity": "Orange 6★",
+      "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/itemequipment/99.png",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/equipment/equipment-99"
+    },
+    {
+      "id": "equipment-equipment-100",
+      "category": "equipment",
+      "name": "Bull King Hat",
+      "type": "hat",
+      "rarity": "Orange 6★",
+      "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/itemequipment/100.png",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/equipment/equipment-100"
+    },
+    {
+      "id": "artifacts-artifacts-1",
+      "category": "artifacts",
+      "name": "Iron Pan",
+      "type": "artifacts",
+      "rarity": "I",
+      "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/itemartifact/1.png",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/artifacts/artifacts-1"
+    },
+    {
+      "id": "artifacts-artifacts-2",
+      "category": "artifacts",
+      "name": "Trident",
+      "type": "artifacts",
+      "rarity": "I",
+      "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/itemartifact/2.png",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/artifacts/artifacts-2"
+    },
+    {
+      "id": "artifacts-artifacts-3",
+      "category": "artifacts",
+      "name": "Boxing Gloves",
+      "type": "artifacts",
+      "rarity": "I",
+      "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/itemartifact/3.png",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/artifacts/artifacts-3"
+    },
+    {
+      "id": "artifacts-artifacts-4",
+      "category": "artifacts",
+      "name": "Hypnosis Ring",
+      "type": "artifacts",
+      "rarity": "I",
+      "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/itemartifact/4.png",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/artifacts/artifacts-4"
+    },
+    {
+      "id": "artifacts-artifacts-5",
+      "category": "artifacts",
+      "name": "Camellia",
+      "type": "artifacts",
+      "rarity": "I",
+      "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/itemartifact/5.png",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/artifacts/artifacts-5"
+    },
+    {
+      "id": "artifacts-artifacts-6",
+      "category": "artifacts",
+      "name": "Silk Scarf",
+      "type": "artifacts",
+      "rarity": "I",
+      "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/itemartifact/6.png",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/artifacts/artifacts-6"
+    },
+    {
+      "id": "artifacts-artifacts-7",
+      "category": "artifacts",
+      "name": "Dove",
+      "type": "artifacts",
+      "rarity": "II",
+      "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/itemartifact/7.png",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/artifacts/artifacts-7"
+    },
+    {
+      "id": "artifacts-artifacts-8",
+      "category": "artifacts",
+      "name": "Striped Horn",
+      "type": "artifacts",
+      "rarity": "II",
+      "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/itemartifact/8.png",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/artifacts/artifacts-8"
+    },
+    {
+      "id": "artifacts-artifacts-9",
+      "category": "artifacts",
+      "name": "Stone Pillar",
+      "type": "artifacts",
+      "rarity": "II",
+      "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/itemartifact/9.png",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/artifacts/artifacts-9"
+    },
+    {
+      "id": "artifacts-artifacts-10",
+      "category": "artifacts",
+      "name": "Holy Book",
+      "type": "artifacts",
+      "rarity": "II",
+      "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/itemartifact/10.png",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/artifacts/artifacts-10"
+    },
+    {
+      "id": "artifacts-artifacts-11",
+      "category": "artifacts",
+      "name": "Wine Glass",
+      "type": "artifacts",
+      "rarity": "II",
+      "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/itemartifact/11.png",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/artifacts/artifacts-11"
+    },
+    {
+      "id": "artifacts-artifacts-12",
+      "category": "artifacts",
+      "name": "Rose",
+      "type": "artifacts",
+      "rarity": "III",
+      "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/itemartifact/12.png",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/artifacts/artifacts-12"
+    },
+    {
+      "id": "artifacts-artifacts-13",
+      "category": "artifacts",
+      "name": "Scalpel",
+      "type": "artifacts",
+      "rarity": "III",
+      "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/itemartifact/13.png",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/artifacts/artifacts-13"
+    },
+    {
+      "id": "artifacts-artifacts-14",
+      "category": "artifacts",
+      "name": "Orange Glasses",
+      "type": "artifacts",
+      "rarity": "III",
+      "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/itemartifact/14.png",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/artifacts/artifacts-14"
+    },
+    {
+      "id": "artifacts-artifacts-15",
+      "category": "artifacts",
+      "name": "Star Shield",
+      "type": "artifacts",
+      "rarity": "III",
+      "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/itemartifact/15.png",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/artifacts/artifacts-15"
+    },
+    {
+      "id": "artifacts-artifacts-16",
+      "category": "artifacts",
+      "name": "Baseball Bat",
+      "type": "artifacts",
+      "rarity": "III",
+      "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/itemartifact/16.png",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/artifacts/artifacts-16"
+    },
+    {
+      "id": "artifacts-artifacts-17",
+      "category": "artifacts",
+      "name": "Sleep Mask",
+      "type": "artifacts",
+      "rarity": "IV",
+      "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/itemartifact/17.png",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/artifacts/artifacts-17"
+    },
+    {
+      "id": "artifacts-artifacts-18",
+      "category": "artifacts",
+      "name": "Purple Stone Ring",
+      "type": "artifacts",
+      "rarity": "IV",
+      "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/itemartifact/18.png",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/artifacts/artifacts-18"
+    },
+    {
+      "id": "artifacts-artifacts-19",
+      "category": "artifacts",
+      "name": "Heart Bracelet",
+      "type": "artifacts",
+      "rarity": "IV",
+      "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/itemartifact/19.png",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/artifacts/artifacts-19"
+    },
+    {
+      "id": "artifacts-artifacts-20",
+      "category": "artifacts",
+      "name": "Iron Pauldron",
+      "type": "artifacts",
+      "rarity": "IV",
+      "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/itemartifact/20.png",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/artifacts/artifacts-20"
+    },
+    {
+      "id": "artifacts-artifacts-21",
+      "category": "artifacts",
+      "name": "Purple Sunglasses",
+      "type": "artifacts",
+      "rarity": "IV",
+      "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/itemartifact/21.png",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/artifacts/artifacts-21"
+    },
+    {
+      "id": "artifacts-artifacts-22",
+      "category": "artifacts",
+      "name": "Backpack",
+      "type": "artifacts",
+      "rarity": "IV",
+      "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/itemartifact/22.png",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/artifacts/artifacts-22"
+    },
+    {
+      "id": "artifacts-artifacts-23",
+      "category": "artifacts",
+      "name": "Slingshot",
+      "type": "artifacts",
+      "rarity": "IV",
+      "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/itemartifact/23.png",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/artifacts/artifacts-23"
+    },
+    {
+      "id": "artifacts-artifacts-24",
+      "category": "artifacts",
+      "name": "Pearl Bracelet",
+      "type": "artifacts",
+      "rarity": "V",
+      "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/itemartifact/24.png",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/artifacts/artifacts-24"
+    },
+    {
+      "id": "artifacts-artifacts-25",
+      "category": "artifacts",
+      "name": "Pendant Watch",
+      "type": "artifacts",
+      "rarity": "V",
+      "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/itemartifact/25.png",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/artifacts/artifacts-25"
+    },
+    {
+      "id": "artifacts-artifacts-26",
+      "category": "artifacts",
+      "name": "Silver Ring",
+      "type": "artifacts",
+      "rarity": "V",
+      "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/itemartifact/26.png",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/artifacts/artifacts-26"
+    },
+    {
+      "id": "artifacts-artifacts-27",
+      "category": "artifacts",
+      "name": "Rattle Box",
+      "type": "artifacts",
+      "rarity": "V",
+      "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/itemartifact/27.png",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/artifacts/artifacts-27"
+    },
+    {
+      "id": "artifacts-artifacts-28",
+      "category": "artifacts",
+      "name": "Wooden-Hilt Knife",
+      "type": "artifacts",
+      "rarity": "V",
+      "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/itemartifact/28.png",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/artifacts/artifacts-28"
+    },
+    {
+      "id": "artifacts-artifacts-29",
+      "category": "artifacts",
+      "name": "Pearl Earrings",
+      "type": "artifacts",
+      "rarity": "V",
+      "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/itemartifact/29.png",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/artifacts/artifacts-29"
+    },
+    {
+      "id": "artifacts-artifacts-30",
+      "category": "artifacts",
+      "name": "Gucci Glasses",
+      "type": "artifacts",
+      "rarity": "V",
+      "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/itemartifact/30.png",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/artifacts/artifacts-30"
+    },
+    {
+      "id": "artifacts-artifacts-31",
+      "category": "artifacts",
+      "name": "Magic Cards",
+      "type": "artifacts",
+      "rarity": "V",
+      "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/itemartifact/31.png",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/artifacts/artifacts-31"
+    },
+    {
+      "id": "artifacts-artifacts-32",
+      "category": "artifacts",
+      "name": "Square-Goggle Hat",
+      "type": "artifacts",
+      "rarity": "V",
+      "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/itemartifact/32.png",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/artifacts/artifacts-32"
+    },
+    {
+      "id": "artifacts-artifacts-33",
+      "category": "artifacts",
+      "name": "Purple-Goggle Hat",
+      "type": "artifacts",
+      "rarity": "V",
+      "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/itemartifact/33.png",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/artifacts/artifacts-33"
+    },
+    {
+      "id": "artifacts-artifacts-41",
+      "category": "artifacts",
+      "name": "Katana",
+      "type": "artifacts",
+      "rarity": "V",
+      "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/itemartifact/41.png",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/artifacts/artifacts-41"
+    },
+    {
+      "id": "artifacts-artifacts-42",
+      "category": "artifacts",
+      "name": "Silver-Plated Sword",
+      "type": "artifacts",
+      "rarity": "V",
+      "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/itemartifact/42.png",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/artifacts/artifacts-42"
+    },
+    {
+      "id": "artifacts-artifacts-43",
+      "category": "artifacts",
+      "name": "Cross Necklace",
+      "type": "artifacts",
+      "rarity": "V",
+      "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/itemartifact/43.png",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/artifacts/artifacts-43"
+    },
+    {
+      "id": "artifacts-artifacts-44",
+      "category": "artifacts",
+      "name": "Chain Ring",
+      "type": "artifacts",
+      "rarity": "V",
+      "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/itemartifact/44.png",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/artifacts/artifacts-44"
+    },
+    {
+      "id": "artifacts-artifacts-45",
+      "category": "artifacts",
+      "name": "Headphones",
+      "type": "artifacts",
+      "rarity": "V",
+      "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/itemartifact/45.png",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/artifacts/artifacts-45"
+    },
+    {
+      "id": "artifacts-artifacts-46",
+      "category": "artifacts",
+      "name": "Bamboo-Hilt Sword",
+      "type": "artifacts",
+      "rarity": "V",
+      "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/itemartifact/46.png",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/artifacts/artifacts-46"
+    },
+    {
+      "id": "artifacts-artifacts-47",
+      "category": "artifacts",
+      "name": "Gold Star Chain",
+      "type": "artifacts",
+      "rarity": "V",
+      "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/itemartifact/47.png",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/artifacts/artifacts-47"
+    },
+    {
+      "id": "artifacts-artifacts-48",
+      "category": "artifacts",
+      "name": "Explorer Goggles",
+      "type": "artifacts",
+      "rarity": "V",
+      "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/itemartifact/48.png",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/artifacts/artifacts-48"
+    },
+    {
+      "id": "artifacts-artifacts-49",
+      "category": "artifacts",
+      "name": "Red Stone Ring",
+      "type": "artifacts",
+      "rarity": "V",
+      "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/itemartifact/49.png",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/artifacts/artifacts-49"
+    },
+    {
+      "id": "artifacts-artifacts-50",
+      "category": "artifacts",
+      "name": "Blue Stone Ring",
+      "type": "artifacts",
+      "rarity": "V",
+      "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/itemartifact/50.png",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/artifacts/artifacts-50"
+    },
+    {
+      "id": "artifacts-artifacts-51",
+      "category": "artifacts",
+      "name": "Golden Pistol",
+      "type": "artifacts",
+      "rarity": "VI",
+      "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/itemartifact/51.png",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/artifacts/artifacts-51"
+    },
+    {
+      "id": "artifacts-artifacts-53",
+      "category": "artifacts",
+      "name": "Durandal",
+      "type": "artifacts",
+      "rarity": "VI",
+      "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/itemartifact/53.png",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/artifacts/artifacts-53"
+    },
+    {
+      "id": "artifacts-artifacts-54",
+      "category": "artifacts",
+      "name": "Black Blade Yoru",
+      "type": "artifacts",
+      "rarity": "VI",
+      "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/itemartifact/54.png",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/artifacts/artifacts-54"
+    },
+    {
+      "id": "artifacts-artifacts-55",
+      "category": "artifacts",
+      "name": "Dagger Gloves",
+      "type": "artifacts",
+      "rarity": "VI",
+      "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/itemartifact/55.png",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/artifacts/artifacts-55"
+    },
+    {
+      "id": "artifacts-artifacts-56",
+      "category": "artifacts",
+      "name": "Blue-Hilt Sword",
+      "type": "artifacts",
+      "rarity": "VI",
+      "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/itemartifact/56.png",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/artifacts/artifacts-56"
+    },
+    {
+      "id": "artifacts-artifacts-57",
+      "category": "artifacts",
+      "name": "Spiked Mace",
+      "type": "artifacts",
+      "rarity": "VI",
+      "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/itemartifact/57.png",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/artifacts/artifacts-57"
+    },
+    {
+      "id": "artifacts-artifacts-58",
+      "category": "artifacts",
+      "name": "Black Dragon Blade",
+      "type": "artifacts",
+      "rarity": "VI",
+      "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/itemartifact/58.png",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/artifacts/artifacts-58"
+    },
+    {
+      "id": "artifacts-artifacts-59",
+      "category": "artifacts",
+      "name": "Gale Hammer",
+      "type": "artifacts",
+      "rarity": "VI",
+      "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/itemartifact/59.png",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/artifacts/artifacts-59"
+    },
+    {
+      "id": "artifacts-artifacts-60",
+      "category": "artifacts",
+      "name": "Nanashaku - Smoker",
+      "type": "artifacts",
+      "rarity": "VI",
+      "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/itemartifact/60.png",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/artifacts/artifacts-60"
+    },
+    {
+      "id": "artifacts-artifacts-63",
+      "category": "artifacts",
+      "name": "Thunder Bracelet",
+      "type": "artifacts",
+      "rarity": "VI",
+      "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/itemartifact/63.png",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/artifacts/artifacts-63"
+    },
+    {
+      "id": "artifacts-artifacts-67",
+      "category": "artifacts",
+      "name": "Crusader Sword",
+      "type": "artifacts",
+      "rarity": "VI",
+      "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/itemartifact/67.png",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/artifacts/artifacts-67"
+    },
+    {
+      "id": "artifacts-artifacts-68",
+      "category": "artifacts",
+      "name": "Whitebeard's Blade",
+      "type": "artifacts",
+      "rarity": "VI",
+      "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/itemartifact/68.png",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/artifacts/artifacts-68"
+    },
+    {
+      "id": "artifacts-artifacts-69",
+      "category": "artifacts",
+      "name": "Great Hammer",
+      "type": "artifacts",
+      "rarity": "VI",
+      "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/itemartifact/69.png",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/artifacts/artifacts-69"
+    },
+    {
+      "id": "artifacts-artifacts-70",
+      "category": "artifacts",
+      "name": "Holy Exorcist",
+      "type": "artifacts",
+      "rarity": "VI",
+      "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/itemartifact/70.png",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/artifacts/artifacts-70"
+    },
+    {
+      "id": "artifacts-artifacts-71",
+      "category": "artifacts",
+      "name": "Kikoku - Law",
+      "type": "artifacts",
+      "rarity": "VI",
+      "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/itemartifact/71.png",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/artifacts/artifacts-71"
+    },
+    {
+      "id": "artifacts-artifacts-73",
+      "category": "artifacts",
+      "name": "Golden Sand Belt",
+      "type": "artifacts",
+      "rarity": "VI",
+      "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/itemartifact/73.png",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/artifacts/artifacts-73"
+    },
+    {
+      "id": "artifacts-artifacts-74",
+      "category": "artifacts",
+      "name": "Guard Sword",
+      "type": "artifacts",
+      "rarity": "VI",
+      "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/itemartifact/74.png",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/artifacts/artifacts-74"
+    },
+    {
+      "id": "artifacts-artifacts-75",
+      "category": "artifacts",
+      "name": "Short Pistol",
+      "type": "artifacts",
+      "rarity": "VI",
+      "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/itemartifact/75.png",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/artifacts/artifacts-75"
+    },
+    {
+      "id": "artifacts-artifacts-76",
+      "category": "artifacts",
+      "name": "Sledgehammer",
+      "type": "artifacts",
+      "rarity": "VI",
+      "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/itemartifact/76.png",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/artifacts/artifacts-76"
+    },
+    {
+      "id": "artifacts-artifacts-77",
+      "category": "artifacts",
+      "name": "Spirit Steel Sword",
+      "type": "artifacts",
+      "rarity": "VI",
+      "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/itemartifact/77.png",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/artifacts/artifacts-77"
+    },
+    {
+      "id": "artifacts-artifacts-78",
+      "category": "artifacts",
+      "name": "Little Devil Umbrella",
+      "type": "artifacts",
+      "rarity": "VI",
+      "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/itemartifact/78.png",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/artifacts/artifacts-78"
+    },
+    {
+      "id": "artifacts-artifacts-79",
+      "category": "artifacts",
+      "name": "Shusui",
+      "type": "artifacts",
+      "rarity": "VI",
+      "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/itemartifact/79.png",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/artifacts/artifacts-79"
+    },
+    {
+      "id": "artifacts-artifacts-80",
+      "category": "artifacts",
+      "name": "Sandai Kitetsu",
+      "type": "artifacts",
+      "rarity": "VI",
+      "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/itemartifact/80.png",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/artifacts/artifacts-80"
+    },
+    {
+      "id": "artifacts-artifacts-81",
+      "category": "artifacts",
+      "name": "Serpent Bow",
+      "type": "artifacts",
+      "rarity": "VI",
+      "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/itemartifact/81.png",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/artifacts/artifacts-81"
+    },
+    {
+      "id": "artifacts-artifacts-82",
+      "category": "artifacts",
+      "name": "Hook Scythe",
+      "type": "artifacts",
+      "rarity": "VI",
+      "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/itemartifact/82.png",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/artifacts/artifacts-82"
+    },
+    {
+      "id": "artifacts-artifacts-84",
+      "category": "artifacts",
+      "name": "Yubashiri",
+      "type": "artifacts",
+      "rarity": "VI",
+      "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/itemartifact/84.png",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/artifacts/artifacts-84"
+    },
+    {
+      "id": "artifacts-artifacts-86",
+      "category": "artifacts",
+      "name": "Machine Gun",
+      "type": "artifacts",
+      "rarity": "VI",
+      "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/itemartifact/86.png",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/artifacts/artifacts-86"
+    },
+    {
+      "id": "artifacts-artifacts-87",
+      "category": "artifacts",
+      "name": "Twin-Blade Scythe",
+      "type": "artifacts",
+      "rarity": "VI",
+      "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/itemartifact/87.png",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/artifacts/artifacts-87"
+    },
+    {
+      "id": "artifacts-artifacts-88",
+      "category": "artifacts",
+      "name": "Compass Watch",
+      "type": "artifacts",
+      "rarity": "VI",
+      "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/itemartifact/88.png",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/artifacts/artifacts-88"
+    },
+    {
+      "id": "artifacts-artifacts-89",
+      "category": "artifacts",
+      "name": "Green Crystal Ring",
+      "type": "artifacts",
+      "rarity": "VI",
+      "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/itemartifact/89.png",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/artifacts/artifacts-89"
+    },
+    {
+      "id": "artifacts-artifacts-91",
+      "category": "artifacts",
+      "name": "High-Angle Slingshot",
+      "type": "artifacts",
+      "rarity": "VI",
+      "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/itemartifact/91.png",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/artifacts/artifacts-91"
+    },
+    {
+      "id": "artifacts-artifacts-92",
+      "category": "artifacts",
+      "name": "Bronze Pistol",
+      "type": "artifacts",
+      "rarity": "VI",
+      "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/itemartifact/92.png",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/artifacts/artifacts-92"
+    },
+    {
+      "id": "artifacts-artifacts-93",
+      "category": "artifacts",
+      "name": "Silver Pistol",
+      "type": "artifacts",
+      "rarity": "VI",
+      "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/itemartifact/93.png",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/artifacts/artifacts-93"
+    },
+    {
+      "id": "artifacts-artifacts-95",
+      "category": "artifacts",
+      "name": "Bamboo Flute",
+      "type": "artifacts",
+      "rarity": "VI",
+      "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/itemartifact/95.png",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/artifacts/artifacts-95"
+    },
+    {
+      "id": "artifacts-artifacts-96",
+      "category": "artifacts",
+      "name": "Flame Sword",
+      "type": "artifacts",
+      "rarity": "VI",
+      "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/itemartifact/96.png",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/artifacts/artifacts-96"
+    },
+    {
+      "id": "artifacts-artifacts-97",
+      "category": "artifacts",
+      "name": "Glitter Glasses",
+      "type": "artifacts",
+      "rarity": "VI",
+      "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/itemartifact/97.png",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/artifacts/artifacts-97"
+    },
+    {
+      "id": "artifacts-artifacts-99",
+      "category": "artifacts",
+      "name": "Emerald Bracelet",
+      "type": "artifacts",
+      "rarity": "VI",
+      "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/itemartifact/99.png",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/artifacts/artifacts-99"
+    },
+    {
+      "id": "artifacts-artifacts-101",
+      "category": "artifacts",
+      "name": "Crescent Bracelet",
+      "type": "artifacts",
+      "rarity": "VI",
+      "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/itemartifact/101.png",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/artifacts/artifacts-101"
+    },
+    {
+      "id": "artifacts-artifacts-102",
+      "category": "artifacts",
+      "name": "Gold Star Ring",
+      "type": "artifacts",
+      "rarity": "VI",
+      "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/itemartifact/102.png",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/artifacts/artifacts-102"
+    },
+    {
+      "id": "artifacts-artifacts-103",
+      "category": "artifacts",
+      "name": "Gold Star Bracelet",
+      "type": "artifacts",
+      "rarity": "VI",
+      "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/itemartifact/103.png",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/artifacts/artifacts-103"
+    },
+    {
+      "id": "artifacts-artifacts-104",
+      "category": "artifacts",
+      "name": "Red Ruby Ring",
+      "type": "artifacts",
+      "rarity": "VI",
+      "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/itemartifact/104.png",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/artifacts/artifacts-104"
+    },
+    {
+      "id": "artifacts-artifacts-105",
+      "category": "artifacts",
+      "name": "Golden Sand Earrings",
+      "type": "artifacts",
+      "rarity": "VI",
+      "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/itemartifact/105.png",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/artifacts/artifacts-105"
+    },
+    {
+      "id": "artifacts-artifacts-109",
+      "category": "artifacts",
+      "name": "Golden Sand Bracelet",
+      "type": "artifacts",
+      "rarity": "VI",
+      "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/itemartifact/109.png",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/artifacts/artifacts-109"
+    },
+    {
+      "id": "artifacts-artifacts-110",
+      "category": "artifacts",
+      "name": "Blue Ruby Ring",
+      "type": "artifacts",
+      "rarity": "VI",
+      "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/itemartifact/110.png",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/artifacts/artifacts-110"
+    },
+    {
+      "id": "artifacts-artifacts-111",
+      "category": "artifacts",
+      "name": "Jade Bracelet",
+      "type": "artifacts",
+      "rarity": "VI",
+      "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/itemartifact/111.png",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/artifacts/artifacts-111"
+    },
+    {
+      "id": "artifacts-artifacts-113",
+      "category": "artifacts",
+      "name": "Mystic Necklace",
+      "type": "artifacts",
+      "rarity": "VI",
+      "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/itemartifact/113.png",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/artifacts/artifacts-113"
+    },
+    {
+      "id": "artifacts-artifacts-114",
+      "category": "artifacts",
+      "name": "Skull Axe",
+      "type": "artifacts",
+      "rarity": "VI",
+      "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/itemartifact/114.png",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/artifacts/artifacts-114"
+    },
+    {
+      "id": "artifacts-artifacts-115",
+      "category": "artifacts",
+      "name": "Pink Stone Ring",
+      "type": "artifacts",
+      "rarity": "VI",
+      "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/itemartifact/115.png",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/artifacts/artifacts-115"
+    },
+    {
+      "id": "artifacts-artifacts-117",
+      "category": "artifacts",
+      "name": "Gem Bracelet",
+      "type": "artifacts",
+      "rarity": "VI",
+      "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/itemartifact/117.png",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/artifacts/artifacts-117"
+    },
+    {
+      "id": "artifacts-artifacts-118",
+      "category": "artifacts",
+      "name": "White Stone Ring",
+      "type": "artifacts",
+      "rarity": "VI",
+      "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/itemartifact/118.png",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/artifacts/artifacts-118"
+    },
+    {
+      "id": "artifacts-artifacts-119",
+      "category": "artifacts",
+      "name": "Triple Swords",
+      "type": "artifacts",
+      "rarity": "VI",
+      "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/itemartifact/119.png",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/artifacts/artifacts-119"
+    },
+    {
+      "id": "artifacts-artifacts-120",
+      "category": "artifacts",
+      "name": "Starwood Bracelet",
+      "type": "artifacts",
+      "rarity": "VI",
+      "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/itemartifact/120.png",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/artifacts/artifacts-120"
+    },
+    {
+      "id": "artifacts-artifacts-121",
+      "category": "artifacts",
+      "name": "Super Dial",
+      "type": "artifacts",
+      "rarity": "VI",
+      "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/itemartifact/121.png",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/artifacts/artifacts-121"
+    },
+    {
+      "id": "artifacts-artifacts-122",
+      "category": "artifacts",
+      "name": "Marble Ring",
+      "type": "artifacts",
+      "rarity": "VI",
+      "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/itemartifact/122.png",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/artifacts/artifacts-122"
+    },
+    {
+      "id": "artifacts-artifacts-131",
+      "category": "artifacts",
+      "name": "Ace's Hat",
+      "type": "artifacts",
+      "rarity": "VIII",
+      "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/itemartifact/131.png",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/artifacts/artifacts-131"
+    },
+    {
+      "id": "artifacts-artifacts-133",
+      "category": "artifacts",
+      "name": "Pirate Ring · Swordsman VII",
+      "type": "artifacts",
+      "rarity": "VII",
+      "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/itemartifact/133.png",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/artifacts/artifacts-133"
+    },
+    {
+      "id": "artifacts-artifacts-134",
+      "category": "artifacts",
+      "name": "Pirate Ring · Commander VII",
+      "type": "artifacts",
+      "rarity": "VII",
+      "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/itemartifact/133.png",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/artifacts/artifacts-134"
+    },
+    {
+      "id": "artifacts-artifacts-135",
+      "category": "artifacts",
+      "name": "Pirate Ring · Marksman VII",
+      "type": "artifacts",
+      "rarity": "VII",
+      "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/itemartifact/133.png",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/artifacts/artifacts-135"
+    },
+    {
+      "id": "artifacts-artifacts-136",
+      "category": "artifacts",
+      "name": "Pirate Ring · Support VII",
+      "type": "artifacts",
+      "rarity": "VII",
+      "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/itemartifact/133.png",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/artifacts/artifacts-136"
+    },
+    {
+      "id": "artifacts-artifacts-137",
+      "category": "artifacts",
+      "name": "Pirate Ring · Fighter VII",
+      "type": "artifacts",
+      "rarity": "VII",
+      "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/itemartifact/133.png",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/artifacts/artifacts-137"
+    },
+    {
+      "id": "artifacts-artifacts-138",
+      "category": "artifacts",
+      "name": "Pirate Ring · Fighter VIII",
+      "type": "artifacts",
+      "rarity": "VIII",
+      "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/itemartifact/133.png",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/artifacts/artifacts-138"
+    },
+    {
+      "id": "artifacts-artifacts-139",
+      "category": "artifacts",
+      "name": "Pirate Ring · Support VIII",
+      "type": "artifacts",
+      "rarity": "VIII",
+      "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/itemartifact/133.png",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/artifacts/artifacts-139"
+    },
+    {
+      "id": "artifacts-artifacts-140",
+      "category": "artifacts",
+      "name": "Pirate Ring · Marksman VIII",
+      "type": "artifacts",
+      "rarity": "VIII",
+      "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/itemartifact/133.png",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/artifacts/artifacts-140"
+    },
+    {
+      "id": "artifacts-artifacts-141",
+      "category": "artifacts",
+      "name": "Pirate Ring · Commander VIII",
+      "type": "artifacts",
+      "rarity": "VIII",
+      "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/itemartifact/133.png",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/artifacts/artifacts-141"
+    },
+    {
+      "id": "artifacts-artifacts-142",
+      "category": "artifacts",
+      "name": "Pirate Ring · Swordsman VIII",
+      "type": "artifacts",
+      "rarity": "VIII",
+      "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/itemartifact/133.png",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/artifacts/artifacts-142"
+    },
+    {
+      "id": "artifacts-artifacts-143",
+      "category": "artifacts",
+      "name": "Pirate Whip",
+      "type": "artifacts",
+      "rarity": "VIII",
+      "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/itemartifact/143.png",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/artifacts/artifacts-143"
+    },
+    {
+      "id": "artifacts-artifacts-144",
+      "category": "artifacts",
+      "name": "Pirate Compass",
+      "type": "artifacts",
+      "rarity": "VIII",
+      "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/itemartifact/144.png",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/artifacts/artifacts-144"
+    },
+    {
+      "id": "artifacts-artifacts-145",
+      "category": "artifacts",
+      "name": "Super Dial VIII",
+      "type": "artifacts",
+      "rarity": "VIII",
+      "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/itemartifact/121.png",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/artifacts/artifacts-145"
+    },
+    {
+      "id": "artifacts-artifacts-146",
+      "category": "artifacts",
+      "name": "Starwood Bracelet VIII",
+      "type": "artifacts",
+      "rarity": "VIII",
+      "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/itemartifact/120.png",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/artifacts/artifacts-146"
+    },
+    {
+      "id": "artifacts-artifacts-147",
+      "category": "artifacts",
+      "name": "Mystic Necklace VIII",
+      "type": "artifacts",
+      "rarity": "VIII",
+      "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/itemartifact/113.png",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/artifacts/artifacts-147"
+    },
+    {
+      "id": "artifacts-artifacts-148",
+      "category": "artifacts",
+      "name": "Gem Bracelet VIII",
+      "type": "artifacts",
+      "rarity": "VIII",
+      "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/itemartifact/117.png",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/artifacts/artifacts-148"
+    },
+    {
+      "id": "artifacts-artifacts-149",
+      "category": "artifacts",
+      "name": "White Stone Ring VIII",
+      "type": "artifacts",
+      "rarity": "VIII",
+      "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/itemartifact/118.png",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/artifacts/artifacts-149"
+    },
+    {
+      "id": "stones-stones-1",
+      "category": "stones",
+      "name": "Blue Stone 1★",
+      "type": "stones",
+      "rarity": "1★",
+      "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/icons/hero_stone_1.png",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/stones/stones-1"
+    },
+    {
+      "id": "stones-stones-2",
+      "category": "stones",
+      "name": "Blue Stone 2★",
+      "type": "stones",
+      "rarity": "2★",
+      "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/icons/hero_stone_1.png",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/stones/stones-2"
+    },
+    {
+      "id": "stones-stones-3",
+      "category": "stones",
+      "name": "Yellow Stone 1★",
+      "type": "stones",
+      "rarity": "1★",
+      "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/icons/hero_stone_2.png",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/stones/stones-3"
+    },
+    {
+      "id": "stones-stones-4",
+      "category": "stones",
+      "name": "Yellow Stone 2★",
+      "type": "stones",
+      "rarity": "2★",
+      "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/icons/hero_stone_2.png",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/stones/stones-4"
+    },
+    {
+      "id": "stones-stones-5",
+      "category": "stones",
+      "name": "Purple Stone 1★",
+      "type": "stones",
+      "rarity": "1★",
+      "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/icons/hero_stone_3.png",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/stones/stones-5"
+    },
+    {
+      "id": "stones-stones-6",
+      "category": "stones",
+      "name": "Purple Stone 2★",
+      "type": "stones",
+      "rarity": "2★",
+      "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/icons/hero_stone_3.png",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/stones/stones-6"
+    },
+    {
+      "id": "stones-stones-7",
+      "category": "stones",
+      "name": "Purple Stone 3★",
+      "type": "stones",
+      "rarity": "3★",
+      "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/icons/hero_stone_3.png",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/stones/stones-7"
+    },
+    {
+      "id": "stones-stones-8",
+      "category": "stones",
+      "name": "Green Stone 1★",
+      "type": "stones",
+      "rarity": "1★",
+      "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/icons/hero_stone_4.png",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/stones/stones-8"
+    },
+    {
+      "id": "stones-stones-9",
+      "category": "stones",
+      "name": "Green Stone 2★",
+      "type": "stones",
+      "rarity": "2★",
+      "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/icons/hero_stone_4.png",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/stones/stones-9"
+    },
+    {
+      "id": "stones-stones-10",
+      "category": "stones",
+      "name": "Green Stone 3★",
+      "type": "stones",
+      "rarity": "3★",
+      "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/icons/hero_stone_4.png",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/stones/stones-10"
+    },
+    {
+      "id": "stones-stones-11",
+      "category": "stones",
+      "name": "Red Stone 1★",
+      "type": "stones",
+      "rarity": "1★",
+      "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/icons/hero_stone_5.png",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/stones/stones-11"
+    },
+    {
+      "id": "stones-stones-12",
+      "category": "stones",
+      "name": "Red Stone 2★",
+      "type": "stones",
+      "rarity": "2★",
+      "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/icons/hero_stone_5.png",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/stones/stones-12"
+    },
+    {
+      "id": "stones-stones-13",
+      "category": "stones",
+      "name": "Red Stone 3★",
+      "type": "stones",
+      "rarity": "3★",
+      "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/icons/hero_stone_5.png",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/stones/stones-13"
+    },
+    {
+      "id": "stones-stones-14",
+      "category": "stones",
+      "name": "Red Stone 4★",
+      "type": "stones",
+      "rarity": "4★",
+      "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/icons/hero_stone_5.png",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/stones/stones-14"
+    },
+    {
+      "id": "stones-stones-15",
+      "category": "stones",
+      "name": "Orange Stone 1★",
+      "type": "stones",
+      "rarity": "1★",
+      "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/icons/hero_stone_6.png",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/stones/stones-15"
+    },
+    {
+      "id": "stones-stones-16",
+      "category": "stones",
+      "name": "Orange Stone 2★",
+      "type": "stones",
+      "rarity": "2★",
+      "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/icons/hero_stone_6.png",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/stones/stones-16"
+    },
+    {
+      "id": "stones-stones-17",
+      "category": "stones",
+      "name": "Orange Stone 3★",
+      "type": "stones",
+      "rarity": "3★",
+      "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/icons/hero_stone_6.png",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/stones/stones-17"
+    },
+    {
+      "id": "stones-stones-18",
+      "category": "stones",
+      "name": "Orange Stone 4★",
+      "type": "stones",
+      "rarity": "4★",
+      "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/icons/hero_stone_6.png",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/stones/stones-18"
+    },
+    {
+      "id": "stones-stones-19",
+      "category": "stones",
+      "name": "Orange Stone 5★",
+      "type": "stones",
+      "rarity": "5★",
+      "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/icons/hero_stone_6.png",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/stones/stones-19"
+    },
+    {
+      "id": "stones-stones-20",
+      "category": "stones",
+      "name": "Orange Stone 6★",
+      "type": "stones",
+      "rarity": "6★",
+      "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/icons/hero_stone_6.png",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/stones/stones-20"
+    },
+    {
+      "id": "stones-stones-21",
+      "category": "stones",
+      "name": "Golden Stone 1★",
+      "type": "stones",
+      "rarity": "1★",
+      "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/icons/hero_stone_7.png",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/stones/stones-21"
+    },
+    {
+      "id": "stones-stones-22",
+      "category": "stones",
+      "name": "Golden Stone 2★",
+      "type": "stones",
+      "rarity": "2★",
+      "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/icons/hero_stone_7.png",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/stones/stones-22"
+    },
+    {
+      "id": "stones-stones-23",
+      "category": "stones",
+      "name": "Golden Stone 3★",
+      "type": "stones",
+      "rarity": "3★",
+      "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/icons/hero_stone_7.png",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/stones/stones-23"
+    },
+    {
+      "id": "stones-stones-24",
+      "category": "stones",
+      "name": "Golden Stone 4★",
+      "type": "stones",
+      "rarity": "4★",
+      "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/icons/hero_stone_7.png",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/stones/stones-24"
+    },
+    {
+      "id": "stones-stones-25",
+      "category": "stones",
+      "name": "Golden Stone 5★",
+      "type": "stones",
+      "rarity": "5★",
+      "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/icons/hero_stone_7.png",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/stones/stones-25"
+    },
+    {
+      "id": "stones-stones-26",
+      "category": "stones",
+      "name": "Golden Stone 6★",
+      "type": "stones",
+      "rarity": "6★",
+      "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/icons/hero_stone_7.png",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/stones/stones-26"
+    },
+    {
+      "id": "pets-pets-1",
+      "category": "pets",
+      "name": "Red Shrimp",
+      "type": "spd",
+      "rarity": "R5",
+      "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/heropethead/1.png",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/pets/pets-1"
+    },
+    {
+      "id": "pets-pets-2",
+      "category": "pets",
+      "name": "Green Shrimp",
+      "type": "spd",
+      "rarity": "R3",
+      "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/heropethead/2.png",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/pets/pets-2"
+    },
+    {
+      "id": "pets-pets-3",
+      "category": "pets",
+      "name": "Blue Shrimp",
+      "type": "spd",
+      "rarity": "R3",
+      "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/heropethead/3.png",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/pets/pets-3"
+    },
+    {
+      "id": "pets-pets-4",
+      "category": "pets",
+      "name": "Yellow Shrimp",
+      "type": "spd",
+      "rarity": "R5",
+      "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/heropethead/4.png",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/pets/pets-4"
+    },
+    {
+      "id": "pets-pets-5",
+      "category": "pets",
+      "name": "Purple Shrimp",
+      "type": "spd",
+      "rarity": "R4",
+      "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/heropethead/5.png",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/pets/pets-5"
+    },
+    {
+      "id": "pets-pets-6",
+      "category": "pets",
+      "name": "Rainbow Shrimp",
+      "type": "spd",
+      "rarity": "R6",
+      "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/heropethead/6.png",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/pets/pets-6"
+    },
+    {
+      "id": "pets-pets-7",
+      "category": "pets",
+      "name": "Red Crab",
+      "type": "atk",
+      "rarity": "R5",
+      "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/heropethead/7.png",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/pets/pets-7"
+    },
+    {
+      "id": "pets-pets-8",
+      "category": "pets",
+      "name": "Green Crab",
+      "type": "atk",
+      "rarity": "R3",
+      "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/heropethead/8.png",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/pets/pets-8"
+    },
+    {
+      "id": "pets-pets-9",
+      "category": "pets",
+      "name": "Blue Crab",
+      "type": "atk",
+      "rarity": "R3",
+      "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/heropethead/9.png",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/pets/pets-9"
+    },
+    {
+      "id": "pets-pets-10",
+      "category": "pets",
+      "name": "Yellow Crab",
+      "type": "atk",
+      "rarity": "R5",
+      "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/heropethead/10.png",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/pets/pets-10"
+    },
+    {
+      "id": "pets-pets-11",
+      "category": "pets",
+      "name": "Purple Crab",
+      "type": "atk",
+      "rarity": "R4",
+      "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/heropethead/11.png",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/pets/pets-11"
+    },
+    {
+      "id": "pets-pets-12",
+      "category": "pets",
+      "name": "Rainbow Crab",
+      "type": "atk",
+      "rarity": "R6",
+      "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/heropethead/12.png",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/pets/pets-12"
+    },
+    {
+      "id": "pets-pets-13",
+      "category": "pets",
+      "name": "Red Snail",
+      "type": "hp",
+      "rarity": "R5",
+      "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/heropethead/13.png",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/pets/pets-13"
+    },
+    {
+      "id": "pets-pets-14",
+      "category": "pets",
+      "name": "Green Snail",
+      "type": "hp",
+      "rarity": "R3",
+      "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/heropethead/14.png",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/pets/pets-14"
+    },
+    {
+      "id": "pets-pets-15",
+      "category": "pets",
+      "name": "Blue Snail",
+      "type": "hp",
+      "rarity": "R3",
+      "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/heropethead/15.png",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/pets/pets-15"
+    },
+    {
+      "id": "pets-pets-16",
+      "category": "pets",
+      "name": "Yellow Snail",
+      "type": "hp",
+      "rarity": "R5",
+      "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/heropethead/16.png",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/pets/pets-16"
+    },
+    {
+      "id": "pets-pets-17",
+      "category": "pets",
+      "name": "Purple Snail",
+      "type": "hp",
+      "rarity": "R4",
+      "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/heropethead/17.png",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/pets/pets-17"
+    },
+    {
+      "id": "pets-pets-18",
+      "category": "pets",
+      "name": "Red Penguin (Young)",
+      "type": "atk",
+      "rarity": "R4",
+      "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/heropethead/18.png",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/pets/pets-18"
+    },
+    {
+      "id": "pets-pets-19",
+      "category": "pets",
+      "name": "Blue Penguin (Young)",
+      "type": "hp",
+      "rarity": "R4",
+      "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/heropethead/19.png",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/pets/pets-19"
+    },
+    {
+      "id": "pets-pets-20",
+      "category": "pets",
+      "name": "Green Penguin (Young)",
+      "type": "hp",
+      "rarity": "R4",
+      "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/heropethead/20.png",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/pets/pets-20"
+    },
+    {
+      "id": "pets-pets-21",
+      "category": "pets",
+      "name": "Yellow Penguin (Young)",
+      "type": "spd",
+      "rarity": "R4",
+      "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/heropethead/21.png",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/pets/pets-21"
+    },
+    {
+      "id": "pets-pets-22",
+      "category": "pets",
+      "name": "Purple Penguin (Young)",
+      "type": "atk",
+      "rarity": "R4",
+      "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/heropethead/22.png",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/pets/pets-22"
+    },
+    {
+      "id": "pets-pets-23",
+      "category": "pets",
+      "name": "Red Penguin (Adult)",
+      "type": "atk",
+      "rarity": "R5",
+      "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/heropethead/23.png",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/pets/pets-23"
+    },
+    {
+      "id": "pets-pets-24",
+      "category": "pets",
+      "name": "Blue Penguin (Adult)",
+      "type": "hp",
+      "rarity": "R5",
+      "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/heropethead/24.png",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/pets/pets-24"
+    },
+    {
+      "id": "pets-pets-25",
+      "category": "pets",
+      "name": "Green Penguin (Adult)",
+      "type": "hp",
+      "rarity": "R5",
+      "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/heropethead/25.png",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/pets/pets-25"
+    },
+    {
+      "id": "pets-pets-26",
+      "category": "pets",
+      "name": "Yellow Penguin (Adult)",
+      "type": "spd",
+      "rarity": "R5",
+      "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/heropethead/26.png",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/pets/pets-26"
+    },
+    {
+      "id": "pets-pets-27",
+      "category": "pets",
+      "name": "Purple Penguin (Adult)",
+      "type": "atk",
+      "rarity": "R5",
+      "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/heropethead/27.png",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/pets/pets-27"
+    },
+    {
+      "id": "pets-pets-29",
+      "category": "pets",
+      "name": "Blue Dragon · #29",
+      "type": "spd",
+      "rarity": "R6",
+      "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/heropethead/29.png",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/pets/pets-29"
+    },
+    {
+      "id": "pets-pets-30",
+      "category": "pets",
+      "name": "Green Dragon",
+      "type": "hp",
+      "rarity": "R6",
+      "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/heropethead/30.png",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/pets/pets-30"
+    },
+    {
+      "id": "pets-pets-31",
+      "category": "pets",
+      "name": "Yellow Dragon",
+      "type": "spd",
+      "rarity": "R6",
+      "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/heropethead/31.png",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/pets/pets-31"
+    },
+    {
+      "id": "pets-pets-32",
+      "category": "pets",
+      "name": "Purple Dragon",
+      "type": "hp",
+      "rarity": "R6",
+      "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/heropethead/32.png",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/pets/pets-32"
+    },
+    {
+      "id": "pets-pets-33",
+      "category": "pets",
+      "name": "Triceratops",
+      "type": "spd",
+      "rarity": "R6",
+      "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/heropethead/33.png",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/pets/pets-33"
+    },
+    {
+      "id": "pets-pets-65",
+      "category": "pets",
+      "name": "Red Dragon",
+      "type": "atk",
+      "rarity": "R6",
+      "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/heropethead/65.png",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/pets/pets-65"
+    },
+    {
+      "id": "pets-pets-69",
+      "category": "pets",
+      "name": "Blue Dragon · #69",
+      "type": "atk",
+      "rarity": "R6",
+      "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/heropethead/69.png",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/pets/pets-69"
+    }
+  ]
+}

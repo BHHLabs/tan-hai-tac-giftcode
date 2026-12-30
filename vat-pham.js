@@ -1,0 +1,58 @@
+"use strict";
+(()=>{
+ const script=document.currentScript,root=new URL(".",script.src),main=document.querySelector("#item-catalogue");
+ if(!main)return;
+ if(!document.getElementById("catalogue-css")){
+  const style=document.createElement("link");style.id="catalogue-css";style.rel="stylesheet";style.href=new URL("vat-pham.css?v=1",root);document.head.append(style);
+ }
+ const $=s=>main.querySelector(s),query=$("#item-search"),category=$("#item-category"),type=$("#item-type"),rarity=$("#item-rarity"),grid=$("#item-grid"),status=$("#item-status"),paging=$("#item-pagination");
+ let records=[],page=1;const size=24,fmt=new Intl.NumberFormat("vi-VN");
+ const categories={equipment:"Trang bị",artifacts:"Bảo vật",stones:"Đá",pets:"Thú cưng"};
+ const types={clogs:"Guốc",hat:"Mũ",pants:"Quần",sandals:"Dép",shirt:"Áo",shoes:"Giày",skirt:"Váy",artifacts:"Bảo vật",stones:"Đá",atk:"ATK",hp:"HP",spd:"SPD"};
+ const norm=s=>String(s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/đ/g,"d").trim();
+ const colorNames={blue:"Lam",green:"Lục",yellow:"Vàng",purple:"Tím",orange:"Cam",red:"Đỏ"};
+ function rarityName(s){return String(s).replace(/^(Blue|Green|Yellow|Purple|Orange|Red)/i,c=>colorNames[c.toLowerCase()]);}
+ const node=(tag,cls,t)=>{let e=document.createElement(tag);if(cls)e.className=cls;if(t!==undefined)e.textContent=t;return e};
+ const option=(value,label)=>new Option(label,value);
+ const expected=url=>{try {const u=new URL(url);return u.origin==="https://guragon.com"&&/^\/(?:assets\/)?tan-hai-tac-dai-chien\//.test(u.pathname)}catch{return false}};
+ function fillOptions(sel,values,label,localize){
+  const old=sel.value;sel.replaceChildren(option("",label));
+  for(const value of values)sel.add(option(value,localize(value)));
+  if(values.includes(old))sel.value=old;
+ }
+ function setFilters(){
+  const available=records.filter(r=>!category.value||r.category===category.value);
+  fillOptions(type,[...new Set(available.map(r=>r.type))].sort(),"Tất cả loại",v=>types[v]||v);
+  fillOptions(rarity,[...new Set(available.map(r=>r.rarity))].sort((a,b)=>a.localeCompare(b,undefined,{numeric:true})),"Tất cả phẩm chất",rarityName);
+ }
+ function card(r){
+  const a=node("a","catalogue-card"),pic=node("div","catalogue-thumb"),img=document.createElement("img");
+  a.href=r.source;a.target="_blank";a.rel="noopener noreferrer";a.setAttribute("aria-label",r.name+" — mở thông tin nguồn Guragon");
+  img.src=r.icon;img.alt="";img.width=72;img.height=72;img.loading="lazy";img.decoding="async";img.referrerPolicy="no-referrer";
+  img.addEventListener("error",()=>{img.remove();pic.textContent="◆";pic.classList.add("catalogue-fallback")},{once:true});pic.append(img);
+  const content=node("div","catalogue-content"),heading=node("h2","",r.name),meta=node("div","catalogue-tags");
+  meta.append(node("span","catalogue-tag",types[r.type]||r.type),node("span","catalogue-tag rarity",rarityName(r.rarity)));
+  content.append(heading,meta,node("span","catalogue-source","Xem nguồn ↗"));a.append(pic,content);return a;
+ }
+ function render(){
+  const q=norm(query.value),matched=records.filter(r=>(!category.value||r.category===category.value)&&(!type.value||r.type===type.value)&&(!rarity.value||r.rarity===rarity.value)&&(!q||norm([r.name,categories[r.category],types[r.type],r.type,r.rarity,rarityName(r.rarity)].join(" ")).includes(q)));
+  const pages=Math.max(1,Math.ceil(matched.length/size));page=Math.min(page,pages);
+  grid.replaceChildren(...matched.slice((page-1)*size,page*size).map(card));
+  status.textContent=matched.length?fmt.format(matched.length)+" kết quả · Trang "+page+"/"+pages:"Không tìm thấy vật phẩm phù hợp.";
+  if(!matched.length)grid.append(node("p","catalogue-empty","Thử một từ khóa khác hoặc bỏ bớt bộ lọc."));
+  paging.replaceChildren();if(pages<=1)return;
+  const btn=(text,p,disabled=false)=>{let b=node("button","",text);b.type="button";b.disabled=disabled;b.addEventListener("click",()=>{page=p;render();status.scrollIntoView({behavior:"instant",block:"nearest"})});return b;};
+  paging.append(btn("‹ Trước",page-1,page===1),node("span","",page+"/"+pages),btn("Sau ›",page+1,page===pages));
+ }
+ const controller=new AbortController();window.addEventListener("bhh:route-leave",()=>controller.abort(),{once:true});
+ fetch(new URL("items.json?v=1",root),{signal:controller.signal,cache:"no-cache"}).then(r=>{if(!r.ok)throw Error("HTTP");return r.json()}).then(data=>{
+  if(!Array.isArray(data.items))throw Error("data");
+  records=data.items.filter(r=>r&&typeof r.name==="string"&&categories[r.category]&&typeof r.type==="string"&&typeof r.rarity==="string"&&expected(r.icon)&&expected(r.source));
+  $("#item-count").textContent=fmt.format(records.length);
+  category.replaceChildren(option("","Tất cả danh mục"));for(const [k,v] of Object.entries(categories))category.add(option(k,v+" ("+records.filter(r=>r.category===k).length+")"));
+  setFilters();render();main.querySelector(".catalogue-controls").disabled=false;
+ }).catch(e=>{if(e.name!=="AbortError"){status.textContent="Không tải được danh mục. Vui lòng tải lại trang hoặc xem nguồn bên dưới.";grid.replaceChildren()}});
+ category.addEventListener("change",()=>{page=1;type.value="";rarity.value="";setFilters();render()});
+ for(const el of [query,type,rarity])el.addEventListener(el===query?"input":"change",()=>{page=1;render()});
+ $("#item-reset").addEventListener("click",()=>{query.value="";category.value="";type.value="";rarity.value="";page=1;setFilters();render();query.focus()});
+})();
