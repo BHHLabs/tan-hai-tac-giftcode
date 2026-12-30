@@ -17,3 +17,7 @@ Chạy thử: `python -m http.server 8000`, mở `http://localhost:8000/`.
 URL chính: `/`, `/meta/`, `/huong-dan/`, `/tai-game/`. Các tệp .html ở gốc chỉ chuyển hướng link cũ, không còn chứa giao diện trùng lặp. Avatar từ ảnh thu nhỏ Guragon và có fallback khi ảnh không tải được.
 
 Hồ sơ meta gồm 28 tướng, 4 kỹ năng được tóm tắt từ hồ sơ 10 sao/cấp 250 mỗi tướng; bộ lọc đầu tư theo tier của chế độ được chọn. Bấm chân dung để mở hộp thoại, có đường dẫn tới nguồn của từng tướng.
+
+## PWA và thông báo
+
+Manifest + service worker cho phép cài trang vào màn hình chính. Danh sách mã tải TXT; dữ liệu JSON chỉ đọc qua mạng, không lưu bản mã hết hạn offline. Kiểm tra mã mới mỗi 60 giây khi trang/app mở, theo quyền thông báo của trình duyệt. Không phải Web Push khi đã đóng hẳn. Mỗi trình duyệt tự lưu lựa chọn và mã đã thấy.
