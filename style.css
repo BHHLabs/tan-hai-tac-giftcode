@@ -219,3 +219,10 @@ html[data-theme=dark] .team-sources a,html[data-theme=dark] .guide-notes a:not(.
 .team-filters :is(select,input){width:100%;min-height:43px;padding:8px;border-radius:9px;border:1px solid var(--line);background:var(--paper);color:var(--ink);font:inherit}
 @media(max-width:900px){.team-filters{grid-template-columns:repeat(2,minmax(0,1fr))}.team-filters label:first-child{grid-column:1/-1}}
 @media(max-width:550px){.team-picks{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+.team-core{margin:0 0 10px}
+.team-core a{display:flex;align-items:center;gap:9px;padding:7px 10px;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--ink);text-decoration:none}
+.team-core img{width:35px;height:35px;object-fit:contain}
+.team-core span{display:grid;gap:2px}
+.team-core small{font-size:11px;color:var(--muted)}
+.team-core strong{font-size:13px}
