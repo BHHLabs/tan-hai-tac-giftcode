@@ -925,7 +925,205 @@
           "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/skillicon/skill_237.png"
         }
       ]
+    },
+    {
+      "name": "Crocodile",
+      "role": "Xạ thủ",
+      "pvp": 2,
+      "pve": 3,
+      "note": "Khống chế hàng sau; phù hợp khi đồng đội tạo nhiều hiệu ứng bất lợi.",
+      "avatar": "https://guragon.com/assets/tan-hai-tac-dai-chien/herothumb/142.png",
+      "rarity": "SSS",
+      "element": "Thông minh",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/characters/crocodile",
+      "skills": [
+        {
+          "name": "Sandstorm",
+          "description": "Đánh hàng sau mạnh hơn khi mục tiêu chịu khống chế, giảm sát thương kỹ năng của địch.",
+          "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/skillicon/skill_225.png"
+        },
+        {
+          "name": "Water Absorption",
+          "description": "Tăng công, xuyên giáp và sát thương chuẩn; đánh thường nhắm hàng sau, hưởng lợi từ hiệu ứng bất lợi.",
+          "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/skillicon/skill_228.png"
+        },
+        {
+          "name": "Sand Form",
+          "description": "Đầu lượt lẻ có cơ hội làm câm lặng hàng sau.",
+          "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/skillicon/skill_114.png"
+        },
+        {
+          "name": "Gathering Sand",
+          "description": "Khi bị đánh thường hoặc nộ, có cơ hội tự xóa hiệu ứng bất lợi.",
+          "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/skillicon/skill_168.png"
+        }
+      ]
+    },
+    {
+      "name": "Smoker",
+      "role": "Kiếm sĩ",
+      "pvp": 2,
+      "pve": 3,
+      "note": "Khóa đòn thường hàng sau; có khả năng tự hồi phục và tích lũy công.",
+      "avatar": "https://guragon.com/assets/tan-hai-tac-dai-chien/herothumb/87.png",
+      "rarity": "SS",
+      "element": "Sinh khí",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/characters/smoker",
+      "skills": [
+        {
+          "name": "Sky Break",
+          "description": "Đánh hai địch hàng sau, có cơ hội cấm đánh thường; tăng sát thương chí mạng.",
+          "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/skillicon/skill_15.png"
+        },
+        {
+          "name": "Logia",
+          "description": "Tăng công, HP và xuyên giáp; đòn thường nhắm hai mục tiêu hàng sau và có thể giải giới.",
+          "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/skillicon/skill_188.png"
+        },
+        {
+          "name": "Counter",
+          "description": "Sau khi tung kỹ năng nộ, tạo khiên chặn một đòn.",
+          "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/skillicon/skill_114.png"
+        },
+        {
+          "name": "Smoke",
+          "description": "Đầu trận kháng khống chế; cuối các lượt đầu tăng công, xuyên giáp và tự hồi HP.",
+          "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/skillicon/skill_749.png"
+        }
+      ]
+    },
+    {
+      "name": "Kid",
+      "role": "Xạ thủ",
+      "pvp": 1,
+      "pve": 2,
+      "note": "Bùng nổ sát thương đầu trận, tận dụng hạ mục tiêu để gây sát thương lan.",
+      "avatar": "https://guragon.com/assets/tan-hai-tac-dai-chien/herothumb/108.png",
+      "rarity": "SS",
+      "element": "Bền bỉ",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/characters/kid",
+      "skills": [
+        {
+          "name": "Magnetic Punch",
+          "description": "Đánh ba mục tiêu ngẫu nhiên, nếu hạ địch sẽ gây sát thương lan; tự tăng công và sát thương chí mạng.",
+          "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/skillicon/skill_46.png"
+        },
+        {
+          "name": "Dark Shadow",
+          "description": "Tăng công, sát thương chuẩn và xuyên giáp; đánh thường tăng sát thương kỹ năng.",
+          "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/skillicon/skill_125.png"
+        },
+        {
+          "name": "Fury",
+          "description": "Tăng mạnh công và xuyên giáp đầu trận, hiệu lực giảm dần theo lượt.",
+          "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/skillicon/skill_182.png"
+        },
+        {
+          "name": "Counter",
+          "description": "Tăng sát thương tùy ngưỡng HP của mục tiêu.",
+          "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/skillicon/skill_114.png"
+        }
+      ]
+    },
+    {
+      "name": "Lucci",
+      "role": "Đấu sĩ",
+      "pvp": 2,
+      "pve": 1,
+      "note": "Đấu sĩ trụ lâu nhờ tăng HP và tự hồi; phù hợp PvE cần khả năng chống chịu.",
+      "avatar": "https://guragon.com/assets/tan-hai-tac-dai-chien/herothumb/128.png",
+      "rarity": "SS",
+      "element": "Chính xác",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/characters/lucci",
+      "skills": [
+        {
+          "name": "Shockwave",
+          "description": "Đánh ba địch theo công và HP tối đa bản thân; tăng HP tối đa và hồi phục theo lượt.",
+          "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/skillicon/skill_723.png"
+        },
+        {
+          "name": "Six Powers",
+          "description": "Tăng HP, thủ và kháng xuyên giáp; đòn thường có sát thương theo HP.",
+          "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/skillicon/skill_745.png"
+        },
+        {
+          "name": "CP9 Captain",
+          "description": "Khi bị đánh thường hoặc nộ, giảm xuyên giáp và tỷ lệ chí mạng của người đánh.",
+          "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/skillicon/skill_233.png"
+        },
+        {
+          "name": "Leopard Man",
+          "description": "Khi HP thấp, tự hồi một lần và giảm sát thương nhận vào trong thời gian ngắn.",
+          "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/skillicon/skill_275.png"
+        }
+      ]
+    },
+    {
+      "name": "Brook N.W",
+      "role": "Kiếm sĩ",
+      "pvp": 2,
+      "pve": 2,
+      "note": "Tập trung đánh đối thủ nhiều HP, có thể gây sát thương lớn theo máu địch.",
+      "avatar": "https://guragon.com/assets/tan-hai-tac-dai-chien/herothumb/307.png",
+      "rarity": "SS",
+      "element": "Nhanh nhẹn",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/characters/brook-n-w",
+      "skills": [
+        {
+          "name": "Swift Slash",
+          "description": "Nhắm địch có HP cao nhất; gây thêm sát thương theo HP nếu mục tiêu có HP cao hơn.",
+          "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/skillicon/skill_269.png"
+        },
+        {
+          "name": "Soul King's Nocturne",
+          "description": "Tăng công và chí mạng; đòn thường nhắm địch nhiều HP và có sát thương bổ sung theo HP.",
+          "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/skillicon/skill_270.png"
+        },
+        {
+          "name": "Immortal Curse",
+          "description": "Khi đồng đội ngã xuống, tự tích lũy tỷ lệ và sát thương chí mạng.",
+          "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/skillicon/skill_271.png"
+        },
+        {
+          "name": "Revive Fruit",
+          "description": "Khi bị hạ, gây sát thương toàn địch, tăng thêm theo HP mục tiêu đủ điều kiện.",
+          "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/skillicon/skill_272.png"
+        }
+      ]
+    },
+    {
+      "name": "Franky N.W",
+      "role": "Xạ thủ",
+      "pvp": 1,
+      "pve": 3,
+      "note": "Ưu tiên đấu trường khi cần câm lặng diện rộng; hiệu quả boss tùy tình huống.",
+      "avatar": "https://guragon.com/assets/tan-hai-tac-dai-chien/herothumb/316.png",
+      "rarity": "SS",
+      "element": "Sinh khí",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/characters/franky-n-w",
+      "skills": [
+        {
+          "name": "Destroyer Robot",
+          "description": "Tấn công toàn địch và có cơ hội câm lặng từng mục tiêu; tự tăng công.",
+          "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/skillicon/skill_507.png"
+        },
+        {
+          "name": "Blood Oath",
+          "description": "Tăng công, HP và sát thương chuẩn; đòn thường có thể làm câm lặng và tăng tốc bản thân.",
+          "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/skillicon/skill_504.png"
+        },
+        {
+          "name": "Recharge",
+          "description": "Sau khi tung nộ, tăng khả năng xuyên kháng khống chế.",
+          "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/skillicon/skill_505.png"
+        },
+        {
+          "name": "Roar",
+          "description": "Mỗi khi một kẻ địch ngã xuống, tự tăng sát thương chuẩn và công.",
+          "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/skillicon/skill_506.png"
+        }
+      ]
     }
   ],
-  "scope": "Mẫu 28 tướng có hồ sơ 10★/Lv.250; đánh giá đầu tư theo chế độ, không phải BXH chính thức."
+  "scope": "34 tướng có hồ sơ 10★/Lv.250: đủ 12 SSS, 16 SS theo danh mục Guragon, cùng 6 tướng S chọn lọc. Đánh giá cộng đồng, không phải BXH chính thức."
 }

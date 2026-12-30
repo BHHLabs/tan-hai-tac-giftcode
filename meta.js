@@ -1,6 +1,6 @@
 "use strict";
 (() => {
- const grid=document.getElementById("meta-grid"),search=document.getElementById("meta-search"),role=document.getElementById("meta-role"),priority=document.getElementById("meta-priority"),count=document.getElementById("meta-count");
+ const grid=document.getElementById("meta-grid"),search=document.getElementById("meta-search"),role=document.getElementById("meta-role"),priority=document.getElementById("meta-priority"),rarity=document.getElementById("meta-rarity"),count=document.getElementById("meta-count");
  const dialog=document.getElementById("hero-detail"),detail=document.getElementById("hero-detail-content"),close=document.getElementById("hero-close"),controls=[...document.querySelectorAll("[data-mode]")];
  let rows=[],mode="pvp",lastFocus;
  const levels=["Ưu tiên hàng đầu","Rất mạnh","Dùng tốt khi hợp đội","Theo tình huống","Hạn chế","Ưu tiên thấp"];
@@ -49,8 +49,8 @@
   for(const g of groups){const card=el("article","summary featured-card "+g.cls),avatars=el("div","featured-avatars");for(const name of g.names){const r=rows.find(x=>x.name===name);if(!r)continue;const button=el("button","featured-avatar");button.type="button";button.setAttribute("aria-label","Xem hồ sơ nổi bật "+name);button.title=name;button.append(portrait(r));button.addEventListener("click",()=>showHero(r,button));avatars.append(button)}const label=el("div","featured-text");label.append(el("strong","small-strong",g.title),el("span","",g.note));card.append(avatars,label);container.append(card)}
  }
  function render(){
-  const q=normalize(search.value.trim()),other=mode==="pvp"?"pve":"pvp",filtered=rows.filter(r=>normalize(r.name).includes(q)&&(!role.value||role.value===r.role)&&(!priority.value||priority.value===group(r[mode]))).sort((a,b)=>a[mode]-b[mode]||a.name.localeCompare(b.name));
-  grid.replaceChildren();count.textContent=filtered.length+" / "+rows.length+" tướng chọn lọc";
+  const q=normalize(search.value.trim()),other=mode==="pvp"?"pve":"pvp",filtered=rows.filter(r=>normalize(r.name).includes(q)&&(!role.value||role.value===r.role)&&(!rarity.value||rarity.value===r.rarity)&&(!priority.value||priority.value===group(r[mode]))).sort((a,b)=>a[mode]-b[mode]||a.name.localeCompare(b.name));
+  grid.replaceChildren();const totals=["SSS","SS","S"].map(x=>rows.filter(r=>r.rarity===x).length+" "+x).join(" · ");count.textContent=filtered.length+" / "+rows.length+" tướng · "+totals;
   if(!filtered.length){grid.append(el("p","empty","Không tìm thấy tướng phù hợp."));return}
   for(const tier of [...new Set(filtered.map(r=>r[mode]))]){
    const section=el("section","tier-group tier-row t"+tier),heading=el("div","tier-heading");heading.append(emblem(tier),el("h3","",levels[tier]),el("small","tier-size",filtered.filter(x=>x[mode]===tier).length+" tướng"));section.append(heading);
@@ -61,6 +61,6 @@
   }
  }
  close.addEventListener("click",()=>dialog.close());dialog.addEventListener("click",e=>{if(e.target===dialog){const b=dialog.getBoundingClientRect();if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)dialog.close()}});dialog.addEventListener("close",()=>{if(lastFocus?.isConnected)lastFocus.focus()});
- controls.forEach(b=>b.addEventListener("click",()=>{mode=b.dataset.mode;controls.forEach(x=>x.setAttribute("aria-pressed",String(x===b)));render()}));search.addEventListener("input",render);role.addEventListener("change",render);priority.addEventListener("change",render);
- async function load(){try{const res=await fetch("../meta.json",{cache:"no-cache"});if(!res.ok)throw Error("HTTP");const data=await res.json();if(!Array.isArray(data.entries)||data.entries.some(r=>!r.name||!r.role||!r.note||!r.rarity||!r.element||![r.pvp,r.pve].every(n=>Number.isInteger(n)&&n>=0&&n<=5)||!Array.isArray(r.skills)||r.skills.length!==4||r.skills.some(s=>!s.name||!s.description)))throw Error("data");rows=data.entries;renderFeatured();render()}catch{grid.replaceChildren(el("p","empty","Chưa tải được bảng meta. Hãy tải lại trang."));}}load();
+ controls.forEach(b=>b.addEventListener("click",()=>{mode=b.dataset.mode;controls.forEach(x=>x.setAttribute("aria-pressed",String(x===b)));render()}));search.addEventListener("input",render);role.addEventListener("change",render);priority.addEventListener("change",render);rarity.addEventListener("change",render);
+ async function load(){try{const res=await fetch("../meta.json",{cache:"no-cache"});if(!res.ok)throw Error("HTTP");const data=await res.json();if(!Array.isArray(data.entries)||data.entries.some(r=>!r.name||!r.role||!r.note||!r.rarity||!r.element||![r.pvp,r.pve].every(n=>Number.isInteger(n)&&n>=0&&n<=5)||!Array.isArray(r.skills)||r.skills.length!==4||r.skills.some(s=>!s.name||!s.description)))throw Error("data");rows=data.entries;const d=document.getElementById("meta-review-date");if(d&&/^\d{4}-\d{2}-\d{2}$/.test(data.reviewed||""))d.textContent="Rà soát "+data.reviewed.split("-").reverse().join("/");renderFeatured();render()}catch{grid.replaceChildren(el("p","empty","Chưa tải được bảng meta. Hãy tải lại trang."));}}load();
 })();
