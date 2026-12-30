@@ -113,3 +113,7 @@ body:has(dialog[open]) .bhh-mascot[data-floating=true][data-compact=false]{visib
 .bhh-mascot[data-costume=spring]{--mam-halo:#ffe1de;--mam-accent:#efadbd;--mam-ground:#b58a8245}
 .bhh-mascot[data-costume=school]{--mam-halo:#edf0d8;--mam-accent:#a4bf85;--mam-ground:#7d956445}
 .bhh-mascot[data-costume=gala]{--mam-halo:#f8e2dc;--mam-accent:#e4c16e;--mam-ground:#b1857545}
+
+/* Mầm's settings remain reachable before the first automatic stroll. */
+.bhh-mascot:not([data-floating=true]) .bhh-mascot-greeting:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr) 44px;align-items:start}
+.bhh-mascot .bhh-mascot-mode-button:disabled{opacity:.55;cursor:not-allowed}
