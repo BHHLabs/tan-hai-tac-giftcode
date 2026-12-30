@@ -1,0 +1,125 @@
+{
+  "reviewed": "2026-12-30",
+  "sourceDate": "2026-12-29",
+  "entries": [
+    {
+      "name": "Kuma",
+      "role": "Hỗ trợ",
+      "pvp": 0,
+      "pve": 0,
+      "note": "Ưu tiên đa dụng; hợp nhiều đội hình."
+    },
+    {
+      "name": "Aokiji",
+      "role": "Xạ thủ",
+      "pvp": 0,
+      "pve": 1,
+      "note": "Ưu tiên nếu muốn khống chế ở đấu trường."
+    },
+    {
+      "name": "Boa Hancock",
+      "role": "Hỗ trợ",
+      "pvp": 0,
+      "pve": 2,
+      "note": "Hướng đội hình khống chế."
+    },
+    {
+      "name": "Nami N.W",
+      "role": "Hỗ trợ",
+      "pvp": 0,
+      "pve": 2,
+      "note": "Lựa chọn linh hoạt cho đội hình đầu game."
+    },
+    {
+      "name": "Rayleigh",
+      "role": "Kiếm sĩ",
+      "pvp": 0,
+      "pve": 3,
+      "note": "Thiên về PvP; cần đội hình phù hợp."
+    },
+    {
+      "name": "Garp",
+      "role": "Đấu sĩ",
+      "pvp": 0,
+      "pve": 2,
+      "note": "Lựa chọn tuyến trước khi ưu tiên PvP."
+    },
+    {
+      "name": "Kizaru",
+      "role": "Chỉ huy",
+      "pvp": 0,
+      "pve": 1,
+      "note": "Đáng xem xét cho cả hai chế độ."
+    },
+    {
+      "name": "Mihawk",
+      "role": "Kiếm sĩ",
+      "pvp": 0,
+      "pve": 2,
+      "note": "Thiên về đấu trường."
+    },
+    {
+      "name": "Akainu",
+      "role": "Chỉ huy",
+      "pvp": 1,
+      "pve": 0,
+      "note": "Ưu tiên PvE, đặc biệt đội đốt máu."
+    },
+    {
+      "name": "Sabo",
+      "role": "Chỉ huy",
+      "pvp": 1,
+      "pve": 0,
+      "note": "Hướng đội hình tích lũy sát thương."
+    },
+    {
+      "name": "Zoro N.W",
+      "role": "Kiếm sĩ",
+      "pvp": 2,
+      "pve": 0,
+      "note": "Ưu tiên vượt ải nếu có đủ tài nguyên."
+    },
+    {
+      "name": "Doc Q",
+      "role": "Hỗ trợ",
+      "pvp": 2,
+      "pve": 0,
+      "note": "Phù hợp đội bào máu theo lượt."
+    },
+    {
+      "name": "Moria",
+      "role": "Chỉ huy",
+      "pvp": 2,
+      "pve": 0,
+      "note": "Phối hợp theo hướng sát thương duy trì."
+    },
+    {
+      "name": "Doflamingo",
+      "role": "Xạ thủ",
+      "pvp": 1,
+      "pve": 1,
+      "note": "Ghép đội khống chế hoặc thiên PvP."
+    },
+    {
+      "name": "Luffy N.W",
+      "role": "Đấu sĩ",
+      "pvp": 2,
+      "pve": 2,
+      "note": "Dễ cân nhắc cho hướng đầu game."
+    },
+    {
+      "name": "Sanji N.W",
+      "role": "Chỉ huy",
+      "pvp": 2,
+      "pve": 1,
+      "note": "Một lựa chọn đi với Ace hoặc Zoro."
+    },
+    {
+      "name": "Ace",
+      "role": "Chỉ huy",
+      "pvp": 1,
+      "pve": 1,
+      "note": "Nguồn tổng hợp xếp PvE T1, trang chi tiết ghi T2; cần kiểm chứng thêm."
+    }
+  ]
+}

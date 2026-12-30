@@ -9,3 +9,7 @@ Thêm một đối tượng vào mảng JSON, giữ đúng chữ hoa/thường. 
 Trang lọc mã hết hạn mỗi giây và khi tải lại. Mã chưa rõ hạn vẫn được liệt kê riêng với nhãn tương ứng. Trang không xác nhận mã có còn lượt dùng trong game hay không.
 
 Chạy thử: `python -m http.server 8000`, mở `http://localhost:8000/`.
+
+## Meta tướng
+
+`meta.html`, `meta.js` và `meta.json` là trang xếp hạng chọn lọc, có nguồn/ngày rà soát và bộ lọc PvP/PvE. Không sử dụng như dữ liệu chính thức từ game.
