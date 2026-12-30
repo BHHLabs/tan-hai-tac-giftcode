@@ -77,9 +77,11 @@ def main():
             raise ValueError("Public key response too large")
         data = bundle(json.loads(raw), r.headers, time.time())
     old = old_bundle(TARGET)
-    if old and old.get("keys") == data["keys"] and old.get("expiresAt", 0) > data["fetchedAt"] + REFRESH_MARGIN*1000:
-        print("Official key set unchanged and fresh; no deployment needed.")
-        return
+    if old and old.get("keys") == data["keys"]:
+        old_expiry = old.get("expiresAt", 0)
+        if old_expiry > data["fetchedAt"] + REFRESH_MARGIN*1000 or data["expiresAt"] <= old_expiry + 60_000:
+            print("Official key set unchanged; no deployment needed.")
+            return
     tmp = TARGET.with_suffix(".tmp")
     tmp.write_text(PREFIX + json.dumps(data, sort_keys=True, separators=(",", ":")) + SUFFIX, encoding="utf-8")
     tmp.replace(TARGET)
