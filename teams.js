@@ -28,7 +28,7 @@
     $("#team-page-title").textContent="Gợi ý đội hình";$("#team-page-intro").textContent="Tự xếp đội và tìm đội tham khảo từ các tướng bạn đang có.";
     const root=new URL("../",location.href),controller=new AbortController();window.addEventListener("bhh:route-leave",()=>controller.abort(),{once:true});
     const n=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e};
-    const ownKey="bhh-owned-heroes-v1",lineKey="bhh-custom-lineup-v1";let owned=new Set(),lineup=Array(6).fill(""),heroes=[],records=[],pending="",sourceSlot=-1,page=1,ready=false;
+    const ownKey="bhh-owned-heroes-v1",lineKey="bhh-custom-lineup-v1";let owned=new Set(),lineup=Array(6).fill(""),heroes=[],records=[],pending="",sourceSlot=-1,page=1,ready=false,element="";
     try{let raw=JSON.parse(localStorage.getItem(ownKey)||"[]");if(Array.isArray(raw))owned=new Set(raw.filter(x=>typeof x==="string"&&/^\d+$/.test(x)));raw=JSON.parse(localStorage.getItem(lineKey)||"[]");if(Array.isArray(raw)&&raw.length===6)lineup=raw.map(x=>typeof x==="string"&&/^\d+$/.test(x)?x:"")}catch{}
     const save=()=>{try{localStorage.setItem(ownKey,JSON.stringify([...owned]));localStorage.setItem(lineKey,JSON.stringify(lineup))}catch{$("#suggest-instruction").textContent="Không lưu được; chỉ giữ trong phiên."}};
     const idOf=h=>/^https:\/\/guragon\.com\/assets\/tan-hai-tac-dai-chien\/herothumb\/\d+\.png$/.test(h.avatar)?h.avatar.match(/(\d+)\.png$/)[1]:"";
@@ -56,9 +56,9 @@
       $("#suggest-lineup-count").textContent=lineup.filter(Boolean).length+"/6";
     }
     function renderRoster(){
-      const list=$("#suggest-roster"),q=fold($("#suggest-search").value),only=$("#suggest-only-owned").checked;list.replaceChildren();const chosen=heroes.filter(h=>(!q||fold(h.name).includes(q))&&(!only||owned.has(h.id)));
+      const list=$("#suggest-roster"),q=fold($("#suggest-search").value),only=$("#suggest-only-owned").checked;list.replaceChildren();const chosen=heroes.filter(h=>(!q||fold(h.name).includes(q))&&(!only||owned.has(h.id))&&(!element||h.element===element));
       for(const h of chosen){
-        const wrap=n("div","suggest-hero"+(pending===h.id?" selected":"")),btn=n("button","suggest-hero-pick");btn.type="button";btn.draggable=true;btn.setAttribute("aria-label",h.name);btn.setAttribute("aria-pressed",String(pending===h.id));btn.append(avatar(h.id,"suggest-hero-image"),n("span","",h.name));btn.addEventListener("dragstart",e=>drag(e,h.id));btn.addEventListener("click",()=>setPending(h.id));
+        const wrap=n("div","suggest-hero"+(pending===h.id?" selected":"")),btn=n("button","suggest-hero-pick");btn.type="button";btn.draggable=true;btn.setAttribute("aria-label",h.name);btn.setAttribute("aria-pressed",String(pending===h.id));btn.append(avatar(h.id,"suggest-hero-image"),n("span","",h.name),n("small","suggest-hero-element",h.element));btn.addEventListener("dragstart",e=>drag(e,h.id));btn.addEventListener("click",()=>setPending(h.id));
         const label=n("label","suggest-own-label"),box=n("input");box.type="checkbox";box.checked=owned.has(h.id);box.setAttribute("aria-label","Đã có "+h.name);box.addEventListener("change",()=>{if(box.checked)owned.add(h.id);else owned.delete(h.id);save();page=1;$("#suggest-owned-count").textContent=String(owned.size);renderMatches();if(only&&!box.checked)renderRoster()});label.append(box,n("span","","Đã có"));wrap.append(btn,label);list.append(wrap)
       }
       if(!chosen.length)list.append(n("p","hero-subtle","Không tìm thấy tướng."));$("#suggest-owned-count").textContent=String(owned.size)
@@ -78,11 +78,11 @@
       if(max>1){for(const [label,target,disabled] of [["‹ Trước",page-1,page===1],["Sau ›",page+1,page===max]]){const btn=n("button","btn glass",label);btn.type="button";btn.disabled=disabled;btn.addEventListener("click",()=>{page=target;renderMatches();status.scrollIntoView({block:"nearest"})});pages.append(btn)}}
     }
     function refresh(){page=1;renderBoard();renderRoster();renderMatches()}
-    $("#suggest-search").addEventListener("input",renderRoster);$("#suggest-only-owned").addEventListener("change",renderRoster);for(const id of ["suggest-mode","suggest-complete"])$("#"+id).addEventListener("change",()=>{page=1;renderMatches()});
+    const elementButtons=[...$("#suggest-elements").querySelectorAll("[data-element]")];for(const b of elementButtons)b.addEventListener("click",()=>{element=b.dataset.element;for(const other of elementButtons)other.setAttribute("aria-pressed",String(other===b));renderRoster()});$("#suggest-search").addEventListener("input",renderRoster);$("#suggest-only-owned").addEventListener("change",renderRoster);for(const id of ["suggest-mode","suggest-complete"])$("#"+id).addEventListener("change",()=>{page=1;renderMatches()});
     $("#suggest-clear-lineup").addEventListener("click",()=>{lineup.fill("");pending="";sourceSlot=-1;save();refresh()});$("#suggest-clear-owned").addEventListener("click",()=>{owned.clear();save();refresh()});
     Promise.all(["meta.json","team-members.json?v=2"].map(path=>fetch(new URL(path,root),{signal:controller.signal,cache:"no-cache"}).then(r=>{if(!r.ok)throw Error("HTTP");return r.json()}))).then(([meta,data])=>{
      if(!Array.isArray(meta.entries)||!Array.isArray(data.teams))throw Error("data");heroes=meta.entries.map(h=>({...h,id:idOf(h)})).filter(h=>h.id).sort((a,b)=>a.name.localeCompare(b.name));
-     const ids=new Set(heroes.map(h=>h.id));owned=new Set([...owned].filter(id=>ids.has(id)));const seen=new Set();lineup=lineup.map(id=>{if(!ids.has(id)||seen.has(id))return "";seen.add(id);return id});
+     for(const b of elementButtons)b.querySelector("small").textContent=String(heroes.filter(h=>!b.dataset.element||h.element===b.dataset.element).length);const ids=new Set(heroes.map(h=>h.id));owned=new Set([...owned].filter(id=>ids.has(id)));const seen=new Set();lineup=lineup.map(id=>{if(!ids.has(id)||seen.has(id))return "";seen.add(id);return id});
      records=data.teams.filter(t=>sourceByID.has(t.id)&&typeof t.name==="string"&&Array.isArray(t.members)&&t.members.length===6&&new Set(t.members.map(m=>m.id)).size===6&&t.members.every(m=>ids.has(m.id)));ready=true;refresh()
     }).catch(e=>{if(e.name!=="AbortError")$("#suggest-status").textContent="Không tải được dữ liệu đội hình. Hãy tải lại trang."})
   }
