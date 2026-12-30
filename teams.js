@@ -11,7 +11,7 @@
     function update(){
       let n=0, q=fold(search.value.trim()), key=mode.value==="pve"?"teamPve":"teamPvp";
       cards.slice().sort((a,b)=>a.dataset[key].localeCompare(b.dataset[key])).forEach(card=>{
-        const show=(!q||fold(card.textContent).includes(q))&&(!tier.value||card.dataset[key]===tier.value)&&(!focus.value||card.dataset.teamFocus===focus.value);
+        const show=(!q||fold(card.textContent+" "+[...card.querySelectorAll("[data-core-name]")].map(e=>e.dataset.coreName).join(" ")).includes(q))&&(!tier.value||card.dataset[key]===tier.value)&&(!focus.value||card.dataset.teamFocus===focus.value);
         card.hidden=!show;if(show)n++;grid.append(card);
       });
       count.textContent=n+" / "+cards.length+" đội hình";empty.hidden=n!==0;
