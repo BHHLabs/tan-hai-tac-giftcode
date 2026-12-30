@@ -24,5 +24,14 @@
     "text": "CHÚC MỪNG NĂM MỚI 2027",
     "startDate": "2026-12-30",
     "endDate": "2027-01-03"
+  },
+  "wardrobe": {
+    "default": "casual",
+    "active": "tet",
+    "enabled": false,
+    "startDate": "",
+    "endDate": "",
+    "dayNightEnabled": true,
+    "night": "night"
   }
 }
