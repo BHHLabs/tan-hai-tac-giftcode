@@ -3,6 +3,7 @@
   "main": "admin-worker.mjs",
   "compatibility_date": "2025-01-01",
   "workers_dev": true,
+  "keep_vars": true,
   "observability": {
     "enabled": false
   },
@@ -15,5 +16,10 @@
   ],
   "ai": {
     "binding": "AI"
+  },
+  "vars": {
+    "FIREBASE_PROJECT_ID": "so-tay-htdc-by-bhh",
+    "FIREBASE_API_KEY": "AIzaSyD_t25VedyLQr6ddVqxpjfdAwXrTel75b4",
+    "FIREBASE_APP_ID": "1:897920995684:web:32d289927a3b918efe6a71"
   }
 }

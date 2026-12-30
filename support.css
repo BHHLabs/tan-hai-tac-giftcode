@@ -26,3 +26,5 @@
 @keyframes mam-think{0%,100%{transform:none}35%{transform:rotate(-8deg)}70%{transform:rotate(5deg)}}
 @keyframes mam-celebrate{0%,100%{transform:none;filter:none}25%{transform:scale(1.12) translateY(-7px) rotate(-5deg);filter:drop-shadow(0 0 6px #f4c24e)}55%{transform:rotate(5deg)}75%{transform:translateY(-4px);filter:drop-shadow(0 0 4px #f4c24e)}}
 @media(prefers-reduced-motion:reduce){.support-sticker-motion{animation:none!important}}
+
+.support-account-box{border:1px solid var(--line,#d6e0ee);border-radius:12px;padding:.5rem .75rem}.support-account-box summary{cursor:pointer;font-weight:700}.support-account-host{margin:.4rem 0}.support-account h3{font-size:1rem;margin:.3rem 0}.support-account [hidden],.support-account-box[hidden],.support-form [hidden]{display:none!important}
