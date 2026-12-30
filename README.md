@@ -1,6 +1,6 @@
 # Tân Hải Tặc Đại Chiến · Giftcode
 
-Trang tĩnh GitHub Pages. `index.html` là giao diện, `style.css` là kiểu dáng, `app.js` xử lý hiển thị và sao chép, `giftcodes.json` chứa mã.
+Trang tĩnh GitHub Pages. `index.html` là giao diện, `style.css` là kiểu dáng, `app.js` xử lý hiển thị và sao chép, `giftcodes.json` chứa mã. `clock.js` hiển thị giờ Việt Nam; `theme.js` quản lý chế độ sáng/tối dùng chung cho cả ba trang (mặc định sáng, nhớ lựa chọn trên trình duyệt).
 
 ## Cập nhật mã
 
