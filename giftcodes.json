@@ -136,5 +136,13 @@
     "code": "LUONLUONLANGNGHE",
     "expiresAt": null,
     "kind": "starter"
+  },
+  {
+    "code": "CUNGNHAURAKHOI",
+    "expiresAt": "2027-01-04T00:00:00+07:00",
+    "rewards": [
+      "🍺 Thùng Bia ×20",
+      "🍺 Cốc Bia ×20"
+    ]
   }
 ]
