@@ -1,0 +1,18 @@
+{
+  "automatic": {
+    "enabled": true,
+    "title": "🎁 Kho báu mới cập bến!",
+    "single": "Thuyền trưởng ơi! Mã {code} vừa xuất hiện. Mau mở Sổ Tay HTDC để nhận quà nhé!",
+    "multi": "Thuyền trưởng ơi! Có {count} mã mới: {codes}. Mau mở Sổ Tay HTDC để nhận quà nhé!"
+  },
+  "announcement": {
+    "enabled": false,
+    "system": false,
+    "title": "",
+    "body": "",
+    "startDate": "",
+    "endDate": "",
+    "id": ""
+  },
+  "updatedAt": ""
+}
