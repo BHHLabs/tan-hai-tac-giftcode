@@ -408,3 +408,15 @@ html:not([data-season-effects="on"]) :is(.hero-eff,.bhh-falling-flowers){display
 @media(max-width:620px){.brand-wide-logo{width:min(170px,100%);max-height:62px}}
 @media(max-width:350px){.brand-wide-logo{width:min(145px,100%);max-height:54px}}
 @media(prefers-reduced-motion:reduce){.brand-wide-logo{animation:none}}
+
+/* The appreciation board is a compact read-only list; donations never unlock perks. */
+.thanks-board{margin-top:18px}
+.thanks-board .section-head{align-items:center;gap:12px}
+.thanks-board .section-head .btn{flex:none;min-height:40px}
+.thanks-list{margin:0;padding:0;list-style:none;display:grid;gap:7px}
+.thanks-row{display:grid;grid-template-columns:3rem minmax(0,1fr) auto;align-items:center;gap:12px;padding:10px 12px;border:1px solid var(--line,#d5e5eb);border-radius:12px;background:var(--paper,transparent);min-width:0}
+.thanks-rank{display:grid;place-items:center;min-height:34px;color:var(--navy,#12384f);background:#c5e8f755;font-weight:800;border-radius:9px}
+.thanks-row strong{overflow-wrap:anywhere}
+.thanks-detail{font-size:.82rem;text-align:right;overflow-wrap:anywhere}
+@media(max-width:540px){.thanks-row{grid-template-columns:2.6rem minmax(0,1fr);gap:6px 10px}.thanks-rank{grid-row:span 2}.thanks-detail{text-align:left;grid-column:2}}
+html[data-theme=dark] .thanks-rank{color:#e4f6ff;background:#4a89a456}
