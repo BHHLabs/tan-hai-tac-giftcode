@@ -89,7 +89,13 @@
   },
   {
     "code": "LORDS20VIP9",
-    "expiresAt": "2027-01-01T00:00:00+07:00"
+    "expiresAt": "2027-01-01T00:00:00+07:00",
+    "rewards": [
+      "💎 Kim Cương ×100",
+      "🍺 Cốc Bia Vàng ×5",
+      "🔮 Đá Exp 8h ×3",
+      "💰 Beli 8h ×3"
+    ]
   },
   {
     "code": "HUYENTHOAIHAITAC",
