@@ -15,3 +15,5 @@ Chạy thử: `python -m http.server 8000`, mở `http://localhost:8000/`.
 `meta/index.html`, `meta.js` và `meta.json` là trang xếp hạng chọn lọc, có nguồn/ngày rà soát và bộ lọc PvP/PvE. Không sử dụng như dữ liệu chính thức từ game.
 
 URL chính: `/`, `/meta/`, `/huong-dan/`, `/tai-game/`. Các tệp .html ở gốc chỉ chuyển hướng link cũ, không còn chứa giao diện trùng lặp. Avatar từ ảnh thu nhỏ Guragon và có fallback khi ảnh không tải được.
+
+Hồ sơ meta gồm 28 tướng, 4 kỹ năng được tóm tắt từ hồ sơ 10 sao/cấp 250 mỗi tướng; bộ lọc đầu tư theo tier của chế độ được chọn. Bấm chân dung để mở hộp thoại, có đường dẫn tới nguồn của từng tướng.

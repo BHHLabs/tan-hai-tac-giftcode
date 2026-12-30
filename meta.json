@@ -8,7 +8,32 @@
       "pvp": 0,
       "pve": 0,
       "note": "Ưu tiên đa dụng; hợp nhiều đội hình.",
-      "avatar": "https://guragon.com/assets/tan-hai-tac-dai-chien/herothumb/148.png"
+      "avatar": "https://guragon.com/assets/tan-hai-tac-dai-chien/herothumb/148.png",
+      "rarity": "SSS",
+      "element": "Minh mẫn",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/characters/kuma",
+      "skills": [
+        {
+          "name": "Bear Paw Seal",
+          "description": "Đánh toàn địch, làm chậm; tạo lá chắn và giảm sát thương nhận vào cho toàn đội.",
+          "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/skillicon/skill_219.png"
+        },
+        {
+          "name": "Mechanical Tyrant",
+          "description": "Tăng HP, tốc độ, giảm sát thương; đánh thường hồi nộ cho đồng đội.",
+          "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/skillicon/skill_229.png"
+        },
+        {
+          "name": "Biblical Baptism",
+          "description": "Đầu lượt lẻ, tăng tốc cho ba đồng đội có công cao nhất.",
+          "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/skillicon/skill_230.png"
+        },
+        {
+          "name": "Paw Fruit",
+          "description": "Khi HP xuống dưới 50%, tự hồi nộ và xóa hiệu ứng bất lợi một lần.",
+          "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/skillicon/skill_231.png"
+        }
+      ]
     },
     {
       "name": "Aokiji",
@@ -16,7 +41,32 @@
       "pvp": 0,
       "pve": 1,
       "note": "Ưu tiên nếu muốn khống chế ở đấu trường.",
-      "avatar": "https://guragon.com/assets/tan-hai-tac-dai-chien/herothumb/140.png"
+      "avatar": "https://guragon.com/assets/tan-hai-tac-dai-chien/herothumb/140.png",
+      "rarity": "SSS",
+      "element": "Thông minh",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/characters/aokiji",
+      "skills": [
+        {
+          "name": "Ice Blade",
+          "description": "Nhắm ba kẻ địch có công cao, có thể phong ấn hành động và nội tại; mạnh hơn nếu địch ít HP hơn bản thân.",
+          "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/skillicon/skill_236.png"
+        },
+        {
+          "name": "Ice Strike",
+          "description": "Tăng sinh tồn và khả năng khống chế; đòn thường đánh hàng trước, có cơ hội đóng phong ấn.",
+          "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/skillicon/skill_150.png"
+        },
+        {
+          "name": "Comeback",
+          "description": "Tạo màn sương hấp thụ sát thương đầu trận; phản kích người phá lá chắn nếu không bị sát thương theo lượt phá.",
+          "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/skillicon/skill_175.png"
+        },
+        {
+          "name": "Ice Emperor",
+          "description": "Tích lũy sát thương chuẩn mỗi lượt, tăng hiệu quả khi đánh kẻ địch đã bị phong ấn.",
+          "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/skillicon/skill_235.png"
+        }
+      ]
     },
     {
       "name": "Boa Hancock",
@@ -24,7 +74,32 @@
       "pvp": 0,
       "pve": 2,
       "note": "Hướng đội hình khống chế.",
-      "avatar": "https://guragon.com/assets/tan-hai-tac-dai-chien/herothumb/149.png"
+      "avatar": "https://guragon.com/assets/tan-hai-tac-dai-chien/herothumb/149.png",
+      "rarity": "SSS",
+      "element": "Chính xác",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/characters/hancock",
+      "skills": [
+        {
+          "name": "Allure",
+          "description": "Giảm kháng khống chế toàn địch, có cơ hội hóa đá và khiến mục tiêu bị khống chế chịu thêm sát thương.",
+          "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/skillicon/skill_295.png"
+        },
+        {
+          "name": "Petrification",
+          "description": "Tăng tốc và độ bền; đánh thường có cơ hội làm choáng hai địch ngẫu nhiên.",
+          "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/skillicon/skill_110.png"
+        },
+        {
+          "name": "Pirate Empress",
+          "description": "Đầu lượt tăng tốc tích lũy và tự loại bỏ hiệu ứng bất lợi, đồng thời nhận hiệu ứng Restriction theo nguồn.",
+          "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/skillicon/skill_174.png"
+        },
+        {
+          "name": "Wrath",
+          "description": "Lần đầu dưới nửa HP, giảm kháng khống chế và sát thương chuẩn của địch, làm choáng một mục tiêu.",
+          "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/skillicon/skill_158.png"
+        }
+      ]
     },
     {
       "name": "Nami N.W",
@@ -32,7 +107,32 @@
       "pvp": 0,
       "pve": 2,
       "note": "Lựa chọn linh hoạt cho đội hình đầu game.",
-      "avatar": "https://guragon.com/assets/tan-hai-tac-dai-chien/herothumb/402.png"
+      "avatar": "https://guragon.com/assets/tan-hai-tac-dai-chien/herothumb/402.png",
+      "rarity": "SS",
+      "element": "Bền bỉ",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/characters/nami-n-w",
+      "skills": [
+        {
+          "name": "Thunder Weather",
+          "description": "Giảm mạnh hồi phục của toàn địch, đồng thời tạo hồi máu theo lượt cho đồng đội.",
+          "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/skillicon/skill_320.png"
+        },
+        {
+          "name": "Weather Mastery",
+          "description": "Tăng tốc và công; đòn thường có cơ hội xóa một hiệu ứng có lợi của địch.",
+          "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/skillicon/skill_321.png"
+        },
+        {
+          "name": "Wind Weather",
+          "description": "Sau khi dùng chiêu nộ, tăng lượng hồi máu nhận được cho cả đội.",
+          "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/skillicon/skill_322.png"
+        },
+        {
+          "name": "Cat Burglar Navigator",
+          "description": "Hồi máu cho đồng đội khi họ bị đánh, có giới hạn số lần mỗi lượt.",
+          "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/skillicon/skill_323.png"
+        }
+      ]
     },
     {
       "name": "Rayleigh",
@@ -40,7 +140,32 @@
       "pvp": 0,
       "pve": 3,
       "note": "Thiên về PvP; cần đội hình phù hợp.",
-      "avatar": "https://guragon.com/assets/tan-hai-tac-dai-chien/herothumb/113.png"
+      "avatar": "https://guragon.com/assets/tan-hai-tac-dai-chien/herothumb/113.png",
+      "rarity": "SSS",
+      "element": "Minh mẫn",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/characters/rayleigh",
+      "skills": [
+        {
+          "name": "Rain of Heavenly Swords",
+          "description": "Nhắm hai địch nhiều nộ nhất, có cơ hội làm choáng; giúp cả đội gây thêm sát thương lên mục tiêu choáng.",
+          "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/skillicon/skill_705.png"
+        },
+        {
+          "name": "Dark King",
+          "description": "Tăng công và tốc; đòn thường ưu tiên địch có nhiều nộ, có cơ hội làm choáng.",
+          "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/skillicon/skill_743.png"
+        },
+        {
+          "name": "Master",
+          "description": "Cuối lượt, càng nhiều địch bị choáng càng nhận thêm nộ và tốc độ.",
+          "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/skillicon/skill_449.png"
+        },
+        {
+          "name": "Sword King",
+          "description": "Đầu lượt tăng sát thương kỹ năng, có cơ hội miễn nhiễm choáng.",
+          "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/skillicon/skill_744.png"
+        }
+      ]
     },
     {
       "name": "Garp",
@@ -48,7 +173,32 @@
       "pvp": 0,
       "pve": 2,
       "note": "Lựa chọn tuyến trước khi ưu tiên PvP.",
-      "avatar": "https://guragon.com/assets/tan-hai-tac-dai-chien/herothumb/105.png"
+      "avatar": "https://guragon.com/assets/tan-hai-tac-dai-chien/herothumb/105.png",
+      "rarity": "SSS",
+      "element": "Bền bỉ",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/characters/garp",
+      "skills": [
+        {
+          "name": "Cannon Throw",
+          "description": "Khiêu khích nhóm địch công cao, bật phản kích và tăng kháng xuyên giáp cho cả đội.",
+          "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/skillicon/skill_732.png"
+        },
+        {
+          "name": "Prestige",
+          "description": "Tăng HP, giáp và giảm sát thương chiêu nộ; đòn thường dựa thêm vào HP bản thân, không chí mạng.",
+          "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/skillicon/skill_134.png"
+        },
+        {
+          "name": "Superhuman Physique",
+          "description": "Khi nhận đòn thường hoặc chiêu nộ, củng cố phòng thủ và kháng xuyên giáp cho đồng đội.",
+          "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/skillicon/skill_178.png"
+        },
+        {
+          "name": "Counter",
+          "description": "Giảm sát thương đơn mục tiêu cho đội, bản thân được lợi nhiều hơn.",
+          "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/skillicon/skill_114.png"
+        }
+      ]
     },
     {
       "name": "Kizaru",
@@ -56,7 +206,32 @@
       "pvp": 0,
       "pve": 1,
       "note": "Đáng xem xét cho cả hai chế độ.",
-      "avatar": "https://guragon.com/assets/tan-hai-tac-dai-chien/herothumb/150.png"
+      "avatar": "https://guragon.com/assets/tan-hai-tac-dai-chien/herothumb/150.png",
+      "rarity": "SSS",
+      "element": "Minh mẫn",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/characters/kizaru",
+      "skills": [
+        {
+          "name": "Light of Destruction",
+          "description": "Gây sát thương toàn địch, gắn hai loại dấu ánh sáng gây hại cuối lượt và tự hồi HP.",
+          "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/skillicon/skill_261.png"
+        },
+        {
+          "name": "Blessed Sight",
+          "description": "Tăng công, HP và sát thương duy trì; đánh thường gắn dấu Radiance lên mục tiêu phía trước.",
+          "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/skillicon/skill_262.png"
+        },
+        {
+          "name": "Navy Admiral",
+          "description": "Khi bị đòn thường hoặc chiêu nộ đánh trúng, tăng công và hồi HP.",
+          "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/skillicon/skill_263.png"
+        },
+        {
+          "name": "Light Strike",
+          "description": "Khi nhận đòn kết liễu, tự hồi máu và giải khống chế cơ bản; tối đa hai lần.",
+          "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/skillicon/skill_264.png"
+        }
+      ]
     },
     {
       "name": "Mihawk",
@@ -64,7 +239,32 @@
       "pvp": 0,
       "pve": 2,
       "note": "Thiên về đấu trường.",
-      "avatar": "https://guragon.com/assets/tan-hai-tac-dai-chien/herothumb/141.png"
+      "avatar": "https://guragon.com/assets/tan-hai-tac-dai-chien/herothumb/141.png",
+      "rarity": "SSS",
+      "element": "Thông minh",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/characters/mihawk",
+      "skills": [
+        {
+          "name": "Black Chaos Slash",
+          "description": "Đánh liên tiếp hai địch ngẫu nhiên, giảm hiệu quả hồi máu; có cơ hội hồi nộ sau khi tung chiêu.",
+          "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/skillicon/skill_257.png"
+        },
+        {
+          "name": "Greatest Swordsman",
+          "description": "Tăng công, sát thương chuẩn và hút máu; đòn thường chạm hai địch, kèm giảm hồi phục.",
+          "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/skillicon/skill_260.png"
+        },
+        {
+          "name": "Enemy Breaker",
+          "description": "Mỗi lượt tăng sát thương chuẩn và có cơ hội làm choáng từng địch, bỏ qua kháng khống chế.",
+          "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/skillicon/skill_258.png"
+        },
+        {
+          "name": "Hawk Eyes",
+          "description": "Có cơ hội vô hiệu hóa đòn đánh trực tiếp và được thêm hành động sau chiêu nộ; không né sát thương theo lượt.",
+          "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/skillicon/skill_259.png"
+        }
+      ]
     },
     {
       "name": "Akainu",
@@ -72,7 +272,32 @@
       "pvp": 1,
       "pve": 0,
       "note": "Ưu tiên PvE, đặc biệt đội đốt máu.",
-      "avatar": "https://guragon.com/assets/tan-hai-tac-dai-chien/herothumb/143.png"
+      "avatar": "https://guragon.com/assets/tan-hai-tac-dai-chien/herothumb/143.png",
+      "rarity": "SSS",
+      "element": "Thông minh",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/characters/akainu",
+      "skills": [
+        {
+          "name": "Magma Rain",
+          "description": "Nhắm mục tiêu nhiều HP nhất, tăng gấp đôi sát thương nếu địch nhiều HP hơn bản thân; hạ địch hồi nộ.",
+          "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/skillicon/skill_234.png"
+        },
+        {
+          "name": "Nine Flames",
+          "description": "Tăng tấn công và xuyên giáp; đòn thường đánh ba địch ngẫu nhiên và gây bỏng.",
+          "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/skillicon/skill_376.png"
+        },
+        {
+          "name": "Solar Art",
+          "description": "Mỗi lượt tích công và xuyên giáp theo số dấu bỏng, gây thêm sát thương lên địch đang cháy.",
+          "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/skillicon/skill_255.png"
+        },
+        {
+          "name": "Sun Tree",
+          "description": "Khi chịu sát thương chí tử, lan bỏng, nhận trạng thái chưa bị hạ và hồi nộ; cần chú ý giới hạn hành động.",
+          "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/skillicon/skill_92.png"
+        }
+      ]
     },
     {
       "name": "Sabo",
@@ -80,7 +305,32 @@
       "pvp": 1,
       "pve": 0,
       "note": "Hướng đội hình tích lũy sát thương.",
-      "avatar": "https://guragon.com/assets/tan-hai-tac-dai-chien/herothumb/88.png"
+      "avatar": "https://guragon.com/assets/tan-hai-tac-dai-chien/herothumb/88.png",
+      "rarity": "SS",
+      "element": "Nhanh nhẹn",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/characters/sabo",
+      "skills": [
+        {
+          "name": "Fire Dragon Fist",
+          "description": "Gắn Ignition vĩnh viễn lên địch và nhận nộ; dấu này tăng sát thương chiêu nộ của Sabo.",
+          "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/skillicon/skill_242.png"
+        },
+        {
+          "name": "Will of Fire Fist",
+          "description": "Tăng công và sinh tồn, không chí mạng; đánh thường thêm Ignition và không cấp nộ cho địch do sát thương.",
+          "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/skillicon/skill_244.png"
+        },
+        {
+          "name": "Dragon Claw",
+          "description": "Sau khi tung chiêu nộ, tự tăng sát thương kỹ năng trong nhiều lượt.",
+          "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/skillicon/skill_239.png"
+        },
+        {
+          "name": "Flame Fruit",
+          "description": "Khi đồng đội dùng nộ, tích thêm Ignition lên toàn địch và giảm đỡ đòn.",
+          "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/skillicon/skill_243.png"
+        }
+      ]
     },
     {
       "name": "Zoro N.W",
@@ -88,7 +338,32 @@
       "pvp": 2,
       "pve": 0,
       "note": "Ưu tiên vượt ải nếu có đủ tài nguyên.",
-      "avatar": "https://guragon.com/assets/tan-hai-tac-dai-chien/herothumb/331.png"
+      "avatar": "https://guragon.com/assets/tan-hai-tac-dai-chien/herothumb/331.png",
+      "rarity": "SS",
+      "element": "Chính xác",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/characters/zoro-n-w",
+      "skills": [
+        {
+          "name": "3000 Worlds",
+          "description": "Chia sát thương lên địch còn sống, kèm sát thương trực tiếp phụ thuộc HP mục tiêu cao nhất; tự tăng công.",
+          "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/skillicon/skill_285.png"
+        },
+        {
+          "name": "Great Swordsman",
+          "description": "Tăng công và chí mạng; đánh thường địch ngẫu nhiên rồi tăng công.",
+          "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/skillicon/skill_286.png"
+        },
+        {
+          "name": "Asura Aura",
+          "description": "Đầu trận đánh dấu địch nhiều HP tối đa nhất, khiến nó nhận một phần sát thương đồng đội của nó chịu.",
+          "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/skillicon/skill_288.png"
+        },
+        {
+          "name": "Three-Sword Style",
+          "description": "Khi có địch bị hạ, nhận miễn sát thương và gắn dấu Sword Intent lên mục tiêu nhiều HP nhất.",
+          "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/skillicon/skill_287.png"
+        }
+      ]
     },
     {
       "name": "Doc Q",
@@ -96,7 +371,32 @@
       "pvp": 2,
       "pve": 0,
       "note": "Phù hợp đội bào máu theo lượt.",
-      "avatar": "https://guragon.com/assets/tan-hai-tac-dai-chien/herothumb/66.png"
+      "avatar": "https://guragon.com/assets/tan-hai-tac-dai-chien/herothumb/66.png",
+      "rarity": "SS",
+      "element": "Sinh khí",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/characters/doc-q",
+      "skills": [
+        {
+          "name": "Scythe of Fate",
+          "description": "Gây độc và dịch bệnh diện rộng, có cơ hội kéo dài bỏng, độc, chảy máu; tăng sát thương theo lượt toàn đội.",
+          "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/skillicon/skill_50.png"
+        },
+        {
+          "name": "Transfusion",
+          "description": "Tăng sinh tồn và tốc độ, đánh thường thêm độc.",
+          "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/skillicon/skill_149.png"
+        },
+        {
+          "name": "Flying Sage",
+          "description": "Cuối lượt lẻ, tạo lá chắn toàn đội và gây sát thương thêm theo số dấu độc.",
+          "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/skillicon/skill_195.png"
+        },
+        {
+          "name": "Sky Flash",
+          "description": "Đầu trận tăng mạnh sát thương theo lượt cho đồng đội.",
+          "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/skillicon/skill_202.png"
+        }
+      ]
     },
     {
       "name": "Moria",
@@ -104,7 +404,32 @@
       "pvp": 2,
       "pve": 0,
       "note": "Phối hợp theo hướng sát thương duy trì.",
-      "avatar": "https://guragon.com/assets/tan-hai-tac-dai-chien/herothumb/89.png"
+      "avatar": "https://guragon.com/assets/tan-hai-tac-dai-chien/herothumb/89.png",
+      "rarity": "SS",
+      "element": "Nhanh nhẹn",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/characters/moria",
+      "skills": [
+        {
+          "name": "Demon Bat",
+          "description": "Gây độc và Frailty lên nhiều địch; Frailty làm tăng sát thương từ bỏng, độc và chảy máu.",
+          "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/skillicon/skill_714.png"
+        },
+        {
+          "name": "Metal Breaker",
+          "description": "Tăng công và sát thương theo lượt; đánh thường gắn độc.",
+          "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/skillicon/skill_190.png"
+        },
+        {
+          "name": "Corpse Heart",
+          "description": "Khi HP xuống dưới 80%, một lần gắn Frailty lên tất cả địch.",
+          "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/skillicon/skill_139.png"
+        },
+        {
+          "name": "Restraint",
+          "description": "Khi bị đánh trực tiếp, tăng miễn sát thương ngắn hạn và đầu độc kẻ đánh.",
+          "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/skillicon/skill_172.png"
+        }
+      ]
     },
     {
       "name": "Doflamingo",
@@ -112,7 +437,32 @@
       "pvp": 1,
       "pve": 1,
       "note": "Ghép đội khống chế hoặc thiên PvP.",
-      "avatar": "https://guragon.com/assets/tan-hai-tac-dai-chien/herothumb/131.png"
+      "avatar": "https://guragon.com/assets/tan-hai-tac-dai-chien/herothumb/131.png",
+      "rarity": "SS",
+      "element": "Chính xác",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/characters/doflamingo",
+      "skills": [
+        {
+          "name": "Holy Bullet",
+          "description": "Bốn lần đánh với sát thương và xác suất choáng khác nhau; sát thương tăng với địch đã choáng.",
+          "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/skillicon/skill_731.png"
+        },
+        {
+          "name": "Parasite String",
+          "description": "Tăng công và chí mạng; đòn thường có cơ hội làm choáng một địch.",
+          "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/skillicon/skill_115.png"
+        },
+        {
+          "name": "Donquixote's Haki",
+          "description": "Tự nhận thêm nộ khi bị đòn thường hoặc chiêu nộ đánh trúng.",
+          "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/skillicon/skill_182.png"
+        },
+        {
+          "name": "Awakened Strings",
+          "description": "Khi một bên tung chiêu nộ, tăng xuyên giáp, hồi nộ và đánh thêm địch ngẫu nhiên; mạnh hơn khi địch bị choáng.",
+          "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/skillicon/skill_202.png"
+        }
+      ]
     },
     {
       "name": "Luffy N.W",
@@ -120,7 +470,32 @@
       "pvp": 2,
       "pve": 2,
       "note": "Dễ cân nhắc cho hướng đầu game.",
-      "avatar": "https://guragon.com/assets/tan-hai-tac-dai-chien/herothumb/319.png"
+      "avatar": "https://guragon.com/assets/tan-hai-tac-dai-chien/herothumb/319.png",
+      "rarity": "SS",
+      "element": "Bền bỉ",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/characters/luffy-n-w",
+      "skills": [
+        {
+          "name": "Gear 4: Kong Gun",
+          "description": "Đánh toàn địch, tự hồi HP, tăng đỡ đòn và xuyên giáp; hưởng lợi khi đánh mục tiêu có Death Mark.",
+          "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/skillicon/skill_280.png"
+        },
+        {
+          "name": "Armament Haki",
+          "description": "Tăng HP, công và xuyên giáp; đòn thường đánh hàng trước và tăng công.",
+          "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/skillicon/skill_279.png"
+        },
+        {
+          "name": "Observation Haki",
+          "description": "Đầu lượt gắn Death Mark lên hàng trước, có cơ hội lan tới hàng sau.",
+          "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/skillicon/skill_173.png"
+        },
+        {
+          "name": "Conqueror's Haki",
+          "description": "Khi bị đánh, có cơ hội giải khống chế cơ bản và phản kích hàng trước.",
+          "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/skillicon/skill_277.png"
+        }
+      ]
     },
     {
       "name": "Sanji N.W",
@@ -128,7 +503,32 @@
       "pvp": 2,
       "pve": 1,
       "note": "Một lựa chọn đi với Ace hoặc Zoro.",
-      "avatar": "https://guragon.com/assets/tan-hai-tac-dai-chien/herothumb/328.png"
+      "avatar": "https://guragon.com/assets/tan-hai-tac-dai-chien/herothumb/328.png",
+      "rarity": "SS",
+      "element": "Sinh khí",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/characters/sanji-n-w",
+      "skills": [
+        {
+          "name": "Devil Leg",
+          "description": "Đánh bốn địch, gây bỏng dài lượt và có cơ hội gieo sợ hãi làm mất nộ.",
+          "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/skillicon/skill_281.png"
+        },
+        {
+          "name": "Versatility",
+          "description": "Tăng công, HP và xuyên giáp; đòn thường gắn bỏng.",
+          "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/skillicon/skill_284.png"
+        },
+        {
+          "name": "Chef's Skills",
+          "description": "Đầu trận có cơ hội gieo sợ hãi lên ba địch ngẫu nhiên.",
+          "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/skillicon/skill_283.png"
+        },
+        {
+          "name": "Karmic Flame",
+          "description": "Cuối lượt có cơ hội lan bỏng; số địch đang cháy giúp bản thân tăng công và sát thương kỹ năng.",
+          "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/skillicon/skill_282.png"
+        }
+      ]
     },
     {
       "name": "Ace",
@@ -136,7 +536,396 @@
       "pvp": 1,
       "pve": 1,
       "note": "Nguồn tổng hợp xếp PvE T1, trang chi tiết ghi T2; cần kiểm chứng thêm.",
-      "avatar": "https://guragon.com/assets/tan-hai-tac-dai-chien/herothumb/107.png"
+      "avatar": "https://guragon.com/assets/tan-hai-tac-dai-chien/herothumb/107.png",
+      "rarity": "SSS",
+      "element": "Sinh khí",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/characters/ace",
+      "skills": [
+        {
+          "name": "Fire Fist",
+          "description": "Tấn công toàn địch, tích dấu Flare gây sát thương cuối lượt; tự tăng công và chống chịu.",
+          "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/skillicon/skill_239.png"
+        },
+        {
+          "name": "Flame Strike",
+          "description": "Tăng HP và công; đòn thường gắn thêm Flare lên mục tiêu.",
+          "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/skillicon/skill_26.png"
+        },
+        {
+          "name": "Flame Form",
+          "description": "Khi bị đòn thường hoặc nộ tấn công, lan Flare sang toàn địch và tự hồi HP.",
+          "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/skillicon/skill_241.png"
+        },
+        {
+          "name": "Ace's Spirit",
+          "description": "Lần đầu bị hạ, gắn Flare lên địch và hồi sinh đầy máu.",
+          "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/skillicon/skill_240.png"
+        }
+      ]
+    },
+    {
+      "name": "Enel",
+      "role": "Xạ thủ",
+      "pvp": 1,
+      "pve": 2,
+      "note": "Đáng cân nhắc PvP nếu đội cần khiêu khích; không thay thế một tanker chuyên dụng.",
+      "avatar": "https://guragon.com/assets/tan-hai-tac-dai-chien/herothumb/74.png",
+      "rarity": "SS",
+      "element": "Bền bỉ",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/characters/enel",
+      "skills": [
+        {
+          "name": "Judgment Thunder",
+          "description": "Đánh bốn địch và có cơ hội khiêu khích; tăng sát thương chuẩn và xuyên giáp.",
+          "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/skillicon/skill_718.png"
+        },
+        {
+          "name": "False God",
+          "description": "Tăng công, HP, hút máu; đánh thường nhiều mục tiêu và giảm chống chịu của chúng.",
+          "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/skillicon/skill_122.png"
+        },
+        {
+          "name": "Mantra",
+          "description": "Tích công và giảm sát thương mỗi khi bị đánh, đồng thời phản kích.",
+          "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/skillicon/skill_193.png"
+        },
+        {
+          "name": "World-Ending Thunder",
+          "description": "Tăng tốc đầu lượt và giảm sát thương diện rộng nhận vào.",
+          "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/skillicon/skill_204.png"
+        }
+      ]
+    },
+    {
+      "name": "Law",
+      "role": "Kiếm sĩ",
+      "pvp": 1,
+      "pve": 2,
+      "note": "Kết liễu mục tiêu yếu máu khá tốt; dễ bị chí mạng nên cần bảo kê.",
+      "avatar": "https://guragon.com/assets/tan-hai-tac-dai-chien/herothumb/129.png",
+      "rarity": "SSS",
+      "element": "Nhanh nhẹn",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/characters/law",
+      "skills": [
+        {
+          "name": "Surgical Blade",
+          "description": "Nhắm địch HP thấp nhất, sát thương phụ thuộc HP đã mất; tự tăng sát thương chí mạng.",
+          "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/skillicon/skill_245.png"
+        },
+        {
+          "name": "Heart Snatch",
+          "description": "Đảm bảo chí mạng, tăng công nhưng giảm mạnh kháng chí mạng bản thân; đánh thường càng mạnh khi ít HP.",
+          "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/skillicon/skill_246.png"
+        },
+        {
+          "name": "Doctor",
+          "description": "Đầu lượt đánh cắp một phần công của địch mạnh nhất, có giới hạn.",
+          "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/skillicon/skill_247.png"
+        },
+        {
+          "name": "Surgeon of Death",
+          "description": "Gây thêm sát thương lên địch có công thấp hơn bản thân.",
+          "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/skillicon/skill_248.png"
+        }
+      ]
+    },
+    {
+      "name": "Robin N.W",
+      "role": "Hỗ trợ",
+      "pvp": 1,
+      "pve": 3,
+      "note": "Phù hợp đội PvP hạn chế nộ và bảo vệ chủ lực; không ưu tiên cho đội boss.",
+      "avatar": "https://guragon.com/assets/tan-hai-tac-dai-chien/herothumb/336.png",
+      "rarity": "SS",
+      "element": "Nhanh nhẹn",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/characters/robin-n-w",
+      "skills": [
+        {
+          "name": "Hundred Blossoms",
+          "description": "Đánh ba địch có công cao nhất, giảm nộ và khả năng giảm sát thương.",
+          "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/skillicon/skill_227.png"
+        },
+        {
+          "name": "Archaeologist",
+          "description": "Tăng HP, tốc, giáp; đòn thường nhắm địch có công cao nhất và trừ nộ.",
+          "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/skillicon/skill_739.png"
+        },
+        {
+          "name": "Devil Child",
+          "description": "Ở lượt chẵn, tăng đỡ đòn cho ba đồng đội có công cao nhất.",
+          "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/skillicon/skill_166.png"
+        },
+        {
+          "name": "Flower Fruit",
+          "description": "Cấp thêm phòng thủ cho toàn đội khi bắt đầu trận.",
+          "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/skillicon/skill_174.png"
+        }
+      ]
+    },
+    {
+      "name": "Sengoku",
+      "role": "Đấu sĩ",
+      "pvp": 1,
+      "pve": 2,
+      "note": "Chọn khi thiếu tuyến trước hoặc cần chia sát thương cho chủ lực.",
+      "avatar": "https://guragon.com/assets/tan-hai-tac-dai-chien/herothumb/147.png",
+      "rarity": "SSS",
+      "element": "Minh mẫn",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/characters/sengoku",
+      "skills": [
+        {
+          "name": "Great Buddha Mantra",
+          "description": "Đánh hàng trước với sức mạnh cộng thêm từ HP bản thân đã mất, tự tạo lá chắn.",
+          "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/skillicon/skill_729.png"
+        },
+        {
+          "name": "Gigantification",
+          "description": "Tăng chống chịu; đòn thường mạnh hơn khi mất HP.",
+          "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/skillicon/skill_182.png"
+        },
+        {
+          "name": "Fleet Admiral",
+          "description": "Khi bị hạ có thể hồi sinh, nhận lá chắn và tăng HP tối đa.",
+          "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/skillicon/skill_175.png"
+        },
+        {
+          "name": "Great Buddha",
+          "description": "Bảo hộ hai đồng đội có công cao nhất, chuyển một phần sát thương trực tiếp họ nhận sang bản thân.",
+          "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/skillicon/skill_149.png"
+        }
+      ]
+    },
+    {
+      "name": "Marco",
+      "role": "Chỉ huy",
+      "pvp": 2,
+      "pve": 1,
+      "note": "Đội đốt máu và giảm phòng thủ sẽ hưởng lợi; phù hợp PvE hơn PvP.",
+      "avatar": "https://guragon.com/assets/tan-hai-tac-dai-chien/herothumb/122.png",
+      "rarity": "SS",
+      "element": "Chính xác",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/characters/marco",
+      "skills": [
+        {
+          "name": "Blue Phoenix",
+          "description": "Đánh ba địch, giảm giáp và gây bỏng nhiều lượt; tăng sát thương duy trì bản thân.",
+          "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/skillicon/skill_11.png"
+        },
+        {
+          "name": "Fire Phoenix",
+          "description": "Tăng công, giáp và sát thương theo lượt; đánh thường gây bỏng và giảm giáp.",
+          "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/skillicon/skill_737.png"
+        },
+        {
+          "name": "Phoenix Form",
+          "description": "Địch đang bỏng bị giảm mạnh sát thương kỹ năng ở lượt sau.",
+          "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/skillicon/skill_113.png"
+        },
+        {
+          "name": "Blue Flames",
+          "description": "Nếu bị địch có giáp thấp hơn đánh trực tiếp, phản kích kèm bỏng.",
+          "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/skillicon/skill_159.png"
+        }
+      ]
+    },
+    {
+      "name": "Inazuma",
+      "role": "Xạ thủ",
+      "pvp": 3,
+      "pve": 4,
+      "note": "Chỉ cân nhắc đối đầu đội nhiều hỗ trợ. Đầu tư dài hạn không phải lựa chọn đầu tiên.",
+      "avatar": "https://guragon.com/assets/tan-hai-tac-dai-chien/herothumb/94.png",
+      "rarity": "S",
+      "element": "Nhanh nhẹn",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/characters/inazuma",
+      "skills": [
+        {
+          "name": "Great Shears",
+          "description": "Đánh toàn địch; riêng mục tiêu Hỗ trợ nhận thêm sát thương và bị choáng.",
+          "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/skillicon/skill_49.png"
+        },
+        {
+          "name": "Phoenix Wing",
+          "description": "Đòn thường giảm công của mục tiêu.",
+          "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/skillicon/skill_133.png"
+        },
+        {
+          "name": "Sky Wall",
+          "description": "Tăng HP, chính xác và sát thương kỹ năng bản thân.",
+          "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/skillicon/skill_184.png"
+        },
+        {
+          "name": "Rebels",
+          "description": "Đòn thường có cơ hội giảm chí mạng của mục tiêu và tăng công bản thân.",
+          "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/skillicon/skill_164.png"
+        }
+      ]
+    },
+    {
+      "name": "Apoo",
+      "role": "Chỉ huy",
+      "pvp": 4,
+      "pve": 3,
+      "note": "Chơi tạm nếu có nhiều mảnh và đang xây đội độc; ưu tiên Doc Q hoặc Moria khi có.",
+      "avatar": "https://guragon.com/assets/tan-hai-tac-dai-chien/herothumb/126.png",
+      "rarity": "S",
+      "element": "Chính xác",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/characters/apoo",
+      "skills": [
+        {
+          "name": "Toxic Sound",
+          "description": "Đánh và gây độc lên toàn bộ địch.",
+          "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/skillicon/skill_686.png"
+        },
+        {
+          "name": "Absorb",
+          "description": "Đòn thường có cơ hội gắn độc thêm.",
+          "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/skillicon/skill_107.png"
+        },
+        {
+          "name": "Soul Rage",
+          "description": "Khi bị hạ, gây độc lên toàn bộ địch.",
+          "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/skillicon/skill_157.png"
+        },
+        {
+          "name": "Poison Armor",
+          "description": "Khi bị đánh trực tiếp, có cơ hội đầu độc kẻ tấn công.",
+          "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/skillicon/skill_205.png"
+        }
+      ]
+    },
+    {
+      "name": "Hawkins",
+      "role": "Kiếm sĩ",
+      "pvp": 4,
+      "pve": 3,
+      "note": "Cần sống tới lượt 4 mới phát huy chí mạng; chưa nên dồn tài nguyên để đánh nhanh.",
+      "avatar": "https://guragon.com/assets/tan-hai-tac-dai-chien/herothumb/91.png",
+      "rarity": "S",
+      "element": "Bền bỉ",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/characters/hawkins",
+      "skills": [
+        {
+          "name": "Magic Cards",
+          "description": "Đánh hàng trước; thêm sát thương dựa trên HP tối đa của mục tiêu.",
+          "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/skillicon/skill_4.png"
+        },
+        {
+          "name": "Curse",
+          "description": "Đánh thường giảm giáp địch đồng thời tăng giáp bản thân.",
+          "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/skillicon/skill_105.png"
+        },
+        {
+          "name": "Magician",
+          "description": "Tăng HP, công và giáp bản thân.",
+          "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/skillicon/skill_154.png"
+        },
+        {
+          "name": "Destiny",
+          "description": "Từ lượt thứ tư, tăng mạnh tỷ lệ và sát thương chí mạng.",
+          "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/skillicon/skill_736.png"
+        }
+      ]
+    },
+    {
+      "name": "Sogeking",
+      "role": "Hỗ trợ",
+      "pvp": 4,
+      "pve": 3,
+      "note": "Có thể bổ sung hiệu ứng cho đội bào máu; không phải hỗ trợ đa dụng như Kuma.",
+      "avatar": "https://guragon.com/assets/tan-hai-tac-dai-chien/herothumb/93.png",
+      "rarity": "S",
+      "element": "Nhanh nhẹn",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/characters/sogeking",
+      "skills": [
+        {
+          "name": "Flak Cannon",
+          "description": "Đánh bốn địch ngẫu nhiên, gây chảy máu và độc; tăng công bản thân.",
+          "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/skillicon/skill_719.png"
+        },
+        {
+          "name": "Extreme Range",
+          "description": "Tăng đỡ đòn, tốc độ và HP.",
+          "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/skillicon/skill_185.png"
+        },
+        {
+          "name": "Focus",
+          "description": "Mỗi đòn thường tích thêm đỡ đòn và công.",
+          "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/skillicon/skill_124.png"
+        },
+        {
+          "name": "Execution",
+          "description": "Đánh thường hàng trước, giảm chính xác của địch.",
+          "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/skillicon/skill_165.png"
+        }
+      ]
+    },
+    {
+      "name": "Bepo",
+      "role": "Kiếm sĩ",
+      "pvp": 5,
+      "pve": 5,
+      "note": "Chưa nên dồn tài nguyên hiếm: sát thương thiên đơn mục tiêu, hiệu quả cả hai chế độ thấp theo bảng tham khảo.",
+      "avatar": "https://guragon.com/assets/tan-hai-tac-dai-chien/herothumb/124.png",
+      "rarity": "S",
+      "element": "Bền bỉ",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/characters/bepo",
+      "skills": [
+        {
+          "name": "Kung Fu Panda",
+          "description": "Đánh một địch ngẫu nhiên hàng sau; gây độc nếu mục tiêu thuộc nhóm sát thủ.",
+          "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/skillicon/skill_5148.png"
+        },
+        {
+          "name": "Feign Death",
+          "description": "Tăng tỷ lệ và sát thương chí mạng bản thân.",
+          "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/skillicon/skill_179.png"
+        },
+        {
+          "name": "Return Journey",
+          "description": "Đòn thường tìm địch HP thấp nhất và giảm công của mục tiêu.",
+          "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/skillicon/skill_161.png"
+        },
+        {
+          "name": "Poison Potion",
+          "description": "Đòn thường có cơ hội gắn độc.",
+          "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/skillicon/skill_107.png"
+        }
+      ]
+    },
+    {
+      "name": "Urouge",
+      "role": "Xạ thủ",
+      "pvp": 5,
+      "pve": 5,
+      "note": "Chưa nên nuôi làm chủ lực dài hạn: phản công phụ thuộc bị đánh chí mạng và khống chế có xác suất.",
+      "avatar": "https://guragon.com/assets/tan-hai-tac-dai-chien/herothumb/111.png",
+      "rarity": "S",
+      "element": "Sinh khí",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/characters/urouge",
+      "skills": [
+        {
+          "name": "Mad Monk",
+          "description": "Đánh hàng sau, có xác suất làm choáng và gắn dấu phát nổ sau hai lượt.",
+          "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/skillicon/skill_712.png"
+        },
+        {
+          "name": "Armor Boost",
+          "description": "Tăng HP và giáp bản thân.",
+          "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/skillicon/skill_183.png"
+        },
+        {
+          "name": "Counter",
+          "description": "Phản kích khi nhận đòn thường hoặc chiêu nộ chí mạng.",
+          "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/skillicon/skill_114.png"
+        },
+        {
+          "name": "Frenzy",
+          "description": "Lần đầu dưới nửa HP, tăng khả năng giảm sát thương trong vài lượt.",
+          "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/skillicon/skill_237.png"
+        }
+      ]
     }
-  ]
+  ],
+  "scope": "Mẫu 28 tướng có hồ sơ 10★/Lv.250; đánh giá đầu tư theo chế độ, không phải BXH chính thức."
 }
