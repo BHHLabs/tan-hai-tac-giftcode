@@ -1,0 +1,45 @@
+/* Compact hero detail, scoped to the modal only. */
+#hero-detail{overscroll-behavior:contain;scrollbar-gutter:stable}
+#hero-detail .hero-dialog-bar{padding:6px 12px;z-index:4}
+#hero-detail #hero-close{flex:0 0 44px}
+#hero-detail-content{padding:12px}
+#hero-detail .hero-studio{gap:12px}
+#hero-detail .hero-studio-main{min-width:0}
+#hero-detail .hero-studio-tabs{position:sticky;top:56px;z-index:3;display:block;min-width:0;margin:0 0 10px;background:var(--paper);padding:3px 0 5px;border-bottom:1px solid var(--line)}
+#hero-detail .hero-studio-tab-list{display:flex;gap:5px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:thin;padding:1px 3px 5px;scroll-padding-inline:3px}
+#hero-detail .hero-studio-tab{flex:0 0 auto;min-height:44px;font-size:13px;padding:5px 11px;white-space:nowrap;overflow-wrap:normal;scroll-margin-inline:3px}
+#hero-detail .hero-studio-tab-select{display:none;width:100%;min-height:44px;max-width:100%;font:inherit;font-size:14px;font-weight:750;border:1px solid var(--line);border-radius:8px;padding:6px 12px;color:var(--ink);background:var(--bg)}
+#hero-detail .hero-studio-panel{border:0;background:transparent;border-radius:0;padding:0;min-width:0}
+#hero-detail .hero-panel-title{margin:4px 0!important;border:0;padding:0}
+#hero-detail .hero-assessment{padding:8px 0;border:0;border-bottom:1px solid var(--line);border-radius:0;background:transparent;margin:0 0 12px}
+#hero-detail .hero-studio-panel h3{font-size:16px;margin:9px 0 6px}
+#hero-detail .hero-skills{gap:6px}
+#hero-detail .hero-skill{border:0;border-bottom:1px solid var(--line);border-radius:0;padding:8px 0;background:transparent}
+#hero-detail .hero-related-list{margin:0 0 12px;min-width:0;container-type:inline-size}
+#hero-detail .related-team-grid{display:grid;gap:0}
+#hero-detail .related-team-card{background:transparent;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:9px 0 12px;min-width:0}
+#hero-detail .related-team-card:first-child{padding-top:0}
+#hero-detail .related-team-card .owned-team-link{min-height:30px;font-size:15px;line-height:1.25}
+#hero-detail .related-team-card .team-ranks{gap:4px;margin:2px 0 7px}
+#hero-detail .related-team-card .team-rank-badge{font-size:11px;line-height:1.25;padding:3px 6px;border-radius:5px;white-space:normal;overflow-wrap:normal;text-align:left}
+#hero-detail .related-team-members{grid-template-columns:repeat(6,minmax(0,1fr));gap:5px}
+#hero-detail .related-team-member{gap:3px;padding:2px;border:0;border-radius:5px;min-width:0}
+#hero-detail .related-team-member.current{border:0;background:transparent}
+#hero-detail .related-team-avatar{display:block;width:min(100%,48px);height:auto;aspect-ratio:180/248;object-fit:contain;border-radius:5px}
+#hero-detail .related-team-member.current .related-team-avatar{outline:2px solid #d5aa4d;outline-offset:1px}
+#hero-detail .related-team-member small{font-size:11px;line-height:1.2;overflow-wrap:break-word;word-break:normal;hyphens:none;width:100%}
+@container (max-width:520px){#hero-detail .related-team-members{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px 5px}#hero-detail .related-team-member small{font-size:12px}}
+@media(max-width:740px){
+ #hero-detail{width:calc(100% - 12px);max-height:calc(100dvh - 12px)}
+ #hero-detail-content{padding:8px}
+ #hero-detail .hero-studio{gap:8px}
+ #hero-detail .hero-studio-character{padding:8px;gap:4px 9px;box-shadow:none}
+ #hero-detail .hero-studio-character .meta-other{font-size:10px;line-height:1.2;padding:3px 5px}
+ #hero-detail .hero-studio-tab-list{display:none}
+ #hero-detail .hero-studio-tab-select{display:block}
+ #hero-detail .hero-studio-tabs{margin-bottom:7px}
+ #hero-detail .related-team-members{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px 5px}
+ #hero-detail .related-team-member small{font-size:12px}
+ #hero-detail .hero-studio-save{margin:6px 0;font-size:11px}
+}
+@media(max-width:360px){#hero-detail .related-team-member small{font-size:11px}}

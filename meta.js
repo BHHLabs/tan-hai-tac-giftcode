@@ -3,7 +3,10 @@
  const grid=document.getElementById("meta-grid"),search=document.getElementById("meta-search"),role=document.getElementById("meta-role"),priority=document.getElementById("meta-priority"),rarity=document.getElementById("meta-rarity"),count=document.getElementById("meta-count");
  const teamGrid=document.getElementById("team-grid"),teamMode=!!teamGrid;
  const dialog=document.getElementById("hero-detail"),detail=document.getElementById("hero-detail-content"),close=document.getElementById("hero-close"),controls=[...document.querySelectorAll("[data-mode]")];
- if((!teamMode&&(!grid||!search))||!dialog||!detail||!close)return;const controller=new AbortController(),signal=controller.signal;window.addEventListener("bhh:route-leave",()=>{controller.abort();if(dialog.open)dialog.close()},{once:true});
+ if((!teamMode&&(!grid||!search))||!dialog||!detail||!close)return;
+ const script=document.currentScript;
+ if(script&&!document.getElementById("hero-detail-layout-css")){const css=document.createElement("link");css.id="hero-detail-layout-css";css.rel="stylesheet";css.href=new URL("hero-detail-layout.css?v=1",script.src).href;document.head.append(css)}
+ const controller=new AbortController(),signal=controller.signal;window.addEventListener("bhh:route-leave",()=>{controller.abort();if(dialog.open)dialog.close()},{once:true});
  const params=new URLSearchParams(location.search),roster=teamMode||params.get("view")==="roster";if(search&&roster&&params.get("hero"))search.value=params.get("hero").slice(0,80);
  let rows=[],builds={},progression={},teamRecords=null,mode=params.get("mode")==="pve"?"pve":"pvp",lastFocus;controls.forEach(x=>x.setAttribute("aria-pressed",String(x.dataset.mode===mode)));
  const levels=["Ưu tiên hàng đầu","Rất mạnh","Dùng tốt khi hợp đội","Theo tình huống","Hạn chế","Ưu tiên thấp"];
@@ -48,7 +51,8 @@
   ownCheck.addEventListener("change",()=>{toggleOwn(currentHero,ownCheck.checked);});
   if(!roster)left.append(tag(group(r[mode])));
   if(sourceOK(r.source)){const link=el("a","hero-studio-source","Hồ sơ nguồn ↗");link.href=r.source;link.target="_blank";link.rel="noopener noreferrer";left.append(link)}
-  const nav=el("div","hero-studio-tabs"),panel=el("section","hero-studio-panel"),status=el("p","hero-studio-save","Mô phỏng cá nhân · không thay đổi dữ liệu trong game.");status.setAttribute("aria-live","polite");
+  const nav=el("div","hero-studio-tabs"),tabList=el("div","hero-studio-tab-list"),tabSelect=el("select","hero-studio-tab-select"),panel=el("section","hero-studio-panel"),status=el("p","hero-studio-save","Mô phỏng cá nhân · không thay đổi dữ liệu trong game.");status.setAttribute("aria-live","polite");
+  tabList.setAttribute("role","group");tabList.setAttribute("aria-label","Mục hồ sơ tướng");tabSelect.setAttribute("aria-label","Mục hồ sơ tướng");panel.id="hero-studio-active-panel";tabSelect.setAttribute("aria-controls",panel.id);nav.append(tabList,tabSelect);
   right.append(nav,panel,status);shell.append(left,right);detail.append(shell);
   const tabs=["Thông tin","Trang bị","Khai mở","Haki","Trang bị đặc thù","Ngọc Verga","Seraphim","Đội hình"];
   let active=0;
@@ -97,13 +101,17 @@
   function verga(){unknownSlots("verga",6,"Ô ngọc","Ảnh tham chiếu có 6 ô Ngọc Verga. Tên, tác dụng và điều kiện mở chưa xác minh; có thể lưu tên/ngọc đã chọn theo game.")}
   function seraphim(){intro("Seraphim là mục nâng cấp nhân vật. Ảnh tham chiếu có Di truyền và Thức tỉnh, không phải phẩm chất tướng.");const b=el("div","hero-seraph-tabs"),a=el("button","hero-equip-action","Di truyền"),w=el("button","hero-equip-action","Thức tỉnh"),body=el("div","");a.type=w.type="button";b.append(a,w);panel.append(b,body);function sub(wake){a.setAttribute("aria-pressed",String(!wake));w.setAttribute("aria-pressed",String(wake));body.replaceChildren();if(wake){body.append(el("p","hero-subtle","Chưa xác minh các mốc Thức tỉnh."),noteField("wake","Ghi chú Thức tỉnh"));return}body.append(el("p","hero-subtle","8 ô được thấy trong ảnh Di truyền; trạng thái khóa, tên và tác dụng tùy game."));const grid=el("div","hero-note-grid gene");for(let i=1;i<=8;i++){const slot=el("div","hero-note-slot");slot.append(el("span","hero-note-symbol",String(i)),noteField("gene"+i,"Ô Di truyền "+i));grid.append(slot)}body.append(grid)}a.addEventListener("click",()=>sub(false));w.addEventListener("click",()=>sub(true));sub(false)}
   function ownership(){
-   const current=el("section","owned-team-section");current.append(el("h4","","Đội hình có tướng này"));const currentList=el("div","");teamList(currentHero,currentList);current.append(currentList);panel.append(current);
+   const currentList=el("div","hero-related-list");teamList(currentHero,currentList);panel.append(currentList);
    const link=el("a","hero-equip-action primary","Gợi ý đội hình");link.href="../doi-hinh/?view=suggest";link.addEventListener("click",()=>{lastFocus=null;dialog.close()});panel.append(link)
   }
   const renderers=[info,equipment,awakening,haki,exclusive,verga,seraphim,ownership];
-  const buttons=tabs.map((name,i)=>{const b=el("button","hero-studio-tab",name);b.type="button";b.addEventListener("click",()=>activate(i));nav.append(b);return b});
-  function activate(i){active=i;buttons.forEach((b,j)=>b.setAttribute("aria-pressed",String(j===active)));panel.replaceChildren(el("h3","hero-panel-title",tabs[i]));renderers[i]()}
-  activate(0);if(!dialog.open)dialog.showModal();close.focus()
+  const buttons=tabs.map((name,i)=>{const b=el("button","hero-studio-tab",name),option=el("option","",name);b.type="button";b.setAttribute("aria-controls",panel.id);b.addEventListener("click",()=>activate(i,true));tabList.append(b);option.value=String(i);tabSelect.append(option);return b});
+  tabSelect.addEventListener("change",()=>activate(Number(tabSelect.value),true));
+  function activate(i,fromNavigation=false){if(!Number.isInteger(i)||!renderers[i])return;active=i;buttons.forEach((b,j)=>b.setAttribute("aria-pressed",String(j===active)));tabSelect.value=String(i);panel.setAttribute("aria-label",tabs[i]);panel.replaceChildren();renderers[i]();
+   if(fromNavigation){const rightTop=right.getBoundingClientRect().top-dialog.getBoundingClientRect().top+dialog.scrollTop,top=Math.max(0,rightTop-(dialog.querySelector(".hero-dialog-bar")?.offsetHeight||56));if(dialog.scrollTop>top)dialog.scrollTop=top;
+    const selected=buttons[i];if(tabList.clientWidth){const offset=selected.getBoundingClientRect().left-tabList.getBoundingClientRect().left+tabList.scrollLeft; if(offset<tabList.scrollLeft)tabList.scrollLeft=offset;else if(offset+selected.offsetWidth>tabList.scrollLeft+tabList.clientWidth)tabList.scrollLeft=offset+selected.offsetWidth-tabList.clientWidth;}}
+  }
+  activate(0);if(!dialog.open)dialog.showModal();dialog.scrollTop=0;close.focus({preventScroll:true})
  }
  const motifs=[
  '<path d="M26 49l-6-24 17 12 13-23 13 23 17-12-6 24z" fill="var(--emblem-bright)" stroke="var(--emblem-edge)" stroke-width="2"/><path d="M27 54h46l-3 9H30z" fill="var(--emblem-bright)"/><circle cx="50" cy="39" r="4" fill="#fff8d7"/>',
