@@ -1,0 +1,47 @@
+/* Handbook only: one topic panel, compact hero, full-width content. */
+.handbook-workbench .handbook-banner{min-height:0!important;padding:19px 25px!important;margin:0 0 12px!important;background:radial-gradient(ellipse at 96% 8%,#1e718e 0,#123e59 44%,#0c293e 100%)!important;border-radius:14px;color:#fff5e2;isolation:isolate}
+.handbook-workbench .handbook-banner::before,.handbook-workbench .handbook-banner::after{display:none!important}
+.handbook-workbench .handbook-banner .hero-copy{max-width:100%;width:100%}
+.handbook-workbench .handbook-banner .festival{font-size:10px;padding:4px 8px}
+.handbook-workbench .handbook-banner .hero-eyebrow{margin:8px 0 3px;font-size:11px;letter-spacing:.09em}
+.handbook-workbench .handbook-banner h1{font-size:clamp(30px,4vw,42px)!important;line-height:1.2!important;margin:0 0 5px!important;letter-spacing:normal!important}
+.handbook-workbench .handbook-banner .hero-copy>p:not(.hero-eyebrow){max-width:760px!important;font-size:14px;margin:0!important;line-height:1.5}
+.handbook-workbench .handbook-banner .hero-actions{margin-top:10px;gap:7px}
+.handbook-workbench .handbook-banner .hero-actions .btn{min-height:40px;padding:8px 11px;font-size:12px}
+.handbook-workbench .handbook-intro{margin:12px 0!important;padding:0}
+.handbook-workbench .handbook-intro h2{font-size:19px;margin:2px 0}
+.handbook-workbench .handbook-intro .eyebrow{font-size:10px}
+.handbook-workbench .handbook-workspace{display:grid;grid-template-columns:minmax(190px,245px) minmax(0,1fr);gap:14px;align-items:start}
+.handbook-workbench .handbook-topic-controls{position:sticky;top:12px;min-width:0}
+.handbook-workbench .handbook-topic-nav{display:grid;grid-template-columns:1fr;gap:8px;margin:0;padding:10px;border:1px solid var(--line);border-radius:13px;background:var(--paper);box-shadow:var(--shadow)}
+.handbook-workbench .handbook-topic-group{display:grid;gap:4px}
+.handbook-workbench .handbook-topic-group h3{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.07em;margin:4px 4px 0}
+.handbook-workbench .handbook-topic-group a{display:flex;align-items:center;gap:8px;min-height:43px;padding:7px 9px;border:1px solid transparent;border-radius:8px;color:var(--ink);font-weight:750;font-size:13px;line-height:1.3;overflow-wrap:anywhere}
+.handbook-workbench .handbook-topic-group a b{flex:none;font-size:11px;color:var(--muted)}
+.handbook-workbench .handbook-topic-group a:hover{border-color:var(--line);background:var(--bg)}
+.handbook-workbench .handbook-topic-group a[aria-current="location"]{border-color:#12658f;background:#12658f;color:#fff}
+.handbook-workbench .handbook-topic-group a[aria-current="location"] b{color:#ffdf91}
+.handbook-workbench .handbook-topic-mobile{display:none}
+.handbook-workbench .handbook-panels{min-width:0}
+.handbook-workbench .handbook-panels>.handbook-section{margin-top:0;scroll-margin-top:14px}
+.handbook-workbench .handbook-panels>.handbook-section[hidden]{display:none!important}
+.handbook-workbench .handbook-panels .handbook-heading h2{font-size:clamp(20px,2.6vw,25px)}
+.handbook-workbench .handbook-panels .handbook-heading{margin:0 0 12px;gap:9px}
+.handbook-workbench .handbook-panels .handbook-index{width:40px;height:40px;font-size:16px}
+.handbook-workbench .handbook-panels .handbook-lead{margin:0 0 10px}
+@media(max-width:760px){
+ .handbook-workbench .handbook-banner{padding:14px 16px!important}
+ .handbook-workbench .handbook-banner .hero-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+ .handbook-workbench .handbook-banner .hero-actions .btn{white-space:normal;min-height:42px}
+ .handbook-workbench .handbook-intro .meta-date{display:none}
+ .handbook-workbench .handbook-workspace{display:block}
+ .handbook-workbench .handbook-topic-controls{position:static;margin-bottom:12px}
+ .handbook-workbench .handbook-topic-nav{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .handbook-workbench[data-handbook-ready="1"] .handbook-topic-nav{display:none}
+ .handbook-workbench[data-handbook-ready="1"] .handbook-topic-mobile{display:grid;gap:5px;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--paper);font-weight:800;font-size:13px}
+ .handbook-workbench .handbook-topic-mobile select{width:100%;min-width:0;min-height:44px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;color:var(--ink);background:var(--bg);font:inherit}
+}
+@media(max-width:760px){
+ .handbook-workbench[data-handbook-ready="1"] .handbook-topic-controls{position:sticky;top:4px;z-index:4}
+ .handbook-workbench[data-handbook-ready="1"] .handbook-panels>.handbook-section{scroll-margin-top:100px}
+}
