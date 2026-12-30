@@ -1,6 +1,19 @@
 {
   "enabled": true,
-  "title": "Binks Sake",
-  "updatedAt": "2026-12-30T17:39:43.462Z",
-  "src": "assets/sea-music.mp3"
+  "selectedId": "default",
+  "tracks": [
+    {
+      "id": "default",
+      "title": "Binks Sake",
+      "src": "assets/sea-music.mp3",
+      "updatedAt": "2026-12-30T17:39:43.462Z"
+    },
+    {
+      "id": "cef74daa-c074-48dd-af88-fe15c4badc30",
+      "title": "senbonzakura",
+      "src": "assets/music/cef74daa-c074-48dd-af88-fe15c4badc30.m4a",
+      "updatedAt": "2026-12-30T19:21:04.671Z"
+    }
+  ],
+  "updatedAt": "2026-12-30T19:21:04.671Z"
 }
