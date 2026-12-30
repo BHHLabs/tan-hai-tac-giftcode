@@ -16,3 +16,13 @@
 .support-minimize{font-size:22px}.support-fallback.support-minimized{border-color:#d9a63c;box-shadow:0 1px 6px #d9a63c44;min-width:38px}.support-fallback.support-minimized span{display:inline;font-size:10px}
 
 .support-ai-form{margin-bottom:7px}.support-ai-question{width:100%}.support-ai-consent{display:flex;align-items:flex-start;gap:7px;font-size:12px;color:var(--muted);line-height:1.4}.support-ai-consent input{width:18px;height:18px;flex:0 0 18px;accent-color:#176d94}.support-ai-answer{white-space:pre-wrap;overflow-wrap:break-word;border:1px solid var(--line);background:var(--paper);border-radius:8px;padding:10px;font-size:13px;line-height:1.5}.support-ai-answer[hidden]{display:none}.support-ai-links{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 10px;font-size:12px}
+.support-admin-name{color:#a41c2a;font-weight:800}.dark .support-admin-name,[data-theme="dark"] .support-admin-name{color:#ff959d}.support-admin{background:#a41c2a;color:#fff}
+.support-sticker-motion{transform-origin:center 75%;animation-duration:1.25s;animation-timing-function:ease-in-out;animation-iteration-count:1}
+.sticker-motion-hello{animation-name:mam-wave}.sticker-motion-laugh{animation-name:mam-laugh}.sticker-motion-thanks{animation-name:mam-thanks}.sticker-motion-sad{animation-name:mam-sad}.sticker-motion-think{animation-name:mam-think}.sticker-motion-celebrate{animation-name:mam-celebrate}
+@keyframes mam-wave{0%,100%{transform:none}20%,60%{transform:rotate(-7deg)}40%,80%{transform:rotate(7deg)}}
+@keyframes mam-laugh{0%,100%{transform:none}20%,60%{transform:scale(1.07,.94) translateY(2px)}40%,80%{transform:scale(.97,1.05) translateY(-3px)}}
+@keyframes mam-thanks{0%,100%{transform:none}30%,65%{transform:scale(1.13)}45%{transform:scale(1.01)}}
+@keyframes mam-sad{0%,100%{transform:none}30%{transform:rotate(-5deg) translateY(3px)}65%{transform:rotate(4deg) translateY(3px)}}
+@keyframes mam-think{0%,100%{transform:none}35%{transform:rotate(-8deg)}70%{transform:rotate(5deg)}}
+@keyframes mam-celebrate{0%,100%{transform:none;filter:none}25%{transform:scale(1.12) translateY(-7px) rotate(-5deg);filter:drop-shadow(0 0 6px #f4c24e)}55%{transform:rotate(5deg)}75%{transform:translateY(-4px);filter:drop-shadow(0 0 4px #f4c24e)}}
+@media(prefers-reduced-motion:reduce){.support-sticker-motion{animation:none!important}}
