@@ -1,13 +1,17 @@
 "use strict";
 (()=>{
 let data=[],ready=false,filter="all",visibleKey="",toastTimeout;
-const mascotToastAsset=new URL("assets/mam-hai-tac-blink.webp?v=1",document.currentScript.src).href;
+const appBase=new URL("./",document.currentScript.src),mascotToastAsset=new URL("assets/mam-hai-tac-blink.webp?v=1",appBase).href,giftcodeURL=new URL("giftcodes.json",appBase);
 const usedKey="bhh-gift-used-v1";let used=new Set();
 function loadUsed(){try{const v=JSON.parse(localStorage.getItem(usedKey)||"[]");if(Array.isArray(v))used=new Set(v.filter(x=>typeof x==="string").slice(-500))}catch{}}
 loadUsed();
 const onlyUnused=document.getElementById("only-unused"),usedCount=document.getElementById("used-count");
-const grid=document.getElementById("grid"),search=document.getElementById("search"),toast=document.getElementById("toast"),filters=[...document.querySelectorAll(".filters button")];
-if(!grid||!search||!toast)return;const controller=new AbortController(),signal=controller.signal;let ticker;window.addEventListener("bhh:route-leave",()=>{controller.abort();clearInterval(ticker);clearTimeout(toastTimeout)},{once:true});
+const grid=document.getElementById("grid"),search=document.getElementById("search"),filters=[...document.querySelectorAll(".filters button")];
+if(!grid||!search)return;let toast=document.getElementById("toast");
+// A direct-open non-home page has no global toast; SPA replaces only <main>.
+// Create the persistent live region on first Giftcode mount, without reloading the site.
+if(!toast){toast=document.createElement("div");toast.id="toast";toast.className="toast";toast.setAttribute("role","status");toast.setAttribute("aria-live","polite");document.body.append(toast)}
+const controller=new AbortController(),signal=controller.signal;let ticker;window.addEventListener("bhh:route-leave",()=>{controller.abort();clearInterval(ticker);clearTimeout(toastTimeout);toast.replaceChildren()},{once:true});
 const NEW_WINDOW=48*3600000;
 function isNewCode(x,now){const t=typeof x.addedAt==="string"?Date.parse(x.addedAt):NaN;return Number.isFinite(t)&&t<=now&&now-t<NEW_WINDOW}
 const activeAt=now=>data.filter(x=>x.expiresAt===null||Date.parse(x.expiresAt)>now);
@@ -53,7 +57,7 @@ function load(manual=false){
  if(loadPending)return loadPending;
  refreshState(true,"Đang làm mới…");
  loadPending=Promise.resolve().then(async()=>{try{
-  const response=manual===true&&typeof window.BHHGiftRefresh==="function"?await window.BHHGiftRefresh(true):{ok:true,rows:await sharedGiftRead("giftcodes.json",manual===true)};
+  const response=typeof window.BHHGiftRefresh==="function"?await window.BHHGiftRefresh(manual===true):{ok:true,rows:await sharedGiftRead(giftcodeURL,manual===true)};
   if(!response?.ok||!Array.isArray(response.rows))throw Error("refresh");
   if(signal.aborted||!grid.isConnected)return;data=response.rows;ready=true;tick();refreshState(false,manual===true?"Đã làm mới danh sách code.":"Danh sách được kiểm tra định kỳ khi trang mở.","success");
  }catch{
