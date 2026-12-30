@@ -6,5 +6,17 @@
     "zalo": "https://zalo.me/iamxhung1010",
     "facebook": "https://www.facebook.com/share/1KUr7B1QRE/",
     "tiktok": "https://www.tiktok.com/@bhh1010x"
-  }
+  },
+  "nightMessage": "Bạn ơi, khuya rồi! Nhớ nghỉ ngơi và giữ gìn sức khỏe nhé. Game vẫn ở đây, mai mình chơi tiếp! 🌙",
+  "morningMessage": "Chào buổi sáng! Chúc bạn một ngày mới thật vui vẻ. Nhớ ăn sáng và giữ gìn sức khỏe nhé! ☀️",
+  "afternoonMessage": "Chúc bạn buổi trưa và chiều thật vui! Nhớ ăn uống đầy đủ, uống nước và nghỉ ngơi một chút nhé. 🌤️",
+  "eveningMessage": "Chúc bạn một buổi tối thật thư giãn! Đừng quên dành thời gian cho bản thân và những người thân yêu nhé. ✨",
+  "event": {
+    "enabled": true,
+    "message": "🎉 Chúc mừng năm mới 2027! Chúc bạn và gia đình một năm mới bình an, nhiều niềm vui và may mắn!",
+    "startDate": "2027-01-01",
+    "endDate": "2027-01-03"
+  },
+  "autoHolidays": true,
+  "petalsEnabled": true
 }
