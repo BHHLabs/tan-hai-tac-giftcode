@@ -18,5 +18,11 @@
     "endDate": "2027-01-03"
   },
   "autoHolidays": true,
-  "petalsEnabled": true
+  "petalsEnabled": true,
+  "banner": {
+    "enabled": true,
+    "text": "CHÚC MỪNG NĂM MỚI 2027",
+    "startDate": "2026-12-30",
+    "endDate": "2027-01-03"
+  }
 }
