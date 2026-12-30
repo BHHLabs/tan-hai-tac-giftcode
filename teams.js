@@ -1,6 +1,48 @@
 (function(){
   "use strict";
   function fold(s){return s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/đ/g,"d");}
+
+  // Ship choice is a role-based heuristic, never a source-provided team ranking.
+  const shipChoices={
+    4:{name:"Perfume Yuda",why:"Hồi HP ở cấp đầu; các mốc sau hỗ trợ HP, thủ và công."},
+    5:{name:"Snapper Head",why:"Hồi nộ cho đồng minh; có câm lặng ở mốc cấp tương ứng."},
+    6:{name:"Thousand Sunny",why:"Có xác suất gây choáng; hỗ trợ sát thương chuẩn ở mốc cấp tương ứng."},
+    7:{name:"Red Force",why:"Gây độc và tăng sát thương duy trì ở mốc cấp tương ứng."}
+  };
+  const coreReasons={
+    1:"Hỗ trợ đội dùng hiệu ứng đốt.",
+    2:"Tận dụng các loại đốt, độc và chảy máu.",
+    3:"Hồi nộ và tăng công, sát thương gây ra cho đồng đội.",
+    4:"Rút nộ địch và chuyển cho đồng minh công cao nhất.",
+    5:"Hỗ trợ chủ lực và sát thương theo số địch còn lại.",
+    6:"Dựa vào HP tối đa của đồng minh hàng trước.",
+    7:"Giảm công và có xác suất câm lặng địch.",
+    8:"Giảm nộ và hiệu quả hồi nộ của địch.",
+    9:"Có xác suất gây sát thương chuẩn khi kích bẫy photon.",
+    10:"Đánh địch ít HP nhất và tận dụng HP đã mất.",
+    11:"Hỗ trợ gắn hiệu ứng đốt, độc hoặc chảy máu.",
+    12:"Gây sát thương lên hàng trước.",
+    13:"Gây sát thương lên hàng sau.",
+    14:"Hỗ trợ hồi HP cho đồng minh ít HP nhất.",
+    15:"Có xác suất làm thất bại đòn đánh của địch bị phong ấn.",
+    16:"Hỗ trợ xóa sát thương duy trì và chống khống chế.",
+    17:"Giảm tốc, hiệu quả hồi máu và công của địch."
+  };
+  function recommendShip(tags,coreId){
+    const set=new Set(String(tags||"").split(/\s+/));
+    if(set.has("dot")||set.has("poison")||set.has("bleed")||coreId===1||coreId===2||coreId===11)return 7;
+    if(set.has("survival")||coreId===6||coreId===14||coreId===16)return 4;
+    if(set.has("rage")||coreId===4||coreId===7||coreId===8)return 5;
+    if(set.has("control")||set.has("area")||set.has("finish"))return 6;
+    return coreId===3?5:null;
+  }
+  function readFleet(card){
+    if(!card)return null;const anchor=card.querySelector(".team-core a"),label=anchor?.querySelector("[data-core-name]");let coreId=0;
+    try{coreId=Number(new URL(anchor.href,location.href).searchParams.get("core"))}catch{}
+    const core=coreReasons[coreId]&&label?.dataset.coreName?{id:coreId,name:label.dataset.coreName,why:coreReasons[coreId]}:null;
+    const shipId=recommendShip(card.dataset.teamTags,coreId),ship=shipChoices[shipId]?{id:shipId,...shipChoices[shipId]}:null;
+    return {ship,core};
+  }
   function init(){
     const form=document.querySelector("#team-filters"), grid=document.querySelector("#team-grid");
     if(!form||!grid||form.dataset.ready)return;
@@ -35,6 +77,38 @@
     const hero=id=>heroes.find(x=>x.id===id);
     const avatar=(id,cls)=>{const img=n("img",cls);img.src=hero(id)?.avatar||"";img.alt="";img.width=180;img.height=248;img.loading="lazy";img.referrerPolicy="no-referrer";img.addEventListener("error",()=>img.remove(),{once:true});return img};
     const sourceByID=new Map(cards.map(c=>[c.id,c]));
+    if(window.BHH_EN_DICTIONARY)Object.assign(window.BHH_EN_DICTIONARY,{
+     "Chiến hạm & lõi tham khảo":"Suggested ship & core","Chiến hạm gợi ý theo lối chơi":"Ship suggested by playstyle","Lõi nguồn đề xuất":"Source-recommended core",
+     "Gợi ý tàu theo vai trò; lõi lấy từ đội hình nguồn. Chưa phải kết quả mô phỏng hay bảo đảm thắng.":"Ship suggestion is role-based; the core is from the reference lineup. This is not a simulated result or a win guarantee.",
+     "Xếp tướng để đối chiếu đội hình tham khảo gần nhất.":"Place heroes to find the closest reference lineup.","Chưa tìm được đội hình nguồn khớp tướng đã xếp.":"No reference lineup matches the placed heroes.","Đội hình tham khảo gần nhất:":"Closest reference lineup:","Khớp tướng:":"Matching heroes:",
+     "Đây là tàu và lõi của đội tham khảo, không khẳng định tối ưu cho đội tự xếp.":"These are ship and core suggestions for the reference team, not proven optimal for your custom lineup.",
+     "Hồi HP ở cấp đầu; các mốc sau hỗ trợ HP, thủ và công.":"Restores HP at early levels; later milestones support HP, DEF and ATK.",
+     "Hồi nộ cho đồng minh; có câm lặng ở mốc cấp tương ứng.":"Restores allied Rage; silence is available at the relevant level milestone.",
+     "Có xác suất gây choáng; hỗ trợ sát thương chuẩn ở mốc cấp tương ứng.":"Chance to stun; supports true damage at the relevant level milestone.",
+     "Gây độc và tăng sát thương duy trì ở mốc cấp tương ứng.":"Inflicts poison and boosts damage over time at the relevant level milestone.",
+     "Hỗ trợ đội dùng hiệu ứng đốt.":"Supports burn-based teams.","Tận dụng các loại đốt, độc và chảy máu.":"Utilizes burn, poison and bleed.","Hồi nộ và tăng công, sát thương gây ra cho đồng đội.":"Restores Rage and boosts allied ATK and damage dealt.","Rút nộ địch và chuyển cho đồng minh công cao nhất.":"Drains enemy Rage and transfers it to the highest-ATK ally.","Hỗ trợ chủ lực và sát thương theo số địch còn lại.":"Supports the main attacker, with damage based on surviving enemies.","Dựa vào HP tối đa của đồng minh hàng trước.":"Uses the maximum HP of front-row allies.","Giảm công và có xác suất câm lặng địch.":"Reduces ATK and has a chance to silence enemies.","Giảm nộ và hiệu quả hồi nộ của địch.":"Reduces enemy Rage and Rage recovery.","Có xác suất gây sát thương chuẩn khi kích bẫy photon.":"Chance to deal true damage when a photon trap triggers.","Đánh địch ít HP nhất và tận dụng HP đã mất.":"Targets low-HP enemies and uses lost HP.","Hỗ trợ gắn hiệu ứng đốt, độc hoặc chảy máu.":"Applies burn, poison or bleed effects.","Gây sát thương lên hàng trước.":"Damages the front row.","Gây sát thương lên hàng sau.":"Damages the back row.","Hỗ trợ hồi HP cho đồng minh ít HP nhất.":"Restores HP to the lowest-HP ally.","Có xác suất làm thất bại đòn đánh của địch bị phong ấn.":"Chance to make attacks by sealed enemies fail.","Hỗ trợ xóa sát thương duy trì và chống khống chế.":"Removes damage-over-time effects and helps resist control.","Giảm tốc, hiệu quả hồi máu và công của địch.":"Reduces enemy SPD, healing effectiveness and ATK."
+    });
+    function fleetLink(kind,item){
+      const row=n("p","team-core"),link=n("a",""),img=n("img",""),txt=n("span",""),title=n("strong","",item.name);link.href="../chien-ham/?"+kind+"="+item.id+(kind==="ship"?"#tau":"#loi");
+      img.src="https://guragon.com/assets/tan-hai-tac-dai-chien/"+(kind==="ship"?"pethead/pet_"+item.id:"advanced/core-"+item.id)+".png";img.alt="";img.width=35;img.height=35;img.loading="lazy";img.referrerPolicy="no-referrer";img.addEventListener("error",()=>img.hidden=true,{once:true});
+      if(kind==="core")window.BHHCoreNames?.label(title,item.name," · 15★");
+      txt.append(n("small","",kind==="ship"?"Chiến hạm gợi ý theo lối chơi":"Lõi nguồn đề xuất"),title,n("small","",item.why));link.append(img,txt);row.append(link);return row
+    }
+    function addFleet(box,id){
+      const rec=readFleet(sourceByID.get(id));if(!rec)return;
+      const section=n("section","hero-team-details");section.append(n("h4","","Chiến hạm & lõi tham khảo"));
+      if(rec.ship)section.append(fleetLink("ship",rec.ship));if(rec.core)section.append(fleetLink("core",rec.core));
+      section.append(n("p","hero-subtle","Gợi ý tàu theo vai trò; lõi lấy từ đội hình nguồn. Chưa phải kết quả mô phỏng hay bảo đảm thắng."));box.append(section)
+    }
+    function renderLineupFleet(){
+      const box=$("#suggest-fleet"),selected=new Set(lineup.filter(Boolean));if(!box)return;box.replaceChildren();if(!ready)return;
+      if(!selected.size){box.append(n("p","hero-subtle","Xếp tướng để đối chiếu đội hình tham khảo gần nhất."));return}
+      const candidates=records.map(t=>({t,fit:t.members.filter(m=>selected.has(m.id)).length})).filter(x=>x.fit>0).sort((a,b)=>b.fit-a.fit||a.t.name.localeCompare(b.t.name));
+      if(!candidates.length){box.append(n("p","hero-subtle","Chưa tìm được đội hình nguồn khớp tướng đã xếp."));return}
+      const {t,fit}=candidates[0],line=n("p","hero-subtle"),team=n("a","text-link",t.name);team.href="./?team="+encodeURIComponent(t.id)+"#"+encodeURIComponent(t.id);line.append(n("span","","Đội hình tham khảo gần nhất:"),n("span",""," "),team,n("span",""," · "),n("span","","Khớp tướng:"),n("strong",""," "+fit+"/6"));box.append(line);
+      addFleet(box,t.id);box.append(n("p","hero-subtle","Đây là tàu và lõi của đội tham khảo, không khẳng định tối ưu cho đội tự xếp."))
+    }
+
     const setPending=(id,slot=-1)=>{pending=id;sourceSlot=slot;$("#suggest-instruction").textContent=id?"Chọn vị trí muốn đặt tướng.":"Chọn tướng để xếp vào đội.";renderBoard();renderRoster()};
     function place(id,target){
       if(!hero(id)||target<0||target>=6)return;
@@ -73,11 +147,11 @@
         const card=n("article","suggest-panel suggest-result-card"),top=n("div","owned-match-header"),link=n("a","text-link",x.t.name);link.href="./?team="+encodeURIComponent(x.t.id)+"#"+encodeURIComponent(x.t.id);top.append(link,n("strong","owned-score",x.tier||"—"));card.append(top);const ranks=n("div","team-ranks"),rankNames=["Hàng đầu","Rất mạnh","Dùng tốt","Theo tình huống"];for(const m of ["pvp","pve"]){const val=sourceByID.get(x.t.id)?.dataset[m==="pvp"?"teamPvp":"teamPve"];if(/^T[0-3]$/.test(val))ranks.append(n("span","team-rank-badge team-rank-t"+val.slice(1),(m==="pvp"?"Đấu người chơi":"Vượt ải / boss")+": "+rankNames[+val.slice(1)]+" ("+val+")"))}card.append(ranks);
         const scores=n("div","suggest-score-row");scores.append(n("span","owned-score","Sở hữu: "+x.have+"/6"),n("span","owned-score","Khớp đội: "+x.fit+"/6"));card.append(scores);
         const grid=n("div","suggest-result-heroes");for(const m of x.t.members){const tile=n("div","suggest-result-hero"+(owned.has(m.id)?" has":" lacks"));tile.append(avatar(m.id,"suggest-result-image"),n("span","",m.name),n("small","",owned.has(m.id)?"Đã có":"Còn thiếu"));grid.append(tile)}card.append(grid);
-        card.append(n("p","owned-missing",x.missing.length?"Tướng còn thiếu: "+x.missing.map(m=>m.name).join(" · "):"Đủ 6 tướng"));const detail=n("a","btn glass","Xem đội hình ↗");detail.href=link.href;card.append(detail);list.append(card)
+        card.append(n("p","owned-missing",x.missing.length?"Tướng còn thiếu: "+x.missing.map(m=>m.name).join(" · "):"Đủ 6 tướng"));addFleet(card,x.t.id);const detail=n("a","btn glass","Xem đội hình ↗");detail.href=link.href;card.append(detail);list.append(card)
       }
       if(max>1){for(const [label,target,disabled] of [["‹ Trước",page-1,page===1],["Sau ›",page+1,page===max]]){const btn=n("button","btn glass",label);btn.type="button";btn.disabled=disabled;btn.addEventListener("click",()=>{page=target;renderMatches();status.scrollIntoView({block:"nearest"})});pages.append(btn)}}
     }
-    function refresh(){page=1;renderBoard();renderRoster();renderMatches()}
+    function refresh(){page=1;renderBoard();renderRoster();renderMatches();renderLineupFleet()}
     const elementButtons=[...$("#suggest-elements").querySelectorAll("[data-element]")];for(const b of elementButtons)b.addEventListener("click",()=>{element=b.dataset.element;for(const other of elementButtons)other.setAttribute("aria-pressed",String(other===b));renderRoster()});$("#suggest-search").addEventListener("input",renderRoster);$("#suggest-only-owned").addEventListener("change",renderRoster);for(const id of ["suggest-mode","suggest-complete"])$("#"+id).addEventListener("change",()=>{page=1;renderMatches()});
     $("#suggest-clear-lineup").addEventListener("click",()=>{lineup.fill("");pending="";sourceSlot=-1;save();refresh()});$("#suggest-clear-owned").addEventListener("click",()=>{owned.clear();save();refresh()});
     Promise.all(["meta.json","team-members.json?v=2"].map(path=>fetch(new URL(path,root),{signal:controller.signal,cache:"no-cache"}).then(r=>{if(!r.ok)throw Error("HTTP");return r.json()}))).then(([meta,data])=>{
@@ -86,6 +160,6 @@
      records=data.teams.filter(t=>sourceByID.has(t.id)&&typeof t.name==="string"&&Array.isArray(t.members)&&t.members.length===6&&new Set(t.members.map(m=>m.id)).size===6&&t.members.every(m=>ids.has(m.id)));ready=true;refresh()
     }).catch(e=>{if(e.name!=="AbortError")$("#suggest-status").textContent="Không tải được dữ liệu đội hình. Hãy tải lại trang."})
   }
-  window.BHHTeams={init};if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
+  window.BHHTeams={init,recommendShip,readFleet};if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
 })();
 
