@@ -307,3 +307,6 @@ html[data-theme=dark] .team-sources a,html[data-theme=dark] .guide-notes a:not(.
  .rank-hero .hero-actions{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-top:10px}
  .rank-hero .hero-actions .btn{font-size:12px;padding:8px 5px}
 }
+
+/* Vietnamese hero titles: avoid serif fallback gaps and negative tracking. */
+.hero h1{font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;font-weight:800;letter-spacing:normal;word-spacing:normal;text-shadow:0 2px 8px #10263a80}
