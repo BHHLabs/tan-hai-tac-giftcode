@@ -243,3 +243,25 @@ html[data-theme=dark] .team-sources a,html[data-theme=dark] .guide-notes a:not(.
 
 /* Team portraits keep their original 180:248 ratio and compact clickable frames. */
 .team-picks{align-items:start;gap:8px}.team-pick{appearance:none;border:0;background:transparent;color:var(--ink);font:inherit;width:100%;padding:3px 2px 4px;gap:4px;cursor:pointer;min-width:0}.team-pick img{width:min(100%,64px);height:auto;aspect-ratio:180/248;object-fit:contain;background:transparent;border:1px solid var(--line);border-radius:7px;box-shadow:0 2px 6px #0c27321c}.team-pick:hover img,.team-pick:focus-visible img{border-color:#d2a84d;box-shadow:0 0 0 2px #e0b45070}.team-pick:focus-visible{outline:2px solid #d2a84d;outline-offset:2px}.team-pick-name{font-size:12px;line-height:1.2;min-height:2.4em;display:grid;place-items:center;width:100%;word-break:normal;overflow-wrap:anywhere}.team-pick small{font-size:10px;line-height:1.2;white-space:nowrap}@media(max-width:760px){.team-pick img{width:min(100%,64px)}.team-pick-name{font-size:12px}.team-pick small{font-size:11px}}@media(min-width:761px) and (max-width:1150px){.team-pick-name{font-size:11px}.team-picks{gap:5px}}
+
+
+.hero-owned-toggle{display:flex;align-items:center;gap:7px;min-height:44px;font-weight:750;font-size:13px;padding:6px;margin-top:4px;border-radius:8px;background:var(--bg);color:var(--ink);border:1px solid var(--line);cursor:pointer;text-align:left}
+.hero-owned-toggle input,.owned-hero-choice input{width:18px;height:18px;flex:none;accent-color:#12658f}
+.hero-team-details,.owned-team-section{min-width:0;margin:10px 0;border:1px solid var(--line);background:var(--paper);border-radius:10px;padding:10px}
+.hero-team-details summary{cursor:pointer;font-weight:800;display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:36px}
+.hero-team-details summary::before{content:"▸";font-size:12px}.hero-team-details[open] summary::before{content:"▾"}
+.hero-team-details summary>span:first-of-type{flex:1}.owned-team-count,.owned-score{font-size:13px;background:var(--bg);border-radius:6px;padding:3px 7px;white-space:nowrap;border:1px solid var(--line)}
+.owned-team-section h4{margin:0 0 6px;font-size:15px;color:var(--ink)}
+.owned-team-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;margin-top:8px}
+.owned-team-grid .owned-team-link{display:flex;align-items:center;min-height:44px;border:1px solid var(--line);border-radius:7px;padding:6px;overflow-wrap:anywhere}
+.owned-hero-form{display:grid;gap:7px;margin-top:8px}
+.owned-hero-search{font:inherit;min-height:44px;padding:8px;width:100%;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+.owned-hero-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;max-height:260px;overflow:auto}
+.owned-hero-choice{min-height:44px;font-size:13px;display:flex;align-items:center;gap:6px;border:1px solid var(--line);padding:5px;border-radius:8px;cursor:pointer;overflow-wrap:anywhere}
+.owned-match-list{display:grid;gap:7px}
+.owned-match-card{border:1px solid var(--line);padding:8px;border-radius:8px}
+.owned-match-header{display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0}
+.owned-match-header a{min-width:0;overflow-wrap:anywhere;min-height:38px;display:flex;align-items:center}
+.owned-missing{display:grid;gap:4px;font-size:12px;overflow-wrap:anywhere}
+.owned-complete{font-size:12px;color:var(--green)}
+@media(max-width:390px){.owned-team-grid,.owned-hero-list{grid-template-columns:minmax(0,1fr)}}

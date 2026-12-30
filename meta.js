@@ -5,7 +5,7 @@
  const dialog=document.getElementById("hero-detail"),detail=document.getElementById("hero-detail-content"),close=document.getElementById("hero-close"),controls=[...document.querySelectorAll("[data-mode]")];
  if((!teamMode&&(!grid||!search))||!dialog||!detail||!close)return;const controller=new AbortController(),signal=controller.signal;window.addEventListener("bhh:route-leave",()=>{controller.abort();if(dialog.open)dialog.close()},{once:true});
  const params=new URLSearchParams(location.search),roster=teamMode||params.get("view")==="roster";if(search&&roster&&params.get("hero"))search.value=params.get("hero").slice(0,80);
- let rows=[],builds={},progression={},mode=params.get("mode")==="pve"?"pve":"pvp",lastFocus;controls.forEach(x=>x.setAttribute("aria-pressed",String(x.dataset.mode===mode)));
+ let rows=[],builds={},progression={},teamRecords=null,mode=params.get("mode")==="pve"?"pve":"pvp",lastFocus;controls.forEach(x=>x.setAttribute("aria-pressed",String(x.dataset.mode===mode)));
  const levels=["Ưu tiên hàng đầu","Rất mạnh","Dùng tốt khi hợp đội","Theo tình huống","Hạn chế","Ưu tiên thấp"];
  const advice={high:"Nên ưu tiên",situational:"Cân nhắc theo đội",low:"Chưa nên ưu tiên"};
  const group=t=>t<=1?"high":t<=3?"situational":"low";
@@ -19,6 +19,22 @@
  function tag(key){return el("span","investment "+key,advice[key])}
  const shortLevels=["Hàng đầu","Rất mạnh","Dùng tốt","Theo tình huống","Hạn chế","Ưu tiên thấp"]; const modeName=m=>m==="pvp"?"Đấu người chơi":"Vượt ải / boss";
  function tierText(r,m){return shortLevels[r[m]]+" (T"+r[m]+")"+(r.name==="Ace"&&m==="pve"?"*":"")}
+ const ownKey="bhh-owned-heroes-v1";let owned=new Set(),ownStorage=true;
+ function readOwned(){try{const v=JSON.parse(localStorage.getItem(ownKey)||"[]");owned=new Set(Array.isArray(v)?v.filter(x=>typeof x==="string"&&/^\d+$/.test(x)):[])}catch{ownStorage=false}}
+ readOwned();
+ function saveOwned(){try{localStorage.setItem(ownKey,JSON.stringify([...owned]));ownStorage=true}catch{ownStorage=false}}
+ function heroID(r){return avatarOK(r.avatar)?r.avatar.split("/").pop().replace(/\.png$/,""):""}
+ function ownedMatch(t){const missing=t.members.filter(m=>!owned.has(m.id));return {team:t,missing,count:t.members.length-missing.length}}
+ function closestTeams(){return (teamRecords||[]).map(ownedMatch).filter(x=>x.count>0).sort((a,b)=>b.count-a.count||a.team.name.localeCompare(b.team.name))}
+ if(window.BHH_EN_DICTIONARY)Object.assign(window.BHH_EN_DICTIONARY,{
+  "Đội hình & sở hữu":"Teams & owned heroes","Đã có tướng này":"I own this hero","Tướng đang sở hữu":"Owned heroes","Tự chọn tướng, lưu trên trình duyệt này. Không cần tài khoản game.":"Select heroes manually; saved in this browser. No game account required.","Tìm tướng để đánh dấu":"Search heroes to mark","Chỉ hiển thị tướng đã chọn":"Show selected heroes only","Xóa tất cả đánh dấu":"Clear all selections","Đã lưu trên trình duyệt này.":"Saved in this browser.","Không lưu được; chỉ giữ trong phiên.":"Could not save; available for this session only.","Đội hình có tướng này":"Teams featuring this hero","Chưa có đội hình nguồn chứa tướng này.":"No source-backed team features this hero.","Không tải được dữ liệu đội hình. Hãy tải lại trang.":"Team data could not be loaded. Reload the page.","Đội hình phù hợp với tướng đang có":"Teams matching your owned heroes","Xếp theo số tướng bạn đã có, không phải sức mạnh. Không tự ghép đội mới.":"Sorted by owned members, not power. No new teams are invented.","Hãy đánh dấu tướng để xem đội hình phù hợp.":"Mark owned heroes to see matching teams.","Chưa có đội hình nguồn khớp tướng đã chọn.":"No source-backed team matches your selected heroes.","Tướng còn thiếu:":"Missing heroes:","Đủ 6 tướng":"All 6 heroes owned","Xem đội hình ↗":"View team ↗","Tướng đã chọn:":"Selected heroes:","Không tìm thấy tướng.":"No heroes found."
+ });
+ function teamLink(t,label){const a=el("a","text-link owned-team-link",label||t.name);a.href="../doi-hinh/?team="+encodeURIComponent(t.id)+"#"+encodeURIComponent(t.id);a.addEventListener("click",()=>{lastFocus=null;if(dialog.open)dialog.close()});return a}
+ function teamList(current,wrap){wrap.replaceChildren();if(!teamRecords){wrap.append(el("p","hero-subtle","Không tải được dữ liệu đội hình. Hãy tải lại trang."));return}
+  const matches=teamRecords.filter(t=>t.members.some(m=>m.id===current));
+  if(!matches.length){wrap.append(el("p","hero-subtle","Chưa có đội hình nguồn chứa tướng này."));return}
+  const list=el("div","owned-team-grid");for(const t of matches)list.append(teamLink(t));wrap.append(list)
+ }
  function showHero(r,button){
   lastFocus=button;detail.replaceChildren();
   const slug=sourceOK(r.source)?r.source.split("/").pop():"",opts=Array.isArray(builds[slug])?builds[slug]:[],data=progression[slug]||{};
@@ -27,12 +43,17 @@
   const shell=el("div","hero-studio"),left=el("aside","hero-studio-character"),right=el("div","hero-studio-main"),title=el("h2","",r.name);title.id="hero-detail-title";
   const badges=el("div","hero-mode-badges");badges.append(el("span","meta-other",modeName("pvp")+": "+tierText(r,"pvp")),el("span","meta-other",modeName("pve")+": "+tierText(r,"pve")));
   left.append(portrait(r),title,el("p","hero-studio-sub",r.rarity+" · "+r.element+" · "+r.role),badges);
+  const currentHero=heroID(r),ownLabel=el("label","hero-owned-toggle"),ownCheck=el("input","");
+  ownCheck.type="checkbox";ownCheck.checked=owned.has(currentHero);ownCheck.disabled=!currentHero;
+  ownLabel.append(ownCheck,el("span","","Đã có tướng này"));left.append(ownLabel);
+  function toggleOwn(id,value){if(!id)return;if(value)owned.add(id);else owned.delete(id);saveOwned();ownCheck.checked=owned.has(currentHero)}
+  ownCheck.addEventListener("change",()=>{toggleOwn(currentHero,ownCheck.checked);if(active===7&&refreshOwnership)refreshOwnership()});
   if(!roster)left.append(tag(group(r[mode])));
   if(sourceOK(r.source)){const link=el("a","hero-studio-source","Hồ sơ nguồn ↗");link.href=r.source;link.target="_blank";link.rel="noopener noreferrer";left.append(link)}
   const nav=el("div","hero-studio-tabs"),panel=el("section","hero-studio-panel"),status=el("p","hero-studio-save","Mô phỏng cá nhân · không thay đổi dữ liệu trong game.");status.setAttribute("aria-live","polite");
   right.append(nav,panel,status);shell.append(left,right);detail.append(shell);
-  const tabs=["Thông tin","Trang bị","Khai mở","Haki","Trang bị đặc thù","Ngọc Verga","Seraphim"];
-  let active=0;
+  const tabs=["Thông tin","Trang bị","Khai mở","Haki","Trang bị đặc thù","Ngọc Verga","Seraphim","Đội hình & sở hữu"];
+  let active=0,refreshOwnership=null;
   function save(){try{localStorage.setItem(storageKey,JSON.stringify(state));status.textContent="Đã lưu trên thiết bị này · không thay đổi game."}catch{status.textContent="Không lưu được trên thiết bị; thay đổi chỉ giữ trong phiên."}}
   function noteField(key,label,placeholder){const wrap=el("label","hero-note-field"),input=el("input","hero-note-input");input.type="text";input.maxLength=120;input.placeholder=placeholder||"Nhập ghi chú từ game";input.value=typeof saved.notes?.[key]==="string"?saved.notes[key].slice(0,120):"";if(typeof state.notes[key]==="string")input.value=state.notes[key];state.notes[key]=input.value;input.addEventListener("change",()=>{state.notes[key]=input.value;save()});wrap.append(el("span","",label),input);return wrap}
   for(const [key,value] of Object.entries(saved.notes||{}))if(/^(haki[1-5]|verga[1-6]|gene[1-8]|wake|exclusive|awakening)$/.test(key)&&typeof value==="string")state.notes[key]=value.slice(0,120);
@@ -48,6 +69,10 @@
    const review=el("div","hero-assessment");review.append(el("h3","","Có nên đầu tư?"),el("p","",r.note.replace(/\bPvP\b/g,"đấu người chơi").replace(/\bPvE\b/g,"vượt ải / boss")),el("p","hero-subtle","Đấu người chơi: "+advice[group(r.pvp)]+". Vượt ải / boss: "+advice[group(r.pve)]+". Tùy đội hình và tài nguyên."));
    if(r.name==="Ace")review.append(el("p","hero-subtle","* Vượt ải / boss: bảng tổng Rất mạnh (T1), hồ sơ chi tiết Dùng tốt (T2); chưa thống nhất."));
    panel.append(review);
+   const teamDetails=el("details","hero-team-details"),summary=el("summary",""),teamCount=teamRecords?.filter(t=>t.members.some(m=>m.id===currentHero)).length,teamBody=el("div","owned-team-list");
+   summary.append(el("span","","Đội hình có tướng này"),el("span","owned-team-count",teamCount===undefined?"—":String(teamCount)));
+   teamList(currentHero,teamBody);teamDetails.open=Boolean(teamCount);teamDetails.append(summary,teamBody);panel.append(teamDetails);
+
    const values=(data.stats||[]).filter(x=>Array.isArray(x.values)&&x.values.length===4).at(-1);
    if(values){const board=el("div","hero-stat-board");["Công","HP","Thủ","Tốc"].forEach((label,i)=>{const card=el("div","hero-stat");card.append(el("small","",label),el("strong","",values.values[i].toLocaleString("vi-VN")));board.append(card)});panel.append(el("h3","","Chỉ số tham chiếu · "+values.star+"★ / cấp "+values.level),board);intro("Chỉ số từ hồ sơ nguồn, không phải chỉ số nhân vật của bạn.")}
    panel.append(el("h3","hero-skills-title","4 kỹ năng · 10★ / cấp 250"));intro("Tóm tắt tiếng Việt; kỹ năng thay đổi theo sao và cấp.");
@@ -77,7 +102,31 @@
   function haki(){unknownSlots("haki",5,"Mốc Haki","Ảnh tham chiếu Doflamingo có 5 mốc Haki. Chưa có danh mục chính xác của game này; ghi chú thủ công, không xác nhận mở khóa hay tăng chỉ số.")}
   function verga(){unknownSlots("verga",6,"Ô ngọc","Ảnh tham chiếu có 6 ô Ngọc Verga. Tên, tác dụng và điều kiện mở chưa xác minh; có thể lưu tên/ngọc đã chọn theo game.")}
   function seraphim(){intro("Seraphim là mục nâng cấp nhân vật. Ảnh tham chiếu có Di truyền và Thức tỉnh, không phải phẩm chất tướng.");const b=el("div","hero-seraph-tabs"),a=el("button","hero-equip-action","Di truyền"),w=el("button","hero-equip-action","Thức tỉnh"),body=el("div","");a.type=w.type="button";b.append(a,w);panel.append(b,body);function sub(wake){a.setAttribute("aria-pressed",String(!wake));w.setAttribute("aria-pressed",String(wake));body.replaceChildren();if(wake){body.append(el("p","hero-subtle","Chưa xác minh các mốc Thức tỉnh."),noteField("wake","Ghi chú Thức tỉnh"));return}body.append(el("p","hero-subtle","8 ô được thấy trong ảnh Di truyền; trạng thái khóa, tên và tác dụng tùy game."));const grid=el("div","hero-note-grid gene");for(let i=1;i<=8;i++){const slot=el("div","hero-note-slot");slot.append(el("span","hero-note-symbol",String(i)),noteField("gene"+i,"Ô Di truyền "+i));grid.append(slot)}body.append(grid)}a.addEventListener("click",()=>sub(false));w.addEventListener("click",()=>sub(true));sub(false)}
-  const renderers=[info,equipment,awakening,haki,exclusive,verga,seraphim];
+  function ownership(){
+   panel.append(el("p","hero-subtle","Tự chọn tướng, lưu trên trình duyệt này. Không cần tài khoản game."));
+   const current=el("section","owned-team-section");current.append(el("h4","","Đội hình có tướng này"));const currentList=el("div","");teamList(currentHero,currentList);current.append(currentList);panel.append(current);
+   const chooser=el("details","hero-team-details"),heading=el("summary",""),selectedCount=el("span","owned-team-count");heading.append(el("span","","Tướng đang sở hữu"),selectedCount);chooser.append(heading);
+   const form=el("div","owned-hero-form"),filter=el("input","owned-hero-search"),only=el("input",""),onlyLabel=el("label","hero-owned-toggle"),clear=el("button","hero-equip-action","Xóa tất cả đánh dấu"),holder=el("div","owned-hero-list"),saveStatus=el("p","hero-subtle");
+   filter.type="search";filter.placeholder="Tìm tướng để đánh dấu";filter.setAttribute("aria-label","Tìm tướng để đánh dấu");only.type="checkbox";onlyLabel.append(only,el("span","","Chỉ hiển thị tướng đã chọn"));clear.type="button";form.append(filter,onlyLabel,clear,holder,saveStatus);chooser.append(form);panel.append(chooser);
+   const results=el("section","owned-team-section"),resultList=el("div","owned-match-list");results.append(el("h4","","Đội hình phù hợp với tướng đang có"),el("p","hero-subtle","Xếp theo số tướng bạn đã có, không phải sức mạnh. Không tự ghép đội mới."),resultList);panel.append(results);
+   function renderMatches(){
+    resultList.replaceChildren();if(!teamRecords){resultList.append(el("p","hero-subtle","Không tải được dữ liệu đội hình. Hãy tải lại trang."));return}
+    if(!owned.size){resultList.append(el("p","hero-subtle","Hãy đánh dấu tướng để xem đội hình phù hợp."));return}
+    const matches=closestTeams();if(!matches.length){resultList.append(el("p","hero-subtle","Chưa có đội hình nguồn khớp tướng đã chọn."));return}
+    for(const {team,missing,count} of matches){const article=el("article","owned-match-card"),top=el("div","owned-match-header");top.append(teamLink(team),el("strong","owned-score",count+"/"+team.members.length));article.append(top);
+     if(missing.length){const line=el("div","owned-missing");line.append(el("span","hero-subtle","Tướng còn thiếu:"),el("span","",missing.map(m=>m.name).join(" · ")));article.append(line)}else article.append(el("strong","owned-complete","Đủ 6 tướng"));
+     resultList.append(article);
+    }
+   }
+   function refresh(){selectedCount.textContent=String(owned.size);saveStatus.textContent=ownStorage?"Đã lưu trên trình duyệt này.":"Không lưu được; chỉ giữ trong phiên.";clear.disabled=!owned.size;renderChoices();renderMatches()}
+   function renderChoices(){holder.replaceChildren();const q=normalize(filter.value),shown=rows.filter(h=>heroID(h)&&(!q||normalize(h.name).includes(q))&&(!only.checked||owned.has(heroID(h)))).sort((a,b)=>a.name.localeCompare(b.name));
+    if(!shown.length){holder.append(el("p","hero-subtle","Không tìm thấy tướng."));return}
+    for(const h of shown){const id=heroID(h),label=el("label","owned-hero-choice"),box=el("input",""),name=el("span","",h.name);box.type="checkbox";box.checked=owned.has(id);box.addEventListener("change",()=>{toggleOwn(id,box.checked);selectedCount.textContent=String(owned.size);saveStatus.textContent=ownStorage?"Đã lưu trên trình duyệt này.":"Không lưu được; chỉ giữ trong phiên.";clear.disabled=!owned.size;renderMatches();if(only.checked&&!box.checked)renderChoices()});label.append(box,name);holder.append(label)}
+   }
+   filter.addEventListener("input",renderChoices);only.addEventListener("change",renderChoices);clear.addEventListener("click",()=>{owned.clear();saveOwned();ownCheck.checked=false;refresh()});
+   chooser.open=!owned.size;refreshOwnership=refresh;refresh()
+  }
+  const renderers=[info,equipment,awakening,haki,exclusive,verga,seraphim,ownership];
   const buttons=tabs.map((name,i)=>{const b=el("button","hero-studio-tab",name);b.type="button";b.addEventListener("click",()=>activate(i));nav.append(b);return b});
   function activate(i){active=i;buttons.forEach((b,j)=>b.setAttribute("aria-pressed",String(j===active)));panel.replaceChildren(el("h3","hero-panel-title",tabs[i]));renderers[i]()}
   activate(0);if(!dialog.open)dialog.showModal();close.focus()
@@ -122,9 +171,11 @@
  }
  close.addEventListener("click",()=>dialog.close());dialog.addEventListener("click",e=>{if(e.target===dialog){const b=dialog.getBoundingClientRect();if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)dialog.close()}});dialog.addEventListener("close",()=>{if(lastFocus?.isConnected)lastFocus.focus()});
  if(!teamMode){controls.forEach(b=>b.addEventListener("click",()=>{mode=b.dataset.mode;controls.forEach(x=>x.setAttribute("aria-pressed",String(x===b)));render()}));search.addEventListener("input",render);role.addEventListener("change",render);priority.addEventListener("change",render);rarity.addEventListener("change",render);}
- async function load(){try{const res=await fetch("../meta.json",{cache:"no-cache",signal});if(!res.ok)throw Error("HTTP");const data=await res.json();if(!Array.isArray(data.entries)||data.entries.some(r=>!r.name||!r.role||!r.note||!r.rarity||!r.element||![r.pvp,r.pve].every(n=>Number.isInteger(n)&&n>=0&&n<=5)||!Array.isArray(r.skills)||r.skills.length!==4||r.skills.some(s=>!s.name||!s.description)))throw Error("data");rows=data.entries;try{const br=await fetch("../hero-builds.json",{cache:"no-cache",signal});if(br.ok){const b=await br.json();if(b&&typeof b.entries==="object")builds=b.entries}}catch{}try{const pr=await fetch("../hero-progression.json",{cache:"no-cache",signal});if(pr.ok){const d=await pr.json();if(d&&typeof d.entries==="object")progression=d.entries}}catch{}if(signal.aborted||!(teamMode?teamGrid.isConnected:grid.isConnected))return;if(teamMode)return;const d=document.getElementById("meta-review-date");if(d&&/^\d{4}-\d{2}-\d{2}$/.test(data.reviewed||""))d.textContent="Rà soát "+data.reviewed.split("-").reverse().join("/");renderFeatured();render()}catch{if(!signal.aborted&&!teamMode&&grid.isConnected)grid.replaceChildren(el("p","empty","Chưa tải được bảng meta. Hãy tải lại trang."));}}const loaded=load();
+ async function load(){try{const res=await fetch("../meta.json",{cache:"no-cache",signal});if(!res.ok)throw Error("HTTP");const data=await res.json();if(!Array.isArray(data.entries)||data.entries.some(r=>!r.name||!r.role||!r.note||!r.rarity||!r.element||![r.pvp,r.pve].every(n=>Number.isInteger(n)&&n>=0&&n<=5)||!Array.isArray(r.skills)||r.skills.length!==4||r.skills.some(s=>!s.name||!s.description)))throw Error("data");rows=data.entries;try{const br=await fetch("../hero-builds.json",{cache:"no-cache",signal});if(br.ok){const b=await br.json();if(b&&typeof b.entries==="object")builds=b.entries}}catch{}try{const pr=await fetch("../hero-progression.json",{cache:"no-cache",signal});if(pr.ok){const d=await pr.json();if(d&&typeof d.entries==="object")progression=d.entries}}catch{}try{const tr=await fetch("../team-members.json?v=1",{cache:"no-cache",signal});if(tr.ok){const d=await tr.json(),ids=new Set(rows.map(heroID));if(Array.isArray(d.teams)&&d.teams.length&&new Set(d.teams.map(t=>t.id)).size===d.teams.length&&d.teams.every(t=>/^[a-z0-9-]+$/.test(t.id)&&typeof t.name==="string"&&Array.isArray(t.members)&&t.members.length===6&&new Set(t.members.map(m=>m.id)).size===6&&t.members.every(m=>ids.has(m.id)&&typeof m.name==="string")))teamRecords=d.teams}}catch{}
+ if(signal.aborted||!(teamMode?teamGrid.isConnected:grid.isConnected))return;if(teamMode)return;const d=document.getElementById("meta-review-date");if(d&&/^\d{4}-\d{2}-\d{2}$/.test(data.reviewed||""))d.textContent="Rà soát "+data.reviewed.split("-").reverse().join("/");renderFeatured();render()}catch{if(!signal.aborted&&!teamMode&&grid.isConnected)grid.replaceChildren(el("p","empty","Chưa tải được bảng meta. Hãy tải lại trang."));}}const loaded=load();
  if(teamMode){teamGrid.addEventListener("click",async e=>{const button=e.target.closest?.("[data-team-hero]");if(!button||!teamGrid.contains(button))return;const id=button.dataset.teamHero;if(!/^\d+$/.test(id))return;lastFocus=button;const title=el("h2","","Đang tải hồ sơ tướng…");title.id="hero-detail-title";detail.replaceChildren(title);if(!dialog.open)dialog.showModal();close.focus();await loaded;if(signal.aborted||!dialog.open||lastFocus!==button)return;const r=rows.find(x=>avatarOK(x.avatar)&&x.avatar.endsWith("/"+id+".png"));if(r){showHero(r,button)}else{title.textContent="Chưa tải được hồ sơ tướng.";const link=el("a","text-link","Xem danh sách tướng ↗");link.href="../meta/?view=roster#ranking";link.addEventListener("click",()=>{lastFocus=null;dialog.close()});detail.append(el("p","hero-subtle","Hãy thử tải lại hoặc xem danh sách tướng."),link)}} ,{signal})}
 })();
 
 (()=>{const select=document.getElementById("ship-strategy"),out=document.getElementById("ship-result");if(!select||!out)return;const choices={rage:["Snapper Head + Stella-06 Network","Hồi nộ để đội tung tuyệt kỹ đều hơn."],control:["Snapper Head hoặc Thousand Sunny + Vegaforce-01 Chamber","Kìm nộ hoặc gây choáng; thay lõi Synthetic Green Blood nếu cần câm lặng."],damage:["Thousand Sunny + Pacifista Mark-III","Ưu tiên sát thương; xem Sunny đã đạt mốc buff sát thương chuẩn chưa và boss có miễn choáng không."],dot:["Red Force + Cloud Brain","Hợp khi đội có nhiều loại DoT. Nếu chưa có đủ hiệu ứng, thử Magnetic Armor."],burn:["Red Force + Thermal Reactor","Tận dụng hiệu ứng đốt thật sự; Flare của Ace không tự được tính là Burn."],survival:["Perfume Yuda + Sea Beast","Hỗ trợ hàng trước nhiều HP. Nếu đối phương nhiều DoT/khống chế, thử Frontier Dome Shield."]};function render(){const [name,reason]=choices[select.value]||choices.rage;out.querySelector("strong").textContent=name;out.querySelector("p").textContent=reason}select.addEventListener("change",render);render()})();
+
 

@@ -1,0 +1,724 @@
+{
+  "teams": [
+    {
+      "id": "pvp-first-freeze",
+      "name": "First Freeze",
+      "members": [
+        {
+          "id": "140",
+          "name": "Aokiji"
+        },
+        {
+          "id": "148",
+          "name": "Kuma"
+        },
+        {
+          "id": "149",
+          "name": "Boa Hancock"
+        },
+        {
+          "id": "113",
+          "name": "Rayleigh"
+        },
+        {
+          "id": "131",
+          "name": "Doflamingo"
+        },
+        {
+          "id": "141",
+          "name": "Mihawk"
+        }
+      ]
+    },
+    {
+      "id": "pvp-rear-lock",
+      "name": "Backline Lock",
+      "members": [
+        {
+          "id": "74",
+          "name": "Enel"
+        },
+        {
+          "id": "147",
+          "name": "Sengoku"
+        },
+        {
+          "id": "336",
+          "name": "Robin N.W"
+        },
+        {
+          "id": "87",
+          "name": "Smoker"
+        },
+        {
+          "id": "316",
+          "name": "Franky N.W"
+        },
+        {
+          "id": "142",
+          "name": "Crocodile"
+        }
+      ]
+    },
+    {
+      "id": "pvp-split-verdict",
+      "name": "Split Verdict",
+      "members": [
+        {
+          "id": "105",
+          "name": "Garp"
+        },
+        {
+          "id": "319",
+          "name": "Luffy N.W"
+        },
+        {
+          "id": "402",
+          "name": "Nami N.W"
+        },
+        {
+          "id": "331",
+          "name": "Zoro N.W"
+        },
+        {
+          "id": "108",
+          "name": "Kid"
+        },
+        {
+          "id": "129",
+          "name": "Law"
+        }
+      ]
+    },
+    {
+      "id": "pvp-three-afflictions",
+      "name": "Three Afflictions",
+      "members": [
+        {
+          "id": "128",
+          "name": "Lucci"
+        },
+        {
+          "id": "107",
+          "name": "Ace"
+        },
+        {
+          "id": "89",
+          "name": "Moria"
+        },
+        {
+          "id": "328",
+          "name": "Sanji N.W"
+        },
+        {
+          "id": "143",
+          "name": "Akainu"
+        },
+        {
+          "id": "66",
+          "name": "Doc Q"
+        }
+      ]
+    },
+    {
+      "id": "pvp-tidal-guard",
+      "name": "Tidal Guard",
+      "members": [
+        {
+          "id": "105",
+          "name": "Garp"
+        },
+        {
+          "id": "128",
+          "name": "Lucci"
+        },
+        {
+          "id": "402",
+          "name": "Nami N.W"
+        },
+        {
+          "id": "122",
+          "name": "Marco"
+        },
+        {
+          "id": "307",
+          "name": "Brook N.W"
+        },
+        {
+          "id": "150",
+          "name": "Kizaru"
+        }
+      ]
+    },
+    {
+      "id": "pvp-ignition-screen",
+      "name": "Ignition Screen",
+      "members": [
+        {
+          "id": "148",
+          "name": "Kuma"
+        },
+        {
+          "id": "147",
+          "name": "Sengoku"
+        },
+        {
+          "id": "88",
+          "name": "Sabo"
+        },
+        {
+          "id": "141",
+          "name": "Mihawk"
+        },
+        {
+          "id": "131",
+          "name": "Doflamingo"
+        },
+        {
+          "id": "150",
+          "name": "Kizaru"
+        }
+      ]
+    },
+    {
+      "id": "pve-rage-engine",
+      "name": "Rage Engine",
+      "members": [
+        {
+          "id": "148",
+          "name": "Kuma"
+        },
+        {
+          "id": "128",
+          "name": "Lucci"
+        },
+        {
+          "id": "88",
+          "name": "Sabo"
+        },
+        {
+          "id": "131",
+          "name": "Doflamingo"
+        },
+        {
+          "id": "150",
+          "name": "Kizaru"
+        },
+        {
+          "id": "402",
+          "name": "Nami N.W"
+        }
+      ]
+    },
+    {
+      "id": "pve-layered-plague",
+      "name": "Layered Plague",
+      "members": [
+        {
+          "id": "107",
+          "name": "Ace"
+        },
+        {
+          "id": "74",
+          "name": "Enel"
+        },
+        {
+          "id": "89",
+          "name": "Moria"
+        },
+        {
+          "id": "66",
+          "name": "Doc Q"
+        },
+        {
+          "id": "328",
+          "name": "Sanji N.W"
+        },
+        {
+          "id": "143",
+          "name": "Akainu"
+        }
+      ]
+    },
+    {
+      "id": "pve-lone-target",
+      "name": "Last One Standing",
+      "members": [
+        {
+          "id": "105",
+          "name": "Garp"
+        },
+        {
+          "id": "128",
+          "name": "Lucci"
+        },
+        {
+          "id": "331",
+          "name": "Zoro N.W"
+        },
+        {
+          "id": "307",
+          "name": "Brook N.W"
+        },
+        {
+          "id": "129",
+          "name": "Law"
+        },
+        {
+          "id": "336",
+          "name": "Robin N.W"
+        }
+      ]
+    },
+    {
+      "id": "pve-chain-reaction",
+      "name": "Chain Reaction",
+      "members": [
+        {
+          "id": "319",
+          "name": "Luffy N.W"
+        },
+        {
+          "id": "147",
+          "name": "Sengoku"
+        },
+        {
+          "id": "108",
+          "name": "Kid"
+        },
+        {
+          "id": "316",
+          "name": "Franky N.W"
+        },
+        {
+          "id": "141",
+          "name": "Mihawk"
+        },
+        {
+          "id": "402",
+          "name": "Nami N.W"
+        }
+      ]
+    },
+    {
+      "id": "pve-crown-control",
+      "name": "Control Cascade",
+      "members": [
+        {
+          "id": "140",
+          "name": "Aokiji"
+        },
+        {
+          "id": "148",
+          "name": "Kuma"
+        },
+        {
+          "id": "113",
+          "name": "Rayleigh"
+        },
+        {
+          "id": "149",
+          "name": "Boa Hancock"
+        },
+        {
+          "id": "142",
+          "name": "Crocodile"
+        },
+        {
+          "id": "88",
+          "name": "Sabo"
+        }
+      ]
+    },
+    {
+      "id": "pve-solar-hunt",
+      "name": "Solar Hunt",
+      "members": [
+        {
+          "id": "105",
+          "name": "Garp"
+        },
+        {
+          "id": "107",
+          "name": "Ace"
+        },
+        {
+          "id": "122",
+          "name": "Marco"
+        },
+        {
+          "id": "87",
+          "name": "Smoker"
+        },
+        {
+          "id": "143",
+          "name": "Akainu"
+        },
+        {
+          "id": "307",
+          "name": "Brook N.W"
+        }
+      ]
+    },
+    {
+      "id": "pvp-silence-trap",
+      "name": "Silence Trap",
+      "members": [
+        {
+          "id": "105",
+          "name": "Garp"
+        },
+        {
+          "id": "147",
+          "name": "Sengoku"
+        },
+        {
+          "id": "149",
+          "name": "Boa Hancock"
+        },
+        {
+          "id": "316",
+          "name": "Franky N.W"
+        },
+        {
+          "id": "142",
+          "name": "Crocodile"
+        },
+        {
+          "id": "113",
+          "name": "Rayleigh"
+        }
+      ]
+    },
+    {
+      "id": "pvp-split-lock",
+      "name": "Split Lock",
+      "members": [
+        {
+          "id": "319",
+          "name": "Luffy N.W"
+        },
+        {
+          "id": "128",
+          "name": "Lucci"
+        },
+        {
+          "id": "336",
+          "name": "Robin N.W"
+        },
+        {
+          "id": "87",
+          "name": "Smoker"
+        },
+        {
+          "id": "150",
+          "name": "Kizaru"
+        },
+        {
+          "id": "307",
+          "name": "Brook N.W"
+        }
+      ]
+    },
+    {
+      "id": "pvp-counter-current",
+      "name": "Countercurrent",
+      "members": [
+        {
+          "id": "140",
+          "name": "Aokiji"
+        },
+        {
+          "id": "105",
+          "name": "Garp"
+        },
+        {
+          "id": "131",
+          "name": "Doflamingo"
+        },
+        {
+          "id": "88",
+          "name": "Sabo"
+        },
+        {
+          "id": "307",
+          "name": "Brook N.W"
+        },
+        {
+          "id": "402",
+          "name": "Nami N.W"
+        }
+      ]
+    },
+    {
+      "id": "pvp-thermal-crossfire",
+      "name": "Thermal Crossfire",
+      "members": [
+        {
+          "id": "107",
+          "name": "Ace"
+        },
+        {
+          "id": "147",
+          "name": "Sengoku"
+        },
+        {
+          "id": "122",
+          "name": "Marco"
+        },
+        {
+          "id": "143",
+          "name": "Akainu"
+        },
+        {
+          "id": "328",
+          "name": "Sanji N.W"
+        },
+        {
+          "id": "150",
+          "name": "Kizaru"
+        }
+      ]
+    },
+    {
+      "id": "pvp-poison-screen",
+      "name": "Poison Screen",
+      "members": [
+        {
+          "id": "74",
+          "name": "Enel"
+        },
+        {
+          "id": "148",
+          "name": "Kuma"
+        },
+        {
+          "id": "89",
+          "name": "Moria"
+        },
+        {
+          "id": "66",
+          "name": "Doc Q"
+        },
+        {
+          "id": "122",
+          "name": "Marco"
+        },
+        {
+          "id": "316",
+          "name": "Franky N.W"
+        }
+      ]
+    },
+    {
+      "id": "pvp-shrinking-circle",
+      "name": "Shrinking Circle",
+      "members": [
+        {
+          "id": "140",
+          "name": "Aokiji"
+        },
+        {
+          "id": "107",
+          "name": "Ace"
+        },
+        {
+          "id": "108",
+          "name": "Kid"
+        },
+        {
+          "id": "129",
+          "name": "Law"
+        },
+        {
+          "id": "331",
+          "name": "Zoro N.W"
+        },
+        {
+          "id": "141",
+          "name": "Mihawk"
+        }
+      ]
+    },
+    {
+      "id": "pve-backline-breach",
+      "name": "Backline Breach",
+      "members": [
+        {
+          "id": "140",
+          "name": "Aokiji"
+        },
+        {
+          "id": "147",
+          "name": "Sengoku"
+        },
+        {
+          "id": "149",
+          "name": "Boa Hancock"
+        },
+        {
+          "id": "142",
+          "name": "Crocodile"
+        },
+        {
+          "id": "87",
+          "name": "Smoker"
+        },
+        {
+          "id": "307",
+          "name": "Brook N.W"
+        }
+      ]
+    },
+    {
+      "id": "pve-bleeding-counter",
+      "name": "Bleeding Counter",
+      "members": [
+        {
+          "id": "105",
+          "name": "Garp"
+        },
+        {
+          "id": "319",
+          "name": "Luffy N.W"
+        },
+        {
+          "id": "336",
+          "name": "Robin N.W"
+        },
+        {
+          "id": "143",
+          "name": "Akainu"
+        },
+        {
+          "id": "89",
+          "name": "Moria"
+        },
+        {
+          "id": "66",
+          "name": "Doc Q"
+        }
+      ]
+    },
+    {
+      "id": "pve-twin-tsunami",
+      "name": "Twin Tsunami",
+      "members": [
+        {
+          "id": "74",
+          "name": "Enel"
+        },
+        {
+          "id": "128",
+          "name": "Lucci"
+        },
+        {
+          "id": "331",
+          "name": "Zoro N.W"
+        },
+        {
+          "id": "316",
+          "name": "Franky N.W"
+        },
+        {
+          "id": "150",
+          "name": "Kizaru"
+        },
+        {
+          "id": "402",
+          "name": "Nami N.W"
+        }
+      ]
+    },
+    {
+      "id": "pve-stun-relay",
+      "name": "Stun Relay",
+      "members": [
+        {
+          "id": "74",
+          "name": "Enel"
+        },
+        {
+          "id": "107",
+          "name": "Ace"
+        },
+        {
+          "id": "88",
+          "name": "Sabo"
+        },
+        {
+          "id": "113",
+          "name": "Rayleigh"
+        },
+        {
+          "id": "131",
+          "name": "Doflamingo"
+        },
+        {
+          "id": "141",
+          "name": "Mihawk"
+        }
+      ]
+    },
+    {
+      "id": "pve-last-pulse",
+      "name": "Last Pulse",
+      "members": [
+        {
+          "id": "147",
+          "name": "Sengoku"
+        },
+        {
+          "id": "128",
+          "name": "Lucci"
+        },
+        {
+          "id": "108",
+          "name": "Kid"
+        },
+        {
+          "id": "129",
+          "name": "Law"
+        },
+        {
+          "id": "150",
+          "name": "Kizaru"
+        },
+        {
+          "id": "336",
+          "name": "Robin N.W"
+        }
+      ]
+    },
+    {
+      "id": "pve-ember-tide",
+      "name": "Ember Tide",
+      "members": [
+        {
+          "id": "148",
+          "name": "Kuma"
+        },
+        {
+          "id": "319",
+          "name": "Luffy N.W"
+        },
+        {
+          "id": "328",
+          "name": "Sanji N.W"
+        },
+        {
+          "id": "143",
+          "name": "Akainu"
+        },
+        {
+          "id": "122",
+          "name": "Marco"
+        },
+        {
+          "id": "307",
+          "name": "Brook N.W"
+        }
+      ]
+    }
+  ]
+}
