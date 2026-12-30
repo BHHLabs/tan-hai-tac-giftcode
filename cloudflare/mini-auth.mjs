@@ -1,6 +1,7 @@
+import bundledKeys from "./firebase-public-keys.mjs";
 // Firebase bearer authentication: the Worker never accepts or stores a password or email.
 // References: firebase.google.com/docs/auth/admin/verify-id-tokens
-const CERTS="https://www.googleapis.com/robot/v1/metadata/x509/securetoken@system.gserviceaccount.com",JWKS="https://www.googleapis.com/service_accounts/v1/jwk/securetoken@system.gserviceaccount.com",LOOKUP="https://identitytoolkit.googleapis.com/v1/accounts:lookup";
+const CERTS="https://www.googleapis.com/robot/v1/metadata/x509/securetoken@system.gserviceaccount.com",JWKS="https://www.googleapis.com/service_accounts/v1/jwk/securetoken@system.gserviceaccount.com";
 const unavailable=()=>new AccountError("Dịch vụ xác thực Firebase tạm thời không khả dụng.",503);
 const te=new TextEncoder();
 const origin="https://giftcode.bhh.io.vn";
@@ -24,6 +25,10 @@ export function certSPKI(pem){
 }
 let cache={expires:0,keys:{},fetched:0};
 async function publicKeys(now,kid){
+ // A signed, repository-bundled set from Google's official HTTPS response. Only public keys,
+ // limited by the provider cache lifetime, refreshed by a dedicated GitHub Actions workflow.
+ const bundled=bundledKeys;
+ if(Number.isSafeInteger(bundled?.fetchedAt)&&Number.isSafeInteger(bundled?.expiresAt)&&bundled.fetchedAt<=now+60000&&bundled.expiresAt>now&&bundled.expiresAt-bundled.fetchedAt<=28800000&&bundled.keys&&typeof bundled.keys==="object"&&Object.keys(bundled.keys).length>=1&&Object.keys(bundled.keys).length<=10)return bundled.keys;
  if(cache.expires>now&&(Object.hasOwn(cache.keys,kid)||now-cache.fetched<60000))return cache.keys;
  for(const url of [CERTS,JWKS]){
   try{const r=await fetch(url,{redirect:"error",signal:AbortSignal.timeout(3000)});if(!r.ok)continue;
@@ -58,19 +63,9 @@ function namesUpdate(db,actor,nickname,now,guard=null){const where=guard?" AND E
 
 export async function accountState(env){const cfg=config(env),db=env.STATS_DB;if(!db)return {available:false,required:true};if(cfg&&!(await tableExists(db,"mini_accounts")))await ensure(db);return {available:!!cfg,required:true,...(cfg?{config:cfg}:{})}}
 async function actorFor(req,env,cfg){const a=req.headers.get("Authorization")||"";if(!a.startsWith("Bearer "))throw deny();
- const token=a.slice(7);let uid;try{uid=await verifyFirebase(token,cfg.projectId)}catch(e){if(!(e instanceof AccountError)||e.status!==503)throw e;uid=await lookupVerified(token,cfg)}if(typeof env.ADMIN_PASSWORD!=="string"||env.ADMIN_PASSWORD.length<20)throw new AccountError("Dịch vụ tài khoản chưa sẵn sàng.",503);
+ const uid=await verifyFirebase(a.slice(7),cfg.projectId);if(typeof env.ADMIN_PASSWORD!=="string"||env.ADMIN_PASSWORD.length<20)throw new AccountError("Dịch vụ tài khoản chưa sẵn sàng.",503);
  const key=await crypto.subtle.importKey("raw",te.encode(env.ADMIN_PASSWORD),{name:"HMAC",hash:"SHA-256"},false,["sign"]);
  return hex(await crypto.subtle.sign("HMAC",key,te.encode("firebase-account:"+cfg.projectId+":"+uid)))
-}
-async function lookupVerified(token,cfg){
- // The only fallback is the same configured Firebase Auth project. No raw token/identity is logged or persisted.
- const claims=decode(token.split(".")[1]);let r,x;
- try{r=await fetch(LOOKUP+"?key="+encodeURIComponent(cfg.apiKey),{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({idToken:token}),redirect:"error",signal:AbortSignal.timeout(4000)});x=await r.json()}catch{throw unavailable()}
- if(!r.ok){if(r.status===400||r.status===401){if(/^(INVALID_ID_TOKEN|TOKEN_EXPIRED|USER_DISABLED|USER_NOT_FOUND|INVALID_USER_TOKEN|CREDENTIAL_TOO_OLD_LOGIN_AGAIN)(?:\b|:)/.test(String(x?.error?.message||"")))throw deny()}throw unavailable()}
- const u=Array.isArray(x?.users)&&x.users.length===1?x.users[0]:null;
- if(!u||typeof u.localId!=="string"||u.localId!==claims.sub||u.disabled===true||!Array.isArray(u.providerUserInfo)||!u.providerUserInfo.some(p=>p?.providerId===claims.firebase.sign_in_provider)||Number(u.validSince||0)>claims.auth_time)throw deny();
- if(u.emailVerified!==true||claims.email_verified!==true)throw new AccountError("Hãy xác minh email trước khi sử dụng phòng chat.",403);
- return u.localId
 }
 export async function verifiedAccountActor(req,env){const cfg=config(env);if(!cfg)throw new AccountError("Đăng nhập chưa sẵn sàng.",503);return actorFor(req,env,cfg)}
 export async function accountIdentity(req,env,settings){if(!req.headers.has("Authorization"))throw deny();if(!settings.available)throw new AccountError("Đăng nhập chưa sẵn sàng.",503);
@@ -85,7 +80,7 @@ export async function accountPublic(req,env,validateNickname,adminName,parseBody
  if(req.headers.get("Origin")!==origin)throw new AccountError("Nguồn yêu cầu không hợp lệ.",403);
  if(req.method==="OPTIONS")return reply(req,{},204);
  const s=await accountState(env);if(!s.available)return reply(req,{available:false,required:s.required});
- if(req.method==="GET"&&!req.headers.has("Authorization"))return reply(req,s);
+ if(req.method==="GET"&&!req.headers.has("Authorization"))return reply(req,{...s,verificationKeyExpiresAt:bundledKeys.expiresAt});
  const actor=await actorFor(req,env,s.config),db=env.STATS_DB;let row=await db.prepare("SELECT nickname FROM mini_accounts WHERE actor=?").bind(actor).first();await ensureRenames(db);
  if(req.method==="POST"){
   const j=await parseBody(req,["nickname"],1024),nickname=await checkedNickname(j.nickname,validateNickname,adminName,db),now=Date.now();
