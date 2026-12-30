@@ -2,8 +2,18 @@
 (() => {
  const src=document.currentScript?.src;
  if(!src||document.getElementById("bhh-mascot"))return;
- const asset=new URL("assets/mam-hai-tac.webp?v=1",src).href;
+ const asset=new URL("assets/mam-hai-tac.webp?v=2",src).href;
  const key="bhh-mascot-compact-v1",freshWindow=48*60*60*1000;
+ const guides={
+  vi:{meta:"Chạm vào tướng để xem kỹ năng, trang bị và đội hình nhé!",suggest:"Chạm hoặc kéo tướng vào sân để xếp đội hình nhé!",teams:"Chọn một đội hình để xem cách bố trí nhé!",handbook:"Chọn chủ đề cẩm nang muốn khám phá nhé!",items:"Tìm vật phẩm hoặc lọc theo loại để tra cứu nhé!",fleet:"Chọn chiến hạm hoặc lõi để xem chi tiết nhé!",guide:"Xem các bước nhập Giftcode nhé!",download:"Chọn nơi tải game chính thức phù hợp thiết bị nhé!",donate:"Cảm ơn thuyền trưởng đã ghé thăm!"},
+  en:{meta:"Tap a hero to see skills, equipment and teams!",suggest:"Tap or drag heroes onto the board to build a team!",teams:"Choose a team to see its lineup!",handbook:"Choose a handbook topic to explore!",items:"Search or filter items to learn more!",fleet:"Choose a ship or core to see details!",guide:"See how to redeem gift codes!",download:"Choose an official game download for your device!",donate:"Thank you for visiting, Captain!"}
+ };
+ function contextGuide(language){
+  try{const u=new URL(location.href),base=new URL("./",src),path=u.pathname.slice(base.pathname.length).replace(/\/+$/,"");
+   const route=path==="doi-hinh"?(u.searchParams.get("view")==="suggest"?"suggest":"teams"):({"meta":"meta","cam-nang":"handbook","vat-pham":"items","chien-ham":"fleet","huong-dan":"guide","tai-game":"download","ung-ho":"donate"})[path];
+   return guides[language][route]||"";
+  }catch{return ""}
+ }
  const words={
   vi:{name:"Mầm Hải Tặc",hint:"Chào thuyền trưởng!",newOne:code=>"Mã mới: "+code,newMany:n=>"Có "+n+" mã mới!",view:"Xem Giftcode",open:"Mở lời chào nhân vật",close:"Đóng lời chào nhân vật",hide:"Thu gọn nhân vật",restore:"Hiện nhân vật",hello:"Mầm chào thuyền trưởng! Chúc bạn luôn vui trên hành trình khám phá kho báu. Ghé Sổ Tay để xem mã quà, đội hình và cẩm nang nhé!"},
   en:{name:"Pirate Mầm",hint:"Ahoy, Captain!",newOne:code=>"New code: "+code,newMany:n=>n+(n===1?" new code!":" new codes!"),view:"View gift codes",open:"Open mascot greeting",close:"Close mascot greeting",hide:"Minimize mascot",restore:"Show mascot",hello:"Mầm says ahoy, Captain! Enjoy your treasure hunt. Visit the Handbook for gift codes, teams and guides!"}
@@ -17,8 +27,31 @@
   const root=node("aside","bhh-mascot");root.id="bhh-mascot";root.setAttribute("data-no-i18n","");
   const row=node("div","bhh-mascot-row"),toggle=button("bhh-mascot-toggle"),img=node("img","bhh-mascot-img");
   img.src=asset;img.alt="";img.width=112;img.height=112;img.decoding="async";
+  const visual=node("span","bhh-mascot-visual");visual.append(img);
+  // Two clipped presentations of the same approved PNG/WebP: wrist pivot is exact.
+  // The full image remains visible until both SVG layers load successfully.
+  let handMove=null,blinkLayer=null,blinkReady=false,rigReady=false;
+  if(document.createElementNS){
+   const ns="http://www.w3.org/2000/svg",svgNode=(tag,attrs={})=>{const n=document.createElementNS(ns,tag);for(const [k,v] of Object.entries(attrs))n.setAttribute(k,v);return n};
+   const outline="M 800 640 Q 806 622 813 617 Q 815 589 826 589 Q 836 587 845 601 Q 846 579 855 563 Q 862 550 874 552 Q 888 554 888 572 L 879 589 Q 897 568 910 569 Q 927 571 925 586 L 916 597 Q 931 590 941 600 Q 948 610 934 621 Q 949 620 951 632 Q 948 648 927 657 L 908 665 L 878 692 L 855 713 L 836 711 L 821 701 L 808 684 Z";
+   const svg=svgNode("svg",{class:"bhh-mascot-rig",viewBox:"0 0 1199 1312","aria-hidden":"true",focusable:"false"});
+   const defs=svgNode("defs"),baseClip=svgNode("clipPath",{id:"bhh-mam-base"}),handClip=svgNode("clipPath",{id:"bhh-mam-hand"}),eyeClip=svgNode("clipPath",{id:"bhh-mam-eyes"});
+   baseClip.append(svgNode("path",{"clip-rule":"evenodd",d:"M0 0H1199V1312H0Z "+outline}));
+   handClip.append(svgNode("path",{d:outline}));
+   eyeClip.append(svgNode("path",{d:"M426 441 Q455 421 492 423 L570 448 Q590 481 592 522 Q590 576 573 599 L463 604 Q421 585 418 549 Q416 485 426 441Z M662 418 Q696 398 743 410 Q787 427 798 455 L792 544 Q785 575 749 581 L668 572 Q646 555 645 513 Q645 454 662 418Z"}));
+   defs.append(baseClip,handClip,eyeClip);
+   const hand=svgNode("g"),layer=(clip)=>svgNode("image",{href:asset,width:1199,height:1312,"clip-path":"url(#"+clip+")"});
+   const moving=layer("bhh-mam-hand"),fixed=layer("bhh-mam-base");
+   handMove=svgNode("animateTransform",{attributeName:"transform",type:"rotate",begin:"indefinite",dur:"1.05s",values:"0 848 696;-5 848 696;5 848 696;-4 848 696;0 848 696",keyTimes:"0;.22;.5;.78;1",calcMode:"spline",keySplines:".35 .1 .4 1;.42 0 .58 1;.42 0 .58 1;.35 .1 .4 1"});
+   hand.append(moving,handMove);
+   blinkLayer=svgNode("image",{href:new URL("assets/mam-hai-tac-blink.webp?v=1",src).href,width:1199,height:1312,opacity:"0","clip-path":"url(#bhh-mam-eyes)"});
+   blinkLayer.addEventListener("load",()=>{blinkReady=true;scheduleBlink()},{once:true});
+   svg.append(defs,hand,fixed,blinkLayer);visual.append(svg);
+   let loaded=0,failed=false;const layerReady=()=>{if(failed||++loaded!==2)return;rigReady=true;visual.classList.add("is-rigged");wave();scheduleBlink()};
+   for(const layerImg of [moving,fixed]){layerImg.addEventListener("load",layerReady,{once:true});layerImg.addEventListener("error",()=>{failed=true;rigReady=false;visual.classList.remove("is-rigged")},{once:true})}
+  }
   const copy=node("span","bhh-mascot-copy"),name=node("strong"),hint=node("small");copy.append(name,hint);
-  toggle.append(img,copy);toggle.setAttribute("aria-controls","bhh-mascot-greeting");toggle.setAttribute("aria-expanded","false");
+  toggle.append(visual,copy);toggle.setAttribute("aria-controls","bhh-mascot-greeting");toggle.setAttribute("aria-expanded","false");
   const hide=button("bhh-mascot-hide");hide.textContent="−";
   const restore=button("bhh-mascot-restore");
   const speech=node("div","bhh-mascot-greeting");speech.id="bhh-mascot-greeting";speech.hidden=true;
@@ -30,7 +63,7 @@
   function lang(){return document.documentElement.lang==="en"?"en":"vi"}
   function updateLabels(){
    const t=words[lang()];root.setAttribute("aria-label",t.name);
-   name.textContent=t.name;hint.textContent=t.hint;greet.textContent=t.hello;
+   name.textContent=t.name;const guide=contextGuide(lang());hint.textContent=guide||t.hint;greet.textContent=guide===guides[lang()].donate?(lang()==="vi"?"Nếu thấy Sổ Tay hữu ích, thuyền trưởng có thể mời Mầm một ly nước hoặc gói bánh nhỏ nhé! 💛 Ủng hộ tự nguyện, không liên quan đến Giftcode.":"If the Handbook helps you, you can treat Mầm to a drink or little snack! 💛 Support is voluntary and unrelated to gift codes."):guide?t.hint+" "+guide:t.hello;
    toggle.setAttribute("aria-label",speech.hidden?t.open:t.close);
    hide.setAttribute("aria-label",t.hide);hide.title=t.hide;
    const summary=fresh.length===1?t.newOne(fresh[0].code):fresh.length>1?t.newMany(fresh.length):"";
@@ -41,21 +74,41 @@
    close.setAttribute("aria-label",t.close);close.title=t.close;
   }
   function showGreeting(open,focus=false){speech.hidden=!open;toggle.setAttribute("aria-expanded",String(open));updateLabels();if(focus)toggle.focus()}
-  function setCompact(value,save=false){compact=value;root.dataset.compact=String(value);row.hidden=value;restore.hidden=!value;if(value)showGreeting(false);else updateLabels();if(save)try{localStorage.setItem(key,value?"1":"0")}catch{}}
-  let tapMotion=null;
+  function setCompact(value,save=false){compact=value;root.dataset.compact=String(value);row.hidden=value;restore.hidden=!value;if(value){showGreeting(false);tapMotion?.cancel();blinkMotion?.cancel();try{handMove?.endElement?.()}catch{}}else updateLabels();scheduleBlink();if(save)try{localStorage.setItem(key,value?"1":"0")}catch{}}
+  let tapMotion=null,blinkMotion=null,blinkTimer,lastWave=-Infinity;
+  function allowMotion(){return !compact&&!document.hidden&&!document.querySelector("dialog[open]")&&!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches}
+  function blink(){
+   if(!allowMotion()||!rigReady||!blinkReady||!blinkLayer?.animate)return;
+   blinkMotion?.cancel();blinkMotion=blinkLayer.animate([{opacity:0},{opacity:1,offset:.13},{opacity:1,offset:.84},{opacity:0}],{duration:150,easing:"linear"});
+  }
+  function scheduleBlink(){
+   clearTimeout(blinkTimer);if(!allowMotion()||!rigReady||!blinkReady)return;
+   blinkTimer=setTimeout(()=>{blink();scheduleBlink()},5000+Math.random()*4000);
+  }
   function wave(){
-   if(img.hidden||!img.animate||window.matchMedia?.("(prefers-reduced-motion: reduce)").matches)return;
-   tapMotion?.cancel();
-   tapMotion=img.animate([{transform:"translateY(0) rotate(0) scale(1)"},{transform:"translateY(-4px) rotate(-3deg) scale(1.025)",offset:.32},{transform:"translateY(-2px) rotate(2deg) scale(1.01)",offset:.7},{transform:"translateY(0) rotate(0) scale(1)"}],{duration:720,easing:"cubic-bezier(.25,.7,.35,1)"});
+   if(!allowMotion()||img.hidden)return;
+   const now=Date.now();if(now-lastWave<1500)return;lastWave=now;
+   tapMotion?.cancel();if(rigReady&&handMove?.beginElement)try{handMove.beginElement()}catch{}blink();scheduleBlink()
+   if(visual.animate)tapMotion=visual.animate([{transform:"translateY(0) rotate(0) scale(1)"},{transform:"translateY(-3px) rotate(-1deg) scale(1.018)",offset:.33},{transform:"translateY(-1px) rotate(1deg) scale(1.006)",offset:.7},{transform:"translateY(0) rotate(0) scale(1)"}],{duration:820,easing:"cubic-bezier(.25,.7,.35,1)"});
   }
   toggle.addEventListener("click",()=>{showGreeting(speech.hidden);wave()});
   const motion=window.matchMedia?.("(prefers-reduced-motion: reduce)");
-  motion?.addEventListener?.("change",e=>{if(e.matches)tapMotion?.cancel()});
+  motion?.addEventListener?.("change",e=>{if(e.matches){tapMotion?.cancel();blinkMotion?.cancel();try{handMove?.endElement?.()}catch{}}scheduleBlink()});
+  // React only to meaningful click controls; do not consume any gameplay/library events.
+  let pointer=null,dragged=false;
+  document.addEventListener("pointerdown",e=>{if(e.isPrimary===false||e.button!==0)return;pointer={id:e.pointerId,x:e.clientX,y:e.clientY};dragged=false},{passive:true});
+  document.addEventListener("pointermove",e=>{if(pointer&&pointer.id===e.pointerId&&Math.hypot(e.clientX-pointer.x,e.clientY-pointer.y)>12)dragged=true},{passive:true});
+  document.addEventListener("pointercancel",()=>{pointer=null;dragged=true},{passive:true});
+  document.addEventListener("dragstart",()=>{dragged=true},{passive:true});
+  document.addEventListener("click",e=>{const skip=dragged&&e.detail!==0;pointer=null;dragged=false;if(skip||root.contains(e.target))return;
+   const control=e.target.closest?.("button,a[href],summary,[role=button],input[type=checkbox],input[type=radio],select");
+   if(!control||control.disabled||control.getAttribute("aria-disabled")==="true")return;wave();
+  },{passive:true});
   close.addEventListener("click",()=>showGreeting(false,true));
   hide.addEventListener("click",()=>{setCompact(true,true);restore.focus()});
   restore.addEventListener("click",()=>{setCompact(false,true);toggle.focus()});
   root.addEventListener("keydown",e=>{if(e.key==="Escape"&&!speech.hidden){e.preventDefault();showGreeting(false,true)}});
-  img.addEventListener("error",()=>{img.hidden=true;root.classList.add("bhh-mascot-noimage")});
+  img.addEventListener("error",()=>{if(!rigReady){img.hidden=true;root.classList.add("bhh-mascot-noimage")}});
   // Active, recently added codes only. No permission request, audio or duplicate notifications.
   function refreshFresh(){
    clearTimeout(expiryTimer);const now=Date.now(),seen=new Set();
@@ -66,9 +119,10 @@
    if(fresh.length){const next=fresh.reduce((min,x)=>Math.min(min,Date.parse(x.addedAt)+freshWindow,x.expiresAt===null?Infinity:Date.parse(x.expiresAt)),Infinity);expiryTimer=setTimeout(refreshFresh,Math.max(20,next-now+20))}
   }
   window.addEventListener("bhh:giftcodes",e=>{if(Array.isArray(e.detail)){rows=e.detail;refreshFresh()}});
-  document.addEventListener("visibilitychange",()=>{if(!document.hidden)refreshFresh()});
+  document.addEventListener("visibilitychange",()=>{if(!document.hidden)refreshFresh();else{tapMotion?.cancel();blinkMotion?.cancel();try{handMove?.endElement?.()}catch{}}scheduleBlink()});
   window.addEventListener("bhh:language",updateLabels);
   window.addEventListener("bhh:route-leave",()=>showGreeting(false));
+  window.addEventListener("bhh:route",updateLabels);
   window.addEventListener("storage",e=>{if(e.key===key)setCompact(e.newValue==="1")});
   setCompact(compact);updateLabels();window.BHHGiftRefresh?.();
  }

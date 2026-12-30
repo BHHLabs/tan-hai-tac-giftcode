@@ -31,3 +31,18 @@ html[data-theme=dark] .bhh-mascot-notice a{color:#9ee1f5}
 @media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){.bhh-mascot-toggle:hover::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(112deg,transparent 38%,#ffffff26 50%,transparent 62%);transform:translateX(-105%);animation:bhh-mascot-shine .65s ease-out both}}
 @keyframes bhh-mascot-shine{to{transform:translateX(105%)}}
 @media(prefers-reduced-motion:reduce){.bhh-mascot-toggle{transform:none;transition:none}.bhh-mascot-toggle::after{animation:none;display:none}}
+/* Articulated presentation: the approved image stays unchanged; only the wrist clip rotates. */
+.bhh-mascot-visual{position:relative;display:block;width:58px;height:58px;flex:none;transform-origin:center 88%;animation:bhh-mascot-hello 2s ease-in-out 2}
+.bhh-mascot-visual .bhh-mascot-img{position:absolute;inset:0;width:100%;height:100%;animation:none}
+.bhh-mascot-rig{position:absolute;inset:0;width:100%;height:100%;opacity:0;pointer-events:none}
+.bhh-mascot-visual.is-rigged .bhh-mascot-rig{opacity:1}
+.bhh-mascot-visual.is-rigged .bhh-mascot-img{visibility:hidden}
+@media(max-width:620px){.bhh-mascot-visual{width:48px;height:48px}}
+@media(min-width:1780px){.bhh-mascot-visual{width:100px;height:100px}}
+@media(hover:hover) and (pointer:fine){.bhh-mascot-toggle:hover .bhh-mascot-visual{animation:bhh-mascot-hello .65s ease-out}.bhh-mascot-toggle:hover .bhh-mascot-img{animation:none}}
+@media(prefers-reduced-motion:reduce){.bhh-mascot-visual{animation:none!important}}
+.bhh-mascot-row{max-width:100%}
+.bhh-mascot-toggle{min-width:0}
+.bhh-mascot-copy{min-width:0;max-width:220px}
+.bhh-mascot-copy small{overflow-wrap:anywhere}
+@media(min-width:1780px){.bhh-mascot-copy{max-width:180px}}

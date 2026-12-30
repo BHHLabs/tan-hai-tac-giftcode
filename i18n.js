@@ -41,6 +41,8 @@
   if(m=k.match(/^Hạn dùng đến hết (.+)$/))return "Valid through "+m[1];
   if(m=k.match(/^Còn thiếu (.+) VIP EXP để đạt mốc VIP (.+)$/))return "Need "+m[1]+" VIP EXP to reach VIP "+m[2];
   if(m=k.match(/^Còn (.+)$/))return "Remaining "+m[1].replace(/ ngày /g,"d ").replace(/g /g,"h ").replace(/p /g,"m ");
+  if(k==="Đã sao chép mã!")return "Code copied!";
+  if(k==="Chúc thuyền trưởng nhận quà vui vẻ!")return "Enjoy your rewards, Captain!";
   if(k==="Đã chép mã! Chúc thuyền trưởng nhận quà vui vẻ!")return "Code copied! Enjoy your rewards, Captain!";
   if(m=k.match(/^✓ Đã sao chép: (.+)$/))return "✓ Copied: "+m[1];
   if(m=k.match(/^Đã sao chép: (.+) · Chúc thuyền trưởng nhận quà vui vẻ!$/))return "Copied: "+m[1]+" · Enjoy your rewards, Captain!";
