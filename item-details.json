@@ -1,0 +1,8265 @@
+{
+  "game": "Tân Hải Tặc Đại Chiến",
+  "source": "Guragon",
+  "checked": "2026-12-31",
+  "items": {
+    "equipment-equipment-1": {
+      "stats": [
+        [
+          "Stats 1",
+          "ATK +15"
+        ],
+        [
+          "Sell price",
+          "50"
+        ]
+      ],
+      "skills": []
+    },
+    "equipment-equipment-2": {
+      "stats": [
+        [
+          "Stats 1",
+          "ATK +18"
+        ],
+        [
+          "Sell price",
+          "80"
+        ]
+      ],
+      "skills": []
+    },
+    "equipment-equipment-3": {
+      "stats": [
+        [
+          "Stats 1",
+          "ATK +32"
+        ],
+        [
+          "Sell price",
+          "100"
+        ]
+      ],
+      "skills": []
+    },
+    "equipment-equipment-5": {
+      "stats": [
+        [
+          "Stats 1",
+          "ATK +66"
+        ],
+        [
+          "Forge cost",
+          "1500"
+        ],
+        [
+          "Material ID",
+          "4 × 3"
+        ],
+        [
+          "Sell price",
+          "200"
+        ]
+      ],
+      "skills": []
+    },
+    "equipment-equipment-6": {
+      "stats": [
+        [
+          "Stats 1",
+          "ATK +85"
+        ],
+        [
+          "Forge cost",
+          "4000"
+        ],
+        [
+          "Material ID",
+          "5 × 3"
+        ],
+        [
+          "Sell price",
+          "400"
+        ]
+      ],
+      "skills": []
+    },
+    "equipment-equipment-7": {
+      "stats": [
+        [
+          "Stats 1",
+          "ATK +168"
+        ],
+        [
+          "Forge cost",
+          "12000"
+        ],
+        [
+          "Material ID",
+          "6 × 3"
+        ],
+        [
+          "Sell price",
+          "1000"
+        ]
+      ],
+      "skills": []
+    },
+    "equipment-equipment-8": {
+      "stats": [
+        [
+          "Stats 1",
+          "ATK +218"
+        ],
+        [
+          "Forge cost",
+          "21000"
+        ],
+        [
+          "Material ID",
+          "7 × 3"
+        ],
+        [
+          "Sell price",
+          "2000"
+        ]
+      ],
+      "skills": []
+    },
+    "equipment-equipment-9": {
+      "stats": [
+        [
+          "Stats 1",
+          "ATK +267"
+        ],
+        [
+          "Forge cost",
+          "36000"
+        ],
+        [
+          "Material ID",
+          "8 × 3"
+        ],
+        [
+          "Sell price",
+          "3000"
+        ]
+      ],
+      "skills": []
+    },
+    "equipment-equipment-10": {
+      "stats": [
+        [
+          "Stats 1",
+          "ATK +317"
+        ],
+        [
+          "Sell price",
+          "10000"
+        ]
+      ],
+      "skills": []
+    },
+    "equipment-equipment-11": {
+      "stats": [
+        [
+          "Stats 1",
+          "ATK +414"
+        ],
+        [
+          "Forge cost",
+          "100000"
+        ],
+        [
+          "Material ID",
+          "9 × 3"
+        ],
+        [
+          "Sell price",
+          "20000"
+        ]
+      ],
+      "skills": []
+    },
+    "equipment-equipment-12": {
+      "stats": [
+        [
+          "Stats 1",
+          "ATK +502"
+        ],
+        [
+          "Forge cost",
+          "220000"
+        ],
+        [
+          "Material ID",
+          "11 × 3"
+        ],
+        [
+          "Sell price",
+          "30000"
+        ]
+      ],
+      "skills": []
+    },
+    "equipment-equipment-13": {
+      "stats": [
+        [
+          "Stats 1",
+          "ATK +590"
+        ],
+        [
+          "Forge cost",
+          "450000"
+        ],
+        [
+          "Material ID",
+          "12 × 3"
+        ],
+        [
+          "Sell price",
+          "40000"
+        ]
+      ],
+      "skills": []
+    },
+    "equipment-equipment-14": {
+      "stats": [
+        [
+          "Stats 1",
+          "ATK +678"
+        ],
+        [
+          "Forge cost",
+          "500000"
+        ],
+        [
+          "Material ID",
+          "13 × 3"
+        ],
+        [
+          "Sell price",
+          "60000"
+        ]
+      ],
+      "skills": []
+    },
+    "equipment-equipment-15": {
+      "stats": [
+        [
+          "Stats 1",
+          "ATK +914"
+        ],
+        [
+          "Forge cost",
+          "850000"
+        ],
+        [
+          "Material ID",
+          "14 × 3"
+        ],
+        [
+          "Sell price",
+          "100000"
+        ]
+      ],
+      "skills": []
+    },
+    "equipment-equipment-16": {
+      "stats": [
+        [
+          "Stats 1",
+          "ATK +1116"
+        ],
+        [
+          "Forge cost",
+          "1000000"
+        ],
+        [
+          "Material ID",
+          "15 × 3"
+        ],
+        [
+          "Sell price",
+          "150000"
+        ]
+      ],
+      "skills": []
+    },
+    "equipment-equipment-17": {
+      "stats": [
+        [
+          "Stats 1",
+          "ATK +1317"
+        ],
+        [
+          "Forge cost",
+          "2500000"
+        ],
+        [
+          "Material ID",
+          "16 × 3"
+        ],
+        [
+          "Sell price",
+          "200000"
+        ]
+      ],
+      "skills": []
+    },
+    "equipment-equipment-18": {
+      "stats": [
+        [
+          "Stats 1",
+          "ATK +1519"
+        ],
+        [
+          "Forge cost",
+          "6000000"
+        ],
+        [
+          "Material ID",
+          "17 × 3"
+        ],
+        [
+          "Sell price",
+          "250000"
+        ]
+      ],
+      "skills": []
+    },
+    "equipment-equipment-20": {
+      "stats": [
+        [
+          "Stats 1",
+          "ATK +3704, Sát thương chí mạng +2.5%"
+        ],
+        [
+          "Forge cost",
+          "25500000"
+        ],
+        [
+          "Material ID",
+          "19 × 3"
+        ],
+        [
+          "Sell price",
+          "400000"
+        ]
+      ],
+      "skills": []
+    },
+    "equipment-equipment-22": {
+      "stats": [
+        [
+          "Stats 1",
+          "HP +68"
+        ],
+        [
+          "Sell price",
+          "50"
+        ]
+      ],
+      "skills": []
+    },
+    "equipment-equipment-23": {
+      "stats": [
+        [
+          "Stats 1",
+          "HP +82"
+        ],
+        [
+          "Sell price",
+          "80"
+        ]
+      ],
+      "skills": []
+    },
+    "equipment-equipment-24": {
+      "stats": [
+        [
+          "Stats 1",
+          "HP +141"
+        ],
+        [
+          "Sell price",
+          "100"
+        ]
+      ],
+      "skills": []
+    },
+    "equipment-equipment-25": {
+      "stats": [
+        [
+          "Stats 1",
+          "HP +169"
+        ],
+        [
+          "Forge cost",
+          "1000"
+        ],
+        [
+          "Material ID",
+          "24 × 3"
+        ],
+        [
+          "Sell price",
+          "150"
+        ]
+      ],
+      "skills": []
+    },
+    "equipment-equipment-26": {
+      "stats": [
+        [
+          "Stats 1",
+          "HP +337"
+        ],
+        [
+          "Forge cost",
+          "1500"
+        ],
+        [
+          "Material ID",
+          "25 × 3"
+        ],
+        [
+          "Sell price",
+          "200"
+        ]
+      ],
+      "skills": []
+    },
+    "equipment-equipment-27": {
+      "stats": [
+        [
+          "Stats 1",
+          "HP +434"
+        ],
+        [
+          "Forge cost",
+          "4000"
+        ],
+        [
+          "Material ID",
+          "26 × 3"
+        ],
+        [
+          "Sell price",
+          "400"
+        ]
+      ],
+      "skills": []
+    },
+    "equipment-equipment-28": {
+      "stats": [
+        [
+          "Stats 1",
+          "HP +970"
+        ],
+        [
+          "Forge cost",
+          "12000"
+        ],
+        [
+          "Material ID",
+          "27 × 3"
+        ],
+        [
+          "Sell price",
+          "1000"
+        ]
+      ],
+      "skills": []
+    },
+    "equipment-equipment-29": {
+      "stats": [
+        [
+          "Stats 1",
+          "HP +1255"
+        ],
+        [
+          "Forge cost",
+          "21000"
+        ],
+        [
+          "Material ID",
+          "28 × 3"
+        ],
+        [
+          "Sell price",
+          "2000"
+        ]
+      ],
+      "skills": []
+    },
+    "equipment-equipment-30": {
+      "stats": [
+        [
+          "Stats 1",
+          "HP +1541"
+        ],
+        [
+          "Forge cost",
+          "36000"
+        ],
+        [
+          "Material ID",
+          "29 × 3"
+        ],
+        [
+          "Sell price",
+          "3000"
+        ]
+      ],
+      "skills": []
+    },
+    "equipment-equipment-31": {
+      "stats": [
+        [
+          "Stats 1",
+          "HP +1826"
+        ],
+        [
+          "Sell price",
+          "10000"
+        ]
+      ],
+      "skills": []
+    },
+    "equipment-equipment-32": {
+      "stats": [
+        [
+          "Stats 1",
+          "HP +2645"
+        ],
+        [
+          "Forge cost",
+          "100000"
+        ],
+        [
+          "Material ID",
+          "30 × 3"
+        ],
+        [
+          "Sell price",
+          "20000"
+        ]
+      ],
+      "skills": []
+    },
+    "equipment-equipment-33": {
+      "stats": [
+        [
+          "Stats 1",
+          "HP +3207"
+        ],
+        [
+          "Forge cost",
+          "220000"
+        ],
+        [
+          "Material ID",
+          "32 × 3"
+        ],
+        [
+          "Sell price",
+          "30000"
+        ]
+      ],
+      "skills": []
+    },
+    "equipment-equipment-34": {
+      "stats": [
+        [
+          "Stats 1",
+          "HP +3770"
+        ],
+        [
+          "Forge cost",
+          "450000"
+        ],
+        [
+          "Material ID",
+          "33 × 3"
+        ],
+        [
+          "Sell price",
+          "40000"
+        ]
+      ],
+      "skills": []
+    },
+    "equipment-equipment-35": {
+      "stats": [
+        [
+          "Stats 1",
+          "HP +4333"
+        ],
+        [
+          "Forge cost",
+          "500000"
+        ],
+        [
+          "Material ID",
+          "34 × 3"
+        ],
+        [
+          "Sell price",
+          "60000"
+        ]
+      ],
+      "skills": []
+    },
+    "equipment-equipment-36": {
+      "stats": [
+        [
+          "Stats 1",
+          "HP +6401"
+        ],
+        [
+          "Forge cost",
+          "850000"
+        ],
+        [
+          "Material ID",
+          "35 × 3"
+        ],
+        [
+          "Sell price",
+          "100000"
+        ]
+      ],
+      "skills": []
+    },
+    "equipment-equipment-37": {
+      "stats": [
+        [
+          "Stats 1",
+          "HP +7811"
+        ],
+        [
+          "Forge cost",
+          "1000000"
+        ],
+        [
+          "Material ID",
+          "36 × 3"
+        ],
+        [
+          "Sell price",
+          "150000"
+        ]
+      ],
+      "skills": []
+    },
+    "equipment-equipment-38": {
+      "stats": [
+        [
+          "Stats 1",
+          "HP +9222"
+        ],
+        [
+          "Forge cost",
+          "2500000"
+        ],
+        [
+          "Material ID",
+          "37 × 3"
+        ],
+        [
+          "Sell price",
+          "200000"
+        ]
+      ],
+      "skills": []
+    },
+    "equipment-equipment-39": {
+      "stats": [
+        [
+          "Stats 1",
+          "HP +10632"
+        ],
+        [
+          "Forge cost",
+          "6000000"
+        ],
+        [
+          "Material ID",
+          "38 × 3"
+        ],
+        [
+          "Sell price",
+          "250000"
+        ]
+      ],
+      "skills": []
+    },
+    "equipment-equipment-40": {
+      "stats": [
+        [
+          "Stats 1",
+          "HP +32455, Giảm sát thương +1%"
+        ],
+        [
+          "Forge cost",
+          "12000000"
+        ],
+        [
+          "Material ID",
+          "39 × 3"
+        ],
+        [
+          "Sell price",
+          "300000"
+        ]
+      ],
+      "skills": []
+    },
+    "equipment-equipment-41": {
+      "stats": [
+        [
+          "Stats 1",
+          "HP +52449, Giảm sát thương +2%"
+        ],
+        [
+          "Forge cost",
+          "25500000"
+        ],
+        [
+          "Material ID",
+          "40 × 3"
+        ],
+        [
+          "Sell price",
+          "400000"
+        ]
+      ],
+      "skills": []
+    },
+    "equipment-equipment-42": {
+      "stats": [
+        [
+          "Stats 1",
+          "HP +52449, HP +7%"
+        ],
+        [
+          "Stats 2",
+          "[Đấu sĩ] HP +6%, Xuyên phòng thủ +5%"
+        ],
+        [
+          "Sell price",
+          "400000"
+        ]
+      ],
+      "skills": []
+    },
+    "equipment-equipment-44": {
+      "stats": [
+        [
+          "Stats 1",
+          "HP +54"
+        ],
+        [
+          "Sell price",
+          "80"
+        ]
+      ],
+      "skills": []
+    },
+    "equipment-equipment-45": {
+      "stats": [
+        [
+          "Stats 1",
+          "HP +94"
+        ],
+        [
+          "Sell price",
+          "100"
+        ]
+      ],
+      "skills": []
+    },
+    "equipment-equipment-47": {
+      "stats": [
+        [
+          "Stats 1",
+          "HP +225"
+        ],
+        [
+          "Forge cost",
+          "1500"
+        ],
+        [
+          "Material ID",
+          "46 × 3"
+        ],
+        [
+          "Sell price",
+          "200"
+        ]
+      ],
+      "skills": []
+    },
+    "equipment-equipment-49": {
+      "stats": [
+        [
+          "Stats 1",
+          "HP +647"
+        ],
+        [
+          "Forge cost",
+          "12000"
+        ],
+        [
+          "Material ID",
+          "48 × 3"
+        ],
+        [
+          "Sell price",
+          "1000"
+        ]
+      ],
+      "skills": []
+    },
+    "equipment-equipment-51": {
+      "stats": [
+        [
+          "Stats 1",
+          "HP +1027"
+        ],
+        [
+          "Forge cost",
+          "36000"
+        ],
+        [
+          "Material ID",
+          "50 × 3"
+        ],
+        [
+          "Sell price",
+          "3000"
+        ]
+      ],
+      "skills": []
+    },
+    "equipment-equipment-52": {
+      "stats": [
+        [
+          "Stats 1",
+          "HP +1217"
+        ],
+        [
+          "Sell price",
+          "10000"
+        ]
+      ],
+      "skills": []
+    },
+    "equipment-equipment-53": {
+      "stats": [
+        [
+          "Stats 1",
+          "HP +1763"
+        ],
+        [
+          "Forge cost",
+          "100000"
+        ],
+        [
+          "Material ID",
+          "51 × 3"
+        ],
+        [
+          "Sell price",
+          "20000"
+        ]
+      ],
+      "skills": []
+    },
+    "equipment-equipment-54": {
+      "stats": [
+        [
+          "Stats 1",
+          "HP +2138"
+        ],
+        [
+          "Forge cost",
+          "220000"
+        ],
+        [
+          "Material ID",
+          "53 × 3"
+        ],
+        [
+          "Sell price",
+          "30000"
+        ]
+      ],
+      "skills": []
+    },
+    "equipment-equipment-55": {
+      "stats": [
+        [
+          "Stats 1",
+          "HP +2513"
+        ],
+        [
+          "Forge cost",
+          "450000"
+        ],
+        [
+          "Material ID",
+          "54 × 3"
+        ],
+        [
+          "Sell price",
+          "40000"
+        ]
+      ],
+      "skills": []
+    },
+    "equipment-equipment-56": {
+      "stats": [
+        [
+          "Stats 1",
+          "HP +2889"
+        ],
+        [
+          "Forge cost",
+          "500000"
+        ],
+        [
+          "Material ID",
+          "55 × 3"
+        ],
+        [
+          "Sell price",
+          "60000"
+        ]
+      ],
+      "skills": []
+    },
+    "equipment-equipment-57": {
+      "stats": [
+        [
+          "Stats 1",
+          "HP +4267"
+        ],
+        [
+          "Forge cost",
+          "850000"
+        ],
+        [
+          "Material ID",
+          "56 × 3"
+        ],
+        [
+          "Sell price",
+          "100000"
+        ]
+      ],
+      "skills": []
+    },
+    "equipment-equipment-58": {
+      "stats": [
+        [
+          "Stats 1",
+          "HP +5207"
+        ],
+        [
+          "Forge cost",
+          "1000000"
+        ],
+        [
+          "Material ID",
+          "57 × 3"
+        ],
+        [
+          "Sell price",
+          "150000"
+        ]
+      ],
+      "skills": []
+    },
+    "equipment-equipment-59": {
+      "stats": [
+        [
+          "Stats 1",
+          "HP +6148"
+        ],
+        [
+          "Forge cost",
+          "2500000"
+        ],
+        [
+          "Material ID",
+          "58 × 3"
+        ],
+        [
+          "Sell price",
+          "200000"
+        ]
+      ],
+      "skills": []
+    },
+    "equipment-equipment-61": {
+      "stats": [
+        [
+          "Stats 1",
+          "HP +20146, Đỡ đòn +1%"
+        ],
+        [
+          "Forge cost",
+          "12000000"
+        ],
+        [
+          "Material ID",
+          "60 × 3"
+        ],
+        [
+          "Sell price",
+          "300000"
+        ]
+      ],
+      "skills": []
+    },
+    "equipment-equipment-62": {
+      "stats": [
+        [
+          "Stats 1",
+          "HP +32367, Đỡ đòn +2%"
+        ],
+        [
+          "Forge cost",
+          "25500000"
+        ],
+        [
+          "Material ID",
+          "61 × 3"
+        ],
+        [
+          "Sell price",
+          "400000"
+        ]
+      ],
+      "skills": []
+    },
+    "equipment-equipment-63": {
+      "stats": [
+        [
+          "Stats 1",
+          "HP +32367, HP +7%"
+        ],
+        [
+          "Stats 2",
+          "[Đấu sĩ] HP +6%, SPD +20"
+        ],
+        [
+          "Sell price",
+          "400000"
+        ]
+      ],
+      "skills": []
+    },
+    "equipment-equipment-64": {
+      "stats": [
+        [
+          "Stats 1",
+          "ATK +10"
+        ],
+        [
+          "Sell price",
+          "50"
+        ]
+      ],
+      "skills": []
+    },
+    "equipment-equipment-65": {
+      "stats": [
+        [
+          "Stats 1",
+          "ATK +12"
+        ],
+        [
+          "Sell price",
+          "80"
+        ]
+      ],
+      "skills": []
+    },
+    "equipment-equipment-66": {
+      "stats": [
+        [
+          "Stats 1",
+          "ATK +21"
+        ],
+        [
+          "Sell price",
+          "100"
+        ]
+      ],
+      "skills": []
+    },
+    "equipment-equipment-67": {
+      "stats": [
+        [
+          "Stats 1",
+          "ATK +25"
+        ],
+        [
+          "Forge cost",
+          "1000"
+        ],
+        [
+          "Material ID",
+          "66 × 3"
+        ],
+        [
+          "Sell price",
+          "150"
+        ]
+      ],
+      "skills": []
+    },
+    "equipment-equipment-68": {
+      "stats": [
+        [
+          "Stats 1",
+          "ATK +44"
+        ],
+        [
+          "Forge cost",
+          "1500"
+        ],
+        [
+          "Material ID",
+          "67 × 3"
+        ],
+        [
+          "Sell price",
+          "200"
+        ]
+      ],
+      "skills": []
+    },
+    "equipment-equipment-70": {
+      "stats": [
+        [
+          "Stats 1",
+          "ATK +112"
+        ],
+        [
+          "Forge cost",
+          "12000"
+        ],
+        [
+          "Material ID",
+          "69 × 3"
+        ],
+        [
+          "Sell price",
+          "1000"
+        ]
+      ],
+      "skills": []
+    },
+    "equipment-equipment-74": {
+      "stats": [
+        [
+          "Stats 1",
+          "ATK +276"
+        ],
+        [
+          "Forge cost",
+          "100000"
+        ],
+        [
+          "Material ID",
+          "72 × 3"
+        ],
+        [
+          "Sell price",
+          "20000"
+        ]
+      ],
+      "skills": []
+    },
+    "equipment-equipment-75": {
+      "stats": [
+        [
+          "Stats 1",
+          "ATK +335"
+        ],
+        [
+          "Forge cost",
+          "220000"
+        ],
+        [
+          "Material ID",
+          "74 × 3"
+        ],
+        [
+          "Sell price",
+          "30000"
+        ]
+      ],
+      "skills": []
+    },
+    "equipment-equipment-76": {
+      "stats": [
+        [
+          "Stats 1",
+          "ATK +393"
+        ],
+        [
+          "Forge cost",
+          "450000"
+        ],
+        [
+          "Material ID",
+          "75 × 3"
+        ],
+        [
+          "Sell price",
+          "40000"
+        ]
+      ],
+      "skills": []
+    },
+    "equipment-equipment-77": {
+      "stats": [
+        [
+          "Stats 1",
+          "ATK +452"
+        ],
+        [
+          "Forge cost",
+          "500000"
+        ],
+        [
+          "Material ID",
+          "76 × 3"
+        ],
+        [
+          "Sell price",
+          "60000"
+        ]
+      ],
+      "skills": []
+    },
+    "equipment-equipment-78": {
+      "stats": [
+        [
+          "Stats 1",
+          "ATK +610"
+        ],
+        [
+          "Forge cost",
+          "850000"
+        ],
+        [
+          "Material ID",
+          "77 × 3"
+        ],
+        [
+          "Sell price",
+          "100000"
+        ]
+      ],
+      "skills": []
+    },
+    "equipment-equipment-79": {
+      "stats": [
+        [
+          "Stats 1",
+          "ATK +744"
+        ],
+        [
+          "Forge cost",
+          "1000000"
+        ],
+        [
+          "Material ID",
+          "78 × 3"
+        ],
+        [
+          "Sell price",
+          "150000"
+        ]
+      ],
+      "skills": []
+    },
+    "equipment-equipment-81": {
+      "stats": [
+        [
+          "Stats 1",
+          "ATK +1013"
+        ],
+        [
+          "Forge cost",
+          "6000000"
+        ],
+        [
+          "Material ID",
+          "80 × 3"
+        ],
+        [
+          "Sell price",
+          "250000"
+        ]
+      ],
+      "skills": []
+    },
+    "equipment-equipment-83": {
+      "stats": [
+        [
+          "Stats 1",
+          "ATK +2469, Sát thương kỹ năng +5%"
+        ],
+        [
+          "Forge cost",
+          "25500000"
+        ],
+        [
+          "Material ID",
+          "82 × 3"
+        ],
+        [
+          "Sell price",
+          "400000"
+        ]
+      ],
+      "skills": []
+    },
+    "equipment-equipment-84": {
+      "stats": [
+        [
+          "Stats 1",
+          "ATK +2469, ATK +7%"
+        ],
+        [
+          "Stats 2",
+          "[Đấu sĩ] ATK +6%, Tỉ lệ chí mạng +2.5%"
+        ],
+        [
+          "Sell price",
+          "400000"
+        ]
+      ],
+      "skills": []
+    },
+    "equipment-equipment-85": {
+      "stats": [
+        [
+          "Stats 1",
+          "ATK +3704, ATK +7%"
+        ],
+        [
+          "Stats 2",
+          "[Kiếm sĩ] ATK +6%, Tỉ lệ chí mạng +2.5%"
+        ],
+        [
+          "Sell price",
+          "400000"
+        ]
+      ],
+      "skills": []
+    },
+    "equipment-equipment-86": {
+      "stats": [
+        [
+          "Stats 1",
+          "ATK +3704, ATK +7%"
+        ],
+        [
+          "Stats 2",
+          "[Hỗ trợ] ATK +6%, Tỉ lệ chí mạng +2.5%"
+        ],
+        [
+          "Sell price",
+          "400000"
+        ]
+      ],
+      "skills": []
+    },
+    "equipment-equipment-87": {
+      "stats": [
+        [
+          "Stats 1",
+          "ATK +3704, ATK +7%"
+        ],
+        [
+          "Stats 2",
+          "[Xạ thủ] ATK +6%, ATK +7%"
+        ],
+        [
+          "Sell price",
+          "400000"
+        ]
+      ],
+      "skills": []
+    },
+    "equipment-equipment-88": {
+      "stats": [
+        [
+          "Stats 1",
+          "ATK +3704, ATK +7%"
+        ],
+        [
+          "Stats 2",
+          "[Chỉ huy] ATK +6%, Đỡ đòn +5%"
+        ],
+        [
+          "Sell price",
+          "400000"
+        ]
+      ],
+      "skills": []
+    },
+    "equipment-equipment-89": {
+      "stats": [
+        [
+          "Stats 1",
+          "HP +52449, HP +7%"
+        ],
+        [
+          "Stats 2",
+          "[Kiếm sĩ] HP +6%, Chính xác +5%"
+        ],
+        [
+          "Sell price",
+          "400000"
+        ]
+      ],
+      "skills": []
+    },
+    "equipment-equipment-91": {
+      "stats": [
+        [
+          "Stats 1",
+          "HP +52449, HP +7%"
+        ],
+        [
+          "Stats 2",
+          "[Xạ thủ] HP +6%, Giảm sát thương +5%"
+        ],
+        [
+          "Sell price",
+          "400000"
+        ]
+      ],
+      "skills": []
+    },
+    "equipment-equipment-92": {
+      "stats": [
+        [
+          "Stats 1",
+          "HP +52449, HP +7%"
+        ],
+        [
+          "Stats 2",
+          "[Chỉ huy] HP +6%, Giảm sát thương +5%"
+        ],
+        [
+          "Sell price",
+          "400000"
+        ]
+      ],
+      "skills": []
+    },
+    "equipment-equipment-93": {
+      "stats": [
+        [
+          "Stats 1",
+          "HP +32367, HP +7%"
+        ],
+        [
+          "Stats 2",
+          "[Kiếm sĩ] HP +6%, SPD +20"
+        ],
+        [
+          "Sell price",
+          "400000"
+        ]
+      ],
+      "skills": []
+    },
+    "equipment-equipment-94": {
+      "stats": [
+        [
+          "Stats 1",
+          "HP +32367, HP +7%"
+        ],
+        [
+          "Stats 2",
+          "[Hỗ trợ] HP +6%, SPD +20"
+        ],
+        [
+          "Sell price",
+          "400000"
+        ]
+      ],
+      "skills": []
+    },
+    "equipment-equipment-95": {
+      "stats": [
+        [
+          "Stats 1",
+          "HP +32367, HP +7%"
+        ],
+        [
+          "Stats 2",
+          "[Xạ thủ] HP +6%, SPD +20"
+        ],
+        [
+          "Sell price",
+          "400000"
+        ]
+      ],
+      "skills": []
+    },
+    "equipment-equipment-98": {
+      "stats": [
+        [
+          "Stats 1",
+          "ATK +2469, ATK +7%"
+        ],
+        [
+          "Stats 2",
+          "[Hỗ trợ] ATK +6%, Giảm sát thương +5%"
+        ],
+        [
+          "Sell price",
+          "400000"
+        ]
+      ],
+      "skills": []
+    },
+    "equipment-equipment-99": {
+      "stats": [
+        [
+          "Stats 1",
+          "ATK +2469, ATK +7%"
+        ],
+        [
+          "Stats 2",
+          "[Xạ thủ] ATK +6%, Sát thương kỹ năng +5%"
+        ],
+        [
+          "Sell price",
+          "400000"
+        ]
+      ],
+      "skills": []
+    },
+    "artifacts-artifacts-1": {
+      "stats": [
+        [
+          "Stage 1",
+          "ATK +1"
+        ]
+      ],
+      "skills": []
+    },
+    "artifacts-artifacts-2": {
+      "stats": [
+        [
+          "Stage 1",
+          "Sát thương lên Kiếm sĩ +5%, ATK +150"
+        ],
+        [
+          "Stage 2",
+          "Sát thương lên Kiếm sĩ +6.5%, ATK +195"
+        ],
+        [
+          "Stage 3",
+          "Sát thương lên Kiếm sĩ +8%, ATK +240"
+        ],
+        [
+          "Stage 4",
+          "Sát thương lên Kiếm sĩ +10%, ATK +300"
+        ]
+      ],
+      "skills": []
+    },
+    "artifacts-artifacts-3": {
+      "stats": [
+        [
+          "Stage 1",
+          "Sát thương lên Đấu sĩ +5%, ATK +150"
+        ],
+        [
+          "Stage 2",
+          "Sát thương lên Đấu sĩ +6.5%, ATK +195"
+        ],
+        [
+          "Stage 3",
+          "Sát thương lên Đấu sĩ +8%, ATK +240"
+        ],
+        [
+          "Stage 4",
+          "Sát thương lên Đấu sĩ +10%, ATK +300"
+        ]
+      ],
+      "skills": []
+    },
+    "artifacts-artifacts-4": {
+      "stats": [
+        [
+          "Stage 1",
+          "Sát thương lên Hỗ trợ +5%, ATK +150"
+        ],
+        [
+          "Stage 2",
+          "Sát thương lên Hỗ trợ +6.5%, ATK +195"
+        ],
+        [
+          "Stage 3",
+          "Sát thương lên Hỗ trợ +8%, ATK +240"
+        ],
+        [
+          "Stage 4",
+          "Sát thương lên Hỗ trợ +10%, ATK +300"
+        ]
+      ],
+      "skills": []
+    },
+    "artifacts-artifacts-5": {
+      "stats": [
+        [
+          "Stage 1",
+          "Sát thương lên Chỉ huy +5%, ATK +150"
+        ],
+        [
+          "Stage 2",
+          "Sát thương lên Chỉ huy +6.5%, ATK +195"
+        ],
+        [
+          "Stage 3",
+          "Sát thương lên Chỉ huy +8%, ATK +240"
+        ],
+        [
+          "Stage 4",
+          "Sát thương lên Chỉ huy +10%, ATK +300"
+        ]
+      ],
+      "skills": []
+    },
+    "artifacts-artifacts-6": {
+      "stats": [
+        [
+          "Stage 1",
+          "Sát thương lên Xạ thủ +5%, ATK +150"
+        ],
+        [
+          "Stage 2",
+          "Sát thương lên Xạ thủ +6.5%, ATK +195"
+        ],
+        [
+          "Stage 3",
+          "Sát thương lên Xạ thủ +8%, ATK +240"
+        ],
+        [
+          "Stage 4",
+          "Sát thương lên Xạ thủ +10%, ATK +300"
+        ]
+      ],
+      "skills": []
+    },
+    "artifacts-artifacts-7": {
+      "stats": [
+        [
+          "Stage 1",
+          "Sát thương lên Hỗ trợ +8%, ATK +240"
+        ],
+        [
+          "Stage 2",
+          "Sát thương lên Hỗ trợ +10%, ATK +300"
+        ],
+        [
+          "Stage 3",
+          "Sát thương lên Hỗ trợ +12%, ATK +360"
+        ],
+        [
+          "Stage 4",
+          "Sát thương lên Hỗ trợ +15%, ATK +450"
+        ]
+      ],
+      "skills": []
+    },
+    "artifacts-artifacts-8": {
+      "stats": [
+        [
+          "Stage 1",
+          "Sát thương lên Chỉ huy +8%, ATK +240"
+        ],
+        [
+          "Stage 2",
+          "Sát thương lên Chỉ huy +10%, ATK +300"
+        ],
+        [
+          "Stage 3",
+          "Sát thương lên Chỉ huy +12%, ATK +360"
+        ],
+        [
+          "Stage 4",
+          "Sát thương lên Chỉ huy +15%, ATK +450"
+        ]
+      ],
+      "skills": []
+    },
+    "artifacts-artifacts-10": {
+      "stats": [
+        [
+          "Stage 1",
+          "Sát thương lên Xạ thủ +8%, ATK +240"
+        ],
+        [
+          "Stage 2",
+          "Sát thương lên Xạ thủ +10%, ATK +300"
+        ],
+        [
+          "Stage 3",
+          "Sát thương lên Xạ thủ +12%, ATK +360"
+        ],
+        [
+          "Stage 4",
+          "Sát thương lên Xạ thủ +15%, ATK +450"
+        ]
+      ],
+      "skills": []
+    },
+    "artifacts-artifacts-12": {
+      "stats": [
+        [
+          "Stage 1",
+          "Sát thương lên Kiếm sĩ +12%, ATK +360"
+        ],
+        [
+          "Stage 2",
+          "Sát thương lên Kiếm sĩ +14%, ATK +420"
+        ],
+        [
+          "Stage 3",
+          "Sát thương lên Kiếm sĩ +16%, ATK +480"
+        ],
+        [
+          "Stage 4",
+          "Sát thương lên Kiếm sĩ +18%, ATK +540"
+        ],
+        [
+          "Stage 5",
+          "Sát thương lên Kiếm sĩ +20%, ATK +600"
+        ]
+      ],
+      "skills": []
+    },
+    "artifacts-artifacts-14": {
+      "stats": [
+        [
+          "Stage 1",
+          "Sát thương lên Đấu sĩ +12%, ATK +360"
+        ],
+        [
+          "Stage 2",
+          "Sát thương lên Đấu sĩ +14%, ATK +420"
+        ],
+        [
+          "Stage 3",
+          "Sát thương lên Đấu sĩ +16%, ATK +480"
+        ],
+        [
+          "Stage 4",
+          "Sát thương lên Đấu sĩ +18%, ATK +540"
+        ],
+        [
+          "Stage 5",
+          "Sát thương lên Đấu sĩ +20%, ATK +600"
+        ]
+      ],
+      "skills": []
+    },
+    "artifacts-artifacts-16": {
+      "stats": [
+        [
+          "Stage 1",
+          "Sát thương lên Chỉ huy +12%, ATK +360"
+        ],
+        [
+          "Stage 2",
+          "Sát thương lên Chỉ huy +14%, ATK +420"
+        ],
+        [
+          "Stage 3",
+          "Sát thương lên Chỉ huy +16%, ATK +480"
+        ],
+        [
+          "Stage 4",
+          "Sát thương lên Chỉ huy +18%, ATK +540"
+        ],
+        [
+          "Stage 5",
+          "Sát thương lên Chỉ huy +20%, ATK +600"
+        ]
+      ],
+      "skills": []
+    },
+    "artifacts-artifacts-17": {
+      "stats": [
+        [
+          "Stage 1",
+          "SPD +12, HP +2%"
+        ],
+        [
+          "Stage 2",
+          "SPD +15, HP +3%"
+        ],
+        [
+          "Stage 3",
+          "SPD +18, HP +4%"
+        ],
+        [
+          "Stage 4",
+          "SPD +21, HP +5%"
+        ],
+        [
+          "Stage 5",
+          "SPD +24, HP +6%"
+        ]
+      ],
+      "skills": []
+    },
+    "artifacts-artifacts-18": {
+      "stats": [
+        [
+          "Stage 1",
+          "Sát thương lên Chỉ huy +17%, ATK +500"
+        ],
+        [
+          "Stage 2",
+          "Sát thương lên Chỉ huy +19%, ATK +570"
+        ],
+        [
+          "Stage 3",
+          "Sát thương lên Chỉ huy +22%, ATK +660"
+        ],
+        [
+          "Stage 4",
+          "Sát thương lên Chỉ huy +25%, ATK +750"
+        ],
+        [
+          "Stage 5",
+          "Sát thương lên Chỉ huy +28%, ATK +840"
+        ]
+      ],
+      "skills": []
+    },
+    "artifacts-artifacts-19": {
+      "stats": [
+        [
+          "Stage 1",
+          "Sát thương lên Hỗ trợ +17%, ATK +500"
+        ],
+        [
+          "Stage 2",
+          "Sát thương lên Hỗ trợ +19%, ATK +570"
+        ],
+        [
+          "Stage 3",
+          "Sát thương lên Hỗ trợ +22%, ATK +660"
+        ],
+        [
+          "Stage 4",
+          "Sát thương lên Hỗ trợ +25%, ATK +750"
+        ],
+        [
+          "Stage 5",
+          "Sát thương lên Hỗ trợ +28%, ATK +840"
+        ]
+      ],
+      "skills": []
+    },
+    "artifacts-artifacts-20": {
+      "stats": [
+        [
+          "Stage 1",
+          "ATK +6%, Chính xác +1%"
+        ],
+        [
+          "Stage 2",
+          "ATK +6.5%, Chính xác +1.5%"
+        ],
+        [
+          "Stage 3",
+          "ATK +7%, Chính xác +2%"
+        ],
+        [
+          "Stage 4",
+          "ATK +7.5%, Chính xác +2.5%"
+        ],
+        [
+          "Stage 5",
+          "ATK +8%, Chính xác +3%"
+        ]
+      ],
+      "skills": []
+    },
+    "artifacts-artifacts-21": {
+      "stats": [
+        [
+          "Stage 1",
+          "Sát thương lên Đấu sĩ +17%, ATK +500"
+        ],
+        [
+          "Stage 2",
+          "Sát thương lên Đấu sĩ +19%, ATK +570"
+        ],
+        [
+          "Stage 3",
+          "Sát thương lên Đấu sĩ +22%, ATK +660"
+        ],
+        [
+          "Stage 4",
+          "Sát thương lên Đấu sĩ +25%, ATK +750"
+        ],
+        [
+          "Stage 5",
+          "Sát thương lên Đấu sĩ +28%, ATK +840"
+        ]
+      ],
+      "skills": []
+    },
+    "artifacts-artifacts-22": {
+      "stats": [
+        [
+          "Stage 1",
+          "Sát thương lên Kiếm sĩ +17%, ATK +500"
+        ],
+        [
+          "Stage 2",
+          "Sát thương lên Kiếm sĩ +19%, ATK +570"
+        ],
+        [
+          "Stage 3",
+          "Sát thương lên Kiếm sĩ +22%, ATK +660"
+        ],
+        [
+          "Stage 4",
+          "Sát thương lên Kiếm sĩ +25%, ATK +750"
+        ],
+        [
+          "Stage 5",
+          "Sát thương lên Kiếm sĩ +28%, ATK +840"
+        ]
+      ],
+      "skills": []
+    },
+    "artifacts-artifacts-23": {
+      "stats": [
+        [
+          "Stage 1",
+          "Sát thương lên Xạ thủ +17%, ATK +500"
+        ],
+        [
+          "Stage 2",
+          "Sát thương lên Xạ thủ +19%, ATK +570"
+        ],
+        [
+          "Stage 3",
+          "Sát thương lên Xạ thủ +22%, ATK +660"
+        ],
+        [
+          "Stage 4",
+          "Sát thương lên Xạ thủ +25%, ATK +750"
+        ],
+        [
+          "Stage 5",
+          "Sát thương lên Xạ thủ +28%, ATK +840"
+        ]
+      ],
+      "skills": []
+    },
+    "artifacts-artifacts-24": {
+      "stats": [
+        [
+          "Stage 1",
+          "ATK +7%, Sát thương chuẩn +15% · [Endurance] Tỉ lệ chí mạng +4.5%"
+        ],
+        [
+          "Stage 2",
+          "ATK +8%, Sát thương chuẩn +16% · [Endurance] Tỉ lệ chí mạng +4.5%"
+        ],
+        [
+          "Stage 3",
+          "ATK +9%, Sát thương chuẩn +17% · [Endurance] Tỉ lệ chí mạng +4.5%"
+        ],
+        [
+          "Stage 4",
+          "ATK +10%, Sát thương chuẩn +18% · [Endurance] Tỉ lệ chí mạng +4.5%"
+        ],
+        [
+          "Stage 5",
+          "ATK +11%, Sát thương chuẩn +19% · [Endurance] Tỉ lệ chí mạng +4.5%"
+        ],
+        [
+          "Stage 6",
+          "ATK +12%, Sát thương chuẩn +20% · [Endurance] Tỉ lệ chí mạng +4.5%"
+        ]
+      ],
+      "skills": []
+    },
+    "artifacts-artifacts-25": {
+      "stats": [
+        [
+          "Stage 1",
+          "Giảm sát thương +3%, HP +3% · [Endurance] Sát thương chuẩn +12%"
+        ],
+        [
+          "Stage 2",
+          "Giảm sát thương +4%, HP +4% · [Endurance] Sát thương chuẩn +12%"
+        ],
+        [
+          "Stage 3",
+          "Giảm sát thương +5%, HP +5% · [Endurance] Sát thương chuẩn +12%"
+        ],
+        [
+          "Stage 4",
+          "Giảm sát thương +6%, HP +6% · [Endurance] Sát thương chuẩn +12%"
+        ],
+        [
+          "Stage 5",
+          "Giảm sát thương +7%, HP +7% · [Endurance] Sát thương chuẩn +12%"
+        ],
+        [
+          "Stage 6",
+          "Giảm sát thương +8%, HP +8% · [Endurance] Sát thương chuẩn +12%"
+        ]
+      ],
+      "skills": []
+    },
+    "artifacts-artifacts-26": {
+      "stats": [
+        [
+          "Stage 1",
+          "ATK +7%, Chính xác +1.5% · [Precision] Sát thương kỹ năng +25%"
+        ],
+        [
+          "Stage 2",
+          "ATK +8%, Chính xác +2% · [Precision] Sát thương kỹ năng +25%"
+        ],
+        [
+          "Stage 3",
+          "ATK +9%, Chính xác +2.5% · [Precision] Sát thương kỹ năng +25%"
+        ],
+        [
+          "Stage 4",
+          "ATK +10%, Chính xác +3% · [Precision] Sát thương kỹ năng +25%"
+        ],
+        [
+          "Stage 5",
+          "ATK +11%, Chính xác +3.5% · [Precision] Sát thương kỹ năng +25%"
+        ],
+        [
+          "Stage 6",
+          "ATK +12%, Chính xác +4% · [Precision] Sát thương kỹ năng +25%"
+        ]
+      ],
+      "skills": []
+    },
+    "artifacts-artifacts-27": {
+      "stats": [
+        [
+          "Stage 1",
+          "ATK +3%, HP +3% · [Precision] Kháng khống chế +10%"
+        ],
+        [
+          "Stage 2",
+          "ATK +4%, HP +4% · [Precision] Kháng khống chế +11%"
+        ],
+        [
+          "Stage 3",
+          "ATK +5%, HP +5% · [Precision] Kháng khống chế +12%"
+        ],
+        [
+          "Stage 4",
+          "ATK +6%, HP +6% · [Precision] Kháng khống chế +13%"
+        ],
+        [
+          "Stage 5",
+          "ATK +7%, HP +7% · [Precision] Kháng khống chế +14%"
+        ],
+        [
+          "Stage 6",
+          "ATK +8%, HP +8% · [Precision] Kháng khống chế +15%"
+        ]
+      ],
+      "skills": []
+    },
+    "artifacts-artifacts-28": {
+      "stats": [
+        [
+          "Stage 1",
+          "Giảm sát thương +3%, HP +3% · [Agility] HP +5%"
+        ],
+        [
+          "Stage 2",
+          "Giảm sát thương +4%, HP +4% · [Agility] HP +6%"
+        ],
+        [
+          "Stage 3",
+          "Giảm sát thương +5%, HP +5% · [Agility] HP +7%"
+        ],
+        [
+          "Stage 4",
+          "Giảm sát thương +6%, HP +6% · [Agility] HP +8%"
+        ],
+        [
+          "Stage 5",
+          "Giảm sát thương +7%, HP +7% · [Agility] HP +9%"
+        ],
+        [
+          "Stage 6",
+          "Giảm sát thương +8%, HP +8% · [Agility] HP +10%"
+        ]
+      ],
+      "skills": []
+    },
+    "artifacts-artifacts-29": {
+      "stats": [
+        [
+          "Stage 1",
+          "SPD +21, HP +1% · [Agility] Sát thương chí mạng +4.5%"
+        ],
+        [
+          "Stage 2",
+          "SPD +25, HP +2% · [Agility] Sát thương chí mạng +4.5%"
+        ],
+        [
+          "Stage 3",
+          "SPD +29, HP +3% · [Agility] Sát thương chí mạng +4.5%"
+        ],
+        [
+          "Stage 4",
+          "SPD +34, HP +4% · [Agility] Sát thương chí mạng +4.5%"
+        ],
+        [
+          "Stage 5",
+          "SPD +38, HP +5% · [Agility] Sát thương chí mạng +4.5%"
+        ],
+        [
+          "Stage 6",
+          "SPD +42, HP +6% · [Agility] Sát thương chí mạng +4.5%"
+        ]
+      ],
+      "skills": []
+    },
+    "artifacts-artifacts-30": {
+      "stats": [
+        [
+          "Stage 1",
+          "Sát thương lên Chỉ huy +23%, ATK +680 · [Agility] Sát thương chí mạng +12.5%"
+        ],
+        [
+          "Stage 2",
+          "Sát thương lên Chỉ huy +26%, ATK +800 · [Agility] Sát thương chí mạng +12.5%"
+        ],
+        [
+          "Stage 3",
+          "Sát thương lên Chỉ huy +30%, ATK +920 · [Agility] Sát thương chí mạng +12.5%"
+        ],
+        [
+          "Stage 4",
+          "Sát thương lên Chỉ huy +34%, ATK +1040 · [Agility] Sát thương chí mạng +12.5%"
+        ],
+        [
+          "Stage 5",
+          "Sát thương lên Chỉ huy +38%, ATK +1160 · [Agility] Sát thương chí mạng +12.5%"
+        ],
+        [
+          "Stage 6",
+          "Sát thương lên Chỉ huy +42%, ATK +1280 · [Agility] Sát thương chí mạng +12.5%"
+        ]
+      ],
+      "skills": []
+    },
+    "artifacts-artifacts-31": {
+      "stats": [
+        [
+          "Stage 1",
+          "Sát thương lên Đấu sĩ +23%, ATK +680 · [Lucidity] HP +12%"
+        ],
+        [
+          "Stage 2",
+          "Sát thương lên Đấu sĩ +26%, ATK +800 · [Lucidity] HP +12%"
+        ],
+        [
+          "Stage 3",
+          "Sát thương lên Đấu sĩ +30%, ATK +920 · [Lucidity] HP +12%"
+        ],
+        [
+          "Stage 4",
+          "Sát thương lên Đấu sĩ +34%, ATK +1040 · [Lucidity] HP +12%"
+        ],
+        [
+          "Stage 5",
+          "Sát thương lên Đấu sĩ +38%, ATK +1160 · [Lucidity] HP +12%"
+        ],
+        [
+          "Stage 6",
+          "Sát thương lên Đấu sĩ +42%, ATK +1280 · [Lucidity] HP +12%"
+        ]
+      ],
+      "skills": []
+    },
+    "artifacts-artifacts-32": {
+      "stats": [
+        [
+          "Stage 1",
+          "Sát thương lên Xạ thủ +23%, ATK +680 · [Lucidity] Tỉ lệ chí mạng +4.5%"
+        ],
+        [
+          "Stage 2",
+          "Sát thương lên Xạ thủ +26%, ATK +800 · [Lucidity] Tỉ lệ chí mạng +4.5%"
+        ],
+        [
+          "Stage 3",
+          "Sát thương lên Xạ thủ +30%, ATK +920 · [Lucidity] Tỉ lệ chí mạng +4.5%"
+        ],
+        [
+          "Stage 4",
+          "Sát thương lên Xạ thủ +34%, ATK +1040 · [Lucidity] Tỉ lệ chí mạng +4.5%"
+        ],
+        [
+          "Stage 5",
+          "Sát thương lên Xạ thủ +38%, ATK +1160 · [Lucidity] Tỉ lệ chí mạng +4.5%"
+        ],
+        [
+          "Stage 6",
+          "Sát thương lên Xạ thủ +42%, ATK +1280 · [Lucidity] Tỉ lệ chí mạng +4.5%"
+        ]
+      ],
+      "skills": []
+    },
+    "artifacts-artifacts-33": {
+      "stats": [
+        [
+          "Stage 1",
+          "Sát thương lên Kiếm sĩ +23%, ATK +680 · [Lucidity] ATK +8%"
+        ],
+        [
+          "Stage 2",
+          "Sát thương lên Kiếm sĩ +26%, ATK +800 · [Lucidity] ATK +8%"
+        ],
+        [
+          "Stage 3",
+          "Sát thương lên Kiếm sĩ +30%, ATK +920 · [Lucidity] ATK +8%"
+        ],
+        [
+          "Stage 4",
+          "Sát thương lên Kiếm sĩ +34%, ATK +1040 · [Lucidity] ATK +8%"
+        ],
+        [
+          "Stage 5",
+          "Sát thương lên Kiếm sĩ +38%, ATK +1160 · [Lucidity] ATK +8%"
+        ],
+        [
+          "Stage 6",
+          "Sát thương lên Kiếm sĩ +42%, ATK +1280 · [Lucidity] ATK +8%"
+        ]
+      ],
+      "skills": []
+    },
+    "artifacts-artifacts-41": {
+      "stats": [
+        [
+          "Stage 1",
+          "SPD +21, HP +5%"
+        ],
+        [
+          "Stage 2",
+          "SPD +25, HP +6%"
+        ],
+        [
+          "Stage 3",
+          "SPD +29, HP +7%"
+        ],
+        [
+          "Stage 4",
+          "SPD +34, HP +8%"
+        ],
+        [
+          "Stage 5",
+          "SPD +38, HP +9%"
+        ],
+        [
+          "Stage 6",
+          "SPD +42, HP +10%"
+        ]
+      ],
+      "skills": []
+    },
+    "artifacts-artifacts-42": {
+      "stats": [
+        [
+          "Stage 1",
+          "ATK +7%, Tỉ lệ chí mạng +2.5%"
+        ],
+        [
+          "Stage 2",
+          "ATK +8%, Tỉ lệ chí mạng +3%"
+        ],
+        [
+          "Stage 3",
+          "ATK +9%, Tỉ lệ chí mạng +3.5%"
+        ],
+        [
+          "Stage 4",
+          "ATK +10%, Tỉ lệ chí mạng +4%"
+        ],
+        [
+          "Stage 5",
+          "ATK +11%, Tỉ lệ chí mạng +4.5%"
+        ],
+        [
+          "Stage 6",
+          "ATK +12%, Tỉ lệ chí mạng +5%"
+        ]
+      ],
+      "skills": []
+    },
+    "artifacts-artifacts-44": {
+      "stats": [
+        [
+          "Stage 1",
+          "Sát thương lên Đấu sĩ +23%, ATK +680"
+        ],
+        [
+          "Stage 2",
+          "Sát thương lên Đấu sĩ +26%, ATK +800"
+        ],
+        [
+          "Stage 3",
+          "Sát thương lên Đấu sĩ +30%, ATK +920"
+        ],
+        [
+          "Stage 4",
+          "Sát thương lên Đấu sĩ +34%, ATK +1040"
+        ],
+        [
+          "Stage 5",
+          "Sát thương lên Đấu sĩ +38%, ATK +1160"
+        ],
+        [
+          "Stage 6",
+          "Sát thương lên Đấu sĩ +42%, ATK +1280"
+        ]
+      ],
+      "skills": []
+    },
+    "artifacts-artifacts-45": {
+      "stats": [
+        [
+          "Stage 1",
+          "Giảm sát thương +3%, HP +3%"
+        ],
+        [
+          "Stage 2",
+          "Giảm sát thương +4%, HP +4%"
+        ],
+        [
+          "Stage 3",
+          "Giảm sát thương +5%, HP +5%"
+        ],
+        [
+          "Stage 4",
+          "Giảm sát thương +6%, HP +6%"
+        ],
+        [
+          "Stage 5",
+          "Giảm sát thương +7%, HP +7%"
+        ],
+        [
+          "Stage 6",
+          "Giảm sát thương +8%, HP +8%"
+        ]
+      ],
+      "skills": []
+    },
+    "artifacts-artifacts-46": {
+      "stats": [
+        [
+          "Stage 1",
+          "Sát thương lên Chỉ huy +23%, ATK +680"
+        ],
+        [
+          "Stage 2",
+          "Sát thương lên Chỉ huy +26%, ATK +800"
+        ],
+        [
+          "Stage 3",
+          "Sát thương lên Chỉ huy +30%, ATK +920"
+        ],
+        [
+          "Stage 4",
+          "Sát thương lên Chỉ huy +34%, ATK +1040"
+        ],
+        [
+          "Stage 5",
+          "Sát thương lên Chỉ huy +38%, ATK +1160"
+        ],
+        [
+          "Stage 6",
+          "Sát thương lên Chỉ huy +42%, ATK +1280"
+        ]
+      ],
+      "skills": []
+    },
+    "artifacts-artifacts-47": {
+      "stats": [
+        [
+          "Stage 1",
+          "ATK +7%, Chính xác +1.5%"
+        ],
+        [
+          "Stage 2",
+          "ATK +8%, Chính xác +2%"
+        ],
+        [
+          "Stage 3",
+          "ATK +9%, Chính xác +2.5%"
+        ],
+        [
+          "Stage 4",
+          "ATK +10%, Chính xác +3%"
+        ],
+        [
+          "Stage 5",
+          "ATK +11%, Chính xác +3.5%"
+        ],
+        [
+          "Stage 6",
+          "ATK +12%, Chính xác +4%"
+        ]
+      ],
+      "skills": []
+    },
+    "artifacts-artifacts-48": {
+      "stats": [
+        [
+          "Stage 1",
+          "Sát thương lên Hỗ trợ +23%, ATK +680"
+        ],
+        [
+          "Stage 2",
+          "Sát thương lên Hỗ trợ +26%, ATK +800"
+        ],
+        [
+          "Stage 3",
+          "Sát thương lên Hỗ trợ +30%, ATK +920"
+        ],
+        [
+          "Stage 4",
+          "Sát thương lên Hỗ trợ +34%, ATK +1040"
+        ],
+        [
+          "Stage 5",
+          "Sát thương lên Hỗ trợ +38%, ATK +1160"
+        ],
+        [
+          "Stage 6",
+          "Sát thương lên Hỗ trợ +42%, ATK +1280"
+        ]
+      ],
+      "skills": []
+    },
+    "artifacts-artifacts-49": {
+      "stats": [
+        [
+          "Stage 1",
+          "Sát thương lên Kiếm sĩ +23%, ATK +680"
+        ],
+        [
+          "Stage 2",
+          "Sát thương lên Kiếm sĩ +26%, ATK +800"
+        ],
+        [
+          "Stage 3",
+          "Sát thương lên Kiếm sĩ +30%, ATK +920"
+        ],
+        [
+          "Stage 4",
+          "Sát thương lên Kiếm sĩ +34%, ATK +1040"
+        ],
+        [
+          "Stage 5",
+          "Sát thương lên Kiếm sĩ +38%, ATK +1160"
+        ],
+        [
+          "Stage 6",
+          "Sát thương lên Kiếm sĩ +42%, ATK +1280"
+        ]
+      ],
+      "skills": []
+    },
+    "artifacts-artifacts-50": {
+      "stats": [
+        [
+          "Stage 1",
+          "Sát thương lên Xạ thủ +23%, ATK +680"
+        ],
+        [
+          "Stage 2",
+          "Sát thương lên Xạ thủ +26%, ATK +800"
+        ],
+        [
+          "Stage 3",
+          "Sát thương lên Xạ thủ +30%, ATK +920"
+        ],
+        [
+          "Stage 4",
+          "Sát thương lên Xạ thủ +34%, ATK +1040"
+        ],
+        [
+          "Stage 5",
+          "Sát thương lên Xạ thủ +38%, ATK +1160"
+        ],
+        [
+          "Stage 6",
+          "Sát thương lên Xạ thủ +42%, ATK +1280"
+        ]
+      ],
+      "skills": []
+    },
+    "artifacts-artifacts-51": {
+      "stats": [
+        [
+          "Stage 1",
+          "ATK +10.5%, Sát thương chuẩn +15% · [Endurance] Tỉ lệ chí mạng +7.5%"
+        ],
+        [
+          "Stage 2",
+          "ATK +12%, Sát thương chuẩn +18% · [Endurance] Tỉ lệ chí mạng +7.5%"
+        ],
+        [
+          "Stage 3",
+          "ATK +13.5%, Sát thương chuẩn +21% · [Endurance] Tỉ lệ chí mạng +7.5%"
+        ],
+        [
+          "Stage 4",
+          "ATK +15%, Sát thương chuẩn +24% · [Endurance] Tỉ lệ chí mạng +7.5%"
+        ],
+        [
+          "Stage 5",
+          "ATK +16.5%, Sát thương chuẩn +27% · [Endurance] Tỉ lệ chí mạng +7.5%"
+        ],
+        [
+          "Stage 6",
+          "ATK +18%, Sát thương chuẩn +30% · [Endurance] Tỉ lệ chí mạng +7.5%"
+        ]
+      ],
+      "skills": []
+    },
+    "artifacts-artifacts-54": {
+      "stats": [
+        [
+          "Stage 1",
+          "SPD +36, HP +9% · [Precision] Tỉ lệ chí mạng +7.5%"
+        ],
+        [
+          "Stage 2",
+          "SPD +42, HP +10% · [Precision] Tỉ lệ chí mạng +7.5%"
+        ],
+        [
+          "Stage 3",
+          "SPD +48, HP +11% · [Precision] Tỉ lệ chí mạng +7.5%"
+        ],
+        [
+          "Stage 4",
+          "SPD +54, HP +12% · [Precision] Tỉ lệ chí mạng +7.5%"
+        ],
+        [
+          "Stage 5",
+          "SPD +60, HP +13% · [Precision] Tỉ lệ chí mạng +7.5%"
+        ],
+        [
+          "Stage 6",
+          "SPD +66, HP +14% · [Precision] Tỉ lệ chí mạng +7.5%"
+        ]
+      ],
+      "skills": []
+    },
+    "artifacts-artifacts-55": {
+      "stats": [
+        [
+          "Stage 1",
+          "SPD +36, HP +9% · [Agility] Tỉ lệ chí mạng +7.5%"
+        ],
+        [
+          "Stage 2",
+          "SPD +42, HP +10% · [Agility] Tỉ lệ chí mạng +7.5%"
+        ],
+        [
+          "Stage 3",
+          "SPD +48, HP +11% · [Agility] Tỉ lệ chí mạng +7.5%"
+        ],
+        [
+          "Stage 4",
+          "SPD +54, HP +12% · [Agility] Tỉ lệ chí mạng +7.5%"
+        ],
+        [
+          "Stage 5",
+          "SPD +60, HP +13% · [Agility] Tỉ lệ chí mạng +7.5%"
+        ],
+        [
+          "Stage 6",
+          "SPD +66, HP +14% · [Agility] Tỉ lệ chí mạng +7.5%"
+        ]
+      ],
+      "skills": []
+    },
+    "artifacts-artifacts-56": {
+      "stats": [
+        [
+          "Stage 1",
+          "Giảm sát thương +10%, HP +9% · [Agility] HP +18%"
+        ],
+        [
+          "Stage 2",
+          "Giảm sát thương +12%, HP +10% · [Agility] HP +18%"
+        ],
+        [
+          "Stage 3",
+          "Giảm sát thương +14%, HP +11% · [Agility] HP +18%"
+        ],
+        [
+          "Stage 4",
+          "Giảm sát thương +16%, HP +12% · [Agility] HP +18%"
+        ],
+        [
+          "Stage 5",
+          "Giảm sát thương +18%, HP +13% · [Agility] HP +18%"
+        ],
+        [
+          "Stage 6",
+          "Giảm sát thương +20%, HP +14% · [Agility] HP +18%"
+        ]
+      ],
+      "skills": []
+    },
+    "artifacts-artifacts-57": {
+      "stats": [
+        [
+          "Stage 1",
+          "Sát thương lên Chỉ huy +40%, ATK +1200 · [Agility] ATK +14%"
+        ],
+        [
+          "Stage 2",
+          "Sát thương lên Chỉ huy +50%, ATK +1500 · [Agility] ATK +14%"
+        ],
+        [
+          "Stage 3",
+          "Sát thương lên Chỉ huy +60%, ATK +1800 · [Agility] ATK +14%"
+        ],
+        [
+          "Stage 4",
+          "Sát thương lên Chỉ huy +70%, ATK +2100 · [Agility] ATK +14%"
+        ],
+        [
+          "Stage 5",
+          "Sát thương lên Chỉ huy +80%, ATK +2400 · [Agility] ATK +14%"
+        ],
+        [
+          "Stage 6",
+          "Sát thương lên Chỉ huy +90%, ATK +2700 · [Agility] ATK +14%"
+        ]
+      ],
+      "skills": []
+    },
+    "artifacts-artifacts-59": {
+      "stats": [
+        [
+          "Stage 1",
+          "Sát thương lên Xạ thủ +40%, ATK +1200 · [Lucidity] ATK +14%"
+        ],
+        [
+          "Stage 2",
+          "Sát thương lên Xạ thủ +50%, ATK +1500 · [Lucidity] ATK +14%"
+        ],
+        [
+          "Stage 3",
+          "Sát thương lên Xạ thủ +60%, ATK +1800 · [Lucidity] ATK +14%"
+        ],
+        [
+          "Stage 4",
+          "Sát thương lên Xạ thủ +70%, ATK +2100 · [Lucidity] ATK +14%"
+        ],
+        [
+          "Stage 5",
+          "Sát thương lên Xạ thủ +80%, ATK +2400 · [Lucidity] ATK +14%"
+        ],
+        [
+          "Stage 6",
+          "Sát thương lên Xạ thủ +90%, ATK +2700 · [Lucidity] ATK +14%"
+        ]
+      ],
+      "skills": []
+    },
+    "artifacts-artifacts-60": {
+      "stats": [
+        [
+          "Stage 1",
+          "Sát thương lên Hỗ trợ +40%, ATK +1200 · [Precision] ATK +14%"
+        ],
+        [
+          "Stage 2",
+          "Sát thương lên Hỗ trợ +50%, ATK +1500 · [Precision] ATK +14%"
+        ],
+        [
+          "Stage 3",
+          "Sát thương lên Hỗ trợ +60%, ATK +1800 · [Precision] ATK +14%"
+        ],
+        [
+          "Stage 4",
+          "Sát thương lên Hỗ trợ +70%, ATK +2100 · [Precision] ATK +14%"
+        ],
+        [
+          "Stage 5",
+          "Sát thương lên Hỗ trợ +80%, ATK +2400 · [Precision] ATK +14%"
+        ],
+        [
+          "Stage 6",
+          "Sát thương lên Hỗ trợ +90%, ATK +2700 · [Precision] ATK +14%"
+        ]
+      ],
+      "skills": []
+    },
+    "artifacts-artifacts-63": {
+      "stats": [
+        [
+          "Stage 1",
+          "Sát thương lên Xạ thủ +40%, HP +4% · [Endurance] Sát thương chuẩn +18%"
+        ],
+        [
+          "Stage 2",
+          "Sát thương lên Xạ thủ +50%, HP +6% · [Endurance] Sát thương chuẩn +18%"
+        ],
+        [
+          "Stage 3",
+          "Sát thương lên Xạ thủ +60%, HP +8% · [Endurance] Sát thương chuẩn +18%"
+        ],
+        [
+          "Stage 4",
+          "Sát thương lên Xạ thủ +70%, HP +10% · [Endurance] Sát thương chuẩn +18%"
+        ],
+        [
+          "Stage 5",
+          "Sát thương lên Xạ thủ +80%, HP +12% · [Endurance] Sát thương chuẩn +18%"
+        ],
+        [
+          "Stage 6",
+          "Sát thương lên Xạ thủ +90%, HP +14% · [Endurance] Sát thương chuẩn +18%"
+        ]
+      ],
+      "skills": []
+    },
+    "artifacts-artifacts-67": {
+      "stats": [
+        [
+          "Stage 1",
+          "Nộ +25, Sát thương kỹ năng +25% · [Endurance] Sát thương kỹ năng +40%"
+        ],
+        [
+          "Stage 2",
+          "Nộ +30, Sát thương kỹ năng +30% · [Endurance] Sát thương kỹ năng +40%"
+        ],
+        [
+          "Stage 3",
+          "Nộ +35, Sát thương kỹ năng +35% · [Endurance] Sát thương kỹ năng +40%"
+        ],
+        [
+          "Stage 4",
+          "Nộ +40, Sát thương kỹ năng +40% · [Endurance] Sát thương kỹ năng +40%"
+        ],
+        [
+          "Stage 5",
+          "Nộ +45, Sát thương kỹ năng +45% · [Endurance] Sát thương kỹ năng +40%"
+        ],
+        [
+          "Stage 6",
+          "Nộ +50, Sát thương kỹ năng +50% · [Endurance] Sát thương kỹ năng +40%"
+        ]
+      ],
+      "skills": []
+    },
+    "artifacts-artifacts-69": {
+      "stats": [
+        [
+          "Stage 1",
+          "Sát thương lên Đấu sĩ +40%, ATK +1200"
+        ],
+        [
+          "Stage 2",
+          "Sát thương lên Đấu sĩ +50%, ATK +1500"
+        ],
+        [
+          "Stage 3",
+          "Sát thương lên Đấu sĩ +60%, ATK +1800"
+        ],
+        [
+          "Stage 4",
+          "Sát thương lên Đấu sĩ +70%, ATK +2100"
+        ],
+        [
+          "Stage 5",
+          "Sát thương lên Đấu sĩ +80%, ATK +2400"
+        ],
+        [
+          "Stage 6",
+          "Sát thương lên Đấu sĩ +90%, ATK +2700"
+        ]
+      ],
+      "skills": []
+    },
+    "artifacts-artifacts-71": {
+      "stats": [
+        [
+          "Stage 1",
+          "HP +9%, Đỡ đòn +5%"
+        ],
+        [
+          "Stage 2",
+          "HP +10%, Đỡ đòn +6%"
+        ],
+        [
+          "Stage 3",
+          "HP +11%, Đỡ đòn +7%"
+        ],
+        [
+          "Stage 4",
+          "HP +12%, Đỡ đòn +8%"
+        ],
+        [
+          "Stage 5",
+          "HP +13%, Đỡ đòn +9%"
+        ],
+        [
+          "Stage 6",
+          "HP +14%, Đỡ đòn +10%"
+        ]
+      ],
+      "skills": []
+    },
+    "artifacts-artifacts-73": {
+      "stats": [
+        [
+          "Stage 1",
+          "Sát thương lên Kiếm sĩ +40%, ATK +1200"
+        ],
+        [
+          "Stage 2",
+          "Sát thương lên Kiếm sĩ +50%, ATK +1500"
+        ],
+        [
+          "Stage 3",
+          "Sát thương lên Kiếm sĩ +60%, ATK +1800"
+        ],
+        [
+          "Stage 4",
+          "Sát thương lên Kiếm sĩ +70%, ATK +2100"
+        ],
+        [
+          "Stage 5",
+          "Sát thương lên Kiếm sĩ +80%, ATK +2400"
+        ],
+        [
+          "Stage 6",
+          "Sát thương lên Kiếm sĩ +90%, ATK +2700"
+        ]
+      ],
+      "skills": []
+    },
+    "artifacts-artifacts-74": {
+      "stats": [
+        [
+          "Stage 1",
+          "Giảm sát thương +10%, HP +9%"
+        ],
+        [
+          "Stage 2",
+          "Giảm sát thương +12%, HP +10%"
+        ],
+        [
+          "Stage 3",
+          "Giảm sát thương +14%, HP +11%"
+        ],
+        [
+          "Stage 4",
+          "Giảm sát thương +16%, HP +12%"
+        ],
+        [
+          "Stage 5",
+          "Giảm sát thương +18%, HP +13%"
+        ],
+        [
+          "Stage 6",
+          "Giảm sát thương +20%, HP +14%"
+        ]
+      ],
+      "skills": []
+    },
+    "artifacts-artifacts-75": {
+      "stats": [
+        [
+          "Stage 1",
+          "Sát thương lên Hỗ trợ +40%, ATK +1200"
+        ],
+        [
+          "Stage 2",
+          "Sát thương lên Hỗ trợ +50%, ATK +1500"
+        ],
+        [
+          "Stage 3",
+          "Sát thương lên Hỗ trợ +60%, ATK +1800"
+        ],
+        [
+          "Stage 4",
+          "Sát thương lên Hỗ trợ +70%, ATK +2100"
+        ],
+        [
+          "Stage 5",
+          "Sát thương lên Hỗ trợ +80%, ATK +2400"
+        ],
+        [
+          "Stage 6",
+          "Sát thương lên Hỗ trợ +90%, ATK +2700"
+        ]
+      ],
+      "skills": []
+    },
+    "artifacts-artifacts-76": {
+      "stats": [
+        [
+          "Stage 1",
+          "ATK +10.5%, Tỉ lệ chí mạng +3.7%"
+        ],
+        [
+          "Stage 2",
+          "ATK +12%, Tỉ lệ chí mạng +4.5%"
+        ],
+        [
+          "Stage 3",
+          "ATK +13.5%, Tỉ lệ chí mạng +5.2%"
+        ],
+        [
+          "Stage 4",
+          "ATK +15%, Tỉ lệ chí mạng +6%"
+        ],
+        [
+          "Stage 5",
+          "ATK +16.5%, Tỉ lệ chí mạng +6.7%"
+        ],
+        [
+          "Stage 6",
+          "ATK +18%, Tỉ lệ chí mạng +7.5%"
+        ]
+      ],
+      "skills": []
+    },
+    "artifacts-artifacts-77": {
+      "stats": [
+        [
+          "Stage 1",
+          "ATK +10.5%, HP +9%, Nộ +25"
+        ],
+        [
+          "Stage 2",
+          "ATK +12%, HP +10%, Nộ +30"
+        ],
+        [
+          "Stage 3",
+          "ATK +13.5%, HP +11%, Nộ +35"
+        ],
+        [
+          "Stage 4",
+          "ATK +15%, HP +12%, Nộ +40"
+        ],
+        [
+          "Stage 5",
+          "ATK +16.5%, HP +13%, Nộ +45"
+        ],
+        [
+          "Stage 6",
+          "ATK +18%, HP +14%, Nộ +50"
+        ]
+      ],
+      "skills": []
+    },
+    "artifacts-artifacts-78": {
+      "stats": [
+        [
+          "Stage 1",
+          "Sát thương lên Xạ thủ +40%, ATK +1200"
+        ],
+        [
+          "Stage 2",
+          "Sát thương lên Xạ thủ +50%, ATK +1500"
+        ],
+        [
+          "Stage 3",
+          "Sát thương lên Xạ thủ +60%, ATK +1800"
+        ],
+        [
+          "Stage 4",
+          "Sát thương lên Xạ thủ +70%, ATK +2100"
+        ],
+        [
+          "Stage 5",
+          "Sát thương lên Xạ thủ +80%, ATK +2400"
+        ],
+        [
+          "Stage 6",
+          "Sát thương lên Xạ thủ +90%, ATK +2700"
+        ]
+      ],
+      "skills": []
+    },
+    "artifacts-artifacts-79": {
+      "stats": [
+        [
+          "Stage 1",
+          "Chính xác +10%, ATK +12%, Sát thương kỹ năng +10%"
+        ],
+        [
+          "Stage 2",
+          "Chính xác +15%, ATK +14%, Sát thương kỹ năng +20%"
+        ],
+        [
+          "Stage 3",
+          "Chính xác +20%, ATK +16%, Sát thương kỹ năng +30%"
+        ],
+        [
+          "Stage 4",
+          "Chính xác +25%, ATK +19%, Sát thương kỹ năng +40%"
+        ],
+        [
+          "Stage 5",
+          "Chính xác +30%, ATK +22%, Sát thương kỹ năng +50%"
+        ],
+        [
+          "Stage 6",
+          "Chính xác +35%, ATK +25%, Sát thương kỹ năng +60%"
+        ]
+      ],
+      "skills": []
+    },
+    "artifacts-artifacts-80": {
+      "stats": [
+        [
+          "Stage 1",
+          "Sát thương lên Chỉ huy +40%, ATK +1200"
+        ],
+        [
+          "Stage 2",
+          "Sát thương lên Chỉ huy +50%, ATK +1500"
+        ],
+        [
+          "Stage 3",
+          "Sát thương lên Chỉ huy +60%, ATK +1800"
+        ],
+        [
+          "Stage 4",
+          "Sát thương lên Chỉ huy +70%, ATK +2100"
+        ],
+        [
+          "Stage 5",
+          "Sát thương lên Chỉ huy +80%, ATK +2400"
+        ],
+        [
+          "Stage 6",
+          "Sát thương lên Chỉ huy +90%, ATK +2700"
+        ]
+      ],
+      "skills": []
+    },
+    "artifacts-artifacts-81": {
+      "stats": [
+        [
+          "Stage 1",
+          "ATK +10%, HP +8%, Miễn hóa đá +100%"
+        ],
+        [
+          "Stage 2",
+          "ATK +12%, HP +10%, Miễn hóa đá +100%"
+        ],
+        [
+          "Stage 3",
+          "ATK +14%, HP +12%, Miễn hóa đá +100%"
+        ],
+        [
+          "Stage 4",
+          "ATK +16%, HP +14%, Miễn hóa đá +100%"
+        ],
+        [
+          "Stage 5",
+          "ATK +18%, HP +16%, Miễn hóa đá +100%"
+        ],
+        [
+          "Stage 6",
+          "ATK +20%, HP +18%, Miễn hóa đá +100%"
+        ]
+      ],
+      "skills": []
+    },
+    "artifacts-artifacts-84": {
+      "stats": [
+        [
+          "Stage 1",
+          "SPD +36, HP +9% · [Lucidity] Tỉ lệ chí mạng +7.5%"
+        ],
+        [
+          "Stage 2",
+          "SPD +42, HP +10% · [Lucidity] Tỉ lệ chí mạng +7.5%"
+        ],
+        [
+          "Stage 3",
+          "SPD +48, HP +11% · [Lucidity] Tỉ lệ chí mạng +7.5%"
+        ],
+        [
+          "Stage 4",
+          "SPD +54, HP +12% · [Lucidity] Tỉ lệ chí mạng +7.5%"
+        ],
+        [
+          "Stage 5",
+          "SPD +60, HP +13% · [Lucidity] Tỉ lệ chí mạng +7.5%"
+        ],
+        [
+          "Stage 6",
+          "SPD +66, HP +14% · [Lucidity] Tỉ lệ chí mạng +7.5%"
+        ]
+      ],
+      "skills": []
+    },
+    "artifacts-artifacts-87": {
+      "stats": [
+        [
+          "Stage 1",
+          "Sát thương lên Chỉ huy +40%, HP +4% · [Endurance] Sát thương chuẩn +18%"
+        ],
+        [
+          "Stage 2",
+          "Sát thương lên Chỉ huy +50%, HP +6% · [Endurance] Sát thương chuẩn +18%"
+        ],
+        [
+          "Stage 3",
+          "Sát thương lên Chỉ huy +60%, HP +8% · [Endurance] Sát thương chuẩn +18%"
+        ],
+        [
+          "Stage 4",
+          "Sát thương lên Chỉ huy +70%, HP +10% · [Endurance] Sát thương chuẩn +18%"
+        ],
+        [
+          "Stage 5",
+          "Sát thương lên Chỉ huy +80%, HP +12% · [Endurance] Sát thương chuẩn +18%"
+        ],
+        [
+          "Stage 6",
+          "Sát thương lên Chỉ huy +90%, HP +14% · [Endurance] Sát thương chuẩn +18%"
+        ]
+      ],
+      "skills": []
+    },
+    "artifacts-artifacts-88": {
+      "stats": [
+        [
+          "Stage 1",
+          "Sát thương lên Chỉ huy +40%, ATK +1200 · [Precision] ATK +14%"
+        ],
+        [
+          "Stage 2",
+          "Sát thương lên Chỉ huy +50%, ATK +1500 · [Precision] ATK +14%"
+        ],
+        [
+          "Stage 3",
+          "Sát thương lên Chỉ huy +60%, ATK +1800 · [Precision] ATK +14%"
+        ],
+        [
+          "Stage 4",
+          "Sát thương lên Chỉ huy +70%, ATK +2100 · [Precision] ATK +14%"
+        ],
+        [
+          "Stage 5",
+          "Sát thương lên Chỉ huy +80%, ATK +2400 · [Precision] ATK +14%"
+        ],
+        [
+          "Stage 6",
+          "Sát thương lên Chỉ huy +90%, ATK +2700 · [Precision] ATK +14%"
+        ]
+      ],
+      "skills": []
+    },
+    "artifacts-artifacts-89": {
+      "stats": [
+        [
+          "Stage 1",
+          "Sát thương lên Hỗ trợ +40%, ATK +1200 · [Agility] ATK +14%"
+        ],
+        [
+          "Stage 2",
+          "Sát thương lên Hỗ trợ +50%, ATK +1500 · [Agility] ATK +14%"
+        ],
+        [
+          "Stage 3",
+          "Sát thương lên Hỗ trợ +60%, ATK +1800 · [Agility] ATK +14%"
+        ],
+        [
+          "Stage 4",
+          "Sát thương lên Hỗ trợ +70%, ATK +2100 · [Agility] ATK +14%"
+        ],
+        [
+          "Stage 5",
+          "Sát thương lên Hỗ trợ +80%, ATK +2400 · [Agility] ATK +14%"
+        ],
+        [
+          "Stage 6",
+          "Sát thương lên Hỗ trợ +90%, ATK +2700 · [Agility] ATK +14%"
+        ]
+      ],
+      "skills": []
+    },
+    "artifacts-artifacts-91": {
+      "stats": [
+        [
+          "Stage 1",
+          "Sát thương lên Hỗ trợ +40%, ATK +1200 · [Lucidity] ATK +14%"
+        ],
+        [
+          "Stage 2",
+          "Sát thương lên Hỗ trợ +50%, ATK +1500 · [Lucidity] ATK +14%"
+        ],
+        [
+          "Stage 3",
+          "Sát thương lên Hỗ trợ +60%, ATK +1800 · [Lucidity] ATK +14%"
+        ],
+        [
+          "Stage 4",
+          "Sát thương lên Hỗ trợ +70%, ATK +2100 · [Lucidity] ATK +14%"
+        ],
+        [
+          "Stage 5",
+          "Sát thương lên Hỗ trợ +80%, ATK +2400 · [Lucidity] ATK +14%"
+        ],
+        [
+          "Stage 6",
+          "Sát thương lên Hỗ trợ +90%, ATK +2700 · [Lucidity] ATK +14%"
+        ]
+      ],
+      "skills": []
+    },
+    "artifacts-artifacts-92": {
+      "stats": [
+        [
+          "Stage 1",
+          "Sát thương lên Hỗ trợ +40%, HP +4% · [Endurance] Sát thương chuẩn +18%"
+        ],
+        [
+          "Stage 2",
+          "Sát thương lên Hỗ trợ +50%, HP +6% · [Endurance] Sát thương chuẩn +18%"
+        ],
+        [
+          "Stage 3",
+          "Sát thương lên Hỗ trợ +60%, HP +8% · [Endurance] Sát thương chuẩn +18%"
+        ],
+        [
+          "Stage 4",
+          "Sát thương lên Hỗ trợ +70%, HP +10% · [Endurance] Sát thương chuẩn +18%"
+        ],
+        [
+          "Stage 5",
+          "Sát thương lên Hỗ trợ +80%, HP +12% · [Endurance] Sát thương chuẩn +18%"
+        ],
+        [
+          "Stage 6",
+          "Sát thương lên Hỗ trợ +90%, HP +14% · [Endurance] Sát thương chuẩn +18%"
+        ]
+      ],
+      "skills": []
+    },
+    "artifacts-artifacts-93": {
+      "stats": [
+        [
+          "Stage 1",
+          "Sát thương lên Kiếm sĩ +40%, ATK +1200 · [Agility] ATK +14%"
+        ],
+        [
+          "Stage 2",
+          "Sát thương lên Kiếm sĩ +50%, ATK +1500 · [Agility] ATK +14%"
+        ],
+        [
+          "Stage 3",
+          "Sát thương lên Kiếm sĩ +60%, ATK +1800 · [Agility] ATK +14%"
+        ],
+        [
+          "Stage 4",
+          "Sát thương lên Kiếm sĩ +70%, ATK +2100 · [Agility] ATK +14%"
+        ],
+        [
+          "Stage 5",
+          "Sát thương lên Kiếm sĩ +80%, ATK +2400 · [Agility] ATK +14%"
+        ],
+        [
+          "Stage 6",
+          "Sát thương lên Kiếm sĩ +90%, ATK +2700 · [Agility] ATK +14%"
+        ]
+      ],
+      "skills": []
+    },
+    "artifacts-artifacts-95": {
+      "stats": [
+        [
+          "Stage 1",
+          "Sát thương lên Kiếm sĩ +40%, HP +4% · [Endurance] Sát thương chuẩn +18%"
+        ],
+        [
+          "Stage 2",
+          "Sát thương lên Kiếm sĩ +50%, HP +6% · [Endurance] Sát thương chuẩn +18%"
+        ],
+        [
+          "Stage 3",
+          "Sát thương lên Kiếm sĩ +60%, HP +8% · [Endurance] Sát thương chuẩn +18%"
+        ],
+        [
+          "Stage 4",
+          "Sát thương lên Kiếm sĩ +70%, HP +10% · [Endurance] Sát thương chuẩn +18%"
+        ],
+        [
+          "Stage 5",
+          "Sát thương lên Kiếm sĩ +80%, HP +12% · [Endurance] Sát thương chuẩn +18%"
+        ],
+        [
+          "Stage 6",
+          "Sát thương lên Kiếm sĩ +90%, HP +14% · [Endurance] Sát thương chuẩn +18%"
+        ]
+      ],
+      "skills": []
+    },
+    "artifacts-artifacts-96": {
+      "stats": [
+        [
+          "Stage 1",
+          "Sát thương lên Kiếm sĩ +40%, ATK +1200 · [Precision] ATK +14%"
+        ],
+        [
+          "Stage 2",
+          "Sát thương lên Kiếm sĩ +50%, ATK +1500 · [Precision] ATK +14%"
+        ],
+        [
+          "Stage 3",
+          "Sát thương lên Kiếm sĩ +60%, ATK +1800 · [Precision] ATK +14%"
+        ],
+        [
+          "Stage 4",
+          "Sát thương lên Kiếm sĩ +70%, ATK +2100 · [Precision] ATK +14%"
+        ],
+        [
+          "Stage 5",
+          "Sát thương lên Kiếm sĩ +80%, ATK +2400 · [Precision] ATK +14%"
+        ],
+        [
+          "Stage 6",
+          "Sát thương lên Kiếm sĩ +90%, ATK +2700 · [Precision] ATK +14%"
+        ]
+      ],
+      "skills": []
+    },
+    "artifacts-artifacts-97": {
+      "stats": [
+        [
+          "Stage 1",
+          "Sát thương lên Xạ thủ +40%, ATK +1200 · [Agility] ATK +14%"
+        ],
+        [
+          "Stage 2",
+          "Sát thương lên Xạ thủ +50%, ATK +1500 · [Agility] ATK +14%"
+        ],
+        [
+          "Stage 3",
+          "Sát thương lên Xạ thủ +60%, ATK +1800 · [Agility] ATK +14%"
+        ],
+        [
+          "Stage 4",
+          "Sát thương lên Xạ thủ +70%, ATK +2100 · [Agility] ATK +14%"
+        ],
+        [
+          "Stage 5",
+          "Sát thương lên Xạ thủ +80%, ATK +2400 · [Agility] ATK +14%"
+        ],
+        [
+          "Stage 6",
+          "Sát thương lên Xạ thủ +90%, ATK +2700 · [Agility] ATK +14%"
+        ]
+      ],
+      "skills": []
+    },
+    "artifacts-artifacts-101": {
+      "stats": [
+        [
+          "Stage 1",
+          "Sát thương lên Đấu sĩ +40%, ATK +1200 · [Agility] ATK +14%"
+        ],
+        [
+          "Stage 2",
+          "Sát thương lên Đấu sĩ +50%, ATK +1500 · [Agility] ATK +14%"
+        ],
+        [
+          "Stage 3",
+          "Sát thương lên Đấu sĩ +60%, ATK +1800 · [Agility] ATK +14%"
+        ],
+        [
+          "Stage 4",
+          "Sát thương lên Đấu sĩ +70%, ATK +2100 · [Agility] ATK +14%"
+        ],
+        [
+          "Stage 5",
+          "Sát thương lên Đấu sĩ +80%, ATK +2400 · [Agility] ATK +14%"
+        ],
+        [
+          "Stage 6",
+          "Sát thương lên Đấu sĩ +90%, ATK +2700 · [Agility] ATK +14%"
+        ]
+      ],
+      "skills": []
+    },
+    "artifacts-artifacts-102": {
+      "stats": [
+        [
+          "Stage 1",
+          "Sát thương lên Đấu sĩ +40%, ATK +1200 · [Lucidity] ATK +14%"
+        ],
+        [
+          "Stage 2",
+          "Sát thương lên Đấu sĩ +50%, ATK +1500 · [Lucidity] ATK +14%"
+        ],
+        [
+          "Stage 3",
+          "Sát thương lên Đấu sĩ +60%, ATK +1800 · [Lucidity] ATK +14%"
+        ],
+        [
+          "Stage 4",
+          "Sát thương lên Đấu sĩ +70%, ATK +2100 · [Lucidity] ATK +14%"
+        ],
+        [
+          "Stage 5",
+          "Sát thương lên Đấu sĩ +80%, ATK +2400 · [Lucidity] ATK +14%"
+        ],
+        [
+          "Stage 6",
+          "Sát thương lên Đấu sĩ +90%, ATK +2700 · [Lucidity] ATK +14%"
+        ]
+      ],
+      "skills": []
+    },
+    "artifacts-artifacts-104": {
+      "stats": [
+        [
+          "Stage 1",
+          "Sát thương lên Đấu sĩ +40%, ATK +1200 · [Precision] ATK +14%"
+        ],
+        [
+          "Stage 2",
+          "Sát thương lên Đấu sĩ +50%, ATK +1500 · [Precision] ATK +14%"
+        ],
+        [
+          "Stage 3",
+          "Sát thương lên Đấu sĩ +60%, ATK +1800 · [Precision] ATK +14%"
+        ],
+        [
+          "Stage 4",
+          "Sát thương lên Đấu sĩ +70%, ATK +2100 · [Precision] ATK +14%"
+        ],
+        [
+          "Stage 5",
+          "Sát thương lên Đấu sĩ +80%, ATK +2400 · [Precision] ATK +14%"
+        ],
+        [
+          "Stage 6",
+          "Sát thương lên Đấu sĩ +90%, ATK +2700 · [Precision] ATK +14%"
+        ]
+      ],
+      "skills": []
+    },
+    "artifacts-artifacts-105": {
+      "stats": [
+        [
+          "Stage 1",
+          "Giảm sát thương +10%, HP +9% · [Lucidity] HP +18%"
+        ],
+        [
+          "Stage 2",
+          "Giảm sát thương +12%, HP +10% · [Lucidity] HP +18%"
+        ],
+        [
+          "Stage 3",
+          "Giảm sát thương +14%, HP +11% · [Lucidity] HP +18%"
+        ],
+        [
+          "Stage 4",
+          "Giảm sát thương +16%, HP +12% · [Lucidity] HP +18%"
+        ],
+        [
+          "Stage 5",
+          "Giảm sát thương +18%, HP +13% · [Lucidity] HP +18%"
+        ],
+        [
+          "Stage 6",
+          "Giảm sát thương +20%, HP +14% · [Lucidity] HP +18%"
+        ]
+      ],
+      "skills": []
+    },
+    "artifacts-artifacts-109": {
+      "stats": [
+        [
+          "Stage 1",
+          "Giảm sát thương +10%, HP +9% · [Lucidity] Tỉ lệ chí mạng +7.5%"
+        ],
+        [
+          "Stage 2",
+          "Giảm sát thương +12%, HP +10% · [Lucidity] Tỉ lệ chí mạng +9%"
+        ],
+        [
+          "Stage 3",
+          "Giảm sát thương +14%, HP +11% · [Lucidity] Tỉ lệ chí mạng +9%"
+        ],
+        [
+          "Stage 4",
+          "Giảm sát thương +16%, HP +12% · [Lucidity] Tỉ lệ chí mạng +9%"
+        ],
+        [
+          "Stage 5",
+          "Giảm sát thương +18%, HP +13% · [Lucidity] Tỉ lệ chí mạng +9%"
+        ],
+        [
+          "Stage 6",
+          "Giảm sát thương +20%, HP +14% · [Lucidity] Tỉ lệ chí mạng +9%"
+        ]
+      ],
+      "skills": []
+    },
+    "artifacts-artifacts-110": {
+      "stats": [
+        [
+          "Stage 1",
+          "ATK +15%, SPD +45, Đỡ đòn +12.5%"
+        ],
+        [
+          "Stage 2",
+          "ATK +17%, SPD +50, Đỡ đòn +15%"
+        ],
+        [
+          "Stage 3",
+          "ATK +19%, SPD +55, Đỡ đòn +17.5%"
+        ],
+        [
+          "Stage 4",
+          "ATK +21%, SPD +60, Đỡ đòn +20%"
+        ],
+        [
+          "Stage 5",
+          "ATK +23%, SPD +65, Đỡ đòn +22.5%"
+        ],
+        [
+          "Stage 6",
+          "ATK +25%, SPD +70, Đỡ đòn +25%"
+        ]
+      ],
+      "skills": []
+    },
+    "artifacts-artifacts-113": {
+      "stats": [
+        [
+          "Stage 1",
+          "ATK +10%, HP +8%, Miễn câm lặng +100%"
+        ],
+        [
+          "Stage 2",
+          "ATK +12%, HP +10%, Miễn câm lặng +100%"
+        ],
+        [
+          "Stage 3",
+          "ATK +14%, HP +12%, Miễn câm lặng +100%"
+        ],
+        [
+          "Stage 4",
+          "ATK +16%, HP +14%, Miễn câm lặng +100%"
+        ],
+        [
+          "Stage 5",
+          "ATK +18%, HP +16%, Miễn câm lặng +100%"
+        ],
+        [
+          "Stage 6",
+          "ATK +20%, HP +18%, Miễn câm lặng +100%"
+        ]
+      ],
+      "skills": []
+    },
+    "artifacts-artifacts-114": {
+      "stats": [
+        [
+          "Stage 1",
+          "Đỡ đòn +15%, HP +15%, ATK +8%"
+        ],
+        [
+          "Stage 2",
+          "Đỡ đòn +17%, HP +17%, ATK +10%"
+        ],
+        [
+          "Stage 3",
+          "Đỡ đòn +19%, HP +19%, ATK +12%"
+        ],
+        [
+          "Stage 4",
+          "Đỡ đòn +21%, HP +21%, ATK +14%"
+        ],
+        [
+          "Stage 5",
+          "Đỡ đòn +23%, HP +23%, ATK +16%"
+        ],
+        [
+          "Stage 6",
+          "Đỡ đòn +25%, HP +25%, ATK +18%"
+        ]
+      ],
+      "skills": []
+    },
+    "artifacts-artifacts-115": {
+      "stats": [
+        [
+          "Stage 1",
+          "HP +8%, Đỡ đòn +20%, Kháng khống chế +15%"
+        ],
+        [
+          "Stage 2",
+          "HP +10%, Đỡ đòn +22%, Kháng khống chế +17%"
+        ],
+        [
+          "Stage 3",
+          "HP +12%, Đỡ đòn +24%, Kháng khống chế +19%"
+        ],
+        [
+          "Stage 4",
+          "HP +14%, Đỡ đòn +26%, Kháng khống chế +21%"
+        ],
+        [
+          "Stage 5",
+          "HP +16%, Đỡ đòn +28%, Kháng khống chế +23%"
+        ],
+        [
+          "Stage 6",
+          "HP +18%, Đỡ đòn +30%, Kháng khống chế +25%"
+        ]
+      ],
+      "skills": []
+    },
+    "artifacts-artifacts-117": {
+      "stats": [
+        [
+          "Stage 1",
+          "SPD +20, HP +10% · [Endurance] Giảm sát thương +20%"
+        ],
+        [
+          "Stage 2",
+          "SPD +30, HP +12% · [Endurance] Giảm sát thương +20%"
+        ],
+        [
+          "Stage 3",
+          "SPD +40, HP +14% · [Endurance] Giảm sát thương +20%"
+        ],
+        [
+          "Stage 4",
+          "SPD +50, HP +16% · [Endurance] Giảm sát thương +20%"
+        ],
+        [
+          "Stage 5",
+          "SPD +60, HP +18% · [Endurance] Giảm sát thương +20%"
+        ],
+        [
+          "Stage 6",
+          "SPD +70, HP +20% · [Endurance] Giảm sát thương +20%"
+        ]
+      ],
+      "skills": []
+    },
+    "artifacts-artifacts-119": {
+      "stats": [
+        [
+          "Stage 1",
+          "ATK +10%, HP +10% · [Endurance] Xuyên phòng thủ +50%"
+        ],
+        [
+          "Stage 2",
+          "ATK +11%, HP +11% · [Endurance] Xuyên phòng thủ +50%"
+        ],
+        [
+          "Stage 3",
+          "ATK +12%, HP +12% · [Endurance] Xuyên phòng thủ +50%"
+        ],
+        [
+          "Stage 4",
+          "ATK +13%, HP +13% · [Endurance] Xuyên phòng thủ +50%"
+        ],
+        [
+          "Stage 5",
+          "ATK +14%, HP +14% · [Endurance] Xuyên phòng thủ +50%"
+        ],
+        [
+          "Stage 6",
+          "ATK +15%, HP +15% · [Endurance] Xuyên phòng thủ +50%"
+        ]
+      ],
+      "skills": []
+    },
+    "artifacts-artifacts-120": {
+      "stats": [
+        [
+          "Stage 1",
+          "SPD +10, Giảm sát thương +4%, Kháng chí mạng +6%"
+        ],
+        [
+          "Stage 2",
+          "SPD +20, Giảm sát thương +5%, Kháng chí mạng +9%"
+        ],
+        [
+          "Stage 3",
+          "SPD +30, Giảm sát thương +7%, Kháng chí mạng +13%"
+        ],
+        [
+          "Stage 4",
+          "SPD +40, Giảm sát thương +10%, Kháng chí mạng +18%"
+        ],
+        [
+          "Stage 5",
+          "SPD +50, Giảm sát thương +14%, Kháng chí mạng +25%"
+        ],
+        [
+          "Stage 6",
+          "SPD +70, Giảm sát thương +20%, Kháng chí mạng +35%"
+        ]
+      ],
+      "skills": []
+    },
+    "artifacts-artifacts-121": {
+      "stats": [
+        [
+          "Stage 1",
+          "Nộ +25, Giảm sát thương +20%, Kháng khống chế +15%"
+        ],
+        [
+          "Stage 2",
+          "Nộ +30, Giảm sát thương +22%, Kháng khống chế +17%"
+        ],
+        [
+          "Stage 3",
+          "Nộ +35, Giảm sát thương +24%, Kháng khống chế +19%"
+        ],
+        [
+          "Stage 4",
+          "Nộ +40, Giảm sát thương +26%, Kháng khống chế +21%"
+        ],
+        [
+          "Stage 5",
+          "Nộ +45, Giảm sát thương +28%, Kháng khống chế +23%"
+        ],
+        [
+          "Stage 6",
+          "Nộ +50, Giảm sát thương +30%, Kháng khống chế +25%"
+        ]
+      ],
+      "skills": []
+    },
+    "artifacts-artifacts-122": {
+      "stats": [
+        [
+          "Stage 1",
+          "Xuyên phòng thủ +6%, Nộ +10, Kháng khống chế +6%"
+        ],
+        [
+          "Stage 2",
+          "Xuyên phòng thủ +9%, Nộ +10, Kháng khống chế +9%"
+        ],
+        [
+          "Stage 3",
+          "Xuyên phòng thủ +13%, Nộ +20, Kháng khống chế +13%"
+        ],
+        [
+          "Stage 4",
+          "Xuyên phòng thủ +18%, Nộ +30, Kháng khống chế +18%"
+        ],
+        [
+          "Stage 5",
+          "Xuyên phòng thủ +25%, Nộ +40, Kháng khống chế +25%"
+        ],
+        [
+          "Stage 6",
+          "Xuyên phòng thủ +35%, Nộ +50, Kháng khống chế +35%"
+        ]
+      ],
+      "skills": []
+    },
+    "artifacts-artifacts-131": {
+      "stats": [
+        [
+          "Stage 1",
+          "Nộ +8, HP +7.6%, ATK +7.6% · [Ace] Kháng khống chế +25%, Giảm sát thương +20%"
+        ],
+        [
+          "Stage 2",
+          "Nộ +12, HP +10.8%, ATK +10.8% · [Ace] Kháng khống chế +25%, Giảm sát thương +20%"
+        ],
+        [
+          "Stage 3",
+          "Nộ +17, HP +15.4%, ATK +15.4% · [Ace] Kháng khống chế +25%, Giảm sát thương +20%"
+        ],
+        [
+          "Stage 4",
+          "Nộ +25, HP +22.1%, ATK +22.1% · [Ace] Kháng khống chế +25%, Giảm sát thương +20%"
+        ],
+        [
+          "Stage 5",
+          "Nộ +35, HP +31.5%, ATK +31.5% · [Ace] Kháng khống chế +25%, Giảm sát thương +20%"
+        ],
+        [
+          "Stage 6",
+          "Nộ +50, HP +45%, ATK +45% · [Ace] Kháng khống chế +25%, Giảm sát thương +20%"
+        ]
+      ],
+      "skills": [
+        {
+          "type": "Ace",
+          "name": "Special effect",
+          "effect": "On taking a basic or Rage hit: 35% chance to remove one stun, petrification, freeze or silence.",
+          "effectVi": "Khi trúng đánh thường hoặc kỹ năng nộ: 35% xác suất xóa 1 choáng, hóa đá, đóng băng hoặc câm lặng."
+        }
+      ]
+    },
+    "artifacts-artifacts-133": {
+      "stats": [
+        [
+          "Stage 1",
+          "SPD +17, Giảm sát thương +5%, Kháng khống chế +4.2% · [Kiếm sĩ] Xuyên phòng thủ +30%, ATK +30%"
+        ],
+        [
+          "Stage 2",
+          "SPD +24, Giảm sát thương +7.2%, Kháng khống chế +6% · [Kiếm sĩ] Xuyên phòng thủ +30%, ATK +30%"
+        ],
+        [
+          "Stage 3",
+          "SPD +34, Giảm sát thương +10.3%, Kháng khống chế +8.6% · [Kiếm sĩ] Xuyên phòng thủ +30%, ATK +30%"
+        ],
+        [
+          "Stage 4",
+          "SPD +49, Giảm sát thương +14.7%, Kháng khống chế +12.2% · [Kiếm sĩ] Xuyên phòng thủ +30%, ATK +30%"
+        ],
+        [
+          "Stage 5",
+          "SPD +70, Giảm sát thương +21%, Kháng khống chế +17.5% · [Kiếm sĩ] Xuyên phòng thủ +30%, ATK +30%"
+        ],
+        [
+          "Stage 6",
+          "SPD +100, Giảm sát thương +30%, Kháng khống chế +25% · [Kiếm sĩ] Xuyên phòng thủ +30%, ATK +30%"
+        ]
+      ],
+      "skills": []
+    },
+    "artifacts-artifacts-134": {
+      "stats": [
+        [
+          "Stage 1",
+          "SPD +17, Giảm sát thương +5%, Kháng khống chế +4.2% · [Chỉ huy] Kháng xuyên phòng thủ +30%, HP +30%"
+        ],
+        [
+          "Stage 2",
+          "SPD +24, Giảm sát thương +7.2%, Kháng khống chế +6% · [Chỉ huy] Kháng xuyên phòng thủ +30%, HP +30%"
+        ],
+        [
+          "Stage 3",
+          "SPD +34, Giảm sát thương +10.3%, Kháng khống chế +8.6% · [Chỉ huy] Kháng xuyên phòng thủ +30%, HP +30%"
+        ],
+        [
+          "Stage 4",
+          "SPD +49, Giảm sát thương +14.7%, Kháng khống chế +12.2% · [Chỉ huy] Kháng xuyên phòng thủ +30%, HP +30%"
+        ],
+        [
+          "Stage 5",
+          "SPD +70, Giảm sát thương +21%, Kháng khống chế +17.5% · [Chỉ huy] Kháng xuyên phòng thủ +30%, HP +30%"
+        ],
+        [
+          "Stage 6",
+          "SPD +100, Giảm sát thương +30%, Kháng khống chế +25% · [Chỉ huy] Kháng xuyên phòng thủ +30%, HP +30%"
+        ]
+      ],
+      "skills": []
+    },
+    "artifacts-artifacts-135": {
+      "stats": [
+        [
+          "Stage 1",
+          "SPD +17, Giảm sát thương +5%, Kháng khống chế +4.2% · [Xạ thủ] SPD +100, HP +30%"
+        ],
+        [
+          "Stage 2",
+          "SPD +24, Giảm sát thương +7.2%, Kháng khống chế +6% · [Xạ thủ] SPD +100, HP +30%"
+        ],
+        [
+          "Stage 3",
+          "SPD +34, Giảm sát thương +10.3%, Kháng khống chế +8.6% · [Xạ thủ] SPD +100, HP +30%"
+        ],
+        [
+          "Stage 4",
+          "SPD +49, Giảm sát thương +14.7%, Kháng khống chế +12.2% · [Xạ thủ] SPD +100, HP +30%"
+        ],
+        [
+          "Stage 5",
+          "SPD +70, Giảm sát thương +21%, Kháng khống chế +17.5% · [Xạ thủ] SPD +100, HP +30%"
+        ],
+        [
+          "Stage 6",
+          "SPD +100, Giảm sát thương +30%, Kháng khống chế +25% · [Xạ thủ] SPD +100, HP +30%"
+        ]
+      ],
+      "skills": []
+    },
+    "artifacts-artifacts-136": {
+      "stats": [
+        [
+          "Stage 1",
+          "SPD +17, Giảm sát thương +5%, Kháng khống chế +4.2% · [Hỗ trợ] Xuyên phòng thủ +30%, Sát thương chuẩn +30%"
+        ],
+        [
+          "Stage 2",
+          "SPD +24, Giảm sát thương +7.2%, Kháng khống chế +6% · [Hỗ trợ] Xuyên phòng thủ +30%, Sát thương chuẩn +30%"
+        ],
+        [
+          "Stage 3",
+          "SPD +34, Giảm sát thương +10.3%, Kháng khống chế +8.6% · [Hỗ trợ] Xuyên phòng thủ +30%, Sát thương chuẩn +30%"
+        ],
+        [
+          "Stage 4",
+          "SPD +49, Giảm sát thương +14.7%, Kháng khống chế +12.2% · [Hỗ trợ] Xuyên phòng thủ +30%, Sát thương chuẩn +30%"
+        ],
+        [
+          "Stage 5",
+          "SPD +70, Giảm sát thương +21%, Kháng khống chế +17.5% · [Hỗ trợ] Xuyên phòng thủ +30%, Sát thương chuẩn +30%"
+        ],
+        [
+          "Stage 6",
+          "SPD +100, Giảm sát thương +30%, Kháng khống chế +25% · [Hỗ trợ] Xuyên phòng thủ +30%, Sát thương chuẩn +30%"
+        ]
+      ],
+      "skills": []
+    },
+    "artifacts-artifacts-137": {
+      "stats": [
+        [
+          "Stage 1",
+          "SPD +17, Giảm sát thương +5%, Kháng khống chế +4.2% · [Đấu sĩ] Tỉ lệ chí mạng +15%, Sát thương chí mạng +25%"
+        ],
+        [
+          "Stage 2",
+          "SPD +24, Giảm sát thương +7.2%, Kháng khống chế +6% · [Đấu sĩ] Tỉ lệ chí mạng +15%, Sát thương chí mạng +25%"
+        ],
+        [
+          "Stage 3",
+          "SPD +34, Giảm sát thương +10.3%, Kháng khống chế +8.6% · [Đấu sĩ] Tỉ lệ chí mạng +15%, Sát thương chí mạng +25%"
+        ],
+        [
+          "Stage 4",
+          "SPD +49, Giảm sát thương +14.7%, Kháng khống chế +12.2% · [Đấu sĩ] Tỉ lệ chí mạng +15%, Sát thương chí mạng +25%"
+        ],
+        [
+          "Stage 5",
+          "SPD +70, Giảm sát thương +21%, Kháng khống chế +17.5% · [Đấu sĩ] Tỉ lệ chí mạng +15%, Sát thương chí mạng +25%"
+        ],
+        [
+          "Stage 6",
+          "SPD +100, Giảm sát thương +30%, Kháng khống chế +25% · [Đấu sĩ] Tỉ lệ chí mạng +15%, Sát thương chí mạng +25%"
+        ]
+      ],
+      "skills": []
+    },
+    "artifacts-artifacts-138": {
+      "stats": [
+        [
+          "Stage 1",
+          "SPD +25, Giảm sát thương +7.6%, Kháng khống chế +5.9% · [Đấu sĩ] Tỉ lệ chí mạng +22.5%, Sát thương chí mạng +37.5%"
+        ],
+        [
+          "Stage 2",
+          "SPD +36, Giảm sát thương +10.8%, Kháng khống chế +8.4% · [Đấu sĩ] Tỉ lệ chí mạng +22.5%, Sát thương chí mạng +37.5%"
+        ],
+        [
+          "Stage 3",
+          "SPD +51, Giảm sát thương +15.4%, Kháng khống chế +12% · [Đấu sĩ] Tỉ lệ chí mạng +22.5%, Sát thương chí mạng +37.5%"
+        ],
+        [
+          "Stage 4",
+          "SPD +74, Giảm sát thương +22.1%, Kháng khống chế +17.1% · [Đấu sĩ] Tỉ lệ chí mạng +22.5%, Sát thương chí mạng +37.5%"
+        ],
+        [
+          "Stage 5",
+          "SPD +105, Giảm sát thương +31.5%, Kháng khống chế +24.5% · [Đấu sĩ] Tỉ lệ chí mạng +22.5%, Sát thương chí mạng +37.5%"
+        ],
+        [
+          "Stage 6",
+          "SPD +150, Giảm sát thương +45%, Kháng khống chế +35% · [Đấu sĩ] Tỉ lệ chí mạng +22.5%, Sát thương chí mạng +37.5%"
+        ]
+      ],
+      "skills": [
+        {
+          "type": "Fighter",
+          "name": "Special effect",
+          "effect": "When attacked, gain a shield equal to 5% of max HP. Shields stack up to 100% of max HP.",
+          "effectVi": "Khi bị tấn công, nhận khiên bằng 5% HP tối đa; cộng dồn tối đa 100% HP tối đa."
+        }
+      ]
+    },
+    "artifacts-artifacts-139": {
+      "stats": [
+        [
+          "Stage 1",
+          "SPD +25, Giảm sát thương +7.6%, Kháng khống chế +5.9% · [Hỗ trợ] Xuyên phòng thủ +45%, Sát thương chuẩn +45%"
+        ],
+        [
+          "Stage 2",
+          "SPD +36, Giảm sát thương +10.8%, Kháng khống chế +8.4% · [Hỗ trợ] Xuyên phòng thủ +45%, Sát thương chuẩn +45%"
+        ],
+        [
+          "Stage 3",
+          "SPD +51, Giảm sát thương +15.4%, Kháng khống chế +12% · [Hỗ trợ] Xuyên phòng thủ +45%, Sát thương chuẩn +45%"
+        ],
+        [
+          "Stage 4",
+          "SPD +74, Giảm sát thương +22.1%, Kháng khống chế +17.1% · [Hỗ trợ] Xuyên phòng thủ +45%, Sát thương chuẩn +45%"
+        ],
+        [
+          "Stage 5",
+          "SPD +105, Giảm sát thương +31.5%, Kháng khống chế +24.5% · [Hỗ trợ] Xuyên phòng thủ +45%, Sát thương chuẩn +45%"
+        ],
+        [
+          "Stage 6",
+          "SPD +150, Giảm sát thương +45%, Kháng khống chế +35% · [Hỗ trợ] Xuyên phòng thủ +45%, Sát thương chuẩn +45%"
+        ]
+      ],
+      "skills": [
+        {
+          "type": "Support",
+          "name": "Special effect",
+          "effect": "When attacked, gain a shield equal to 5% of max HP. Shields stack up to 100% of max HP.",
+          "effectVi": "Khi bị tấn công, nhận khiên bằng 5% HP tối đa; cộng dồn tối đa 100% HP tối đa."
+        }
+      ]
+    },
+    "artifacts-artifacts-140": {
+      "stats": [
+        [
+          "Stage 1",
+          "SPD +25, Giảm sát thương +7.6%, Kháng khống chế +5.9% · [Xạ thủ] SPD +150, HP +45%"
+        ],
+        [
+          "Stage 2",
+          "SPD +36, Giảm sát thương +10.8%, Kháng khống chế +8.4% · [Xạ thủ] SPD +150, HP +45%"
+        ],
+        [
+          "Stage 3",
+          "SPD +51, Giảm sát thương +15.4%, Kháng khống chế +12% · [Xạ thủ] SPD +150, HP +45%"
+        ],
+        [
+          "Stage 4",
+          "SPD +74, Giảm sát thương +22.1%, Kháng khống chế +17.1% · [Xạ thủ] SPD +150, HP +45%"
+        ],
+        [
+          "Stage 5",
+          "SPD +105, Giảm sát thương +31.5%, Kháng khống chế +24.5% · [Xạ thủ] SPD +150, HP +45%"
+        ],
+        [
+          "Stage 6",
+          "SPD +150, Giảm sát thương +45%, Kháng khống chế +35% · [Xạ thủ] SPD +150, HP +45%"
+        ]
+      ],
+      "skills": [
+        {
+          "type": "Marksman",
+          "name": "Special effect",
+          "effect": "When attacked, gain a shield equal to 5% of max HP. Shields stack up to 100% of max HP.",
+          "effectVi": "Khi bị tấn công, nhận khiên bằng 5% HP tối đa; cộng dồn tối đa 100% HP tối đa."
+        }
+      ]
+    },
+    "artifacts-artifacts-141": {
+      "stats": [
+        [
+          "Stage 1",
+          "SPD +25, Giảm sát thương +7.6%, Kháng khống chế +5.9% · [Chỉ huy] Kháng xuyên phòng thủ +45%, HP +45%"
+        ],
+        [
+          "Stage 2",
+          "SPD +36, Giảm sát thương +10.8%, Kháng khống chế +8.4% · [Chỉ huy] Kháng xuyên phòng thủ +45%, HP +45%"
+        ],
+        [
+          "Stage 3",
+          "SPD +51, Giảm sát thương +15.4%, Kháng khống chế +12% · [Chỉ huy] Kháng xuyên phòng thủ +45%, HP +45%"
+        ],
+        [
+          "Stage 4",
+          "SPD +74, Giảm sát thương +22.1%, Kháng khống chế +17.1% · [Chỉ huy] Kháng xuyên phòng thủ +45%, HP +45%"
+        ],
+        [
+          "Stage 5",
+          "SPD +105, Giảm sát thương +31.5%, Kháng khống chế +24.5% · [Chỉ huy] Kháng xuyên phòng thủ +45%, HP +45%"
+        ],
+        [
+          "Stage 6",
+          "SPD +150, Giảm sát thương +45%, Kháng khống chế +35% · [Chỉ huy] Kháng xuyên phòng thủ +45%, HP +45%"
+        ]
+      ],
+      "skills": [
+        {
+          "type": "Commander",
+          "name": "Special effect",
+          "effect": "When attacked, gain a shield equal to 5% of max HP. Shields stack up to 100% of max HP.",
+          "effectVi": "Khi bị tấn công, nhận khiên bằng 5% HP tối đa; cộng dồn tối đa 100% HP tối đa."
+        }
+      ]
+    },
+    "artifacts-artifacts-142": {
+      "stats": [
+        [
+          "Stage 1",
+          "SPD +25, Giảm sát thương +7.6%, Kháng khống chế +5.9% · [Kiếm sĩ] Xuyên phòng thủ +45%, ATK +45%"
+        ],
+        [
+          "Stage 2",
+          "SPD +36, Giảm sát thương +10.8%, Kháng khống chế +8.4% · [Kiếm sĩ] Xuyên phòng thủ +45%, ATK +45%"
+        ],
+        [
+          "Stage 3",
+          "SPD +51, Giảm sát thương +15.4%, Kháng khống chế +12% · [Kiếm sĩ] Xuyên phòng thủ +45%, ATK +45%"
+        ],
+        [
+          "Stage 4",
+          "SPD +74, Giảm sát thương +22.1%, Kháng khống chế +17.1% · [Kiếm sĩ] Xuyên phòng thủ +45%, ATK +45%"
+        ],
+        [
+          "Stage 5",
+          "SPD +105, Giảm sát thương +31.5%, Kháng khống chế +24.5% · [Kiếm sĩ] Xuyên phòng thủ +45%, ATK +45%"
+        ],
+        [
+          "Stage 6",
+          "SPD +150, Giảm sát thương +45%, Kháng khống chế +35% · [Kiếm sĩ] Xuyên phòng thủ +45%, ATK +45%"
+        ]
+      ],
+      "skills": [
+        {
+          "type": "Swordsman",
+          "name": "Special effect",
+          "effect": "When attacked, gain a shield equal to 5% of max HP. Shields stack up to 100% of max HP.",
+          "effectVi": "Khi bị tấn công, nhận khiên bằng 5% HP tối đa; cộng dồn tối đa 100% HP tối đa."
+        }
+      ]
+    },
+    "artifacts-artifacts-143": {
+      "stats": [
+        [
+          "Stage 1",
+          "SPD +1.7%, ATK +6.7%, Kháng khống chế +9.2%"
+        ],
+        [
+          "Stage 2",
+          "SPD +2.4%, ATK +9.6%, Kháng khống chế +13.2%"
+        ],
+        [
+          "Stage 3",
+          "SPD +3.4%, ATK +13.7%, Kháng khống chế +18.9%"
+        ],
+        [
+          "Stage 4",
+          "SPD +4.9%, ATK +19.6%, Kháng khống chế +27%"
+        ],
+        [
+          "Stage 5",
+          "SPD +7%, ATK +28%, Kháng khống chế +38.5%"
+        ],
+        [
+          "Stage 6",
+          "SPD +10%, ATK +40%, Kháng khống chế +55%"
+        ]
+      ],
+      "skills": [
+        {
+          "type": "Pirate Whip",
+          "name": "Special effect",
+          "effect": "Start with 3 charges. Each blocks one stun, petrification, freeze or silence.",
+          "effectVi": "Bắt đầu với 3 lượt tích trữ; mỗi lượt chặn 1 choáng, hóa đá, đóng băng hoặc câm lặng."
+        }
+      ]
+    },
+    "artifacts-artifacts-144": {
+      "stats": [
+        [
+          "Stage 1",
+          "SPD +25, ATK +10.9%, Kháng khống chế +10.9%, Nộ +17"
+        ],
+        [
+          "Stage 2",
+          "SPD +36, ATK +15.6%, Kháng khống chế +15.6%, Nộ +24"
+        ],
+        [
+          "Stage 3",
+          "SPD +51, ATK +22.3%, Kháng khống chế +22.3%, Nộ +34"
+        ],
+        [
+          "Stage 4",
+          "SPD +74, ATK +31.8%, Kháng khống chế +31.8%, Nộ +49"
+        ],
+        [
+          "Stage 5",
+          "SPD +105, ATK +45.5%, Kháng khống chế +45.5%, Nộ +70"
+        ],
+        [
+          "Stage 6",
+          "SPD +150, ATK +65%, Kháng khống chế +65%, Nộ +100"
+        ]
+      ],
+      "skills": [
+        {
+          "type": "Pirate Compass",
+          "name": "Special effect",
+          "effect": "Each action (basic, Rage or passive) permanently increases ATK by 5%.",
+          "effectVi": "Mỗi hành động (đánh thường, nộ hoặc bị động) tăng vĩnh viễn 5% ATK."
+        }
+      ]
+    },
+    "artifacts-artifacts-145": {
+      "stats": [
+        [
+          "Stage 1",
+          "SPD +29, Kháng khống chế +12.6%, HP +13.4%, Giảm sát thương +8.4%, Đỡ đòn +8.4%"
+        ],
+        [
+          "Stage 2",
+          "SPD +41, Kháng khống chế +18%, HP +19.2%, Giảm sát thương +12%, Đỡ đòn +12%"
+        ],
+        [
+          "Stage 3",
+          "SPD +58, Kháng khống chế +25.7%, HP +27.4%, Giảm sát thương +17.1%, Đỡ đòn +17.1%"
+        ],
+        [
+          "Stage 4",
+          "SPD +83, Kháng khống chế +36.8%, HP +39.2%, Giảm sát thương +24.5%, Đỡ đòn +24.5%"
+        ],
+        [
+          "Stage 5",
+          "SPD +119, Kháng khống chế +52.5%, HP +56%, Giảm sát thương +35%, Đỡ đòn +35%"
+        ],
+        [
+          "Stage 6",
+          "SPD +170, Kháng khống chế +75%, HP +80%, Giảm sát thương +50%, Đỡ đòn +50%"
+        ]
+      ],
+      "skills": [
+        {
+          "type": "Super Dial VIII",
+          "name": "Special effect",
+          "effect": "At the start of each round: 50% chance to remove one basic control effect.",
+          "effectVi": "Đầu mỗi vòng: 50% xác suất xóa 1 khống chế cơ bản."
+        }
+      ]
+    },
+    "artifacts-artifacts-146": {
+      "stats": [
+        [
+          "Stage 1",
+          "SPD +43, ATK +13.4%, Kháng khống chế +14.3%, Sát thương chí mạng +7.1%, Nộ +30"
+        ],
+        [
+          "Stage 2",
+          "SPD +61, ATK +19.2%, Kháng khống chế +20.4%, Sát thương chí mạng +10.2%, Nộ +43"
+        ],
+        [
+          "Stage 3",
+          "SPD +87, ATK +27.4%, Kháng khống chế +29.2%, Sát thương chí mạng +14.6%, Nộ +62"
+        ],
+        [
+          "Stage 4",
+          "SPD +125, ATK +39.2%, Kháng khống chế +41.7%, Sát thương chí mạng +20.8%, Nộ +88"
+        ],
+        [
+          "Stage 5",
+          "SPD +179, ATK +56%, Kháng khống chế +59.5%, Sát thương chí mạng +29.7%, Nộ +126"
+        ],
+        [
+          "Stage 6",
+          "SPD +255, ATK +80%, Kháng khống chế +85%, Sát thương chí mạng +42.5%, Nộ +180"
+        ]
+      ],
+      "skills": [
+        {
+          "type": "Starwood Bracelet VIII",
+          "name": "Special effect",
+          "effect": "On a critical hit: 50% chance for an extra action, once per round.",
+          "effectVi": "Khi chí mạng: 50% xác suất thêm 1 hành động, tối đa 1 lần/vòng."
+        }
+      ]
+    },
+    "artifacts-artifacts-147": {
+      "stats": [
+        [
+          "Stage 1",
+          "SPD +50, Kháng khống chế +14.3%, ATK +14.3%, Nộ +30, Tỉ lệ chí mạng +6.7%"
+        ],
+        [
+          "Stage 2",
+          "SPD +72, Kháng khống chế +20.4%, ATK +20.4%, Nộ +43, Tỉ lệ chí mạng +9.6%"
+        ],
+        [
+          "Stage 3",
+          "SPD +103, Kháng khống chế +29.2%, ATK +29.2%, Nộ +62, Tỉ lệ chí mạng +13.7%"
+        ],
+        [
+          "Stage 4",
+          "SPD +147, Kháng khống chế +41.7%, ATK +41.7%, Nộ +88, Tỉ lệ chí mạng +19.6%"
+        ],
+        [
+          "Stage 5",
+          "SPD +210, Kháng khống chế +59.5%, ATK +59.5%, Nộ +126, Tỉ lệ chí mạng +28%"
+        ],
+        [
+          "Stage 6",
+          "SPD +300, Kháng khống chế +85%, ATK +85%, Nộ +180, Tỉ lệ chí mạng +40%"
+        ]
+      ],
+      "skills": [
+        {
+          "type": "Mystic Necklace VIII",
+          "name": "Special effect",
+          "effect": "After Rage: 50% chance to restore 50 Rage.",
+          "effectVi": "Sau kỹ năng nộ: 50% xác suất hồi 50 nộ."
+        }
+      ]
+    },
+    "stones-stones-1": {
+      "stats": [
+        [
+          "Possible roll 1",
+          "ATK +55"
+        ],
+        [
+          "Upgrade: Gold",
+          "10000"
+        ],
+        [
+          "Upgrade: Dust",
+          "36"
+        ],
+        [
+          "Convert: Gold",
+          "500"
+        ],
+        [
+          "Convert: Dust",
+          "2"
+        ],
+        [
+          "Keep effect: Gems",
+          "10"
+        ]
+      ],
+      "skills": []
+    },
+    "stones-stones-2": {
+      "stats": [
+        [
+          "Possible roll 1",
+          "ATK +72"
+        ],
+        [
+          "Upgrade: Gold",
+          "20000"
+        ],
+        [
+          "Upgrade: Dust",
+          "108"
+        ],
+        [
+          "Convert: Gold",
+          "1000"
+        ],
+        [
+          "Convert: Dust",
+          "4"
+        ],
+        [
+          "Keep effect: Gems",
+          "50"
+        ]
+      ],
+      "skills": []
+    },
+    "stones-stones-3": {
+      "stats": [
+        [
+          "Possible roll 1",
+          "ATK +110"
+        ],
+        [
+          "Possible roll 2",
+          "ATK +50, Chính xác +1%"
+        ],
+        [
+          "Upgrade: Gold",
+          "40000"
+        ],
+        [
+          "Upgrade: Dust",
+          "180"
+        ],
+        [
+          "Convert: Gold",
+          "2000"
+        ],
+        [
+          "Convert: Dust",
+          "10"
+        ],
+        [
+          "Keep effect: Gems",
+          "100"
+        ]
+      ],
+      "skills": []
+    },
+    "stones-stones-4": {
+      "stats": [
+        [
+          "Possible roll 1",
+          "ATK +150"
+        ],
+        [
+          "Possible roll 2",
+          "ATK +70, Chính xác +1.5%"
+        ],
+        [
+          "Upgrade: Gold",
+          "80000"
+        ],
+        [
+          "Upgrade: Dust",
+          "360"
+        ],
+        [
+          "Convert: Gold",
+          "4000"
+        ],
+        [
+          "Convert: Dust",
+          "18"
+        ],
+        [
+          "Keep effect: Gems",
+          "130"
+        ]
+      ],
+      "skills": []
+    },
+    "stones-stones-5": {
+      "stats": [
+        [
+          "Possible roll 1",
+          "ATK +210, ATK +4%"
+        ],
+        [
+          "Possible roll 2",
+          "ATK +125, Chính xác +2.5%"
+        ],
+        [
+          "Possible roll 3",
+          "ATK +125, Xuyên phòng thủ +8%"
+        ],
+        [
+          "Upgrade: Gold",
+          "160000"
+        ],
+        [
+          "Upgrade: Dust",
+          "540"
+        ],
+        [
+          "Convert: Gold",
+          "8000"
+        ],
+        [
+          "Convert: Dust",
+          "36"
+        ],
+        [
+          "Keep effect: Gems",
+          "210"
+        ]
+      ],
+      "skills": []
+    },
+    "stones-stones-6": {
+      "stats": [
+        [
+          "Possible roll 1",
+          "ATK +270, ATK +5%"
+        ],
+        [
+          "Possible roll 2",
+          "ATK +155, Chính xác +3%"
+        ],
+        [
+          "Possible roll 3",
+          "ATK +155, Xuyên phòng thủ +11%"
+        ],
+        [
+          "Upgrade: Gold",
+          "320000"
+        ],
+        [
+          "Upgrade: Dust",
+          "720"
+        ],
+        [
+          "Convert: Gold",
+          "16000"
+        ],
+        [
+          "Convert: Dust",
+          "54"
+        ],
+        [
+          "Keep effect: Gems",
+          "260"
+        ]
+      ],
+      "skills": []
+    },
+    "stones-stones-8": {
+      "stats": [
+        [
+          "Possible roll 1",
+          "ATK +450, ATK +8%"
+        ],
+        [
+          "Possible roll 2",
+          "ATK +225, Chính xác +4.5%"
+        ],
+        [
+          "Possible roll 3",
+          "Tỉ lệ chí mạng +1.5%, Sát thương chí mạng +4.5%"
+        ],
+        [
+          "Possible roll 4",
+          "ATK +225, Xuyên phòng thủ +18%"
+        ],
+        [
+          "Possible roll 5",
+          "Chính xác +1.5%, Sát thương kỹ năng +10%"
+        ],
+        [
+          "Upgrade: Gold",
+          "1200000"
+        ],
+        [
+          "Upgrade: Dust",
+          "1800"
+        ],
+        [
+          "Convert: Gold",
+          "50000"
+        ],
+        [
+          "Convert: Dust",
+          "86"
+        ],
+        [
+          "Keep effect: Gems",
+          "500"
+        ]
+      ],
+      "skills": []
+    },
+    "stones-stones-10": {
+      "stats": [
+        [
+          "Possible roll 1",
+          "ATK +560, ATK +11%"
+        ],
+        [
+          "Possible roll 2",
+          "ATK +305, Chính xác +5.5%"
+        ],
+        [
+          "Possible roll 3",
+          "Tỉ lệ chí mạng +2.5%, Sát thương chí mạng +9%"
+        ],
+        [
+          "Possible roll 4",
+          "ATK +305, Xuyên phòng thủ +24%"
+        ],
+        [
+          "Possible roll 5",
+          "Chính xác +2.5%, Sát thương kỹ năng +13%"
+        ],
+        [
+          "Upgrade: Gold",
+          "2500000"
+        ],
+        [
+          "Upgrade: Dust",
+          "4320"
+        ],
+        [
+          "Convert: Gold",
+          "180000"
+        ],
+        [
+          "Convert: Dust",
+          "129"
+        ],
+        [
+          "Keep effect: Gems",
+          "1000"
+        ]
+      ],
+      "skills": []
+    },
+    "stones-stones-11": {
+      "stats": [
+        [
+          "Possible roll 1",
+          "ATK +640, ATK +13.5%"
+        ],
+        [
+          "Possible roll 2",
+          "Tỉ lệ chí mạng +3.5%, Sát thương chí mạng +12%"
+        ],
+        [
+          "Possible roll 3",
+          "ATK +640, ATK +10%, Chính xác +1%"
+        ],
+        [
+          "Possible roll 4",
+          "ATK +360, Xuyên phòng thủ +28%"
+        ],
+        [
+          "Possible roll 5",
+          "Chính xác +3.5%, Sát thương kỹ năng +15.5%"
+        ],
+        [
+          "Possible roll 6",
+          "ATK +360, Sát thương chuẩn +11%"
+        ],
+        [
+          "Upgrade: Gold",
+          "6000000"
+        ],
+        [
+          "Upgrade: Dust",
+          "5040"
+        ],
+        [
+          "Convert: Gold",
+          "250000"
+        ],
+        [
+          "Convert: Dust",
+          "259"
+        ],
+        [
+          "Keep effect: Gems",
+          "1400"
+        ]
+      ],
+      "skills": []
+    },
+    "stones-stones-12": {
+      "stats": [
+        [
+          "Possible roll 1",
+          "ATK +720, ATK +15%"
+        ],
+        [
+          "Possible roll 2",
+          "Tỉ lệ chí mạng +4%, Sát thương chí mạng +13%"
+        ],
+        [
+          "Possible roll 3",
+          "ATK +720, ATK +11%, Chính xác +1.2%"
+        ],
+        [
+          "Possible roll 4",
+          "ATK +420, Xuyên phòng thủ +31%"
+        ],
+        [
+          "Possible roll 5",
+          "Chính xác +4%, Sát thương kỹ năng +17%"
+        ],
+        [
+          "Possible roll 6",
+          "ATK +420, Sát thương chuẩn +13%"
+        ],
+        [
+          "Upgrade: Gold",
+          "9000000"
+        ],
+        [
+          "Upgrade: Dust",
+          "5760"
+        ],
+        [
+          "Convert: Gold",
+          "600000"
+        ],
+        [
+          "Convert: Dust",
+          "302"
+        ],
+        [
+          "Keep effect: Gems",
+          "1750"
+        ]
+      ],
+      "skills": []
+    },
+    "stones-stones-13": {
+      "stats": [
+        [
+          "Possible roll 1",
+          "ATK +800, ATK +16.5%"
+        ],
+        [
+          "Possible roll 2",
+          "Tỉ lệ chí mạng +4.5%, Sát thương chí mạng +15%"
+        ],
+        [
+          "Possible roll 3",
+          "ATK +800, ATK +12.5%, Chính xác +1.5%"
+        ],
+        [
+          "Possible roll 4",
+          "ATK +480, Xuyên phòng thủ +34%"
+        ],
+        [
+          "Possible roll 5",
+          "Chính xác +4.5%, Sát thương kỹ năng +18.5%"
+        ],
+        [
+          "Possible roll 6",
+          "ATK +480, Sát thương chuẩn +15%"
+        ],
+        [
+          "Upgrade: Gold",
+          "12000000"
+        ],
+        [
+          "Upgrade: Dust",
+          "6480"
+        ],
+        [
+          "Convert: Gold",
+          "900000"
+        ],
+        [
+          "Convert: Dust",
+          "345"
+        ],
+        [
+          "Keep effect: Gems",
+          "2050"
+        ]
+      ],
+      "skills": []
+    },
+    "stones-stones-15": {
+      "stats": [
+        [
+          "Possible roll 1",
+          "ATK +1020, ATK +21%"
+        ],
+        [
+          "Possible roll 2",
+          "Tỉ lệ chí mạng +6%, Sát thương chí mạng +20%"
+        ],
+        [
+          "Possible roll 3",
+          "Chính xác +6%, Sát thương kỹ năng +15%"
+        ],
+        [
+          "Possible roll 4",
+          "ATK +620, ATK +7%, Xuyên phòng thủ +41%"
+        ],
+        [
+          "Possible roll 5",
+          "ATK +590, ATK +8%, Chính xác +9%"
+        ],
+        [
+          "Possible roll 6",
+          "ATK +620, HP +9%, Sát thương chuẩn +20%"
+        ],
+        [
+          "Possible roll 7",
+          "ATK +620, ATK +7%, Sát thương theo thời gian +30%"
+        ],
+        [
+          "Upgrade: Gold",
+          "18000000"
+        ],
+        [
+          "Upgrade: Dust",
+          "9360"
+        ],
+        [
+          "Convert: Gold",
+          "1500000"
+        ],
+        [
+          "Convert: Dust",
+          "518"
+        ],
+        [
+          "Keep effect: Gems",
+          "2900"
+        ]
+      ],
+      "skills": []
+    },
+    "stones-stones-16": {
+      "stats": [
+        [
+          "Possible roll 1",
+          "ATK +1200, ATK +22%"
+        ],
+        [
+          "Possible roll 2",
+          "Tỉ lệ chí mạng +7%, Sát thương chí mạng +22%"
+        ],
+        [
+          "Possible roll 3",
+          "Chính xác +7%, Sát thương kỹ năng +17%"
+        ],
+        [
+          "Possible roll 4",
+          "ATK +620, ATK +9%, Xuyên phòng thủ +42%"
+        ],
+        [
+          "Possible roll 5",
+          "ATK +620, ATK +9%, Chính xác +10%"
+        ],
+        [
+          "Possible roll 6",
+          "ATK +620, HP +12%, Sát thương chuẩn +22%"
+        ],
+        [
+          "Possible roll 7",
+          "ATK +620, ATK +9%, Sát thương theo thời gian +32%"
+        ],
+        [
+          "Upgrade: Gold",
+          "21000000"
+        ],
+        [
+          "Upgrade: Dust",
+          "12960"
+        ],
+        [
+          "Convert: Gold",
+          "1800000"
+        ],
+        [
+          "Convert: Dust",
+          "561"
+        ],
+        [
+          "Keep effect: Gems",
+          "3100"
+        ]
+      ],
+      "skills": []
+    },
+    "stones-stones-17": {
+      "stats": [
+        [
+          "Possible roll 1",
+          "ATK +1600, ATK +25%"
+        ],
+        [
+          "Possible roll 2",
+          "Tỉ lệ chí mạng +7%, Sát thương chí mạng +24%"
+        ],
+        [
+          "Possible roll 3",
+          "Chính xác +8%, Sát thương kỹ năng +19%"
+        ],
+        [
+          "Possible roll 4",
+          "ATK +740, ATK +12%, Xuyên phòng thủ +43%"
+        ],
+        [
+          "Possible roll 5",
+          "ATK +740, ATK +12%, Chính xác +10%"
+        ],
+        [
+          "Possible roll 6",
+          "ATK +740, HP +15%, Sát thương chuẩn +26%"
+        ],
+        [
+          "Possible roll 7",
+          "ATK +740, ATK +12%, Sát thương theo thời gian +34%"
+        ],
+        [
+          "Upgrade: Gold",
+          "24000000"
+        ],
+        [
+          "Upgrade: Dust",
+          "15000"
+        ],
+        [
+          "Convert: Gold",
+          "2100000"
+        ],
+        [
+          "Convert: Dust",
+          "777"
+        ],
+        [
+          "Keep effect: Gems",
+          "3200"
+        ]
+      ],
+      "skills": []
+    },
+    "stones-stones-18": {
+      "stats": [
+        [
+          "Possible roll 1",
+          "ATK +2000, ATK +27%"
+        ],
+        [
+          "Possible roll 2",
+          "Tỉ lệ chí mạng +8%, Sát thương chí mạng +26%"
+        ],
+        [
+          "Possible roll 3",
+          "Chính xác +9%, Sát thương kỹ năng +21%"
+        ],
+        [
+          "Possible roll 4",
+          "ATK +860, ATK +14%, Xuyên phòng thủ +44%"
+        ],
+        [
+          "Possible roll 5",
+          "ATK +860, ATK +14%, Chính xác +11%"
+        ],
+        [
+          "Possible roll 6",
+          "ATK +860, HP +18%, Sát thương chuẩn +30%"
+        ],
+        [
+          "Possible roll 7",
+          "ATK +860, ATK +14%, Sát thương theo thời gian +36%"
+        ],
+        [
+          "Upgrade: Gold",
+          "27000000"
+        ],
+        [
+          "Upgrade: Dust",
+          "19000"
+        ],
+        [
+          "Convert: Gold",
+          "2400000"
+        ],
+        [
+          "Convert: Dust",
+          "950"
+        ],
+        [
+          "Keep effect: Gems",
+          "3500"
+        ]
+      ],
+      "skills": []
+    },
+    "stones-stones-20": {
+      "stats": [
+        [
+          "Possible roll 1",
+          "ATK +2800, ATK +31%"
+        ],
+        [
+          "Possible roll 2",
+          "Tỉ lệ chí mạng +10%, Sát thương chí mạng +26%, ATK +4%"
+        ],
+        [
+          "Possible roll 3",
+          "Chính xác +12%, Sát thương kỹ năng +25%"
+        ],
+        [
+          "Possible roll 4",
+          "ATK +1100, ATK +18%, Xuyên phòng thủ +46%"
+        ],
+        [
+          "Possible roll 5",
+          "ATK +1100, ATK +18%, Chính xác +12%"
+        ],
+        [
+          "Possible roll 6",
+          "ATK +1100, HP +22%, Sát thương chuẩn +30%"
+        ],
+        [
+          "Possible roll 7",
+          "ATK +1100, ATK +18%, Sát thương theo thời gian +40%"
+        ],
+        [
+          "Upgrade: Gold",
+          "50000000"
+        ],
+        [
+          "Upgrade: Dust",
+          "40000"
+        ],
+        [
+          "Convert: Gold",
+          "5000000"
+        ],
+        [
+          "Convert: Dust",
+          "2500"
+        ],
+        [
+          "Keep effect: Gems",
+          "5000"
+        ]
+      ],
+      "skills": []
+    },
+    "stones-stones-21": {
+      "stats": [
+        [
+          "Possible roll 1",
+          "ATK +3300, ATK +34%"
+        ],
+        [
+          "Possible roll 2",
+          "Tỉ lệ chí mạng +11%, Sát thương chí mạng +27%, ATK +7%"
+        ],
+        [
+          "Possible roll 3",
+          "Chính xác +13%, Sát thương chí mạng +27%"
+        ],
+        [
+          "Possible roll 4",
+          "ATK +1350, ATK +20%, Xuyên phòng thủ +46%"
+        ],
+        [
+          "Possible roll 5",
+          "ATK +1350, ATK +21%, Chính xác +13%"
+        ],
+        [
+          "Possible roll 6",
+          "ATK +1350, HP +24%, Sát thương chuẩn +34%"
+        ],
+        [
+          "Possible roll 7",
+          "SPD +110, Chính xác +11%"
+        ],
+        [
+          "Possible roll 8",
+          "SPD +105, ATK +22%"
+        ],
+        [
+          "Possible roll 9",
+          "SPD +105, Healing received +29%"
+        ],
+        [
+          "Possible roll 10",
+          "Sát thương kỹ năng +36%, Sát thương chuẩn +30%"
+        ],
+        [
+          "Possible roll 11",
+          "Sát thương kỹ năng +35%, Chính xác +13%"
+        ],
+        [
+          "Possible roll 12",
+          "Tỉ lệ chí mạng +11%, Xuyên phòng thủ +46%"
+        ],
+        [
+          "Possible roll 13",
+          "Đỡ đòn +12%, ATK +24%"
+        ],
+        [
+          "Possible roll 14",
+          "HP +31%, Healing received +27%"
+        ],
+        [
+          "Possible roll 15",
+          "HP +31%, ATK +22%"
+        ],
+        [
+          "Possible roll 16",
+          "ATK +1250, Sát thương kỹ năng +34%, ATK +22%"
+        ],
+        [
+          "Possible roll 17",
+          "ATK +1250, ATK +22%, Sát thương chuẩn +35%"
+        ],
+        [
+          "Possible roll 18",
+          "Sát thương theo thời gian +30%, Xuyên phòng thủ +46%"
+        ],
+        [
+          "Possible roll 19",
+          "ATK +1350, ATK +20%, Sát thương theo thời gian +41%"
+        ],
+        [
+          "Upgrade: Gold",
+          "50000000"
+        ],
+        [
+          "Upgrade: Dust",
+          "40000"
+        ],
+        [
+          "Convert: Gold",
+          "5000000"
+        ],
+        [
+          "Convert: Dust",
+          "2500"
+        ],
+        [
+          "Keep effect: Gems",
+          "5000"
+        ]
+      ],
+      "skills": []
+    },
+    "stones-stones-22": {
+      "stats": [
+        [
+          "Possible roll 1",
+          "ATK +3800, ATK +37%"
+        ],
+        [
+          "Possible roll 2",
+          "Tỉ lệ chí mạng +12%, Sát thương chí mạng +28%, ATK +9%"
+        ],
+        [
+          "Possible roll 3",
+          "Chính xác +16%, Sát thương chí mạng +28%"
+        ],
+        [
+          "Possible roll 4",
+          "ATK +1600, ATK +22%, Xuyên phòng thủ +48%"
+        ],
+        [
+          "Possible roll 5",
+          "ATK +1600, ATK +24%, Chính xác +15%"
+        ],
+        [
+          "Possible roll 6",
+          "ATK +1600, HP +26%, Sát thương chuẩn +36%"
+        ],
+        [
+          "Possible roll 7",
+          "SPD +115, Chính xác +14%"
+        ],
+        [
+          "Possible roll 8",
+          "SPD +110, ATK +24%"
+        ],
+        [
+          "Possible roll 9",
+          "SPD +110, Healing received +31%"
+        ],
+        [
+          "Possible roll 10",
+          "Sát thương kỹ năng +42%, Sát thương chuẩn +32%"
+        ],
+        [
+          "Possible roll 11",
+          "Sát thương kỹ năng +40%, Chính xác +14%"
+        ],
+        [
+          "Possible roll 12",
+          "Tỉ lệ chí mạng +12%, Xuyên phòng thủ +48%"
+        ],
+        [
+          "Possible roll 13",
+          "Đỡ đòn +14%, ATK +26%"
+        ],
+        [
+          "Possible roll 14",
+          "HP +33%, Healing received +28%"
+        ],
+        [
+          "Possible roll 15",
+          "HP +34%, ATK +24%"
+        ],
+        [
+          "Possible roll 16",
+          "ATK +1500, Sát thương kỹ năng +39%, ATK +24%"
+        ],
+        [
+          "Possible roll 17",
+          "ATK +1400, ATK +24%, Sát thương chuẩn +38%"
+        ],
+        [
+          "Possible roll 18",
+          "Sát thương theo thời gian +32%, Xuyên phòng thủ +48%"
+        ],
+        [
+          "Possible roll 19",
+          "ATK +1600, ATK +22%, Sát thương theo thời gian +42%"
+        ],
+        [
+          "Upgrade: Gold",
+          "100000000"
+        ],
+        [
+          "Upgrade: Dust",
+          "80000"
+        ],
+        [
+          "Convert: Gold",
+          "7000000"
+        ],
+        [
+          "Convert: Dust",
+          "3000"
+        ],
+        [
+          "Keep effect: Gems",
+          "7000"
+        ]
+      ],
+      "skills": []
+    },
+    "stones-stones-23": {
+      "stats": [
+        [
+          "Possible roll 1",
+          "ATK +4400, ATK +41%"
+        ],
+        [
+          "Possible roll 2",
+          "Tỉ lệ chí mạng +14%, Sát thương chí mạng +30%, ATK +12%"
+        ],
+        [
+          "Possible roll 3",
+          "Chính xác +20%, Sát thương chí mạng +30%"
+        ],
+        [
+          "Possible roll 4",
+          "ATK +1900, ATK +25%, Xuyên phòng thủ +51%"
+        ],
+        [
+          "Possible roll 5",
+          "ATK +1900, ATK +28%, Chính xác +18%"
+        ],
+        [
+          "Possible roll 6",
+          "ATK +1900, HP +29%, Sát thương chuẩn +38%"
+        ],
+        [
+          "Possible roll 7",
+          "SPD +121, Chính xác +18%"
+        ],
+        [
+          "Possible roll 8",
+          "SPD +116, ATK +26%"
+        ],
+        [
+          "Possible roll 9",
+          "SPD +116, Healing received +34%"
+        ],
+        [
+          "Possible roll 10",
+          "Sát thương kỹ năng +48%, Sát thương chuẩn +34%"
+        ],
+        [
+          "Possible roll 11",
+          "Sát thương kỹ năng +45%, Chính xác +18%"
+        ],
+        [
+          "Possible roll 12",
+          "Tỉ lệ chí mạng +13%, Xuyên phòng thủ +51%"
+        ],
+        [
+          "Possible roll 13",
+          "Đỡ đòn +16%, ATK +29%"
+        ],
+        [
+          "Possible roll 14",
+          "HP +36%, Healing received +31%"
+        ],
+        [
+          "Possible roll 15",
+          "HP +38%, ATK +27%"
+        ],
+        [
+          "Possible roll 16",
+          "ATK +1800, Sát thương kỹ năng +44%, ATK +26%"
+        ],
+        [
+          "Possible roll 17",
+          "ATK +1650, ATK +27%, Sát thương chuẩn +41%"
+        ],
+        [
+          "Possible roll 18",
+          "Sát thương theo thời gian +34%, Xuyên phòng thủ +50%"
+        ],
+        [
+          "Possible roll 19",
+          "ATK +1600, ATK +24%, Sát thương theo thời gian +44%"
+        ],
+        [
+          "Upgrade: Gold",
+          "200000000"
+        ],
+        [
+          "Upgrade: Dust",
+          "160000"
+        ],
+        [
+          "Convert: Gold",
+          "10000000"
+        ],
+        [
+          "Convert: Dust",
+          "3500"
+        ],
+        [
+          "Keep effect: Gems",
+          "10000"
+        ]
+      ],
+      "skills": []
+    },
+    "stones-stones-24": {
+      "stats": [
+        [
+          "Possible roll 1",
+          "ATK +5000, ATK +45%"
+        ],
+        [
+          "Possible roll 2",
+          "Tỉ lệ chí mạng +15%, Sát thương chí mạng +31%, ATK +15%"
+        ],
+        [
+          "Possible roll 3",
+          "Chính xác +23%, Sát thương chí mạng +32%"
+        ],
+        [
+          "Possible roll 4",
+          "ATK +2200, ATK +29%, Xuyên phòng thủ +54%"
+        ],
+        [
+          "Possible roll 5",
+          "ATK +2200, ATK +32%, Chính xác +21%"
+        ],
+        [
+          "Possible roll 6",
+          "ATK +2200, HP +32%, Sát thương chuẩn +41%"
+        ],
+        [
+          "Possible roll 7",
+          "SPD +127, Chính xác +21%"
+        ],
+        [
+          "Possible roll 8",
+          "SPD +122, ATK +28%"
+        ],
+        [
+          "Possible roll 9",
+          "SPD +122, Healing received +37%"
+        ],
+        [
+          "Possible roll 10",
+          "Sát thương kỹ năng +54%, Sát thương chuẩn +36%"
+        ],
+        [
+          "Possible roll 11",
+          "Sát thương kỹ năng +50%, Chính xác +21%"
+        ],
+        [
+          "Possible roll 12",
+          "Tỉ lệ chí mạng +15%, Xuyên phòng thủ +54%"
+        ],
+        [
+          "Possible roll 13",
+          "Đỡ đòn +18%, ATK +32%"
+        ],
+        [
+          "Possible roll 14",
+          "HP +39%, Healing received +34%"
+        ],
+        [
+          "Possible roll 15",
+          "HP +42%, ATK +30%"
+        ],
+        [
+          "Possible roll 16",
+          "ATK +2100, Sát thương kỹ năng +49%, ATK +29%"
+        ],
+        [
+          "Possible roll 17",
+          "ATK +1900, ATK +30%, Sát thương chuẩn +45%"
+        ],
+        [
+          "Possible roll 18",
+          "Sát thương theo thời gian +36%, Xuyên phòng thủ +52%"
+        ],
+        [
+          "Possible roll 19",
+          "ATK +1600, ATK +26%, Sát thương theo thời gian +46%"
+        ],
+        [
+          "Upgrade: Gold",
+          "400000000"
+        ],
+        [
+          "Upgrade: Dust",
+          "320000"
+        ],
+        [
+          "Convert: Gold",
+          "20000000"
+        ],
+        [
+          "Convert: Dust",
+          "4500"
+        ],
+        [
+          "Keep effect: Gems",
+          "15000"
+        ]
+      ],
+      "skills": []
+    },
+    "stones-stones-25": {
+      "stats": [
+        [
+          "Possible roll 1",
+          "ATK +5700, ATK +50%"
+        ],
+        [
+          "Possible roll 2",
+          "Tỉ lệ chí mạng +17%, Sát thương chí mạng +33%, ATK +19%"
+        ],
+        [
+          "Possible roll 3",
+          "Chính xác +27%, Sát thương chí mạng +35%"
+        ],
+        [
+          "Possible roll 4",
+          "ATK +2600, ATK +34%, Xuyên phòng thủ +58%"
+        ],
+        [
+          "Possible roll 5",
+          "ATK +2600, ATK +37%, Chính xác +25%"
+        ],
+        [
+          "Possible roll 6",
+          "ATK +2600, HP +36%, Sát thương chuẩn +44%"
+        ],
+        [
+          "Possible roll 7",
+          "SPD +133, Chính xác +25%"
+        ],
+        [
+          "Possible roll 8",
+          "SPD +129, ATK +30%"
+        ],
+        [
+          "Possible roll 9",
+          "SPD +129, Healing received +41%"
+        ],
+        [
+          "Possible roll 10",
+          "Sát thương kỹ năng +61%, Sát thương chuẩn +38%"
+        ],
+        [
+          "Possible roll 11",
+          "Sát thương kỹ năng +56%, Chính xác +25%"
+        ],
+        [
+          "Possible roll 12",
+          "Tỉ lệ chí mạng +17%, Xuyên phòng thủ +58%"
+        ],
+        [
+          "Possible roll 13",
+          "Đỡ đòn +20%, ATK +36%"
+        ],
+        [
+          "Possible roll 14",
+          "HP +43%, Healing received +38%"
+        ],
+        [
+          "Possible roll 15",
+          "HP +47%, ATK +34%"
+        ],
+        [
+          "Possible roll 16",
+          "ATK +2500, Sát thương kỹ năng +55%, ATK +32%"
+        ],
+        [
+          "Possible roll 17",
+          "ATK +2250, ATK +34%, Sát thương chuẩn +49%"
+        ],
+        [
+          "Possible roll 18",
+          "Sát thương theo thời gian +38%, Xuyên phòng thủ +54%"
+        ],
+        [
+          "Possible roll 19",
+          "ATK +1600, ATK +28%, Sát thương theo thời gian +48%"
+        ],
+        [
+          "Upgrade: Gold",
+          "800000000"
+        ],
+        [
+          "Upgrade: Dust",
+          "640000"
+        ],
+        [
+          "Convert: Gold",
+          "30000000"
+        ],
+        [
+          "Convert: Dust",
+          "5500"
+        ],
+        [
+          "Keep effect: Gems",
+          "20000"
+        ]
+      ],
+      "skills": []
+    },
+    "pets-pets-1": {
+      "stats": [
+        [
+          "ATK",
+          "41.6 – 46.1"
+        ],
+        [
+          "HP",
+          "605.2 – 690.4"
+        ],
+        [
+          "DEF",
+          "1.6 – 2.5"
+        ],
+        [
+          "SPD",
+          "8.9 – 15.0"
+        ],
+        [
+          "Intelligence",
+          "787.0 – 1942.0"
+        ],
+        [
+          "Shards",
+          "50"
+        ]
+      ],
+      "skills": [
+        {
+          "type": "Passive 1",
+          "name": "Fast Swimming",
+          "effect": "Owner: +30 SPD.",
+          "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/skillicon/skill_5046.png",
+          "effectVi": "Chủ nhân: +30 SPD."
+        },
+        {
+          "type": "Passive 2",
+          "name": "Pincer Sharpening",
+          "effect": "Battle start: Owner +20 Rage.",
+          "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/skillicon/skill_5047.png",
+          "effectVi": "Đầu trận: Chủ nhân: +20 Nộ."
+        },
+        {
+          "type": "Passive 3",
+          "name": "Last Stand",
+          "effect": "First time HP drops below 30%: Owner +100 Rage.",
+          "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/skillicon/skill_5048.png",
+          "effectVi": "Lần đầu HP dưới 30%: Chủ nhân: +100 Nộ."
+        }
+      ]
+    },
+    "pets-pets-2": {
+      "stats": [
+        [
+          "ATK",
+          "27.8 – 48.4"
+        ],
+        [
+          "HP",
+          "436.3 – 448.9"
+        ],
+        [
+          "DEF",
+          "1.1 – 1.2"
+        ],
+        [
+          "SPD",
+          "5.4 – 9.9"
+        ],
+        [
+          "Intelligence",
+          "520.0 – 1282.0"
+        ],
+        [
+          "Shards",
+          "50"
+        ]
+      ],
+      "skills": [
+        {
+          "type": "Passive 1",
+          "name": "Sturdy Shrimp",
+          "effect": "Owner: +20 SPD.",
+          "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/skillicon/skill_5004.png",
+          "effectVi": "Chủ nhân: +20 SPD."
+        }
+      ]
+    },
+    "pets-pets-3": {
+      "stats": [
+        [
+          "ATK",
+          "28.6 – 34.6"
+        ],
+        [
+          "HP",
+          "427.3 – 444.2"
+        ],
+        [
+          "DEF",
+          "1.1 – 1.8"
+        ],
+        [
+          "SPD",
+          "5.1 – 7.1"
+        ],
+        [
+          "Intelligence",
+          "531.0 – 1354.0"
+        ],
+        [
+          "Shards",
+          "50"
+        ]
+      ],
+      "skills": [
+        {
+          "type": "Passive 1",
+          "name": "Aggressive Shrimp",
+          "effect": "Owner: +5% Control resistance.",
+          "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/skillicon/skill_5005.png",
+          "effectVi": "Chủ nhân: +5% Kháng khống chế."
+        }
+      ]
+    },
+    "pets-pets-4": {
+      "stats": [
+        [
+          "ATK",
+          "45.4 – 65.8"
+        ],
+        [
+          "HP",
+          "639.8 – 1107.4"
+        ],
+        [
+          "DEF",
+          "1.6 – 2.9"
+        ],
+        [
+          "SPD",
+          "8.6 – 14.8"
+        ],
+        [
+          "Intelligence",
+          "785.0 – 1967.0"
+        ],
+        [
+          "Shards",
+          "50"
+        ]
+      ],
+      "skills": [
+        {
+          "type": "Passive 1",
+          "name": "Fast Swimming II",
+          "effect": "Owner: +8% Control resistance.",
+          "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/skillicon/skill_5049.png",
+          "effectVi": "Chủ nhân: +8% Kháng khống chế."
+        },
+        {
+          "type": "Passive 2",
+          "name": "Sturdy Shrimp Shell",
+          "effect": "Battle start: Owner +12% DMG reduction (2 turn(s)).",
+          "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/skillicon/skill_5050.png",
+          "effectVi": "Đầu trận: Chủ nhân: +12% Giảm sát thương (2 lượt)."
+        },
+        {
+          "type": "Passive 3",
+          "name": "Expose Weakness",
+          "effect": "After using Rage: -30 SPD → All enemies (3 turn(s)).",
+          "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/skillicon/skill_5051.png",
+          "effectVi": "Sau khi dùng kỹ năng nộ: -30 SPD → Toàn bộ địch (3 lượt)."
+        }
+      ]
+    },
+    "pets-pets-6": {
+      "stats": [
+        [
+          "ATK",
+          "29.3 – 62.6"
+        ],
+        [
+          "HP",
+          "1805.1 – 3561.1"
+        ],
+        [
+          "DEF",
+          "4.5 – 8.9"
+        ],
+        [
+          "SPD",
+          "2.7 – 5.4"
+        ],
+        [
+          "Intelligence",
+          "1092.0 – 2755.0"
+        ],
+        [
+          "Shards",
+          "50"
+        ]
+      ],
+      "skills": [
+        {
+          "type": "Passive 1",
+          "name": "Swift Shrimp",
+          "effect": "Owner: +75 SPD, +7% Control resistance.",
+          "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/skillicon/skill_5067.png",
+          "effectVi": "Chủ nhân: +75 SPD, +7% Kháng khống chế."
+        },
+        {
+          "type": "Passive 2",
+          "name": "Precise Penetration",
+          "effect": "Battle start: -40% DoT reduction → 4 random enemy target(s) (3 turn(s)).",
+          "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/skillicon/skill_5068.png",
+          "effectVi": "Đầu trận: -40% Giảm sát thương theo thời gian → 4 địch ngẫu nhiên (3 lượt)."
+        },
+        {
+          "type": "Passive 3",
+          "name": "Energy Collection",
+          "effect": "When the owner uses a basic or Rage attack: -15% DMG reduction, -15% DoT reduction → All enemies (2 turn(s)).",
+          "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/skillicon/skill_5069.png",
+          "effectVi": "Khi chủ nhân đánh thường hoặc dùng nộ: -15% Giảm sát thương, -15% Giảm sát thương theo thời gian → Toàn bộ địch (2 lượt)."
+        }
+      ]
+    },
+    "pets-pets-7": {
+      "stats": [
+        [
+          "ATK",
+          "86.8 – 111.5"
+        ],
+        [
+          "HP",
+          "615.0 – 1188.3"
+        ],
+        [
+          "DEF",
+          "1.5 – 2.7"
+        ],
+        [
+          "SPD",
+          "4.2 – 7.4"
+        ],
+        [
+          "Intelligence",
+          "754.0 – 1898.0"
+        ],
+        [
+          "Shards",
+          "50"
+        ]
+      ],
+      "skills": [
+        {
+          "type": "Passive 1",
+          "name": "Sharp Pincers II",
+          "effect": "Owner: +15% Crit rate.",
+          "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/skillicon/skill_5022.png",
+          "effectVi": "Chủ nhân: +15% Tỉ lệ chí mạng."
+        },
+        {
+          "type": "Passive 2",
+          "name": "Pincer Smash",
+          "effect": "Battle start: Owner +30% Crit DMG (2 turn(s)).",
+          "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/skillicon/skill_5023.png",
+          "effectVi": "Đầu trận: Chủ nhân: +30% Sát thương chí mạng (2 lượt)."
+        },
+        {
+          "type": "Passive 3",
+          "name": "Life Absorption",
+          "effect": "When the owner crits with a basic or Rage attack: Self-heal (25% damage dealt).",
+          "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/skillicon/skill_5024.png",
+          "effectVi": "Khi chủ nhân gây chí mạng bằng đánh thường hoặc nộ: tự hồi máu bằng 25% sát thương gây ra."
+        }
+      ]
+    },
+    "pets-pets-8": {
+      "stats": [
+        [
+          "ATK",
+          "56.1 – 79.4"
+        ],
+        [
+          "HP",
+          "421.7 – 705.2"
+        ],
+        [
+          "DEF",
+          "1.1 – 1.3"
+        ],
+        [
+          "SPD",
+          "2.6 – 3.7"
+        ],
+        [
+          "Intelligence",
+          "547.0 – 1272.0"
+        ],
+        [
+          "Shards",
+          "50"
+        ]
+      ],
+      "skills": [
+        {
+          "type": "Passive 1",
+          "name": "Hard Pincers",
+          "effect": "Owner: +10% ATK.",
+          "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/skillicon/skill_5000.png",
+          "effectVi": "Chủ nhân: +10% ATK."
+        }
+      ]
+    },
+    "pets-pets-9": {
+      "stats": [
+        [
+          "ATK",
+          "57.3 – 103.9"
+        ],
+        [
+          "HP",
+          "411.2 – 585.0"
+        ],
+        [
+          "DEF",
+          "1.1 – 1.3"
+        ],
+        [
+          "SPD",
+          "2.7 – 4.4"
+        ],
+        [
+          "Intelligence",
+          "536.0 – 1267.0"
+        ],
+        [
+          "Shards",
+          "50"
+        ]
+      ],
+      "skills": [
+        {
+          "type": "Passive 1",
+          "name": "Sharp Pincers",
+          "effect": "Owner: +10% Crit rate.",
+          "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/skillicon/skill_5001.png",
+          "effectVi": "Chủ nhân: +10% Tỉ lệ chí mạng."
+        }
+      ]
+    },
+    "pets-pets-10": {
+      "stats": [
+        [
+          "ATK",
+          "91.1 – 151.9"
+        ],
+        [
+          "HP",
+          "659.3 – 761.3"
+        ],
+        [
+          "DEF",
+          "1.6 – 2.2"
+        ],
+        [
+          "SPD",
+          "4.4 – 6.3"
+        ],
+        [
+          "Intelligence",
+          "824.0 – 1943.0"
+        ],
+        [
+          "Shards",
+          "50"
+        ]
+      ],
+      "skills": [
+        {
+          "type": "Passive 1",
+          "name": "Agile Pincers",
+          "effect": "Owner: +30% Skill DMG.",
+          "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/skillicon/skill_5025.png",
+          "effectVi": "Chủ nhân: +30% Sát thương kỹ năng."
+        },
+        {
+          "type": "Passive 2",
+          "name": "Skillful Block",
+          "effect": "Battle start: Owner +36% Accuracy (2 turn(s)).",
+          "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/skillicon/skill_5026.png",
+          "effectVi": "Đầu trận: Chủ nhân: +36% Chính xác (2 lượt)."
+        },
+        {
+          "type": "Passive 3",
+          "name": "Endurance",
+          "effect": "When the owner uses a basic or Rage attack: Self-heal (100% ATK).",
+          "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/skillicon/skill_5027.png",
+          "effectVi": "Khi chủ nhân đánh thường hoặc dùng nộ: tự hồi máu bằng 100% ATK."
+        }
+      ]
+    },
+    "pets-pets-11": {
+      "stats": [
+        [
+          "ATK",
+          "67.7 – 116.5"
+        ],
+        [
+          "HP",
+          "513.6 – 648.8"
+        ],
+        [
+          "DEF",
+          "1.3 – 1.3"
+        ],
+        [
+          "SPD",
+          "3.6 – 5.9"
+        ],
+        [
+          "Intelligence",
+          "657.0 – 1612.0"
+        ],
+        [
+          "Shards",
+          "50"
+        ]
+      ],
+      "skills": [
+        {
+          "type": "Passive 1",
+          "name": "Hard Pincers II",
+          "effect": "Owner: +12% ATK.",
+          "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/skillicon/skill_5006.png",
+          "effectVi": "Chủ nhân: +12% ATK."
+        },
+        {
+          "type": "Passive 2",
+          "name": "Rubble Armor",
+          "effect": "Battle start: Self +12% DoT (5 turn(s)).",
+          "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/skillicon/skill_5007.png",
+          "effectVi": "Đầu trận: Bản thân +12% Sát thương theo thời gian (5 lượt)."
+        }
+      ]
+    },
+    "pets-pets-12": {
+      "stats": [
+        [
+          "ATK",
+          "119.4 – 253.9"
+        ],
+        [
+          "HP",
+          "890.4 – 1806.1"
+        ],
+        [
+          "DEF",
+          "2.2 – 4.5"
+        ],
+        [
+          "SPD",
+          "5.8 – 11.2"
+        ],
+        [
+          "Intelligence",
+          "1148.0 – 2636.0"
+        ],
+        [
+          "Shards",
+          "50"
+        ]
+      ],
+      "skills": [
+        {
+          "type": "Passive 1",
+          "name": "Destructive Pincers",
+          "effect": "Owner: +20% ATK, +16% True DMG.",
+          "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/skillicon/skill_5055.png",
+          "effectVi": "Chủ nhân: +20% ATK, +16% Sát thương chuẩn."
+        },
+        {
+          "type": "Passive 2",
+          "name": "Steel Carapace",
+          "effect": "Battle start: Owner +20% DEF penetration (3 turn(s)).",
+          "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/skillicon/skill_5056.png",
+          "effectVi": "Đầu trận: Chủ nhân: +20% Xuyên phòng thủ (3 lượt)."
+        },
+        {
+          "type": "Passive 3",
+          "name": "Unleash Power",
+          "effect": "First time HP drops below 50%: Owner +40% True DMG, +30% DMG reduction (3 turn(s)).",
+          "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/skillicon/skill_5057.png",
+          "effectVi": "Lần đầu HP dưới 50%: Chủ nhân: +40% Sát thương chuẩn, +30% Giảm sát thương (3 lượt)."
+        }
+      ]
+    },
+    "pets-pets-13": {
+      "stats": [
+        [
+          "ATK",
+          "21.0 – 32.3"
+        ],
+        [
+          "HP",
+          "1242.0 – 1349.0"
+        ],
+        [
+          "DEF",
+          "3.3 – 3.3"
+        ],
+        [
+          "SPD",
+          "2.2 – 2.5"
+        ],
+        [
+          "Intelligence",
+          "769.0 – 1979.0"
+        ],
+        [
+          "Shards",
+          "50"
+        ]
+      ],
+      "skills": [
+        {
+          "type": "Passive 1",
+          "name": "Hard Shell III",
+          "effect": "Owner: +15% DEF.",
+          "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/skillicon/skill_5034.png",
+          "effectVi": "Chủ nhân: +15% DEF."
+        },
+        {
+          "type": "Passive 2",
+          "name": "Impenetrable",
+          "effect": "Battle start: Owner +10% Penetration resistance (2 turn(s)).",
+          "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/skillicon/skill_5035.png",
+          "effectVi": "Đầu trận: Chủ nhân: +10% Kháng xuyên phòng thủ (2 lượt)."
+        },
+        {
+          "type": "Passive 3",
+          "name": "Explosive Shell",
+          "effect": "When damaged by a basic or Rage attack → Lowest-HP enemy: DMG = 10% Target HP.",
+          "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/skillicon/skill_5036.png",
+          "effectVi": "Khi chịu sát thương từ đánh thường hoặc kỹ năng nộ: gây sát thương bằng 10% HP mục tiêu lên địch có HP thấp nhất."
+        }
+      ]
+    },
+    "pets-pets-14": {
+      "stats": [
+        [
+          "ATK",
+          "14.5 – 17.3"
+        ],
+        [
+          "HP",
+          "819.1 – 1300.0"
+        ],
+        [
+          "DEF",
+          "2.0 – 3.6"
+        ],
+        [
+          "SPD",
+          "1.5 – 1.6"
+        ],
+        [
+          "Intelligence",
+          "526.0 – 1310.0"
+        ],
+        [
+          "Shards",
+          "50"
+        ]
+      ],
+      "skills": [
+        {
+          "type": "Passive 1",
+          "name": "Thick Fat",
+          "effect": "Owner: +10% HP.",
+          "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/skillicon/skill_5002.png",
+          "effectVi": "Chủ nhân: +10% HP."
+        }
+      ]
+    },
+    "pets-pets-15": {
+      "stats": [
+        [
+          "ATK",
+          "14.3 – 21.3"
+        ],
+        [
+          "HP",
+          "821.9 – 937.5"
+        ],
+        [
+          "DEF",
+          "2.1 – 3.4"
+        ],
+        [
+          "SPD",
+          "1.3 – 2.0"
+        ],
+        [
+          "Intelligence",
+          "547.0 – 1283.0"
+        ],
+        [
+          "Shards",
+          "50"
+        ]
+      ],
+      "skills": [
+        {
+          "type": "Passive 1",
+          "name": "Hard Shell",
+          "effect": "Owner: +10% DEF.",
+          "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/skillicon/skill_5003.png",
+          "effectVi": "Chủ nhân: +10% DEF."
+        }
+      ]
+    },
+    "pets-pets-16": {
+      "stats": [
+        [
+          "ATK",
+          "21.4 – 32.0"
+        ],
+        [
+          "HP",
+          "1292.4 – 2119.6"
+        ],
+        [
+          "DEF",
+          "3.3 – 5.4"
+        ],
+        [
+          "SPD",
+          "2.1 – 2.5"
+        ],
+        [
+          "Intelligence",
+          "772.0 – 1900.0"
+        ],
+        [
+          "Shards",
+          "50"
+        ]
+      ],
+      "skills": [
+        {
+          "type": "Passive 1",
+          "name": "Thick Fat II",
+          "effect": "Owner: +15% HP.",
+          "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/skillicon/skill_5037.png",
+          "effectVi": "Chủ nhân: +15% HP."
+        },
+        {
+          "type": "Passive 2",
+          "name": "Temporary Reinforcement",
+          "effect": "Battle start: Owner Shield (15% Own Max HP, 15 turn(s)).",
+          "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/skillicon/skill_5038.png",
+          "effectVi": "Đầu trận: chủ nhân nhận khiên bằng 15% HP tối đa trong 15 lượt."
+        },
+        {
+          "type": "Passive 3",
+          "name": "Jagged Shell",
+          "effect": "When damaged by a basic or Rage attack: Attacker -20% ATK (3 turn(s)).",
+          "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/skillicon/skill_5039.png",
+          "effectVi": "Khi chịu sát thương từ đánh thường hoặc kỹ năng nộ: kẻ tấn công giảm 20% ATK trong 3 lượt."
+        }
+      ]
+    },
+    "pets-pets-17": {
+      "stats": [
+        [
+          "ATK",
+          "18.2 – 31.3"
+        ],
+        [
+          "HP",
+          "1044.0 – 1899.7"
+        ],
+        [
+          "DEF",
+          "2.4 – 4.3"
+        ],
+        [
+          "SPD",
+          "1.5 – 1.9"
+        ],
+        [
+          "Intelligence",
+          "660.0 – 1576.0"
+        ],
+        [
+          "Shards",
+          "50"
+        ]
+      ],
+      "skills": [
+        {
+          "type": "Passive 1",
+          "name": "Hard Shell II",
+          "effect": "Owner: +12% DEF.",
+          "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/skillicon/skill_5012.png",
+          "effectVi": "Chủ nhân: +12% DEF."
+        },
+        {
+          "type": "Passive 2",
+          "name": "Vanguard",
+          "effect": "At turn start: Owner Shield (5% Own Max HP).",
+          "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/skillicon/skill_5013.png",
+          "effectVi": "Đầu lượt: chủ nhân nhận khiên bằng 5% HP tối đa."
+        }
+      ]
+    },
+    "pets-pets-18": {
+      "stats": [
+        [
+          "ATK",
+          "66.7 – 125.6"
+        ],
+        [
+          "HP",
+          "519.4 – 672.9"
+        ],
+        [
+          "DEF",
+          "1.3 – 1.6"
+        ],
+        [
+          "SPD",
+          "3.5 – 5.9"
+        ],
+        [
+          "Intelligence",
+          "624.0 – 1526.0"
+        ],
+        [
+          "Shards",
+          "50"
+        ]
+      ],
+      "skills": [
+        {
+          "type": "Passive 1",
+          "name": "Penguin Martial Arts",
+          "effect": "Owner: +10% True DMG.",
+          "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/skillicon/skill_5008.png",
+          "effectVi": "Chủ nhân: +10% Sát thương chuẩn."
+        },
+        {
+          "type": "Passive 2",
+          "name": "Feather Armor",
+          "effect": "Battle start: Owner +10% DEF penetration (5 turn(s)).",
+          "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/skillicon/skill_5009.png",
+          "effectVi": "Đầu trận: Chủ nhân: +10% Xuyên phòng thủ (5 lượt)."
+        }
+      ]
+    },
+    "pets-pets-19": {
+      "stats": [
+        [
+          "ATK",
+          "16.9 – 21.0"
+        ],
+        [
+          "HP",
+          "1003.5 – 1326.1"
+        ],
+        [
+          "DEF",
+          "2.4 – 3.9"
+        ],
+        [
+          "SPD",
+          "1.7 – 3.0"
+        ],
+        [
+          "Intelligence",
+          "630.0 – 1625.0"
+        ],
+        [
+          "Shards",
+          "50"
+        ]
+      ],
+      "skills": [
+        {
+          "type": "Passive 1",
+          "name": "Plump Penguin",
+          "effect": "Owner: +12% HP.",
+          "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/skillicon/skill_5014.png",
+          "effectVi": "Chủ nhân: +12% HP."
+        },
+        {
+          "type": "Passive 2",
+          "name": "Frail Penguin",
+          "effect": "Battle start: -10% Crit rate → All enemies (5 turn(s)).",
+          "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/skillicon/skill_5015.png",
+          "effectVi": "Đầu trận: -10% Tỉ lệ chí mạng → Toàn bộ địch (5 lượt)."
+        }
+      ]
+    },
+    "pets-pets-21": {
+      "stats": [
+        [
+          "ATK",
+          "35.2 – 44.9"
+        ],
+        [
+          "HP",
+          "506.6 – 779.8"
+        ],
+        [
+          "DEF",
+          "1.3 – 1.8"
+        ],
+        [
+          "SPD",
+          "6.9 – 7.4"
+        ],
+        [
+          "Intelligence",
+          "643.0 – 1619.0"
+        ],
+        [
+          "Shards",
+          "50"
+        ]
+      ],
+      "skills": [
+        {
+          "type": "Passive 1",
+          "name": "Nimble Penguin",
+          "effect": "Owner: +24 SPD.",
+          "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/skillicon/skill_5020.png",
+          "effectVi": "Chủ nhân: +24 SPD."
+        },
+        {
+          "type": "Passive 2",
+          "name": "Sharp Claws",
+          "effect": "Battle start: Owner +10% Crit rate (2 turn(s)).",
+          "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/skillicon/skill_5021.png",
+          "effectVi": "Đầu trận: Chủ nhân: +10% Tỉ lệ chí mạng (2 lượt)."
+        }
+      ]
+    },
+    "pets-pets-22": {
+      "stats": [
+        [
+          "ATK",
+          "69.0 – 98.2"
+        ],
+        [
+          "HP",
+          "492.5 – 894.5"
+        ],
+        [
+          "DEF",
+          "1.2 – 1.6"
+        ],
+        [
+          "SPD",
+          "3.3 – 3.6"
+        ],
+        [
+          "Intelligence",
+          "641.0 – 1619.0"
+        ],
+        [
+          "Shards",
+          "50"
+        ]
+      ],
+      "skills": [
+        {
+          "type": "Passive 1",
+          "name": "Sharp Beak",
+          "effect": "Owner: +10% Crit rate.",
+          "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/skillicon/skill_5010.png",
+          "effectVi": "Chủ nhân: +10% Tỉ lệ chí mạng."
+        },
+        {
+          "type": "Passive 2",
+          "name": "Beak Drill",
+          "effect": "Battle start: Owner +10% Crit DMG (5 turn(s)).",
+          "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/skillicon/skill_5011.png",
+          "effectVi": "Đầu trận: Chủ nhân: +10% Sát thương chí mạng (5 lượt)."
+        }
+      ]
+    },
+    "pets-pets-24": {
+      "stats": [
+        [
+          "ATK",
+          "21.9 – 31.2"
+        ],
+        [
+          "HP",
+          "1215.0 – 1996.2"
+        ],
+        [
+          "DEF",
+          "3.2 – 4.1"
+        ],
+        [
+          "SPD",
+          "2.0 – 2.4"
+        ],
+        [
+          "Intelligence",
+          "800.0 – 2037.0"
+        ],
+        [
+          "Shards",
+          "50"
+        ]
+      ],
+      "skills": [
+        {
+          "type": "Passive 1",
+          "name": "Plump Penguin II",
+          "effect": "Owner: +8% DMG reduction.",
+          "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/skillicon/skill_5040.png",
+          "effectVi": "Chủ nhân: +8% Giảm sát thương."
+        },
+        {
+          "type": "Passive 2",
+          "name": "Penguin Fat",
+          "effect": "Start of round 6: Owner Restriction (3 turn(s)). DMG taken (1 enemy attack turn(s)) Cap: 35% Own Max HP.",
+          "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/skillicon/skill_5041.png",
+          "effectVi": "Đầu vòng 6: chủ nhân nhận hiệu ứng Restriction (hạn chế) trong 3 lượt. Sát thương nhận trong 1 lượt tấn công của địch giới hạn ở 35% HP tối đa của bản thân."
+        },
+        {
+          "type": "Passive 3",
+          "name": "Energy Absorption",
+          "effect": "Whenever 1 heroes use Rage: Owner Self-heal (10% Max HP).",
+          "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/skillicon/skill_5042.png",
+          "effectVi": "Mỗi khi 1 tướng dùng kỹ năng nộ: chủ nhân tự hồi 10% HP tối đa."
+        }
+      ]
+    },
+    "pets-pets-25": {
+      "stats": [
+        [
+          "ATK",
+          "20.9 – 34.7"
+        ],
+        [
+          "HP",
+          "1218.6 – 1605.7"
+        ],
+        [
+          "DEF",
+          "3.2 – 3.7"
+        ],
+        [
+          "SPD",
+          "1.9 – 3.2"
+        ],
+        [
+          "Intelligence",
+          "817.0 – 2013.0"
+        ],
+        [
+          "Shards",
+          "50"
+        ]
+      ],
+      "skills": [
+        {
+          "type": "Passive 1",
+          "name": "Thick Feathers II",
+          "effect": "Owner: +30% Block.",
+          "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/skillicon/skill_5043.png",
+          "effectVi": "Chủ nhân: +30% Đỡ đòn."
+        },
+        {
+          "type": "Passive 2",
+          "name": "Molting",
+          "effect": "At turn start: Owner Remove 1-2 stat reduction(s).",
+          "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/skillicon/skill_5044.png",
+          "effectVi": "Đầu lượt: xóa 1–2 hiệu ứng giảm chỉ số cho chủ nhân."
+        },
+        {
+          "type": "Passive 3",
+          "name": "Defense Mechanism",
+          "effect": "Owner HP < 50%: -30% ATK → All enemies (3 turn(s)).",
+          "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/skillicon/skill_5045.png",
+          "effectVi": "HP chủ nhân dưới 50%: -30% ATK → Toàn bộ địch (3 lượt)."
+        }
+      ]
+    },
+    "pets-pets-26": {
+      "stats": [
+        [
+          "ATK",
+          "42.1 – 53.6"
+        ],
+        [
+          "HP",
+          "621.9 – 1040.4"
+        ],
+        [
+          "DEF",
+          "1.6 – 2.2"
+        ],
+        [
+          "SPD",
+          "7.6 – 14.1"
+        ],
+        [
+          "Intelligence",
+          "811.0 – 1921.0"
+        ],
+        [
+          "Shards",
+          "50"
+        ]
+      ],
+      "skills": [
+        {
+          "type": "Passive 1",
+          "name": "Nimble Penguin II",
+          "effect": "Owner: +8% Control resistance penetration.",
+          "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/skillicon/skill_5052.png",
+          "effectVi": "Chủ nhân: +8% Xuyên kháng khống chế."
+        },
+        {
+          "type": "Passive 2",
+          "name": "Small Frame",
+          "effect": "Battle start: -20 Rage → 1 random enemy target(s).",
+          "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/skillicon/skill_5053.png",
+          "effectVi": "Đầu trận: -20 Nộ → 1 địch ngẫu nhiên."
+        },
+        {
+          "type": "Passive 3",
+          "name": "Protect Friends",
+          "effect": "After using Rage: All allies +25 SPD (3 turn(s)).",
+          "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/skillicon/skill_5054.png",
+          "effectVi": "Sau khi dùng kỹ năng nộ: Toàn bộ đồng minh +25 SPD (3 lượt)."
+        }
+      ]
+    },
+    "pets-pets-27": {
+      "stats": [
+        [
+          "ATK",
+          "90.6 – 106.3"
+        ],
+        [
+          "HP",
+          "635.4 – 935.1"
+        ],
+        [
+          "DEF",
+          "1.5 – 1.9"
+        ],
+        [
+          "SPD",
+          "4.1 – 7.2"
+        ],
+        [
+          "Intelligence",
+          "755.0 – 1986.0"
+        ],
+        [
+          "Shards",
+          "50"
+        ]
+      ],
+      "skills": [
+        {
+          "type": "Passive 1",
+          "name": "Sharp Beak II",
+          "effect": "Owner: +12% True DMG.",
+          "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/skillicon/skill_5031.png",
+          "effectVi": "Chủ nhân: +12% Sát thương chuẩn."
+        },
+        {
+          "type": "Passive 2",
+          "name": "Guard Down",
+          "effect": "Battle start: -10% ATK → All enemies (2 turn(s)).",
+          "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/skillicon/skill_5032.png",
+          "effectVi": "Đầu trận: -10% ATK → Toàn bộ địch (2 lượt)."
+        },
+        {
+          "type": "Passive 3",
+          "name": "Intimidation",
+          "effect": "When an enemy falls: Owner Remove 1 stat reduction(s).",
+          "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/skillicon/skill_5033.png",
+          "effectVi": "Khi một địch gục: xóa 1 hiệu ứng giảm chỉ số cho chủ nhân."
+        }
+      ]
+    },
+    "pets-pets-30": {
+      "stats": [
+        [
+          "ATK",
+          "30.5 – 59.4"
+        ],
+        [
+          "HP",
+          "1818.1 – 3648.1"
+        ],
+        [
+          "DEF",
+          "4.4 – 8.4"
+        ],
+        [
+          "SPD",
+          "3.1 – 5.5"
+        ],
+        [
+          "Intelligence",
+          "1087.0 – 2833.0"
+        ],
+        [
+          "Shards",
+          "50"
+        ]
+      ],
+      "skills": [
+        {
+          "type": "Passive 1",
+          "name": "Green Dragon Scales",
+          "effect": "Owner: +20% HP, +40% Block.",
+          "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/skillicon/skill_5061.png",
+          "effectVi": "Chủ nhân: +20% HP, +40% Đỡ đòn."
+        },
+        {
+          "type": "Passive 2",
+          "name": "Steel Scales",
+          "effect": "When hit by Rage: Self-heal (15% Max HP).",
+          "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/skillicon/skill_5062.png",
+          "effectVi": "Khi trúng kỹ năng nộ: tự hồi 15% HP tối đa."
+        },
+        {
+          "type": "Passive 3",
+          "name": "Scavenge",
+          "effect": "Own HP < 50%: +200% Healing received (3 turn(s)). Trigger limit: 1.",
+          "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/skillicon/skill_5063.png",
+          "effectVi": "Khi HP bản thân dưới 50%: tăng 200% lượng hồi máu nhận vào trong 3 lượt; kích hoạt tối đa 1 lần."
+        }
+      ]
+    },
+    "pets-pets-31": {
+      "stats": [
+        [
+          "ATK",
+          "60.4 – 124.4"
+        ],
+        [
+          "HP",
+          "912.6 – 1805.2"
+        ],
+        [
+          "DEF",
+          "2.2 – 4.5"
+        ],
+        [
+          "SPD",
+          "10.6 – 22.3"
+        ],
+        [
+          "Intelligence",
+          "1085.0 – 2736.0"
+        ],
+        [
+          "Shards",
+          "50"
+        ]
+      ],
+      "skills": [
+        {
+          "type": "Passive 1",
+          "name": "Broad Wings",
+          "effect": "Owner: +75 SPD, +10% ATK.",
+          "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/skillicon/skill_5073.png",
+          "effectVi": "Chủ nhân: +75 SPD, +10% ATK."
+        },
+        {
+          "type": "Passive 2",
+          "name": "Fighting Spirit",
+          "effect": "When an enemy falls: +20% ATK (5 turn(s)), +25 Rage.",
+          "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/skillicon/skill_5074.png",
+          "effectVi": "Khi một địch gục: +20% ATK (5 lượt), +25 Nộ."
+        },
+        {
+          "type": "Passive 3",
+          "name": "Lead the Pack",
+          "effect": "After using Rage: All allies +20% ATK, +20% Skill DMG (3 turn(s)).",
+          "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/skillicon/skill_5075.png",
+          "effectVi": "Sau khi dùng kỹ năng nộ: Toàn bộ đồng minh +20% ATK, +20% Sát thương kỹ năng (3 lượt)."
+        }
+      ]
+    },
+    "pets-pets-32": {
+      "stats": [
+        [
+          "ATK",
+          "32.0 – 59.8"
+        ],
+        [
+          "HP",
+          "1806.5 – 3642.7"
+        ],
+        [
+          "DEF",
+          "4.2 – 8.6"
+        ],
+        [
+          "SPD",
+          "2.7 – 5.7"
+        ],
+        [
+          "Intelligence",
+          "1105.0 – 2717.0"
+        ],
+        [
+          "Shards",
+          "50"
+        ]
+      ],
+      "skills": [
+        {
+          "type": "Passive 1",
+          "name": "Destructive Instinct",
+          "effect": "Owner: +20% HP, +20% DEF.",
+          "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/skillicon/skill_5064.png",
+          "effectVi": "Chủ nhân: +20% HP, +20% DEF."
+        },
+        {
+          "type": "Passive 2",
+          "name": "Defensive Stance",
+          "effect": "At turn start: Owner Shield (15% Own Max HP, 1 turn(s)).",
+          "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/skillicon/skill_5065.png",
+          "effectVi": "Đầu lượt: chủ nhân nhận khiên bằng 15% HP tối đa trong 1 lượt."
+        },
+        {
+          "type": "Passive 3",
+          "name": "Provoke",
+          "effect": "When damaged by a basic or Rage attack: Owner +3% DMG reduction (5 turn(s)).",
+          "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/skillicon/skill_5066.png",
+          "effectVi": "Khi chịu sát thương từ đánh thường hoặc kỹ năng nộ: Chủ nhân: +3% Giảm sát thương (5 lượt)."
+        }
+      ]
+    },
+    "pets-pets-33": {
+      "stats": [
+        [
+          "ATK",
+          "59.9 – 124.0"
+        ],
+        [
+          "HP",
+          "877.2 – 1734.7"
+        ],
+        [
+          "DEF",
+          "2.1 – 4.5"
+        ],
+        [
+          "SPD",
+          "12.1 – 21.4"
+        ],
+        [
+          "Intelligence",
+          "1132.0 – 2755.0"
+        ],
+        [
+          "Shards",
+          "50"
+        ]
+      ],
+      "skills": [
+        {
+          "type": "Passive 1",
+          "name": "Sweep",
+          "effect": "Owner: +75 SPD, +10% HP.",
+          "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/skillicon/skill_5076.png",
+          "effectVi": "Chủ nhân: +75 SPD, +10% HP."
+        },
+        {
+          "type": "Passive 2",
+          "name": "Triple Assault",
+          "effect": "On taking a critical hit: Owner +15 Rage.",
+          "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/skillicon/skill_5077.png",
+          "effectVi": "Khi chịu chí mạng: chủ nhân +15 nộ."
+        },
+        {
+          "type": "Passive 3",
+          "name": "Triple Horn Strike",
+          "effect": "After using Rage: All allies +15% DMG reduction (3 turn(s)), Enemy -15% DMG reduction (3 turn(s)).",
+          "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/skillicon/skill_5078.png",
+          "effectVi": "Sau khi dùng kỹ năng nộ: Toàn bộ đồng minh +15% Giảm sát thương (3 lượt), Địch -15% Giảm sát thương (3 lượt)."
+        }
+      ]
+    },
+    "pets-pets-65": {
+      "stats": [
+        [
+          "ATK",
+          "123.0 – 238.3"
+        ],
+        [
+          "HP",
+          "910.3 – 1767.3"
+        ],
+        [
+          "DEF",
+          "2.1 – 4.3"
+        ],
+        [
+          "SPD",
+          "5.6 – 10.9"
+        ],
+        [
+          "Intelligence",
+          "1054.0 – 2868.0"
+        ],
+        [
+          "Shards",
+          "50"
+        ]
+      ],
+      "skills": [
+        {
+          "type": "Passive 1",
+          "name": "Piercing Dragon Claw",
+          "effect": "Owner: +20% ATK, +20% DoT.",
+          "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/skillicon/skill_5058.png",
+          "effectVi": "Chủ nhân: +20% ATK, +20% Sát thương theo thời gian."
+        },
+        {
+          "type": "Passive 2",
+          "name": "Dragon Blood",
+          "effect": "At turn start: 100% chance → 1 stack(s) Burn (80% ATK, 2 turn(s)) → 4 random enemy target(s). 80% chance → 1 stack(s) Poison (80% ATK, 2 turn(s)) → All enemies.",
+          "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/skillicon/skill_5059.png",
+          "effectVi": "Đầu lượt: 100% xác suất gây 1 tầng thiêu đốt (80% ATK trong 2 lượt) lên 4 địch ngẫu nhiên; 80% xác suất gây 1 tầng độc (80% ATK trong 2 lượt) lên toàn bộ địch."
+        },
+        {
+          "type": "Passive 3",
+          "name": "Soul Harvest",
+          "effect": "At turn end: per burning enemy → Self +10% ATK (5 turn(s)). Count each enemy only 1 time(s). Poisoned enemies: -20% ATK next turn.",
+          "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/skillicon/skill_5060.png",
+          "effectVi": "Cuối lượt: mỗi địch bị thiêu đốt giúp bản thân tăng 10% ATK trong 5 lượt (mỗi địch chỉ tính 1 lần). Địch nhiễm độc giảm 20% ATK ở lượt sau."
+        }
+      ]
+    },
+    "pets-pets-5": {
+      "stats": [
+        [
+          "ATK",
+          "35.3 – 63.9"
+        ],
+        [
+          "HP",
+          "485.7 – 804.7"
+        ],
+        [
+          "DEF",
+          "1.2 – 1.4"
+        ],
+        [
+          "SPD",
+          "6.3 – 8.5"
+        ],
+        [
+          "Intelligence",
+          "635.0 – 1522.0"
+        ],
+        [
+          "Shards",
+          "50"
+        ]
+      ],
+      "skills": [
+        {
+          "type": "Passive 1",
+          "name": "Sturdy Shrimp II",
+          "effect": "Owner: +6% Control resistance.",
+          "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/skillicon/skill_5018.png",
+          "effectVi": "Chủ nhân: +6% Kháng khống chế."
+        },
+        {
+          "type": "Passive 2",
+          "name": "Slippery",
+          "effect": "Battle start: Owner +8% Block (1 turn(s)).",
+          "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/skillicon/skill_5019.png",
+          "effectVi": "Đầu trận: Chủ nhân: +8% Đỡ đòn (1 lượt)."
+        }
+      ]
+    },
+    "pets-pets-20": {
+      "stats": [
+        [
+          "ATK",
+          "17.6 – 27.7"
+        ],
+        [
+          "HP",
+          "976.2 – 1510.1"
+        ],
+        [
+          "DEF",
+          "2.4 – 3.6"
+        ],
+        [
+          "SPD",
+          "1.6 – 2.4"
+        ],
+        [
+          "Intelligence",
+          "650.0 – 1575.0"
+        ],
+        [
+          "Shards",
+          "50"
+        ]
+      ],
+      "skills": [
+        {
+          "type": "Passive 1",
+          "name": "Thick Feathers",
+          "effect": "Owner: +6% DMG reduction.",
+          "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/skillicon/skill_5016.png",
+          "effectVi": "Chủ nhân: +6% Giảm sát thương."
+        },
+        {
+          "type": "Passive 2",
+          "name": "Emergency Recovery",
+          "effect": "First time HP drops below 80%: Owner Self-heal (10% Own Max HP).",
+          "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/skillicon/skill_5017.png",
+          "effectVi": "Lần đầu HP dưới 80%: chủ nhân hồi 10% HP tối đa."
+        }
+      ]
+    },
+    "pets-pets-23": {
+      "stats": [
+        [
+          "ATK",
+          "86.6 – 116.0"
+        ],
+        [
+          "HP",
+          "605.4 – 1093.5"
+        ],
+        [
+          "DEF",
+          "1.6 – 2.2"
+        ],
+        [
+          "SPD",
+          "3.9 – 6.4"
+        ],
+        [
+          "Intelligence",
+          "807.0 – 1891.0"
+        ],
+        [
+          "Shards",
+          "50"
+        ]
+      ],
+      "skills": [
+        {
+          "type": "Passive 1",
+          "name": "Penguin Martial Arts II",
+          "effect": "Owner: +15% ATK.",
+          "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/skillicon/skill_5028.png",
+          "effectVi": "Chủ nhân: +15% ATK."
+        },
+        {
+          "type": "Passive 2",
+          "name": "First Strike",
+          "effect": "Battle start: Burn (50% ATK) → All enemies (2 turn(s)).",
+          "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/skillicon/skill_5029.png",
+          "effectVi": "Đầu trận: thiêu đốt toàn bộ địch (50% ATK) trong 2 lượt."
+        },
+        {
+          "type": "Passive 3",
+          "name": "Dirty Play",
+          "effect": "When the owner uses a basic or Rage attack: +30% DoT (3 turn(s)).",
+          "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/skillicon/skill_5030.png",
+          "effectVi": "Khi chủ nhân đánh thường hoặc dùng nộ: +30% Sát thương theo thời gian (3 lượt)."
+        }
+      ]
+    },
+    "equipment-equipment-4": {
+      "stats": [
+        [
+          "Stats 1",
+          "ATK +38"
+        ],
+        [
+          "Forge cost",
+          "1000"
+        ],
+        [
+          "Material ID",
+          "3 × 3"
+        ],
+        [
+          "Sell price",
+          "150"
+        ]
+      ],
+      "skills": []
+    },
+    "equipment-equipment-19": {
+      "stats": [
+        [
+          "Stats 1",
+          "ATK +2464, Sát thương chí mạng +1.5%"
+        ],
+        [
+          "Forge cost",
+          "12000000"
+        ],
+        [
+          "Material ID",
+          "18 × 3"
+        ],
+        [
+          "Sell price",
+          "300000"
+        ]
+      ],
+      "skills": []
+    },
+    "equipment-equipment-21": {
+      "stats": [
+        [
+          "Stats 1",
+          "ATK +3704, ATK +7%"
+        ],
+        [
+          "Stats 2",
+          "[Đấu sĩ] ATK +6%, Tỉ lệ chí mạng +2.5%"
+        ],
+        [
+          "Sell price",
+          "400000"
+        ]
+      ],
+      "skills": []
+    },
+    "equipment-equipment-43": {
+      "stats": [
+        [
+          "Stats 1",
+          "HP +45"
+        ],
+        [
+          "Sell price",
+          "50"
+        ]
+      ],
+      "skills": []
+    },
+    "equipment-equipment-46": {
+      "stats": [
+        [
+          "Stats 1",
+          "HP +113"
+        ],
+        [
+          "Forge cost",
+          "1000"
+        ],
+        [
+          "Material ID",
+          "45 × 3"
+        ],
+        [
+          "Sell price",
+          "150"
+        ]
+      ],
+      "skills": []
+    },
+    "equipment-equipment-48": {
+      "stats": [
+        [
+          "Stats 1",
+          "HP +289"
+        ],
+        [
+          "Forge cost",
+          "4000"
+        ],
+        [
+          "Material ID",
+          "47 × 3"
+        ],
+        [
+          "Sell price",
+          "400"
+        ]
+      ],
+      "skills": []
+    },
+    "equipment-equipment-50": {
+      "stats": [
+        [
+          "Stats 1",
+          "HP +837"
+        ],
+        [
+          "Forge cost",
+          "21000"
+        ],
+        [
+          "Material ID",
+          "49 × 3"
+        ],
+        [
+          "Sell price",
+          "2000"
+        ]
+      ],
+      "skills": []
+    },
+    "equipment-equipment-60": {
+      "stats": [
+        [
+          "Stats 1",
+          "HP +7088"
+        ],
+        [
+          "Forge cost",
+          "6000000"
+        ],
+        [
+          "Material ID",
+          "59 × 3"
+        ],
+        [
+          "Sell price",
+          "250000"
+        ]
+      ],
+      "skills": []
+    },
+    "equipment-equipment-69": {
+      "stats": [
+        [
+          "Stats 1",
+          "ATK +57"
+        ],
+        [
+          "Forge cost",
+          "4000"
+        ],
+        [
+          "Material ID",
+          "68 × 3"
+        ],
+        [
+          "Sell price",
+          "400"
+        ]
+      ],
+      "skills": []
+    },
+    "equipment-equipment-71": {
+      "stats": [
+        [
+          "Stats 1",
+          "ATK +145"
+        ],
+        [
+          "Forge cost",
+          "21000"
+        ],
+        [
+          "Material ID",
+          "70 × 3"
+        ],
+        [
+          "Sell price",
+          "2000"
+        ]
+      ],
+      "skills": []
+    },
+    "equipment-equipment-72": {
+      "stats": [
+        [
+          "Stats 1",
+          "ATK +178"
+        ],
+        [
+          "Forge cost",
+          "36000"
+        ],
+        [
+          "Material ID",
+          "71 × 3"
+        ],
+        [
+          "Sell price",
+          "3000"
+        ]
+      ],
+      "skills": []
+    },
+    "equipment-equipment-73": {
+      "stats": [
+        [
+          "Stats 1",
+          "ATK +211"
+        ],
+        [
+          "Sell price",
+          "10000"
+        ]
+      ],
+      "skills": []
+    },
+    "equipment-equipment-80": {
+      "stats": [
+        [
+          "Stats 1",
+          "ATK +878"
+        ],
+        [
+          "Forge cost",
+          "2500000"
+        ],
+        [
+          "Material ID",
+          "79 × 3"
+        ],
+        [
+          "Sell price",
+          "200000"
+        ]
+      ],
+      "skills": []
+    },
+    "equipment-equipment-82": {
+      "stats": [
+        [
+          "Stats 1",
+          "ATK +1643, Sát thương kỹ năng +3%"
+        ],
+        [
+          "Forge cost",
+          "12000000"
+        ],
+        [
+          "Material ID",
+          "81 × 3"
+        ],
+        [
+          "Sell price",
+          "300000"
+        ]
+      ],
+      "skills": []
+    },
+    "equipment-equipment-90": {
+      "stats": [
+        [
+          "Stats 1",
+          "HP +52449, HP +7%"
+        ],
+        [
+          "Stats 2",
+          "[Hỗ trợ] HP +6%, Đỡ đòn +5%"
+        ],
+        [
+          "Sell price",
+          "400000"
+        ]
+      ],
+      "skills": []
+    },
+    "equipment-equipment-96": {
+      "stats": [
+        [
+          "Stats 1",
+          "HP +32367, HP +7%"
+        ],
+        [
+          "Stats 2",
+          "[Chỉ huy] HP +6%, SPD +20"
+        ],
+        [
+          "Sell price",
+          "400000"
+        ]
+      ],
+      "skills": []
+    },
+    "equipment-equipment-97": {
+      "stats": [
+        [
+          "Stats 1",
+          "ATK +2469, ATK +7%"
+        ],
+        [
+          "Stats 2",
+          "[Kiếm sĩ] ATK +6%, Sát thương kỹ năng +10%"
+        ],
+        [
+          "Sell price",
+          "400000"
+        ]
+      ],
+      "skills": []
+    },
+    "equipment-equipment-100": {
+      "stats": [
+        [
+          "Stats 1",
+          "ATK +2469, ATK +7%"
+        ],
+        [
+          "Stats 2",
+          "[Chỉ huy] ATK +6%, Kháng khống chế +5%"
+        ],
+        [
+          "Sell price",
+          "400000"
+        ]
+      ],
+      "skills": []
+    },
+    "artifacts-artifacts-9": {
+      "stats": [
+        [
+          "Stage 1",
+          "Sát thương lên Kiếm sĩ +8%, ATK +240"
+        ],
+        [
+          "Stage 2",
+          "Sát thương lên Kiếm sĩ +10%, ATK +300"
+        ],
+        [
+          "Stage 3",
+          "Sát thương lên Kiếm sĩ +12%, ATK +360"
+        ],
+        [
+          "Stage 4",
+          "Sát thương lên Kiếm sĩ +15%, ATK +450"
+        ]
+      ],
+      "skills": []
+    },
+    "artifacts-artifacts-11": {
+      "stats": [
+        [
+          "Stage 1",
+          "Sát thương lên Đấu sĩ +8%, ATK +240"
+        ],
+        [
+          "Stage 2",
+          "Sát thương lên Đấu sĩ +10%, ATK +300"
+        ],
+        [
+          "Stage 3",
+          "Sát thương lên Đấu sĩ +12%, ATK +360"
+        ],
+        [
+          "Stage 4",
+          "Sát thương lên Đấu sĩ +15%, ATK +450"
+        ]
+      ],
+      "skills": []
+    },
+    "artifacts-artifacts-13": {
+      "stats": [
+        [
+          "Stage 1",
+          "Sát thương lên Hỗ trợ +12%, ATK +360"
+        ],
+        [
+          "Stage 2",
+          "Sát thương lên Hỗ trợ +14%, ATK +420"
+        ],
+        [
+          "Stage 3",
+          "Sát thương lên Hỗ trợ +16%, ATK +480"
+        ],
+        [
+          "Stage 4",
+          "Sát thương lên Hỗ trợ +18%, ATK +540"
+        ],
+        [
+          "Stage 5",
+          "Sát thương lên Hỗ trợ +20%, ATK +600"
+        ]
+      ],
+      "skills": []
+    },
+    "artifacts-artifacts-15": {
+      "stats": [
+        [
+          "Stage 1",
+          "Sát thương lên Xạ thủ +12%, ATK +360"
+        ],
+        [
+          "Stage 2",
+          "Sát thương lên Xạ thủ +14%, ATK +420"
+        ],
+        [
+          "Stage 3",
+          "Sát thương lên Xạ thủ +16%, ATK +480"
+        ],
+        [
+          "Stage 4",
+          "Sát thương lên Xạ thủ +18%, ATK +540"
+        ],
+        [
+          "Stage 5",
+          "Sát thương lên Xạ thủ +20%, ATK +600"
+        ]
+      ],
+      "skills": []
+    },
+    "artifacts-artifacts-43": {
+      "stats": [
+        [
+          "Stage 1",
+          "HP +5%, Đỡ đòn +3%"
+        ],
+        [
+          "Stage 2",
+          "HP +6%, Đỡ đòn +4%"
+        ],
+        [
+          "Stage 3",
+          "HP +8%, Đỡ đòn +5%"
+        ],
+        [
+          "Stage 4",
+          "HP +8%, Đỡ đòn +6%"
+        ],
+        [
+          "Stage 5",
+          "HP +9%, Đỡ đòn +7%"
+        ],
+        [
+          "Stage 6",
+          "HP +10%, Đỡ đòn +8%"
+        ]
+      ],
+      "skills": []
+    },
+    "artifacts-artifacts-53": {
+      "stats": [
+        [
+          "Stage 1",
+          "Giảm sát thương +10%, HP +9% · [Precision] HP +18%"
+        ],
+        [
+          "Stage 2",
+          "Giảm sát thương +12%, HP +10% · [Precision] HP +18%"
+        ],
+        [
+          "Stage 3",
+          "Giảm sát thương +14%, HP +11% · [Precision] HP +18%"
+        ],
+        [
+          "Stage 4",
+          "Giảm sát thương +16%, HP +12% · [Precision] HP +18%"
+        ],
+        [
+          "Stage 5",
+          "Giảm sát thương +18%, HP +13% · [Precision] HP +18%"
+        ],
+        [
+          "Stage 6",
+          "Giảm sát thương +20%, HP +14% · [Precision] HP +18%"
+        ]
+      ],
+      "skills": []
+    },
+    "artifacts-artifacts-58": {
+      "stats": [
+        [
+          "Stage 1",
+          "Sát thương lên Kiếm sĩ +40%, ATK +1200 · [Lucidity] ATK +14%"
+        ],
+        [
+          "Stage 2",
+          "Sát thương lên Kiếm sĩ +50%, ATK +1500 · [Lucidity] ATK +14%"
+        ],
+        [
+          "Stage 3",
+          "Sát thương lên Kiếm sĩ +60%, ATK +1800 · [Lucidity] ATK +14%"
+        ],
+        [
+          "Stage 4",
+          "Sát thương lên Kiếm sĩ +70%, ATK +2100 · [Lucidity] ATK +14%"
+        ],
+        [
+          "Stage 5",
+          "Sát thương lên Kiếm sĩ +80%, ATK +2400 · [Lucidity] ATK +14%"
+        ],
+        [
+          "Stage 6",
+          "Sát thương lên Kiếm sĩ +90%, ATK +2700 · [Lucidity] ATK +14%"
+        ]
+      ],
+      "skills": []
+    },
+    "artifacts-artifacts-68": {
+      "stats": [
+        [
+          "Stage 1",
+          "ATK +11%, Tỉ lệ chí mạng +5%, Sát thương chí mạng +12.5%"
+        ],
+        [
+          "Stage 2",
+          "ATK +13%, Tỉ lệ chí mạng +5.5%, Sát thương chí mạng +15%"
+        ],
+        [
+          "Stage 3",
+          "ATK +15%, Tỉ lệ chí mạng +6%, Sát thương chí mạng +17.5%"
+        ],
+        [
+          "Stage 4",
+          "ATK +17%, Tỉ lệ chí mạng +6.5%, Sát thương chí mạng +20%"
+        ],
+        [
+          "Stage 5",
+          "ATK +19%, Tỉ lệ chí mạng +7%, Sát thương chí mạng +22.5%"
+        ],
+        [
+          "Stage 6",
+          "ATK +21%, Tỉ lệ chí mạng +7.5%, Sát thương chí mạng +25%"
+        ]
+      ],
+      "skills": []
+    },
+    "artifacts-artifacts-70": {
+      "stats": [
+        [
+          "Stage 1",
+          "Nộ +25, Sát thương kỹ năng +25%"
+        ],
+        [
+          "Stage 2",
+          "Nộ +30, Sát thương kỹ năng +30%"
+        ],
+        [
+          "Stage 3",
+          "Nộ +35, Sát thương kỹ năng +35%"
+        ],
+        [
+          "Stage 4",
+          "Nộ +40, Sát thương kỹ năng +40%"
+        ],
+        [
+          "Stage 5",
+          "Nộ +45, Sát thương kỹ năng +45%"
+        ],
+        [
+          "Stage 6",
+          "Nộ +50, Sát thương kỹ năng +50%"
+        ]
+      ],
+      "skills": []
+    },
+    "artifacts-artifacts-82": {
+      "stats": [
+        [
+          "Stage 1",
+          "ATK +10%, HP +8%, Immunity: Stun +100%"
+        ],
+        [
+          "Stage 2",
+          "ATK +12%, HP +10%, Immunity: Stun +100%"
+        ],
+        [
+          "Stage 3",
+          "ATK +14%, HP +12%, Immunity: Stun +100%"
+        ],
+        [
+          "Stage 4",
+          "ATK +16%, HP +14%, Immunity: Stun +100%"
+        ],
+        [
+          "Stage 5",
+          "ATK +18%, HP +16%, Immunity: Stun +100%"
+        ],
+        [
+          "Stage 6",
+          "ATK +20%, HP +18%, Immunity: Stun +100%"
+        ]
+      ],
+      "skills": []
+    },
+    "artifacts-artifacts-86": {
+      "stats": [
+        [
+          "Stage 1",
+          "Sát thương lên Chỉ huy +40%, ATK +1200 · [Lucidity] ATK +14%"
+        ],
+        [
+          "Stage 2",
+          "Sát thương lên Chỉ huy +50%, ATK +1500 · [Lucidity] ATK +14%"
+        ],
+        [
+          "Stage 3",
+          "Sát thương lên Chỉ huy +60%, ATK +1800 · [Lucidity] ATK +14%"
+        ],
+        [
+          "Stage 4",
+          "Sát thương lên Chỉ huy +70%, ATK +2100 · [Lucidity] ATK +14%"
+        ],
+        [
+          "Stage 5",
+          "Sát thương lên Chỉ huy +80%, ATK +2400 · [Lucidity] ATK +14%"
+        ],
+        [
+          "Stage 6",
+          "Sát thương lên Chỉ huy +90%, ATK +2700 · [Lucidity] ATK +14%"
+        ]
+      ],
+      "skills": []
+    },
+    "artifacts-artifacts-99": {
+      "stats": [
+        [
+          "Stage 1",
+          "Sát thương lên Xạ thủ +40%, ATK +1200 · [Precision] ATK +14%"
+        ],
+        [
+          "Stage 2",
+          "Sát thương lên Xạ thủ +50%, ATK +1500 · [Precision] ATK +14%"
+        ],
+        [
+          "Stage 3",
+          "Sát thương lên Xạ thủ +60%, ATK +1800 · [Precision] ATK +14%"
+        ],
+        [
+          "Stage 4",
+          "Sát thương lên Xạ thủ +70%, ATK +2100 · [Precision] ATK +14%"
+        ],
+        [
+          "Stage 5",
+          "Sát thương lên Xạ thủ +80%, ATK +2400 · [Precision] ATK +14%"
+        ],
+        [
+          "Stage 6",
+          "Sát thương lên Xạ thủ +90%, ATK +2700 · [Precision] ATK +14%"
+        ]
+      ],
+      "skills": []
+    },
+    "artifacts-artifacts-103": {
+      "stats": [
+        [
+          "Stage 1",
+          "Sát thương lên Đấu sĩ +40%, HP +4% · [Endurance] Sát thương chuẩn +18%"
+        ],
+        [
+          "Stage 2",
+          "Sát thương lên Đấu sĩ +50%, HP +6% · [Endurance] Sát thương chuẩn +18%"
+        ],
+        [
+          "Stage 3",
+          "Sát thương lên Đấu sĩ +60%, HP +8% · [Endurance] Sát thương chuẩn +18%"
+        ],
+        [
+          "Stage 4",
+          "Sát thương lên Đấu sĩ +70%, HP +10% · [Endurance] Sát thương chuẩn +18%"
+        ],
+        [
+          "Stage 5",
+          "Sát thương lên Đấu sĩ +80%, HP +12% · [Endurance] Sát thương chuẩn +18%"
+        ],
+        [
+          "Stage 6",
+          "Sát thương lên Đấu sĩ +90%, HP +14% · [Endurance] Sát thương chuẩn +18%"
+        ]
+      ],
+      "skills": []
+    },
+    "artifacts-artifacts-111": {
+      "stats": [
+        [
+          "Stage 1",
+          "ATK +11%, Giảm sát thương +20%, Kháng khống chế +15%"
+        ],
+        [
+          "Stage 2",
+          "ATK +13%, Giảm sát thương +22%, Kháng khống chế +17%"
+        ],
+        [
+          "Stage 3",
+          "ATK +15%, Giảm sát thương +24%, Kháng khống chế +19%"
+        ],
+        [
+          "Stage 4",
+          "ATK +17%, Giảm sát thương +26%, Kháng khống chế +21%"
+        ],
+        [
+          "Stage 5",
+          "ATK +19%, Giảm sát thương +28%, Kháng khống chế +23%"
+        ],
+        [
+          "Stage 6",
+          "ATK +21%, Giảm sát thương +30%, Kháng khống chế +25%"
+        ]
+      ],
+      "skills": []
+    },
+    "artifacts-artifacts-118": {
+      "stats": [
+        [
+          "Stage 1",
+          "ATK +15%, Nộ +25"
+        ],
+        [
+          "Stage 2",
+          "ATK +20%, Nộ +30"
+        ],
+        [
+          "Stage 3",
+          "ATK +25%, Nộ +35"
+        ],
+        [
+          "Stage 4",
+          "ATK +30%, Nộ +40"
+        ],
+        [
+          "Stage 5",
+          "ATK +35%, Nộ +45"
+        ],
+        [
+          "Stage 6",
+          "ATK +40%, Nộ +50"
+        ]
+      ],
+      "skills": []
+    },
+    "artifacts-artifacts-148": {
+      "stats": [
+        [
+          "Stage 1",
+          "SPD +50, Nộ +37, Kháng khống chế +14.3%, Tỉ lệ chí mạng +7.1%, Sát thương chuẩn +16.8%"
+        ],
+        [
+          "Stage 2",
+          "SPD +72, Nộ +53, Kháng khống chế +20.4%, Tỉ lệ chí mạng +10.2%, Sát thương chuẩn +24%"
+        ],
+        [
+          "Stage 3",
+          "SPD +103, Nộ +75, Kháng khống chế +29.2%, Tỉ lệ chí mạng +14.6%, Sát thương chuẩn +34.3%"
+        ],
+        [
+          "Stage 4",
+          "SPD +147, Nộ +108, Kháng khống chế +41.7%, Tỉ lệ chí mạng +20.8%, Sát thương chuẩn +49%"
+        ],
+        [
+          "Stage 5",
+          "SPD +210, Nộ +154, Kháng khống chế +59.5%, Tỉ lệ chí mạng +29.7%, Sát thương chuẩn +70%"
+        ],
+        [
+          "Stage 6",
+          "SPD +300, Nộ +220, Kháng khống chế +85%, Tỉ lệ chí mạng +42.5%, Sát thương chuẩn +100%"
+        ]
+      ],
+      "skills": [
+        {
+          "type": "Gem Bracelet VIII",
+          "name": "Special effect",
+          "effect": "On dealing a critical hit: 50% chance to remove one buff from the target.",
+          "effectVi": "Khi gây chí mạng: 50% xác suất xóa 1 hiệu ứng có lợi của mục tiêu."
+        }
+      ]
+    },
+    "artifacts-artifacts-149": {
+      "stats": [
+        [
+          "Stage 1",
+          "SPD +42, HP +16.8%, Kháng khống chế +14.3%, Giảm sát thương +8.4%, Nộ +25"
+        ],
+        [
+          "Stage 2",
+          "SPD +60, HP +24%, Kháng khống chế +20.4%, Giảm sát thương +12%, Nộ +36"
+        ],
+        [
+          "Stage 3",
+          "SPD +86, HP +34.3%, Kháng khống chế +29.2%, Giảm sát thương +17.1%, Nộ +51"
+        ],
+        [
+          "Stage 4",
+          "SPD +122, HP +49%, Kháng khống chế +41.7%, Giảm sát thương +24.5%, Nộ +74"
+        ],
+        [
+          "Stage 5",
+          "SPD +175, HP +70%, Kháng khống chế +59.5%, Giảm sát thương +35%, Nộ +105"
+        ],
+        [
+          "Stage 6",
+          "SPD +250, HP +100%, Kháng khống chế +85%, Giảm sát thương +50%, Nộ +150"
+        ]
+      ],
+      "skills": [
+        {
+          "type": "White Stone Ring VIII",
+          "name": "Special effect",
+          "effect": "The in-game catalog at 6★ shows five stats and no skill description. All six stages reference effect 400034 in the game data. Its effect in combat is unknown.",
+          "effectVi": "Danh mục trong game ở 6★ hiển thị 5 chỉ số, không có mô tả kỹ năng. Cả 6 bậc tham chiếu hiệu ứng 400034; tác dụng chiến đấu chưa xác định."
+        }
+      ]
+    },
+    "stones-stones-7": {
+      "stats": [
+        [
+          "Possible roll 1",
+          "ATK +330, ATK +6%"
+        ],
+        [
+          "Possible roll 2",
+          "ATK +185, Chính xác +3.5%"
+        ],
+        [
+          "Possible roll 3",
+          "ATK +185, Xuyên phòng thủ +14%"
+        ],
+        [
+          "Upgrade: Gold",
+          "500000"
+        ],
+        [
+          "Upgrade: Dust",
+          "1440"
+        ],
+        [
+          "Convert: Gold",
+          "32000"
+        ],
+        [
+          "Convert: Dust",
+          "72"
+        ],
+        [
+          "Keep effect: Gems",
+          "320"
+        ]
+      ],
+      "skills": []
+    },
+    "stones-stones-9": {
+      "stats": [
+        [
+          "Possible roll 1",
+          "ATK +500, ATK +9.5%"
+        ],
+        [
+          "Possible roll 2",
+          "ATK +265, Chính xác +5%"
+        ],
+        [
+          "Possible roll 3",
+          "Tỉ lệ chí mạng +2%, Sát thương chí mạng +7%"
+        ],
+        [
+          "Possible roll 4",
+          "ATK +265, Xuyên phòng thủ +21%"
+        ],
+        [
+          "Possible roll 5",
+          "Chính xác +2%, Sát thương kỹ năng +11.5%"
+        ],
+        [
+          "Upgrade: Gold",
+          "1800000"
+        ],
+        [
+          "Upgrade: Dust",
+          "2160"
+        ],
+        [
+          "Convert: Gold",
+          "120000"
+        ],
+        [
+          "Convert: Dust",
+          "108"
+        ],
+        [
+          "Keep effect: Gems",
+          "700"
+        ]
+      ],
+      "skills": []
+    },
+    "stones-stones-14": {
+      "stats": [
+        [
+          "Possible roll 1",
+          "ATK +880, ATK +18%"
+        ],
+        [
+          "Possible roll 2",
+          "Tỉ lệ chí mạng +5%, Sát thương chí mạng +17%"
+        ],
+        [
+          "Possible roll 3",
+          "Chính xác +8%, ATK +540"
+        ],
+        [
+          "Possible roll 4",
+          "ATK +540, Xuyên phòng thủ +37%"
+        ],
+        [
+          "Possible roll 5",
+          "Chính xác +5%, Sát thương kỹ năng +20%"
+        ],
+        [
+          "Possible roll 6",
+          "ATK +540, Sát thương chuẩn +17%"
+        ],
+        [
+          "Possible roll 7",
+          "ATK +880, ATK +14%, Chính xác +8%"
+        ],
+        [
+          "Upgrade: Gold",
+          "15000000"
+        ],
+        [
+          "Upgrade: Dust",
+          "8640"
+        ],
+        [
+          "Convert: Gold",
+          "1200000"
+        ],
+        [
+          "Convert: Dust",
+          "388"
+        ],
+        [
+          "Keep effect: Gems",
+          "2500"
+        ]
+      ],
+      "skills": []
+    },
+    "stones-stones-19": {
+      "stats": [
+        [
+          "Possible roll 1",
+          "ATK +2400, ATK +29%"
+        ],
+        [
+          "Possible roll 2",
+          "Tỉ lệ chí mạng +9%, Sát thương chí mạng +26%, ATK +2%"
+        ],
+        [
+          "Possible roll 3",
+          "Chính xác +11%, Sát thương kỹ năng +23%"
+        ],
+        [
+          "Possible roll 4",
+          "ATK +980, ATK +16%, Xuyên phòng thủ +45%"
+        ],
+        [
+          "Possible roll 5",
+          "ATK +980, ATK +16%, Chính xác +11%"
+        ],
+        [
+          "Possible roll 6",
+          "ATK +980, HP +20%, Sát thương chuẩn +30%"
+        ],
+        [
+          "Possible roll 7",
+          "ATK +980, ATK +16%, Sát thương theo thời gian +38%"
+        ],
+        [
+          "Upgrade: Gold",
+          "30000000"
+        ],
+        [
+          "Upgrade: Dust",
+          "23000"
+        ],
+        [
+          "Convert: Gold",
+          "3000000"
+        ],
+        [
+          "Convert: Dust",
+          "1166"
+        ],
+        [
+          "Keep effect: Gems",
+          "3600"
+        ]
+      ],
+      "skills": []
+    },
+    "stones-stones-26": {
+      "stats": [
+        [
+          "Possible roll 1",
+          "ATK +6700, ATK +55%"
+        ],
+        [
+          "Possible roll 2",
+          "Tỉ lệ chí mạng +19%, Sát thương chí mạng +35%, ATK +23%"
+        ],
+        [
+          "Possible roll 3",
+          "Chính xác +31%, Sát thương chí mạng +37%"
+        ],
+        [
+          "Possible roll 4",
+          "ATK +3000, ATK +39%, Xuyên phòng thủ +62%"
+        ],
+        [
+          "Possible roll 5",
+          "ATK +3100, ATK +42%, Chính xác +28%"
+        ],
+        [
+          "Possible roll 6",
+          "ATK +3000, HP +40%, Sát thương chuẩn +48%"
+        ],
+        [
+          "Possible roll 7",
+          "SPD +140, Chính xác +28%"
+        ],
+        [
+          "Possible roll 8",
+          "SPD +136, ATK +32%"
+        ],
+        [
+          "Possible roll 9",
+          "SPD +136, Healing received +45%"
+        ],
+        [
+          "Possible roll 10",
+          "Sát thương kỹ năng +68%, Sát thương chuẩn +40%"
+        ],
+        [
+          "Possible roll 11",
+          "Sát thương kỹ năng +62%, Chính xác +28%"
+        ],
+        [
+          "Possible roll 12",
+          "Tỉ lệ chí mạng +19%, Xuyên phòng thủ +62%"
+        ],
+        [
+          "Possible roll 13",
+          "Đỡ đòn +23%, ATK +40%"
+        ],
+        [
+          "Possible roll 14",
+          "HP +47%, Healing received +42%"
+        ],
+        [
+          "Possible roll 15",
+          "HP +52%, ATK +38%"
+        ],
+        [
+          "Possible roll 16",
+          "ATK +2800, Sát thương kỹ năng +60%, ATK +35%"
+        ],
+        [
+          "Possible roll 17",
+          "ATK +2600, ATK +38%, Sát thương chuẩn +53%"
+        ],
+        [
+          "Possible roll 18",
+          "Sát thương theo thời gian +40%, Xuyên phòng thủ +56%"
+        ],
+        [
+          "Possible roll 19",
+          "ATK +1600, ATK +30%, Sát thương theo thời gian +50%"
+        ],
+        [
+          "Upgrade: Gold",
+          "1600000000"
+        ],
+        [
+          "Upgrade: Dust",
+          "1280000"
+        ],
+        [
+          "Convert: Gold",
+          "50000000"
+        ],
+        [
+          "Convert: Dust",
+          "6000"
+        ],
+        [
+          "Keep effect: Gems",
+          "30000"
+        ]
+      ],
+      "skills": []
+    },
+    "pets-pets-69": {
+      "stats": [
+        [
+          "ATK",
+          "127.6 – 233.2"
+        ],
+        [
+          "HP",
+          "919.2 – 1690.1"
+        ],
+        [
+          "DEF",
+          "2.3 – 4.2"
+        ],
+        [
+          "SPD",
+          "5.8 – 10.5"
+        ],
+        [
+          "Intelligence",
+          "1099.0 – 2635.0"
+        ],
+        [
+          "Shards",
+          "50"
+        ]
+      ],
+      "skills": [
+        {
+          "type": "Passive 1",
+          "name": "Ancient Beast",
+          "effect": "Owner: +20% ATK, +20% Skill DMG.",
+          "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/skillicon/skill_5109.png",
+          "effectVi": "Chủ nhân: +20% ATK, +20% Sát thương kỹ năng."
+        },
+        {
+          "type": "Passive 2",
+          "name": "Sky Dominion",
+          "effect": "Battle start: Owner +50 Rage, +25% DEF penetration (5 turn(s)).",
+          "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/skillicon/skill_5110.png",
+          "effectVi": "Đầu trận: Chủ nhân: +50 Nộ, +25% Xuyên phòng thủ (5 lượt)."
+        },
+        {
+          "type": "Passive 3",
+          "name": "Cataclysm",
+          "effect": "At turn start: Enemies alive ≥ 4 → +150 SPD, 1-2 stack(s) Control immunity (1 turn(s)). Enemies alive ≤ 3 → +30% ATK, +10% Lifesteal (1 turn(s)).",
+          "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/skillicon/skill_5111.png",
+          "effectVi": "Đầu lượt: còn ít nhất 4 địch thì +150 SPD và 1–2 tầng miễn khống chế trong 1 lượt; còn tối đa 3 địch thì +30% ATK và +10% hút máu trong 1 lượt."
+        }
+      ]
+    },
+    "pets-pets-29": {
+      "stats": [
+        [
+          "ATK",
+          "58.9 – 126.4"
+        ],
+        [
+          "HP",
+          "856.1 – 1724.9"
+        ],
+        [
+          "DEF",
+          "2.2 – 4.5"
+        ],
+        [
+          "SPD",
+          "12.4 – 22.9"
+        ],
+        [
+          "Intelligence",
+          "1053.0 – 2656.0"
+        ],
+        [
+          "Shards",
+          "50"
+        ]
+      ],
+      "skills": [
+        {
+          "type": "Passive 1",
+          "name": "Blue Dragon Scales",
+          "effect": "Owner: +75 SPD, +7% Control resistance penetration.",
+          "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/skillicon/skill_5070.png",
+          "effectVi": "Chủ nhân: +75 SPD, +7% Xuyên kháng khống chế."
+        },
+        {
+          "type": "Passive 2",
+          "name": "Scale Reinforcement",
+          "effect": "When damaged by a basic or Rage attack: Target -10% Control resistance (2 turn(s)).",
+          "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/skillicon/skill_5071.png",
+          "effectVi": "Khi chịu sát thương từ đánh thường hoặc kỹ năng nộ: mục tiêu giảm 10% kháng khống chế trong 2 lượt."
+        },
+        {
+          "type": "Passive 3",
+          "name": "Self-Healing",
+          "effect": "After using Rage: Remove 2 stat reduction(s), 50% chance → Remove control × 1 → 3 random allies.",
+          "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/skillicon/skill_5072.png",
+          "effectVi": "Sau kỹ năng nộ: xóa 2 hiệu ứng giảm chỉ số; 50% xác suất xóa 1 hiệu ứng khống chế cho 3 đồng minh ngẫu nhiên."
+        }
+      ]
+    }
+  }
+}

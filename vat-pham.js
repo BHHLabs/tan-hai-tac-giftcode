@@ -3,7 +3,7 @@
  const script=document.currentScript,root=new URL(".",script.src),main=document.querySelector("#item-catalogue");
  if(!main)return;
  if(!document.getElementById("catalogue-css")){
-  const style=document.createElement("link");style.id="catalogue-css";style.rel="stylesheet";style.href=new URL("vat-pham.css?v=3",root);document.head.append(style);
+  const style=document.createElement("link");style.id="catalogue-css";style.rel="stylesheet";style.href=new URL("vat-pham.css?v=4",root);document.head.append(style);
  }
  const $=s=>main.querySelector(s),query=$("#item-search"),type=$("#item-type"),rarity=$("#item-rarity"),grid=$("#item-grid"),status=$("#item-status"),paging=$("#item-pagination");
  let records=[],page=1,selected="",active=null,loaded=false;const size=12,fmt=new Intl.NumberFormat("vi-VN");
@@ -25,14 +25,50 @@
   fillOptions(type,[...new Set(available.map(r=>r.type))].sort(),"Tất cả loại",v=>types[v]||v);
   fillOptions(rarity,[...new Set(available.map(r=>r.rarity))].sort((a,b)=>a.localeCompare(b,undefined,{numeric:true})),"Tất cả phẩm chất",rarityName);
  }
- function card(r){
-  const a=node("a","catalogue-card"),pic=node("div","catalogue-thumb"),img=document.createElement("img");
-  a.href=r.source;a.target="_blank";a.rel="noopener noreferrer";a.setAttribute("aria-label",r.name+" — mở thông tin nguồn Guragon");
+ let detailPromise=null,modal=null,trigger=null,detailSerial=0;
+ const infoLabels={"ATK":"Tấn công (ATK)","HP":"Sinh lực (HP)","DEF":"Phòng thủ (DEF)","SPD":"Tốc độ (SPD)","Intelligence":"Trí lực","Shards":"Mảnh","Sell price":"Giá bán","Forge cost":"Chi phí rèn","Material ID":"Mã nguyên liệu","Upgrade: Gold":"Nâng cấp: vàng","Upgrade: Dust":"Nâng cấp: bụi","Convert: Gold":"Chuyển đổi: vàng","Convert: Dust":"Chuyển đổi: bụi","Keep effect: Gems":"Giữ hiệu ứng: đá quý"};
+ function statLabel(label){return infoLabels[label]||label.replace(/^Stats (\d+)$/,"Chỉ số $1").replace(/^Stage (\d+)$/,"Bậc $1").replace(/^Possible roll (\d+)$/,"Thuộc tính có thể nhận $1")}
+ function loadDetails(){
+  if(!detailPromise)detailPromise=fetch(new URL("item-details.json?v=1",root),{signal:controller.signal,cache:"no-cache"}).then(r=>{if(!r.ok)throw Error("HTTP");return r.json()}).then(d=>d.items||{}).catch(e=>{detailPromise=null;throw e});
+  return detailPromise;
+ }
+ function itemImage(r,cls){
+  const pic=node("span",cls||"catalogue-thumb"),img=document.createElement("img");
   img.src=r.icon;img.alt="";img.width=72;img.height=72;img.loading="lazy";img.decoding="async";img.referrerPolicy="no-referrer";
-  img.addEventListener("error",()=>{img.remove();pic.textContent="◆";pic.classList.add("catalogue-fallback")},{once:true});pic.append(img);
-  const content=node("div","catalogue-content"),heading=node("h2","",r.name),meta=node("div","catalogue-tags");
+  img.addEventListener("error",()=>{img.remove();pic.textContent="◆";pic.classList.add("catalogue-fallback")},{once:true});pic.append(img);return pic;
+ }
+ function closeItem(){if(modal?.open)modal.close()}
+ function openItem(r,button){
+  if(!modal){
+   modal=document.createElement("dialog");modal.className="catalogue-dialog";modal.setAttribute("aria-labelledby","item-dialog-title");
+   modal.addEventListener("close",()=>{detailSerial++;trigger?.focus();trigger=null});
+   modal.addEventListener("click",e=>{if(e.target===modal){const b=modal.getBoundingClientRect();if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)closeItem()}});
+   main.append(modal);
+  }
+  trigger=button;const id=++detailSerial;
+  const top=node("div","catalogue-dialog-top"),heading=node("h2","",r.name),close=node("button","catalogue-dialog-close","×");
+  heading.id="item-dialog-title";close.type="button";close.setAttribute("aria-label","Đóng");close.addEventListener("click",closeItem);
+  const profile=node("div","catalogue-dialog-profile"),copy=node("div");copy.append(heading,node("p","catalogue-dialog-category",categories[r.category]+" · "+(types[r.type]||r.type)+" · "+rarityName(r.rarity)));profile.append(itemImage(r,"catalogue-thumb"),copy);top.append(profile,close);
+  const content=node("div","catalogue-dialog-content"),notice=node("p","catalogue-detail-note","Đang tải chi tiết vật phẩm…");notice.setAttribute("role","status");content.append(notice);
+  const footer=node("div","catalogue-dialog-footer"),source=node("a","catalogue-source","Xem nguồn tham khảo ↗");
+  source.href=r.source;source.target="_blank";source.rel="noopener noreferrer";footer.append(source);
+  modal.replaceChildren(top,content,footer);if(!modal.open)modal.showModal();close.focus();
+  loadDetails().then(details=>{
+   if(!modal.open||id!==detailSerial)return;
+   const d=details[r.id];content.replaceChildren();
+   if(!d){content.append(node("p","catalogue-detail-note","Chưa có thông tin chi tiết được xác minh."));return}
+   if(Array.isArray(d.stats)&&d.stats.length){const stats=node("dl","catalogue-detail-stats");for(const row of d.stats){if(!Array.isArray(row)||row.length!==2)continue;const cell=node("div");cell.append(node("dt","",statLabel(String(row[0]))),node("dd","",String(row[1])));stats.append(cell)}content.append(node("h3","","Chỉ số & công dụng"),stats)}
+   if(Array.isArray(d.skills)&&d.skills.length){const skills=node("div","catalogue-detail-skills");for(const sk of d.skills){const row=node("article","catalogue-detail-skill"),body=node("div");body.append(node("small","",String(sk.type||"").replace(/^Passive (\d+)$/,"Bị động $1")),node("strong","",sk.name||""));if(sk.effectVi)body.append(node("p","",sk.effectVi));if(sk.effect){const detail=node("details"),summary=node("summary","","Mô tả gốc");detail.append(summary,node("p","",sk.effect));if(!sk.effectVi)detail.open=true;body.append(detail)}if(expected(sk.icon))row.append(itemImage({icon:sk.icon},"catalogue-thumb"));row.append(body);skills.append(row)}content.append(node("h3","","Kỹ năng"),skills)}
+   if(!content.children.length)content.append(node("p","catalogue-detail-note","Nguồn chưa có chỉ số hoặc kỹ năng cho vật phẩm này."));
+   content.append(node("p","catalogue-detail-note","Dữ liệu tham khảo; đối chiếu trong game trước khi sử dụng."));
+  }).catch(e=>{if(e.name!=="AbortError"&&modal.open&&id===detailSerial){notice.textContent="Không tải được chi tiết. Hãy mở lại vật phẩm để thử lại."}});
+ }
+ function card(r){
+  const a=node("button","catalogue-card"),pic=itemImage(r);
+  a.type="button";a.dataset.itemId=r.id;a.setAttribute("aria-label",r.name);a.setAttribute("aria-haspopup","dialog");a.addEventListener("click",()=>openItem(r,a));
+  const content=node("span","catalogue-content"),heading=node("strong","catalogue-item-name",r.name),meta=node("span","catalogue-tags");
   meta.append(node("span","catalogue-tag",types[r.type]||r.type),node("span","catalogue-tag rarity",rarityName(r.rarity)));
-  content.append(heading,meta,node("span","catalogue-source","Xem nguồn ↗"));a.append(pic,content);return a;
+  content.append(heading,meta,node("span","catalogue-source","Xem chi tiết"));a.append(pic,content);return a;
  }
  function render(){
   const q=norm(query.value),matched=records.filter(r=>(!selected||r.category===selected)&&(!type.value||r.type===type.value)&&(!rarity.value||r.rarity===rarity.value)&&(!q||norm([r.name,categories[r.category],types[r.type],r.type,r.rarity,rarityName(r.rarity)].join(" ")).includes(q)));
@@ -50,7 +86,7 @@
  const tabs=[...nav.querySelectorAll("[data-catalogue-tab]")];
  function selectTab(){
   const key=location.hash.slice(1),next=Object.hasOwn(map,key)||extra.includes(key)?key:"tat-ca";
-  if(next===active)return;
+  if(next===active)return;closeItem();
   active=next;const isList=Object.hasOwn(map,next);
   for(const a of tabs){if(a.dataset.catalogueTab===next)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")}
   list.hidden=!isList;
@@ -59,7 +95,7 @@
  }
  function onHash(){selectTab();requestAnimationFrame(()=>{if(main.isConnected)nav.scrollIntoView({behavior:"instant",block:"start"})})}
  window.addEventListener("hashchange",onHash);
- window.addEventListener("bhh:route-leave",()=>{controller.abort();window.removeEventListener("hashchange",onHash)},{once:true});
+ window.addEventListener("bhh:route-leave",()=>{closeItem();controller.abort();window.removeEventListener("hashchange",onHash)},{once:true});
  selectTab();
  fetch(new URL("items.json?v=2",root),{signal:controller.signal,cache:"no-cache"}).then(r=>{if(!r.ok)throw Error("HTTP");return r.json()}).then(data=>{
   if(!Array.isArray(data.items))throw Error("data");
