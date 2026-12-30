@@ -51,12 +51,12 @@
 }
 .htdc-launch-logo {
   display: block;
-  width: clamp(80px,20vw,112px);
+  width: clamp(185px,72vw,420px);
   height: auto;
-  aspect-ratio: 1;
+  aspect-ratio: 760 / 293;
   object-fit: contain;
   margin-bottom: 6px;
-  border-radius: 22%;
+  border-radius: 0;
   filter: drop-shadow(0 8px 18px #0008);
 }
 .htdc-launch-mark strong {font: 800 clamp(28px,8vw,46px)/1.1 system-ui,sans-serif;letter-spacing:.12em}
@@ -65,3 +65,5 @@
 @media (prefers-reduced-motion:reduce) {
   .htdc-launch-splash {transition:none}
 }
+
+.htdc-launch-art-ready strong,.htdc-launch-art-ready span{display:none}

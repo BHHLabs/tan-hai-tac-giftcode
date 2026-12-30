@@ -11,14 +11,15 @@
   window.__HTDCSplashMounted=true;
   const reduced=typeof window.matchMedia==='function'&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const script=doc.currentScript;
-  const logoUrl=new URL('assets/handbook-icon-192.png?v=2',script?.src||new URL('/splash.js',window.location.href)).href;
+  const logoUrl=new URL('assets/htdc-logo-static.webp?v=1',script?.src||new URL('/splash.js',window.location.href)).href;
   const overlay=doc.createElement('div');
   overlay.className='htdc-launch-splash';
   overlay.setAttribute('aria-hidden','true');
   const mark=doc.createElement('div');mark.className='htdc-launch-mark';
   const logo=doc.createElement('img');logo.className='htdc-launch-logo';
-  logo.alt='';logo.width=96;logo.height=96;logo.src=logoUrl;
-  logo.addEventListener('error',()=>logo.remove(),{once:true});
+  logo.alt='';logo.width=760;logo.height=293;
+  logo.addEventListener('load',()=>mark.classList.add('htdc-launch-art-ready'),{once:true});
+  logo.addEventListener('error',()=>logo.remove(),{once:true});logo.src=logoUrl;
   const title=doc.createElement('strong');title.textContent='HTDC';
   const credit=doc.createElement('span');credit.textContent='by BHH';
   mark.append(logo,title,credit);overlay.append(mark);doc.body.prepend(overlay);
