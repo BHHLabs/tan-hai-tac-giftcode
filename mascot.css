@@ -104,3 +104,12 @@ body:has(dialog[open]) .bhh-mascot[data-floating=true][data-compact=false]{visib
 .bhh-mascot[data-floating=true][data-compact=false][data-corner=ml]{top:calc(50% - 36px);left:max(14px,env(safe-area-inset-left))}
 .bhh-mascot[data-floating=true][data-compact=false][data-corner=mr]{top:calc(50% - 36px);right:max(14px,env(safe-area-inset-right))}
 .bhh-mascot[data-floating=true][data-compact=false][data-corner^=m] .bhh-mascot-greeting{bottom:calc(100% + 8px);max-height:min(410px,calc(50dvh - 55px))}
+.bhh-mascot[data-costume=autumn]{--mam-halo:#ffe3bb;--mam-accent:#c88d48;--mam-ground:#98602d42}
+.bhh-mascot[data-costume=winter]{--mam-halo:#dceefa;--mam-accent:#a9d4ef;--mam-ground:#6997b845}
+.bhh-mascot[data-costume=christmas]{--mam-halo:#e2f0da;--mam-accent:#d75150;--mam-ground:#567c4b42}
+.bhh-mascot[data-costume=halloween]{--mam-halo:#e8def7;--mam-accent:#e7ac59;--mam-ground:#7d549b45}
+.bhh-mascot[data-costume=mid-autumn]{--mam-halo:#fff1c0;--mam-accent:#e8bb62;--mam-ground:#b78a3445}
+.bhh-mascot[data-costume=rain]{--mam-halo:#dcebf2;--mam-accent:#f3d478;--mam-ground:#6596af45}
+.bhh-mascot[data-costume=spring]{--mam-halo:#ffe1de;--mam-accent:#efadbd;--mam-ground:#b58a8245}
+.bhh-mascot[data-costume=school]{--mam-halo:#edf0d8;--mam-accent:#a4bf85;--mam-ground:#7d956445}
+.bhh-mascot[data-costume=gala]{--mam-halo:#f8e2dc;--mam-accent:#e4c16e;--mam-ground:#b1857545}
