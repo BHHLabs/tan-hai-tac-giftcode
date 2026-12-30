@@ -421,38 +421,45 @@ html:not([data-season-effects="on"]) :is(.hero-eff,.bhh-falling-flowers){display
 @media(max-width:540px){.thanks-row{grid-template-columns:2.6rem minmax(0,1fr);gap:6px 10px}.thanks-rank{grid-row:span 2}.thanks-detail{text-align:left;grid-column:2}}
 html[data-theme=dark] .thanks-rank{color:#e4f6ff;background:#4a89a456}
 
-/* 4 compact mobile actions + one in-flow disclosure, with the old desktop tabs intact. */
-.bhh-compact-nav .bhh-nav-toggle,.bhh-compact-nav .bhh-nav-mobile-only,.bhh-compact-nav .bhh-nav-extra,.bhh-compact-nav .bhh-nav-group-title{display:none}
-.bhh-compact-nav .bhh-nav-panel,.bhh-compact-nav .bhh-nav-group{display:contents}
+/* Mobile: Giftcode, heroes, handbook, guide; a small separate header menu. One inline disclosure at a time. */
+.bhh-compact-nav .bhh-nav-toggle,.bhh-compact-nav .bhh-nav-extra,.bhh-compact-nav .bhh-nav-group-title,.bhh-header-more{display:none}
+.bhh-compact-nav .bhh-nav-panel,.bhh-compact-nav .bhh-nav-group,.bhh-compact-nav .bhh-team-panel{display:contents}
 @media(max-width:700px){
  .bhh-compact-nav.bhh-nav-ready{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;padding-bottom:9px;align-items:stretch}
  .bhh-nav-ready>a,.bhh-nav-ready>.bhh-nav-toggle{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:0;min-height:48px;gap:3px;font:750 12px/1.12 system-ui,sans-serif;text-align:center;white-space:normal;padding:5px 3px;border-radius:10px;overflow-wrap:anywhere}
  .bhh-nav-ready>a svg,.bhh-nav-ready>.bhh-nav-toggle svg{width:17px;height:17px;flex:none}
  .bhh-nav-ready>a[data-nav-route=""]{order:1}
- .bhh-nav-ready>a[data-nav-route="meta/"]{order:2}
- .bhh-nav-ready>a[data-nav-route="doi-hinh/"]{order:3}
- .bhh-nav-ready>.bhh-nav-toggle{order:4;border:1px solid #bed7e2;background:#eaf6fa;color:#245469;cursor:pointer}
- .bhh-nav-ready .bhh-nav-mobile-only{display:inline}
- .bhh-nav-ready .bhh-nav-desktop-only{display:none}
- .bhh-nav-ready .bhh-nav-toggle:is([aria-expanded="true"],.has-active-route){background:#116692;color:#fff;border-color:#195d7d}
- .bhh-nav-ready .bhh-nav-panel{display:none;grid-column:1/-1;order:5;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:10px;border:1px solid #bed7e2;border-radius:11px;background:#f4fafc}
- .bhh-nav-ready.is-menu-open .bhh-nav-panel{display:grid}
+ .bhh-nav-ready>#bhh-team-toggle{order:2}
+ .bhh-nav-ready>a[data-nav-route="cam-nang/"]{order:3}
+ .bhh-nav-ready>a[data-nav-route="huong-dan/"]{order:4}
+ .header:has(.bhh-nav-ready) .bhh-header-more{display:inline-flex;align-items:center;justify-content:center;flex:none;min-width:44px;min-height:44px;margin-right:auto;border:1px solid #bed7e2;border-radius:10px;color:#245469;background:#eaf6fa;cursor:pointer}
+ .bhh-header-more svg{width:20px;height:20px}
+ .bhh-nav-ready>.bhh-nav-toggle{border:1px solid #bed7e2;background:#eaf6fa;color:#245469;cursor:pointer}
+ :is(.bhh-nav-ready .bhh-nav-toggle,.bhh-header-more):is([aria-expanded="true"],.has-active-route){background:#116692;color:#fff;border-color:#195d7d}
+ .bhh-nav-ready .bhh-nav-panel,.bhh-nav-ready .bhh-team-panel{display:none;grid-column:1/-1;order:5;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:10px;border:1px solid #bed7e2;border-radius:11px;background:#f4fafc}
+ .bhh-nav-ready[data-menu-open=more] .bhh-nav-panel,.bhh-nav-ready[data-menu-open=team] .bhh-team-panel{display:grid}
  .bhh-nav-ready .bhh-nav-group{display:grid;align-content:start;gap:5px;min-width:0}
  .bhh-nav-ready .bhh-nav-group-title{display:block;color:#456d80;font-size:11px;font-weight:800;padding-inline:5px;margin:0}
- .bhh-nav-ready .bhh-nav-group a{display:flex;flex-direction:row;justify-content:flex-start;align-items:center;text-align:left;gap:6px;min-width:0;min-height:44px;border-radius:8px;font-size:12px;padding:5px 7px;white-space:normal;order:0;overflow-wrap:anywhere}
- .bhh-nav-ready .bhh-nav-group a[data-nav-route]{order:0}
- .bhh-nav-ready .bhh-nav-group a svg{width:16px;height:16px;flex:none}
- .bhh-nav-ready .bhh-nav-toggle:focus-visible{outline:2px solid #16789f;outline-offset:2px}
- html[data-theme=dark] .bhh-nav-ready>.bhh-nav-toggle{background:#244557;color:#e5f5fb;border-color:#41657a}
- html[data-theme=dark] .bhh-nav-ready>.bhh-nav-toggle:is([aria-expanded="true"],.has-active-route){background:#18638b;color:#fff}
- html[data-theme=dark] .bhh-nav-ready .bhh-nav-panel{background:#1b3445;border-color:#41657a}
+ .bhh-nav-ready .bhh-nav-group a,.bhh-nav-ready .bhh-team-panel a{display:flex;flex-direction:row;justify-content:flex-start;align-items:center;text-align:left;gap:6px;min-width:0;min-height:44px;border-radius:8px;font-size:12px;padding:5px 7px;white-space:normal;overflow-wrap:anywhere}
+ .bhh-nav-ready .bhh-nav-group a svg,.bhh-nav-ready .bhh-team-panel a svg{width:16px;height:16px;flex:none}
+ :is(.bhh-nav-ready .bhh-nav-toggle,.bhh-header-more):focus-visible{outline:2px solid #16789f;outline-offset:2px}
+ html[data-theme=dark] :is(.bhh-nav-ready>.bhh-nav-toggle,.bhh-header-more){background:#244557;color:#e5f5fb;border-color:#41657a}
+ html[data-theme=dark] :is(.bhh-nav-ready>.bhh-nav-toggle,.bhh-header-more):is([aria-expanded="true"],.has-active-route){background:#18638b;color:#fff}
+ html[data-theme=dark] .bhh-nav-ready :is(.bhh-nav-panel,.bhh-team-panel){background:#1b3445;border-color:#41657a}
  html[data-theme=dark] .bhh-nav-ready .bhh-nav-group-title{color:#b5d6e3}
- html[data-theme=dark] .bhh-nav-ready .bhh-nav-toggle:focus-visible{outline-color:#ffd479}
+ html[data-theme=dark] :is(.bhh-nav-ready .bhh-nav-toggle,.bhh-header-more):focus-visible{outline-color:#ffd479}
 }
 @media(max-width:350px){
  .bhh-compact-nav.bhh-nav-ready{gap:4px}
  .bhh-nav-ready>a,.bhh-nav-ready>.bhh-nav-toggle{font-size:11px}
- .bhh-nav-ready .bhh-nav-panel{gap:6px;padding:8px}
- .bhh-nav-ready .bhh-nav-group a{padding-inline:5px;font-size:11px}
+ .bhh-nav-ready :is(.bhh-nav-panel,.bhh-team-panel){gap:6px;padding:8px}
+ .bhh-nav-ready .bhh-nav-group a,.bhh-nav-ready .bhh-team-panel a{padding-inline:5px;font-size:11px}
 }
-@media(max-width:700px){.bhh-nav-ready>a.bhh-nav-extra{display:flex}}
+/* First and last page controls share a compact, keyboard-friendly pager. */
+#item-catalogue #item-pagination.bhh-pager,#suggest-pages.bhh-pager{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px}
+#item-catalogue #item-pagination button[data-page-action],#suggest-pages button[data-page-action]{min-width:44px;min-height:44px;width:auto;padding:4px 8px;font-size:20px;line-height:1}
+.bhh-pager .bhh-page-count{min-width:48px;text-align:center;font-size:13px;font-weight:750}
+.bhh-pager .bhh-page-jump{min-width:62px;min-height:44px;max-width:96px;border:1px solid var(--line);border-radius:9px;background:var(--paper);color:var(--ink);font:inherit;text-align:center}
+.bhh-pager button[data-page-action]:disabled{opacity:.45;cursor:not-allowed}
+.bhh-pager button:focus-visible,.bhh-pager select:focus-visible{outline:2px solid #16789f;outline-offset:2px}
+html[data-theme=dark] .bhh-pager :is(button,select):focus-visible{outline-color:#ffd479}

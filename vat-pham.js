@@ -1,4 +1,5 @@
 "use strict";
+if(window.BHH_EN_DICTIONARY)Object.assign(window.BHH_EN_DICTIONARY,{"Trang đầu":"First page","Trang trước":"Previous page","Trang sau":"Next page","Trang cuối":"Last page","Chọn trang":"Choose page"});
 (()=>{
  const script=document.currentScript,root=new URL(".",script.src),main=document.querySelector("#item-catalogue");
  if(!main)return;
@@ -72,13 +73,17 @@
  }
  function render(){
   const q=norm(query.value),matched=records.filter(r=>(!selected||r.category===selected)&&(!type.value||r.type===type.value)&&(!rarity.value||r.rarity===rarity.value)&&(!q||norm([r.name,categories[r.category],types[r.type],r.type,r.rarity,rarityName(r.rarity)].join(" ")).includes(q)));
-  const pages=Math.max(1,Math.ceil(matched.length/size));page=Math.min(page,pages);
+  const pages=Math.max(1,Math.ceil(matched.length/size));page=Math.max(1,Math.min(page,pages));
   grid.replaceChildren(...matched.slice((page-1)*size,page*size).map(card));
   status.textContent=matched.length?fmt.format(matched.length)+" kết quả · Trang "+page+"/"+pages:"Không tìm thấy vật phẩm phù hợp.";
   if(!matched.length)grid.append(node("p","catalogue-empty","Thử một từ khóa khác hoặc bỏ bớt bộ lọc."));
   paging.replaceChildren();if(pages<=1)return;
-  const btn=(text,p,disabled=false)=>{let b=node("button","",text);b.type="button";b.disabled=disabled;b.addEventListener("click",()=>{page=p;render();status.scrollIntoView({behavior:"instant",block:"nearest"})});return b;};
-  paging.append(btn("‹ Trước",page-1,page===1),node("span","",page+"/"+pages),btn("Sau ›",page+1,page===pages));
+  paging.classList.add("bhh-pager");
+  const go=(target,action)=>{page=Math.max(1,Math.min(target,pages));render();status.scrollIntoView({behavior:"instant",block:"nearest"});(paging.querySelector('[data-page-action="'+action+'"]:not(:disabled)')||paging.querySelector("button:not(:disabled)"))?.focus({preventScroll:true})};
+  const btn=(text,p,action,description,disabled)=>{const b=node("button","",text);b.type="button";b.disabled=disabled;b.dataset.pageAction=action;b.setAttribute("aria-label",description);b.title=b.getAttribute("aria-label");b.addEventListener("click",()=>go(p,action));return b};
+  let marker=node("span","bhh-page-count",page+"/"+pages);
+  if(pages>=8){marker=node("select","bhh-page-jump");marker.dataset.pageAction="select";marker.setAttribute("aria-label","Chọn trang");for(let p=1;p<=pages;p++){const option=node("option","",p+"/"+pages);option.value=String(p);marker.append(option)}marker.value=String(page);marker.addEventListener("change",()=>go(Number(marker.value),"select"))}
+  paging.append(btn("«",1,"first","Trang đầu",page===1),btn("‹",page-1,"prev","Trang trước",page===1),marker,btn("›",page+1,"next","Trang sau",page===pages),btn("»",pages,"last","Trang cuối",page===pages));
  }
  const controller=new AbortController();
  const map={"tat-ca":"","trang-bi":"equipment","bao-vat":"artifacts","da":"stones","thu-cung":"pets"};
@@ -128,3 +133,4 @@
  }
  input.addEventListener("input",update);
 })();
+

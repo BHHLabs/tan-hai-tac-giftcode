@@ -1,5 +1,6 @@
 (function(){
   "use strict";
+if(window.BHH_EN_DICTIONARY)Object.assign(window.BHH_EN_DICTIONARY,{"Trang đầu":"First page","Trang trước":"Previous page","Trang sau":"Next page","Trang cuối":"Last page","Chọn trang":"Choose page"});
   function fold(s){return s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/đ/g,"d");}
 
   // Ship choice is a role-based heuristic, never a source-provided team ranking.
@@ -174,14 +175,17 @@
       if(!owned.size&&!custom.size){status.textContent="Đánh dấu tướng hoặc xếp đội để nhận gợi ý.";return}
       const matches=records.map(t=>{const source=sourceByID.get(t.id),tier=source?.dataset[mode==="pve"?"teamPve":"teamPvp"]||"",missing=t.members.filter(m=>!owned.has(m.id));return {t,tier,missing,have:6-missing.length,fit:t.members.filter(m=>custom.has(m.id)).length}}).filter(x=>(x.have>0||x.fit>0)&&(!complete||x.have===6)).sort((a,b)=>b.have-a.have||b.fit-a.fit||a.tier.localeCompare(b.tier)||a.t.name.localeCompare(b.t.name));
       if(!matches.length){status.textContent="Chưa có đội hình phù hợp với lựa chọn.";return}
-      const max=Math.ceil(matches.length/6);page=Math.min(page,max);status.textContent=matches.length+" đội hình · Trang "+page+"/"+max;
+      const max=Math.ceil(matches.length/6);page=Math.max(1,Math.min(page,max));status.textContent=matches.length+" đội hình · Trang "+page+"/"+max;
       for(const x of matches.slice((page-1)*6,page*6)){
         const card=n("article","suggest-panel suggest-result-card"),top=n("div","owned-match-header"),link=n("a","text-link",x.t.name);link.href="./?team="+encodeURIComponent(x.t.id)+"#"+encodeURIComponent(x.t.id);top.append(link,n("strong","owned-score",x.tier||"—"));card.append(top);const ranks=n("div","team-ranks"),rankNames=["Hàng đầu","Rất mạnh","Dùng tốt","Theo tình huống"];for(const m of ["pvp","pve"]){const val=sourceByID.get(x.t.id)?.dataset[m==="pvp"?"teamPvp":"teamPve"];if(/^T[0-3]$/.test(val))ranks.append(n("span","team-rank-badge team-rank-t"+val.slice(1),(m==="pvp"?"Đấu người chơi":"Vượt ải / boss")+": "+rankNames[+val.slice(1)]+" ("+val+")"))}card.append(ranks);
         const scores=n("div","suggest-score-row");scores.append(n("span","owned-score","Sở hữu: "+x.have+"/6"),n("span","owned-score","Khớp đội: "+x.fit+"/6"));card.append(scores);
         const grid=n("div","suggest-result-heroes");for(const m of x.t.members){const tile=n("div","suggest-result-hero"+(owned.has(m.id)?" has":" lacks"));tile.append(avatar(m.id,"suggest-result-image"),n("span","",m.name),n("small","",owned.has(m.id)?"Đã có":"Còn thiếu"));grid.append(tile)}card.append(grid);
         card.append(n("p","owned-missing",x.missing.length?"Tướng còn thiếu: "+x.missing.map(m=>m.name).join(" · "):"Đủ 6 tướng"));addFleet(card,x.t.id);const detail=n("a","btn glass","Xem đội hình ↗");detail.href=link.href;card.append(detail);list.append(card)
       }
-      if(max>1){for(const [label,target,disabled] of [["‹ Trước",page-1,page===1],["Sau ›",page+1,page===max]]){const btn=n("button","btn glass",label);btn.type="button";btn.disabled=disabled;btn.addEventListener("click",()=>{page=target;renderMatches();status.scrollIntoView({block:"nearest"})});pages.append(btn)}}
+      if(max>1){pages.classList.add("bhh-pager");
+       const go=(target,action)=>{page=Math.max(1,Math.min(target,max));renderMatches();status.scrollIntoView({block:"nearest"});(pages.querySelector('[data-page-action="'+action+'"]:not(:disabled)')||pages.querySelector("button:not(:disabled)"))?.focus({preventScroll:true})};
+       const control=(label,target,action,description,disabled)=>{const btn=n("button","btn glass",label);btn.type="button";btn.disabled=disabled;btn.dataset.pageAction=action;btn.setAttribute("aria-label",description);btn.title=btn.getAttribute("aria-label");btn.addEventListener("click",()=>go(target,action));return btn};
+       pages.append(control("«",1,"first","Trang đầu",page===1),control("‹",page-1,"prev","Trang trước",page===1),n("span","bhh-page-count",page+"/"+max),control("›",page+1,"next","Trang sau",page===max),control("»",max,"last","Trang cuối",page===max))}
     }
     function refresh(){page=1;renderBoard();renderRoster();renderMatches();renderLineupFleet()}
     const elementButtons=[...$("#suggest-elements").querySelectorAll("[data-element]")];for(const b of elementButtons)b.addEventListener("click",()=>{element=b.dataset.element;for(const other of elementButtons)other.setAttribute("aria-pressed",String(other===b));renderRoster()});$("#suggest-search").addEventListener("input",renderRoster);$("#suggest-only-owned").addEventListener("change",renderRoster);for(const id of ["suggest-mode","suggest-complete"])$("#"+id).addEventListener("change",()=>{page=1;renderMatches()});
@@ -194,4 +198,5 @@
   }
   window.BHHTeams={init,recommendShip,readFleet};if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
 })();
+
 

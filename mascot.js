@@ -184,7 +184,7 @@
   }
   function scheduleRoam(){
    clearTimeout(roamTimer);if(!roamingEnabled())return;
-   roamTimer=setTimeout(()=>{if(idleSafe()){const starting=!floating;if(starting&&autoRoam)setFloating(true,false);if(floating&&!stroll()&&starting&&autoRoam)setFloating(false,false)}scheduleRoam()},20000+Math.random()*40000);
+   roamTimer=setTimeout(()=>{if(idleSafe()){const starting=!floating;if(starting&&autoRoam)setFloating(true,false);if(floating&&!stroll()&&starting&&autoRoam)setFloating(false,false);if(!floating&&autoRoam&&allowMotion()&&visual.animate){tapMotion?.cancel();tapMotion=visual.animate([{transform:"translateX(0) rotate(0)"},{transform:"translateX(-4px) rotate(-1deg)",offset:.22},{transform:"translateX(3px) rotate(1deg)",offset:.5},{transform:"translateX(-2px) rotate(-.5deg)",offset:.75},{transform:"translateX(0) rotate(0)"}],{duration:1200,easing:"ease-in-out"})}}scheduleRoam()},20000+Math.random()*40000);
   }
   function checkPlacement(){if(placementRAF||!floating||compact||drag||!speech.hidden)return;placementRAF=requestAnimationFrame(()=>{placementRAF=0;if(autoRoam&&!safeCorner(corner)){setFloating(false,false);return}place(corner,false,false);scheduleRoam()})}
   visual.addEventListener("animationend",e=>{if(e.animationName==="bhh-mam-arrive")delete root.dataset.arrived});
@@ -241,4 +241,5 @@
  }
  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init,{once:true});else init();
 })();
+
 
