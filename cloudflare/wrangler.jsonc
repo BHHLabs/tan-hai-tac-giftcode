@@ -1,0 +1,9 @@
+{
+  "name": "bhh-giftcode-admin",
+  "main": "admin-worker.mjs",
+  "compatibility_date": "2025-01-01",
+  "workers_dev": true,
+  "observability": {
+    "enabled": false
+  }
+}
