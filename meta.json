@@ -7,119 +7,136 @@
       "role": "Hỗ trợ",
       "pvp": 0,
       "pve": 0,
-      "note": "Ưu tiên đa dụng; hợp nhiều đội hình."
+      "note": "Ưu tiên đa dụng; hợp nhiều đội hình.",
+      "avatar": "https://guragon.com/assets/tan-hai-tac-dai-chien/herothumb/148.png"
     },
     {
       "name": "Aokiji",
       "role": "Xạ thủ",
       "pvp": 0,
       "pve": 1,
-      "note": "Ưu tiên nếu muốn khống chế ở đấu trường."
+      "note": "Ưu tiên nếu muốn khống chế ở đấu trường.",
+      "avatar": "https://guragon.com/assets/tan-hai-tac-dai-chien/herothumb/140.png"
     },
     {
       "name": "Boa Hancock",
       "role": "Hỗ trợ",
       "pvp": 0,
       "pve": 2,
-      "note": "Hướng đội hình khống chế."
+      "note": "Hướng đội hình khống chế.",
+      "avatar": "https://guragon.com/assets/tan-hai-tac-dai-chien/herothumb/149.png"
     },
     {
       "name": "Nami N.W",
       "role": "Hỗ trợ",
       "pvp": 0,
       "pve": 2,
-      "note": "Lựa chọn linh hoạt cho đội hình đầu game."
+      "note": "Lựa chọn linh hoạt cho đội hình đầu game.",
+      "avatar": "https://guragon.com/assets/tan-hai-tac-dai-chien/herothumb/402.png"
     },
     {
       "name": "Rayleigh",
       "role": "Kiếm sĩ",
       "pvp": 0,
       "pve": 3,
-      "note": "Thiên về PvP; cần đội hình phù hợp."
+      "note": "Thiên về PvP; cần đội hình phù hợp.",
+      "avatar": "https://guragon.com/assets/tan-hai-tac-dai-chien/herothumb/113.png"
     },
     {
       "name": "Garp",
       "role": "Đấu sĩ",
       "pvp": 0,
       "pve": 2,
-      "note": "Lựa chọn tuyến trước khi ưu tiên PvP."
+      "note": "Lựa chọn tuyến trước khi ưu tiên PvP.",
+      "avatar": "https://guragon.com/assets/tan-hai-tac-dai-chien/herothumb/105.png"
     },
     {
       "name": "Kizaru",
       "role": "Chỉ huy",
       "pvp": 0,
       "pve": 1,
-      "note": "Đáng xem xét cho cả hai chế độ."
+      "note": "Đáng xem xét cho cả hai chế độ.",
+      "avatar": "https://guragon.com/assets/tan-hai-tac-dai-chien/herothumb/150.png"
     },
     {
       "name": "Mihawk",
       "role": "Kiếm sĩ",
       "pvp": 0,
       "pve": 2,
-      "note": "Thiên về đấu trường."
+      "note": "Thiên về đấu trường.",
+      "avatar": "https://guragon.com/assets/tan-hai-tac-dai-chien/herothumb/141.png"
     },
     {
       "name": "Akainu",
       "role": "Chỉ huy",
       "pvp": 1,
       "pve": 0,
-      "note": "Ưu tiên PvE, đặc biệt đội đốt máu."
+      "note": "Ưu tiên PvE, đặc biệt đội đốt máu.",
+      "avatar": "https://guragon.com/assets/tan-hai-tac-dai-chien/herothumb/143.png"
     },
     {
       "name": "Sabo",
       "role": "Chỉ huy",
       "pvp": 1,
       "pve": 0,
-      "note": "Hướng đội hình tích lũy sát thương."
+      "note": "Hướng đội hình tích lũy sát thương.",
+      "avatar": "https://guragon.com/assets/tan-hai-tac-dai-chien/herothumb/88.png"
     },
     {
       "name": "Zoro N.W",
       "role": "Kiếm sĩ",
       "pvp": 2,
       "pve": 0,
-      "note": "Ưu tiên vượt ải nếu có đủ tài nguyên."
+      "note": "Ưu tiên vượt ải nếu có đủ tài nguyên.",
+      "avatar": "https://guragon.com/assets/tan-hai-tac-dai-chien/herothumb/331.png"
     },
     {
       "name": "Doc Q",
       "role": "Hỗ trợ",
       "pvp": 2,
       "pve": 0,
-      "note": "Phù hợp đội bào máu theo lượt."
+      "note": "Phù hợp đội bào máu theo lượt.",
+      "avatar": "https://guragon.com/assets/tan-hai-tac-dai-chien/herothumb/66.png"
     },
     {
       "name": "Moria",
       "role": "Chỉ huy",
       "pvp": 2,
       "pve": 0,
-      "note": "Phối hợp theo hướng sát thương duy trì."
+      "note": "Phối hợp theo hướng sát thương duy trì.",
+      "avatar": "https://guragon.com/assets/tan-hai-tac-dai-chien/herothumb/89.png"
     },
     {
       "name": "Doflamingo",
       "role": "Xạ thủ",
       "pvp": 1,
       "pve": 1,
-      "note": "Ghép đội khống chế hoặc thiên PvP."
+      "note": "Ghép đội khống chế hoặc thiên PvP.",
+      "avatar": "https://guragon.com/assets/tan-hai-tac-dai-chien/herothumb/131.png"
     },
     {
       "name": "Luffy N.W",
       "role": "Đấu sĩ",
       "pvp": 2,
       "pve": 2,
-      "note": "Dễ cân nhắc cho hướng đầu game."
+      "note": "Dễ cân nhắc cho hướng đầu game.",
+      "avatar": "https://guragon.com/assets/tan-hai-tac-dai-chien/herothumb/319.png"
     },
     {
       "name": "Sanji N.W",
       "role": "Chỉ huy",
       "pvp": 2,
       "pve": 1,
-      "note": "Một lựa chọn đi với Ace hoặc Zoro."
+      "note": "Một lựa chọn đi với Ace hoặc Zoro.",
+      "avatar": "https://guragon.com/assets/tan-hai-tac-dai-chien/herothumb/328.png"
     },
     {
       "name": "Ace",
       "role": "Chỉ huy",
       "pvp": 1,
       "pve": 1,
-      "note": "Nguồn tổng hợp xếp PvE T1, trang chi tiết ghi T2; cần kiểm chứng thêm."
+      "note": "Nguồn tổng hợp xếp PvE T1, trang chi tiết ghi T2; cần kiểm chứng thêm.",
+      "avatar": "https://guragon.com/assets/tan-hai-tac-dai-chien/herothumb/107.png"
     }
   ]
 }

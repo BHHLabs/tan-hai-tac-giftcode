@@ -1,6 +1,6 @@
 # Tân Hải Tặc Đại Chiến · Giftcode
 
-Trang tĩnh GitHub Pages. `index.html` là giao diện, `style.css` là kiểu dáng, `app.js` xử lý hiển thị và sao chép, `giftcodes.json` chứa mã. `clock.js` hiển thị giờ Việt Nam; `theme.js` quản lý chế độ sáng/tối dùng chung cho cả ba trang (mặc định sáng, nhớ lựa chọn trên trình duyệt).
+Trang tĩnh GitHub Pages. `index.html` là giao diện, `style.css` là kiểu dáng, `app.js` xử lý hiển thị và sao chép, `giftcodes.json` chứa mã. `clock.js` hiển thị giờ Việt Nam; `theme.js` quản lý chế độ sáng/tối dùng chung cho cả bốn trang (mặc định sáng, nhớ lựa chọn trên trình duyệt).
 
 ## Cập nhật mã
 
@@ -12,4 +12,6 @@ Chạy thử: `python -m http.server 8000`, mở `http://localhost:8000/`.
 
 ## Meta tướng
 
-`meta.html`, `meta.js` và `meta.json` là trang xếp hạng chọn lọc, có nguồn/ngày rà soát và bộ lọc PvP/PvE. Không sử dụng như dữ liệu chính thức từ game.
+`meta/index.html`, `meta.js` và `meta.json` là trang xếp hạng chọn lọc, có nguồn/ngày rà soát và bộ lọc PvP/PvE. Không sử dụng như dữ liệu chính thức từ game.
+
+URL chính: `/`, `/meta/`, `/huong-dan/`, `/tai-game/`. Các tệp .html ở gốc chỉ chuyển hướng link cũ, không còn chứa giao diện trùng lặp. Avatar từ ảnh thu nhỏ Guragon và có fallback khi ảnh không tải được.
