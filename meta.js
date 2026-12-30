@@ -2,6 +2,7 @@
 (() => {
  const grid=document.getElementById("meta-grid"),search=document.getElementById("meta-search"),role=document.getElementById("meta-role"),priority=document.getElementById("meta-priority"),rarity=document.getElementById("meta-rarity"),count=document.getElementById("meta-count");
  const dialog=document.getElementById("hero-detail"),detail=document.getElementById("hero-detail-content"),close=document.getElementById("hero-close"),controls=[...document.querySelectorAll("[data-mode]")];
+ const roster=new URLSearchParams(location.search).get("view")==="roster";
  let rows=[],mode="pvp",lastFocus;
  const levels=["Ưu tiên hàng đầu","Rất mạnh","Dùng tốt khi hợp đội","Theo tình huống","Hạn chế","Ưu tiên thấp"];
  const advice={high:"Nên ưu tiên",situational:"Cân nhắc theo đội",low:"Chưa nên ưu tiên"};
@@ -20,8 +21,8 @@
   const header=el("div","hero-detail-head"),intro=el("div","hero-detail-intro"),title=el("h2","",r.name);title.id="hero-detail-title";
   intro.append(title,el("p","hero-profile",r.rarity+" · "+r.element+" · "+r.role));
   const stats=el("div","hero-mode-badges");stats.append(el("span","meta-other","PvP · "+tierText(r,"pvp")),el("span","meta-other","PvE · "+tierText(r,"pve")));
-  intro.append(stats,tag(group(r[mode])));header.append(portrait(r),intro);detail.append(header);
-  const review=el("div","hero-assessment");review.append(el("h3","","Có nên đầu tư?"),el("p","",r.note),el("p","hero-subtle","Theo "+mode.toUpperCase()+": "+advice[group(r[mode])]+". Tùy số mảnh, đội hình và tài nguyên thực tế."));
+  intro.append(stats);if(!roster)intro.append(tag(group(r[mode])));header.append(portrait(r),intro);detail.append(header);
+  const review=el("div","hero-assessment");review.append(el("h3","","Có nên đầu tư?"),el("p","",r.note),el("p","hero-subtle",(roster?"PvP: "+advice[group(r.pvp)]+". PvE: "+advice[group(r.pve)]+".":"Theo "+mode.toUpperCase()+": "+advice[group(r[mode])]+".")+" Tùy số mảnh, đội hình và tài nguyên thực tế."));
   if(r.name==="Ace")review.append(el("p","hero-subtle","* PvE: bảng tổng T1, hồ sơ chi tiết T2; chưa thống nhất."));
   detail.append(review,el("h3","hero-skills-title","4 kỹ năng · 10★ / cấp 250"),el("p","hero-subtle","Tóm tắt tiếng Việt; tên tiếng Anh giữ theo nguồn. Kỹ năng sẽ khác theo sao và cấp."));
   const skills=el("div","hero-skills");for(const [i,skill] of r.skills.entries()){const entry=el("article","hero-skill"),icon=el("span","hero-skill-icon",String(i+1));if(iconOK(skill.icon))icon.append(image(skill.icon,"skill-image",64,64));const desc=el("div","");desc.append(el("h4","",skill.name),el("p","",skill.description));entry.append(icon,desc);skills.append(entry)}
@@ -49,9 +50,16 @@
   for(const g of groups){const card=el("article","summary featured-card "+g.cls),avatars=el("div","featured-avatars");for(const name of g.names){const r=rows.find(x=>x.name===name);if(!r)continue;const button=el("button","featured-avatar");button.type="button";button.setAttribute("aria-label","Xem hồ sơ nổi bật "+name);button.title=name;button.append(portrait(r));button.addEventListener("click",()=>showHero(r,button));avatars.append(button)}const label=el("div","featured-text");label.append(el("strong","small-strong",g.title),el("span","",g.note));card.append(avatars,label);container.append(card)}
  }
  function render(){
-  const q=normalize(search.value.trim()),other=mode==="pvp"?"pve":"pvp",filtered=rows.filter(r=>normalize(r.name).includes(q)&&(!role.value||role.value===r.role)&&(!rarity.value||rarity.value===r.rarity)&&(!priority.value||priority.value===group(r[mode]))).sort((a,b)=>a[mode]-b[mode]||a.name.localeCompare(b.name));
+  const title=document.getElementById("meta-list-title"); title.textContent=roster?"Danh sách tướng":"Bảng xếp hạng tướng";
+  document.getElementById("view-rank").setAttribute("aria-current",roster?"false":"page");document.getElementById("view-roster").setAttribute("aria-current",roster?"page":"false");
+  document.getElementById("rank-controls").hidden=roster;document.getElementById("rank-priority").hidden=roster;document.getElementById("rank-legend").hidden=roster;document.getElementById("rank-explanation").textContent=roster?"Danh sách tướng đã xác minh theo phẩm chất; bấm vào từng tướng để xem kỹ năng, vai trò và tier.":"Đây là gợi ý theo chế độ đang chọn, không phải yêu cầu nạp hoặc loại bỏ tướng đang dùng.";
+  const q=normalize(search.value.trim()),other=mode==="pvp"?"pve":"pvp",filtered=rows.filter(r=>normalize(r.name).includes(q)&&(!role.value||role.value===r.role)&&(!rarity.value||rarity.value===r.rarity)&&(roster||!priority.value||priority.value===group(r[mode]))).sort((a,b)=>a[mode]-b[mode]||a.name.localeCompare(b.name));
   grid.replaceChildren();const totals=["SSS","SS","S"].map(x=>rows.filter(r=>r.rarity===x).length+" "+x).join(" · ");count.textContent=filtered.length+" / "+rows.length+" tướng · "+totals;
   if(!filtered.length){grid.append(el("p","empty","Không tìm thấy tướng phù hợp."));return}
+  if(roster){for(const [i,grade] of ["SSS","SS","S"].entries()){
+   const members=filtered.filter(r=>r.rarity===grade).sort((a,b)=>a.name.localeCompare(b.name));if(!members.length)continue;
+   const section=el("section","tier-group tier-row t"+i+" roster-group"),heading=el("div","tier-heading");heading.append(el("span","roster-grade",grade),el("h3","","Phẩm "+grade),el("small","tier-size",members.length+" tướng"));section.append(heading);
+   const list=el("div","tier-grid");for(const r of members){const card=el("article","meta-character"),button=el("button","hero-card-button");button.type="button";button.setAttribute("aria-label","Xem kỹ năng và thông tin "+r.name);button.append(portrait(r));const name=el("div","meta-character-info");name.append(el("h4","",r.name),el("span","meta-role",r.element+" · "+r.role),el("span","meta-other","PvP · "+tierText(r,"pvp")),el("span","meta-other","PvE · "+tierText(r,"pve")),el("span","hero-card-action","Xem kỹ năng ↗"));button.append(name);button.addEventListener("click",()=>showHero(r,button));card.append(button);list.append(card)}section.append(list);grid.append(section)}return}
   for(const tier of [...new Set(filtered.map(r=>r[mode]))]){
    const section=el("section","tier-group tier-row t"+tier),heading=el("div","tier-heading");heading.append(emblem(tier),el("h3","",levels[tier]),el("small","tier-size",filtered.filter(x=>x[mode]===tier).length+" tướng"));section.append(heading);
    const list=el("div","tier-grid");for(const r of filtered.filter(x=>x[mode]===tier)){
