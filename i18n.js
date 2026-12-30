@@ -49,7 +49,7 @@
   if(m=k.match(/^(.+) · Cấp (\d+)$/))return m[1]+" · Lv. "+m[2];
   if(m=k.match(/^(.+) · (\d+) sao$/))return m[1]+" · "+m[2]+" stars";
   if(m=k.match(/^Bậc (\d+): (.+)$/))return "Rank "+m[1]+": "+m[2];
-  if(m=k.match(/^(.+) \((\d+)\)$/)&&Object.prototype.hasOwnProperty.call(T,m[1]))return english(m[1])+" ("+m[2]+")";
+  if((m=k.match(/^(.+) \((\d+)\)$/))&&Object.prototype.hasOwnProperty.call(T,m[1]))return english(m[1])+" ("+m[2]+")";
   if(m=k.match(/^(.+) — mở thông tin nguồn Guragon$/))return m[1]+" — view Guragon source";
   if(m=k.match(/^Hạng (\d+) · Bậc (\d+)(.*)$/))return "Rank "+m[1]+" · Stage "+m[2]+m[3].replace(" · Đã đạt mốc cao nhất trong bảng."," · Highest milestone reached.").replace(/ · Còn (.+) điểm tới hạng (\d+) · bậc (\d+)/," · $1 points to rank $2 · stage $3");
   if(m=k.match(/^Đấu người chơi: (.+)\. Vượt ải \/ boss: (.+)\. Tùy đội hình và tài nguyên\.$/))return "PvP: "+english(m[1])+". PvE: "+english(m[2])+". Depends on team and resources.";
@@ -67,6 +67,9 @@
   if(m=k.match(/^✦ (.+)$/))return "✦ "+english(m[1]);
   if(m=k.match(/^(.+) · tên Việt tham khảo$/))return m[1]+" · provisional Vietnamese name";
   if(m=k.match(/^(.+) · tên dịch tham khảo$/))return m[1]+" · provisional translation";
+  if(m=k.match(/^(\d+) sao – (.+)$/))return m[1]+" stars – "+english(m[2]);
+  if(m=k.match(/^Bật nhạc nền (.+)$/))return "Enable background music: "+m[1];
+  if(m=k.match(/^Tắt nhạc nền (.+)$/))return "Disable background music: "+m[1];
   // Translate common reward names without altering giftcodes, account names or quantities.
   let out=k;for(const [vi,en] of [["Kim Cương","Diamonds"],["Cốc Bia Vàng","Golden Beer"],["Túi chọn tài nguyên cấp","Resource choice bag Lv."],["Đá cường hoá","Enhancement Stones"],["Đá Exp","EXP Stones"],["Đá EXP","EXP Stones"],["Đá cường hóa","Enhancement Stones"]])if(out.startsWith(vi+" ")||out===vi)out=out.replace(vi,en);
   return out===k?s:out;
