@@ -70,6 +70,7 @@
   if(m=k.match(/^(\d+) sao – (.+)$/))return m[1]+" stars – "+english(m[2]);
   if(m=k.match(/^Bật nhạc nền (.+)$/))return "Enable background music: "+m[1];
   if(m=k.match(/^Tắt nhạc nền (.+)$/))return "Disable background music: "+m[1];
+  if(m=k.match(/^Ruby cần thêm: (.+?)(?: · Nếu chỉ dùng Ruby nguyên: (.+))?$/))return "Additional Ruby: "+m[1]+(m[2]?" · If whole Ruby only: "+m[2]:"");
   // Translate common reward names without altering giftcodes, account names or quantities.
   let out=k;for(const [vi,en] of [["Kim Cương","Diamonds"],["Cốc Bia Vàng","Golden Beer"],["Túi chọn tài nguyên cấp","Resource choice bag Lv."],["Đá cường hoá","Enhancement Stones"],["Đá Exp","EXP Stones"],["Đá EXP","EXP Stones"],["Đá cường hóa","Enhancement Stones"]])if(out.startsWith(vi+" ")||out===vi)out=out.replace(vi,en);
   return out===k?s:out;
