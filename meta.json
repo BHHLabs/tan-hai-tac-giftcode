@@ -1123,7 +1123,73 @@
           "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/skillicon/skill_506.png"
         }
       ]
+    },
+    {
+      "name": "Vergo",
+      "role": "Đấu sĩ",
+      "pvp": 2,
+      "pve": 2,
+      "note": "Hỗ trợ đội nhờ tăng tốc, tăng công và làm suy yếu địch; hữu ích khi chưa có đội hình đầy đủ.",
+      "avatar": "https://guragon.com/assets/tan-hai-tac-dai-chien/herothumb/125.png",
+      "rarity": "S",
+      "element": "Sinh khí",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/characters/vergo",
+      "skills": [
+        {
+          "name": "Demon Bamboo",
+          "description": "Tấn công toàn địch, giảm chính xác; tăng tốc và công cho đồng minh.",
+          "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/skillicon/skill_218.png"
+        },
+        {
+          "name": "Suppression",
+          "description": "Tăng HP tối đa và tốc độ của bản thân.",
+          "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/skillicon/skill_102.png"
+        },
+        {
+          "name": "Tiger Fury",
+          "description": "Đòn thường đánh ba mục tiêu ngẫu nhiên, giảm tỷ lệ chí mạng.",
+          "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/skillicon/skill_130.png"
+        },
+        {
+          "name": "Awe",
+          "description": "Khi HP dưới một nửa, tăng công cho cả đội và giảm giáp toàn địch một lần.",
+          "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/skillicon/skill_104.png"
+        }
+      ]
+    },
+    {
+      "name": "Izo",
+      "role": "Chỉ huy",
+      "pvp": 4,
+      "pve": 3,
+      "note": "Cân nhắc trong đội độc; chưa nên đầu tư nhiều nếu không có tướng phối hợp độc.",
+      "avatar": "https://guragon.com/assets/tan-hai-tac-dai-chien/herothumb/130.png",
+      "rarity": "S",
+      "element": "Chính xác",
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/characters/izo",
+      "skills": [
+        {
+          "name": "Bullet Storm",
+          "description": "Nhắm bốn địch ngẫu nhiên, giảm tốc và gây độc theo lượt.",
+          "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/skillicon/skill_700.png"
+        },
+        {
+          "name": "Division 16 Captain",
+          "description": "Tăng tỷ lệ chí mạng, công, HP và kháng khống chế.",
+          "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/skillicon/skill_101.png"
+        },
+        {
+          "name": "Poison Potion",
+          "description": "Mỗi lần gây chí mạng có thêm hiệu ứng độc.",
+          "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/skillicon/skill_107.png"
+        },
+        {
+          "name": "Hundred Poisons",
+          "description": "Gây thêm sát thương lên mục tiêu đang chịu độc.",
+          "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/skillicon/skill_171.png"
+        }
+      ]
     }
   ],
-  "scope": "34 tướng có hồ sơ 10★/Lv.250: đủ 12 SSS, 16 SS theo danh mục Guragon, cùng 6 tướng S chọn lọc. Đánh giá cộng đồng, không phải BXH chính thức."
+  "scope": "36 tướng có hồ sơ 10★/Lv.250: đủ 12 SSS, 16 SS và 8 S theo danh mục Guragon. Đánh giá cộng đồng, không phải BXH chính thức."
 }
