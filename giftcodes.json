@@ -93,30 +93,37 @@
   },
   {
     "code": "HUYENTHOAIHAITAC",
-    "expiresAt": null
+    "expiresAt": null,
+    "kind": "starter"
   },
   {
     "code": "HAITACDAICHIEN",
-    "expiresAt": null
+    "expiresAt": null,
+    "kind": "starter"
   },
   {
     "code": "HTDC999",
-    "expiresAt": null
+    "expiresAt": null,
+    "kind": "starter"
   },
   {
     "code": "TANHTDC888",
-    "expiresAt": null
+    "expiresAt": null,
+    "kind": "starter"
   },
   {
     "code": "TANHTDC",
-    "expiresAt": null
+    "expiresAt": null,
+    "kind": "starter"
   },
   {
     "code": "RAKHOITHANHCONG",
-    "expiresAt": null
+    "expiresAt": null,
+    "kind": "starter"
   },
   {
     "code": "LUONLUONLANGNGHE",
-    "expiresAt": null
+    "expiresAt": null,
+    "kind": "starter"
   }
 ]

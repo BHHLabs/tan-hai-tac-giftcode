@@ -1,29 +1,23 @@
 "use strict";
-let data=[],ready=false;
-const grid=document.getElementById("grid"),search=document.getElementById("search"),total=document.getElementById("total"),toast=document.getElementById("toast");
-const activeAt=(now)=>data.filter(x=>x.expiresAt===null||Date.parse(x.expiresAt)>now);
-let visibleKey="",toastTimeout;
-function countdown(ms){const s=Math.max(0,Math.ceil(ms/1000)),d=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60);return (d?d+" ngày ":"")+String(h).padStart(2,"0")+"g "+String(m).padStart(2,"0")+"p "+String(s%60).padStart(2,"0")+"s"}
+let data=[],ready=false,filter="all",visibleKey="",toastTimeout;
+const grid=document.getElementById("grid"),search=document.getElementById("search"),toast=document.getElementById("toast"),filters=[...document.querySelectorAll(".filters button")];
+const activeAt=now=>data.filter(x=>x.expiresAt===null||Date.parse(x.expiresAt)>now);
+function kind(x){return x.kind==="starter"&&x.expiresAt===null?"starter":x.expiresAt===null?"unknown":"timed"}
+function create(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e}
 const dateFmt=new Intl.DateTimeFormat("vi-VN",{timeZone:"Asia/Ho_Chi_Minh",day:"2-digit",month:"2-digit",year:"numeric"});
-function element(tag,cls,content){const e=document.createElement(tag);if(cls)e.className=cls;if(content!==undefined)e.textContent=content;return e}
-function showToast(message){toast.textContent=message;clearTimeout(toastTimeout);toastTimeout=setTimeout(()=>toast.textContent="",2600)}
-async function copyCode(code, button, expiresAt){if(expiresAt!==null&&Date.parse(expiresAt)<=Date.now()){tick();showToast("Mã đã hết hạn.");return}try{if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(code)}else{fallbackCopy(code)}button.lastChild.textContent="Đã sao chép";showToast("Đã sao chép: "+code);setTimeout(()=>{button.lastChild.textContent="Sao chép mã"},1500)}catch(e){try{fallbackCopy(code);showToast("Đã sao chép: "+code)}catch(e2){showToast("Chưa sao chép được. Hãy giữ vào mã để sao chép.")}}}
-function fallbackCopy(code){const t=document.createElement("textarea");t.value=code;t.style.position="fixed";t.style.opacity="0";t.setAttribute("readonly","");document.body.append(t);t.select();try{if(!document.execCommand("copy"))throw Error("copy")}finally{t.remove()}}
-function makeCard(x){const card=element("article","card");const top=element("div","card-top");top.append(element("span","code",x.code),element("span",x.expiresAt===null?"active unknown":"active",x.expiresAt===null?"Chưa rõ hạn":"Còn hạn"));const meta=element("div","meta",x.expiresAt===null?"Chưa có thông tin hạn dùng":"Hạn dùng đến hết "+dateFmt.format(new Date(Date.parse(x.expiresAt)-1)));if(x.expiresAt!==null){const timer=element("span","timer");timer.dataset.expiry=x.expiresAt;meta.append(timer)}const b=element("button","copy");b.type="button";b.setAttribute("aria-label","Sao chép mã "+x.code);b.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span>Sao chép mã</span>';b.addEventListener("click",()=>copyCode(x.code,b,x.expiresAt));card.append(top,meta,b);return card}
-function tick(){if(!ready)return;const now=Date.now(),active=activeAt(now),q=search.value.trim().toLocaleLowerCase("vi"),shown=active.filter(x=>x.code.toLocaleLowerCase("vi").includes(q));total.textContent=active.length;const key=JSON.stringify([q,shown]);if(key!==visibleKey){visibleKey=key;grid.replaceChildren();if(!shown.length){grid.append(element("div","empty",active.length?"Không tìm thấy mã phù hợp.":"Hiện chưa có giftcode. Hãy quay lại khi có mã mới."))}else{shown.forEach(x=>grid.append(makeCard(x)))}}grid.querySelectorAll(".timer").forEach(e=>e.textContent="Còn "+countdown(Date.parse(e.dataset.expiry)-now))}
-search.addEventListener("input",tick);document.addEventListener("visibilitychange",tick);window.addEventListener("focus",tick);setInterval(tick,1000);
-async function loadGiftcodes(){
-  try{
-    const response=await fetch("giftcodes.json",{cache:"no-store"});
-    if(!response.ok)throw new Error("HTTP "+response.status);
-    const rows=await response.json();
-    if(!Array.isArray(rows))throw new Error("Invalid data");
-    const seen=new Set();
-    for(const x of rows){
-      if(!x||typeof x.code!=="string"||!x.code.trim()||seen.has(x.code)||!(x.expiresAt===null||(typeof x.expiresAt==="string"&&Number.isFinite(Date.parse(x.expiresAt)))))throw new Error("Invalid giftcode");
-      seen.add(x.code);
-    }
-    data=rows;ready=true;visibleKey="";tick();
-  }catch(err){ready=false;total.textContent="—";const message=element("div","empty","Chưa tải được danh sách giftcode.");const retry=element("button","retry","Thử lại");retry.type="button";retry.addEventListener("click",loadGiftcodes);message.append(retry);grid.replaceChildren(message)}
-}
-loadGiftcodes();
+function countdown(ms){const s=Math.max(0,Math.ceil(ms/1000)),d=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60);return(d?d+" ngày ":"")+String(h).padStart(2,"0")+"g "+String(m).padStart(2,"0")+"p "+String(s%60).padStart(2,"0")+"s"}
+function showToast(msg){toast.replaceChildren(create("span","toast-line",msg));clearTimeout(toastTimeout);toastTimeout=setTimeout(()=>toast.replaceChildren(),3100)}
+function fallbackCopy(code){const t=document.createElement("textarea");t.value=code;Object.assign(t.style,{position:"fixed",opacity:"0"});t.setAttribute("readonly","");document.body.append(t);t.select();try{if(!document.execCommand("copy"))throw Error("copy")}finally{t.remove()}}
+async function copyCode(x,b){if(x.expiresAt!==null&&Date.parse(x.expiresAt)<=Date.now()){tick();showToast("Mã đã hết hạn.");return}try{try{if(navigator.clipboard&&window.isSecureContext)await navigator.clipboard.writeText(x.code);else fallbackCopy(x.code)}catch{fallbackCopy(x.code)}b.classList.add("copied");b.lastChild.textContent="✓ Đã sao chép";showToast("Đã sao chép: "+x.code+" · Chúc thuyền trưởng nhận quà vui vẻ!");setTimeout(()=>{b.classList.remove("copied");b.lastChild.textContent="Sao chép mã"},1600)}catch{showToast("Chưa sao chép được. Hãy giữ vào mã để sao chép.")}}
+function card(x){const k=kind(x),art=create("article","card "+k),top=create("div","card-top"),badge=create("span","badge "+k,k==="starter"?"TÂN THỦ":k==="timed"?"CÒN HẠN":"CHƯA RÕ HẠN");
+top.append(badge);const code=create("div","code",x.code);const meta=create("div","meta",k==="starter"?"Không có hạn sử dụng":k==="unknown"?"Chưa có thông tin hạn dùng":"Hạn dùng đến hết "+dateFmt.format(new Date(Date.parse(x.expiresAt)-1)));
+if(k==="timed"){const t=create("span","timer");t.dataset.expiry=x.expiresAt;meta.append(t)}const b=create("button","copy");b.type="button";b.setAttribute("aria-label","Sao chép mã "+x.code);b.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span>Sao chép mã</span>';b.addEventListener("click",()=>copyCode(x,b));art.append(top,code,meta,b);return art}
+function group(label,k,items){const wrap=create("section","code-group"),head=create("div","group-head"),title=create("h3","group-title");title.append(create("span","group-dot "+k),document.createTextNode(label));head.append(title,create("small","",items.length+" mã"));const g=create("div","grid");for(const x of items)g.append(card(x));wrap.append(head,g);return wrap}
+function tick(){if(!ready)return;const now=Date.now(),active=activeAt(now),starter=active.filter(x=>kind(x)==="starter"),timed=active.filter(x=>kind(x)==="timed").sort((a,b)=>Date.parse(a.expiresAt)-Date.parse(b.expiresAt)),unknown=active.filter(x=>kind(x)==="unknown");
+document.getElementById("starter-count").textContent=starter.length;document.getElementById("timed-count").textContent=timed.length;document.getElementById("all-count").textContent="("+active.length+")";
+const q=search.value.trim().toLocaleLowerCase("vi"),match=x=>x.code.toLocaleLowerCase("vi").includes(q);
+let groups=[];if(filter==="all"||filter==="starter")groups.push(["Giftcode tân thủ","starter",starter.filter(match)]);if(filter==="all"||filter==="timed")groups.push(["Giftcode có hạn","timed",timed.filter(match)]);if(filter==="all")groups.push(["Giftcode chưa rõ hạn","unknown",unknown.filter(match)]);
+groups=groups.filter(x=>x[2].length);const key=JSON.stringify([filter,q,groups]);if(key!==visibleKey){visibleKey=key;grid.replaceChildren();if(!groups.length)grid.append(create("div","empty",active.length?"Không có mã phù hợp.":"Hiện chưa có giftcode."));else for(const g of groups)grid.append(group(...g))}
+grid.querySelectorAll(".timer").forEach(e=>e.textContent="Còn "+countdown(Date.parse(e.dataset.expiry)-now))}
+async function load(){try{const res=await fetch("giftcodes.json",{cache:"no-store"});if(!res.ok)throw Error("HTTP");const rows=await res.json();if(!Array.isArray(rows))throw Error("data");const seen=new Set();for(const x of rows){if(!x||typeof x.code!=="string"||!x.code.trim()||seen.has(x.code)||!(x.expiresAt===null||(typeof x.expiresAt==="string"&&Number.isFinite(Date.parse(x.expiresAt)))))throw Error("data");seen.add(x.code)}data=rows;ready=true;visibleKey="";tick()}catch{ready=false;const error=create("div","empty","Chưa tải được giftcode. ");const b=create("button","btn primary","Thử lại");b.addEventListener("click",load);error.append(b);grid.replaceChildren(error)}}
+search.addEventListener("input",tick);filters.forEach(b=>b.addEventListener("click",()=>{filter=b.dataset.filter;filters.forEach(x=>x.setAttribute("aria-pressed",String(x===b)));tick()}));document.addEventListener("visibilitychange",tick);window.addEventListener("focus",tick);setInterval(tick,1000);load();
