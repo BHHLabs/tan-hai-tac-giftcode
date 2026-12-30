@@ -312,3 +312,18 @@ html[data-theme=dark] .team-sources a,html[data-theme=dark] .guide-notes a:not(.
 .hero h1{font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;font-weight:800;letter-spacing:normal;word-spacing:normal;text-shadow:0 2px 8px #10263a80}
 
 .handbook-nav.boss-expanded{grid-template-columns:repeat(3,minmax(0,1fr))}.boss-reference .team-core{margin-top:10px}.boss-reference .hero-actions{margin-top:10px}.boss-reference .team-core span{min-width:0;overflow-wrap:anywhere}@media(min-width:1000px){.handbook-nav.boss-expanded{grid-template-columns:repeat(9,minmax(0,1fr))}}@media(max-width:420px){.handbook-nav.boss-expanded{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Voluntary donations: no payment backend or tracking. */
+.donate-layout{display:grid;grid-template-columns:1.2fr .8fr;gap:16px;align-items:stretch}
+.donate-card,.donate-note{border:1px solid var(--line);border-radius:18px;background:var(--paper);box-shadow:var(--shadow);padding:22px;min-width:0}
+.donate-details[hidden],.donate-qrbox[hidden],.donate-noqr[hidden]{display:none!important}
+.donate-details dl{margin:0;display:grid;gap:12px}
+.donate-details dl>div{padding:11px 12px;background:var(--bg);border:1px solid var(--line);border-radius:10px}
+.donate-details dt{font-size:12px;color:var(--muted);font-weight:750}
+.donate-details dd{margin:4px 0 0;font-size:18px;letter-spacing:.01em;overflow-wrap:anywhere;color:var(--ink);font-weight:800}
+.donate-details dd#donate-account{font-variant-numeric:tabular-nums}
+.donate-copy{margin-top:14px;width:100%}
+.donate-qrbox{text-align:center}.donate-qrbox img{width:min(100%,288px);height:auto;background:white;border-radius:14px;padding:12px;object-fit:contain}
+.donate-note h2,.donate-card h2{margin-top:0}.donate-card p,.donate-note p{color:var(--muted);line-height:1.65}
+#donate-status{min-height:1.5em;margin:12px 0 0;color:var(--muted)}
+@media(max-width:760px){.donate-layout{grid-template-columns:1fr}.donate-card,.donate-note{padding:17px}}
