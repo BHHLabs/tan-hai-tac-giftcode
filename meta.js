@@ -28,12 +28,32 @@
   detail.append(skills);if(sourceOK(r.source)){const src=el("a","hero-source","Xem thông số & kỹ năng gốc ↗");src.href=r.source;src.target="_blank";src.rel="noopener noreferrer";detail.append(src)}
   dialog.showModal();close.focus();
  }
+
+ const motifs=[
+ '<path d="M26 49l-6-24 17 12 13-23 13 23 17-12-6 24z" fill="var(--emblem-bright)" stroke="var(--emblem-edge)" stroke-width="2"/><path d="M27 54h46l-3 9H30z" fill="var(--emblem-bright)"/><circle cx="50" cy="39" r="4" fill="#fff8d7"/>',
+ '<path d="M50 17l8 17 19 3-14 13 3 19-16-9-16 9 3-19-14-13 19-3z" fill="var(--emblem-bright)" stroke="var(--emblem-edge)" stroke-width="2"/><path d="M50 22v35M27 39l23 18 23-18" fill="none" stroke="var(--emblem-edge)" stroke-width="2" opacity=".55"/>',
+ '<circle cx="50" cy="43" r="24" fill="none" stroke="var(--emblem-bright)" stroke-width="3"/><path d="M50 20l7 17 17 6-17 7-7 17-7-17-17-7 17-6z" fill="var(--emblem-bright)" stroke="var(--emblem-edge)" stroke-width="2"/><circle cx="50" cy="43" r="4" fill="var(--emblem-dark)"/>',
+ '<path d="M24 20l37 34 7-7-35-37-9 1zM76 20L39 54l-7-7 35-37 9 1z" fill="var(--emblem-bright)" stroke="var(--emblem-edge)" stroke-width="2"/><path d="M54 61l15-15M31 46l15 15M64 56l9 9M36 56l-9 9" fill="none" stroke="var(--emblem-bright)" stroke-width="5" stroke-linecap="round"/>',
+ '<circle cx="50" cy="20" r="7" fill="none" stroke="var(--emblem-bright)" stroke-width="5"/><path d="M50 27v38M35 38h30M23 51q2 17 27 17t27-17M23 51l-6 8m6-8 8 6m46-6 6 8m-6-8-8 6" stroke="var(--emblem-bright)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>',
+ '<path d="M35 19v48" stroke="var(--emblem-bright)" stroke-width="5" stroke-linecap="round"/><path d="M36 20q9-7 19 0t18-2v31q-9 7-18 1t-19 0z" fill="var(--emblem-bright)" stroke="var(--emblem-edge)" stroke-width="2"/><path d="M45 32h19M45 39h13" stroke="var(--emblem-dark)" stroke-width="2.8" stroke-linecap="round"/>'
+ ];
+ function emblem(tier){
+  const wrap=el("div","rank-emblem r"+tier);
+  const art=el("span","rank-art");
+  art.innerHTML='<svg viewBox="0 0 100 108" aria-hidden="true"><path d="M50 5L91 17 88 65Q83 87 50 103 17 87 12 65L9 17z" fill="var(--emblem-dark)" stroke="var(--emblem-edge)" stroke-width="3"/><path d="M50 11l35 10-3 43Q78 83 50 96 22 83 18 64l-3-43z" fill="var(--emblem-bg)" stroke="var(--emblem-bright)" stroke-width="1.8"/><path d="M20 23l30-9 30 9M22 65q6 15 28 27 22-12 28-27" stroke="var(--emblem-bright)" stroke-width="1.3" fill="none" opacity=".65"/>'+motifs[tier]+'<path d="M26 73h48l-4 15H30z" fill="var(--emblem-dark)" stroke="var(--emblem-edge)" stroke-width="1.5"/></svg>';
+  wrap.append(art,el("span","rank-number","T"+tier));return wrap
+ }
+ function renderFeatured(){
+  const container=document.getElementById("meta-highlights");container.replaceChildren();
+  const groups=[{names:["Kuma"],title:"Kuma",note:"Ứng viên đa dụng",cls:"all"},{names:["Aokiji","Boa Hancock"],title:"Aokiji · Boa",note:"Ưu tiên PvP",cls:"pvp"},{names:["Akainu","Zoro N.W"],title:"Akainu · Zoro N.W",note:"Ưu tiên PvE",cls:"pve"}];
+  for(const g of groups){const card=el("article","summary featured-card "+g.cls),avatars=el("div","featured-avatars");for(const name of g.names){const r=rows.find(x=>x.name===name);if(!r)continue;const button=el("button","featured-avatar");button.type="button";button.setAttribute("aria-label","Xem hồ sơ nổi bật "+name);button.title=name;button.append(portrait(r));button.addEventListener("click",()=>showHero(r,button));avatars.append(button)}const label=el("div","featured-text");label.append(el("strong","small-strong",g.title),el("span","",g.note));card.append(avatars,label);container.append(card)}
+ }
  function render(){
   const q=normalize(search.value.trim()),other=mode==="pvp"?"pve":"pvp",filtered=rows.filter(r=>normalize(r.name).includes(q)&&(!role.value||role.value===r.role)&&(!priority.value||priority.value===group(r[mode]))).sort((a,b)=>a[mode]-b[mode]||a.name.localeCompare(b.name));
   grid.replaceChildren();count.textContent=filtered.length+" / "+rows.length+" tướng chọn lọc";
   if(!filtered.length){grid.append(el("p","empty","Không tìm thấy tướng phù hợp."));return}
   for(const tier of [...new Set(filtered.map(r=>r[mode]))]){
-   const section=el("section","tier-group tier-row t"+tier),heading=el("div","tier-heading");heading.append(el("span","tier-badge t"+tier,"T"+tier),el("h3","",levels[tier]),el("small","tier-size",filtered.filter(x=>x[mode]===tier).length+" tướng"));section.append(heading);
+   const section=el("section","tier-group tier-row t"+tier),heading=el("div","tier-heading");heading.append(emblem(tier),el("h3","",levels[tier]),el("small","tier-size",filtered.filter(x=>x[mode]===tier).length+" tướng"));section.append(heading);
    const list=el("div","tier-grid");for(const r of filtered.filter(x=>x[mode]===tier)){
     const card=el("article","meta-character"),button=el("button","hero-card-button");button.type="button";button.setAttribute("aria-label","Xem kỹ năng và thông tin "+r.name);button.append(portrait(r));
     const name=el("div","meta-character-info");name.append(el("h4","",r.name),el("span","meta-role",r.rarity+" · "+r.role),tag(group(tier)),el("span","meta-other",other.toUpperCase()+" · "+tierText(r,other)),el("span","hero-card-action","Xem kỹ năng ↗"));button.append(name);button.addEventListener("click",()=>showHero(r,button));card.append(button);list.append(card);
@@ -42,5 +62,5 @@
  }
  close.addEventListener("click",()=>dialog.close());dialog.addEventListener("click",e=>{if(e.target===dialog){const b=dialog.getBoundingClientRect();if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)dialog.close()}});dialog.addEventListener("close",()=>{if(lastFocus?.isConnected)lastFocus.focus()});
  controls.forEach(b=>b.addEventListener("click",()=>{mode=b.dataset.mode;controls.forEach(x=>x.setAttribute("aria-pressed",String(x===b)));render()}));search.addEventListener("input",render);role.addEventListener("change",render);priority.addEventListener("change",render);
- async function load(){try{const res=await fetch("../meta.json",{cache:"no-cache"});if(!res.ok)throw Error("HTTP");const data=await res.json();if(!Array.isArray(data.entries)||data.entries.some(r=>!r.name||!r.role||!r.note||!r.rarity||!r.element||![r.pvp,r.pve].every(n=>Number.isInteger(n)&&n>=0&&n<=5)||!Array.isArray(r.skills)||r.skills.length!==4||r.skills.some(s=>!s.name||!s.description)))throw Error("data");rows=data.entries;render()}catch{grid.replaceChildren(el("p","empty","Chưa tải được bảng meta. Hãy tải lại trang."));}}load();
+ async function load(){try{const res=await fetch("../meta.json",{cache:"no-cache"});if(!res.ok)throw Error("HTTP");const data=await res.json();if(!Array.isArray(data.entries)||data.entries.some(r=>!r.name||!r.role||!r.note||!r.rarity||!r.element||![r.pvp,r.pve].every(n=>Number.isInteger(n)&&n>=0&&n<=5)||!Array.isArray(r.skills)||r.skills.length!==4||r.skills.some(s=>!s.name||!s.description)))throw Error("data");rows=data.entries;renderFeatured();render()}catch{grid.replaceChildren(el("p","empty","Chưa tải được bảng meta. Hãy tải lại trang."));}}load();
 })();
