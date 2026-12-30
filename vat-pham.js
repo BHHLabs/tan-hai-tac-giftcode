@@ -3,7 +3,7 @@
  const script=document.currentScript,root=new URL(".",script.src),main=document.querySelector("#item-catalogue");
  if(!main)return;
  if(!document.getElementById("catalogue-css")){
-  const style=document.createElement("link");style.id="catalogue-css";style.rel="stylesheet";style.href=new URL("vat-pham.css?v=4",root);document.head.append(style);
+  const style=document.createElement("link");style.id="catalogue-css";style.rel="stylesheet";style.href=new URL("vat-pham.css?v=5",root);document.head.append(style);
  }
  const $=s=>main.querySelector(s),query=$("#item-search"),type=$("#item-type"),rarity=$("#item-rarity"),grid=$("#item-grid"),status=$("#item-status"),paging=$("#item-pagination");
  let records=[],page=1,selected="",active=null,loaded=false;const size=12,fmt=new Intl.NumberFormat("vi-VN");
@@ -85,7 +85,7 @@
  const extra=["thien-phu","bo-trang-bi","cong-huong","thong-thao"],nav=$("#catalogue-nav"),list=$("#item-list"),title=$("#item-list-title");
  const tabs=[...nav.querySelectorAll("[data-catalogue-tab]")];
  function selectTab(){
-  const key=location.hash.slice(1),next=Object.hasOwn(map,key)||extra.includes(key)?key:"tat-ca";
+  const key=location.hash.slice(1),has=Object.hasOwn(map,key)||extra.includes(key);if(key&&!has&&active!==null)return;const next=has?key:"tat-ca";
   if(next===active)return;closeItem();
   active=next;const isList=Object.hasOwn(map,next);
   for(const a of tabs){if(a.dataset.catalogueTab===next)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")}
@@ -93,7 +93,7 @@
   for(const id of extra)$("#"+id).hidden=id!==next;
   if(isList){selected=map[next];title.textContent=selected?categories[selected]:"Tất cả";page=1;query.value="";type.value="";rarity.value="";if(loaded){setFilters();render()}}
  }
- function onHash(){selectTab();requestAnimationFrame(()=>{if(main.isConnected)nav.scrollIntoView({behavior:"instant",block:"start"})})}
+ function onHash(){selectTab();const key=location.hash.slice(1);if(key&&!Object.hasOwn(map,key)&&!extra.includes(key))return;requestAnimationFrame(()=>{if(main.isConnected)nav.scrollIntoView({behavior:"instant",block:"start"})})}
  window.addEventListener("hashchange",onHash);
  window.addEventListener("bhh:route-leave",()=>{closeItem();controller.abort();window.removeEventListener("hashchange",onHash)},{once:true});
  selectTab();
@@ -103,6 +103,11 @@
   $("#item-count").textContent=fmt.format(records.length);
   loaded=true;for(const a of tabs){const k=map[a.dataset.catalogueTab],count=a.querySelector("[data-catalogue-count]");if(k!==undefined&&count)count.textContent=fmt.format(k?records.filter(r=>r.category===k).length:records.length)}
   if(!list.hidden){setFilters();render()}main.querySelector(".catalogue-controls").disabled=false;
+  const item=new URLSearchParams(location.search).get("item"),record=item&&records.find(r=>r.id===item);
+  if(record&&!list.hidden&&(!selected||record.category===selected)){
+   const visible=records.filter(r=>!selected||r.category===selected),index=visible.findIndex(r=>r.id===item);
+   if(index>=0){page=Math.floor(index/size)+1;render();const trigger=[...grid.querySelectorAll("[data-item-id]")].find(b=>b.dataset.itemId===record.id);if(trigger)openItem(record,trigger)}
+  }
  }).catch(e=>{if(e.name!=="AbortError"){status.textContent="Không tải được danh mục. Vui lòng tải lại trang hoặc xem nguồn bên dưới.";grid.replaceChildren()}});
 
  for(const el of [query,type,rarity])el.addEventListener(el===query?"input":"change",()=>{page=1;render()});

@@ -26,6 +26,11 @@
   if(m=k.match(/^(\d+) \/ (\d+) đội hình$/))return m[1]+" / "+m[2]+" teams";
   if(m=k.match(/^(\d+) \/ (\d+) mã đã nhập$/))return m[1]+" / "+m[2]+" redeemed";
   if(m=k.match(/^(\d+) \/ (\d+) việc đã chọn$/))return m[1]+" / "+m[2]+" tasks checked";
+  if(m=k.match(/^(\d+) đội hình · Trang (\d+)\/(\d+)$/))return m[1]+" teams · Page "+m[2]+"/"+m[3];
+  if(m=k.match(/^Tướng còn thiếu:\s*(.+)$/))return "Missing heroes: "+m[1];
+  if(m=k.match(/^Đã có (.+)$/))return "Own: "+m[1];
+  if(m=k.match(/^Gỡ tướng (.+)$/))return "Remove hero: "+m[1];
+  if(m=k.match(/^((?:Trang bị|Bảo vật|Đá|Thú cưng)) · (.+) · (.+)$/))return english(m[1])+" · "+english(m[2])+" · "+english(m[3]);
   if(m=k.match(/^([\d.,]+) kết quả · Trang (\d+)\/(\d+)$/))return m[1]+" results · Page "+m[2]+"/"+m[3];
   if(m=k.match(/^Xem hồ sơ (.+)$/))return "View profile: "+m[1];
   if(m=k.match(/^Xem kỹ năng và thông tin (.+)$/))return "View skills and profile: "+m[1];
@@ -34,6 +39,7 @@
   if(m=k.match(/^Sao chép mã (.+)$/))return "Copy code "+m[1];
   if(m=k.match(/^Đã nhập mã (.+)$/))return "Mark code "+m[1]+" as redeemed";
   if(m=k.match(/^Hạn dùng đến hết (.+)$/))return "Valid through "+m[1];
+  if(m=k.match(/^Còn thiếu (.+) VIP EXP để đạt mốc VIP (.+)$/))return "Need "+m[1]+" VIP EXP to reach VIP "+m[2];
   if(m=k.match(/^Còn (.+)$/))return "Remaining "+m[1].replace(/ ngày /g,"d ").replace(/g /g,"h ").replace(/p /g,"m ");
   if(m=k.match(/^Đã sao chép: (.+) · Chúc thuyền trưởng nhận quà vui vẻ!$/))return "Copied: "+m[1]+" · Enjoy your rewards, Captain!";
   if(m=k.match(/^Bạn ơi, (.+) sắp hết hạn! Bạn đã nhập chưa\? Nếu chưa, tranh thủ nhập đi nha\.$/))return "Captain, "+m[1].replace(/ và (\d+) mã (nữa|khác)/," and $1 more codes")+" expire soon! Redeem them before they expire.";
@@ -72,7 +78,7 @@
   if(m=k.match(/^Tắt nhạc nền (.+)$/))return "Disable background music: "+m[1];
   if(m=k.match(/^Ruby cần thêm: (.+?)(?: · Nếu chỉ dùng Ruby nguyên: (.+))?$/))return "Additional Ruby: "+m[1]+(m[2]?" · If whole Ruby only: "+m[2]:"");
   // Translate common reward names without altering giftcodes, account names or quantities.
-  let out=k;for(const [vi,en] of [["Kim Cương","Diamonds"],["Cốc Bia Vàng","Golden Beer"],["Túi chọn tài nguyên cấp","Resource choice bag Lv."],["Đá cường hoá","Enhancement Stones"],["Đá Exp","EXP Stones"],["Đá EXP","EXP Stones"],["Đá cường hóa","Enhancement Stones"]])if(out.startsWith(vi+" ")||out===vi)out=out.replace(vi,en);
+  let out=k;for(const [vi,en] of [["Kim Cương","Diamonds"],["Cốc Bia Vàng","Golden Beer"],["Túi chọn tài nguyên cấp","Resource choice bag Lv."],["Đá cường hoá","Enhancement Stones"],["Đá Exp","EXP Stones"],["Đá EXP","EXP Stones"],["Đá cường hóa","Enhancement Stones"]])if(out.startsWith(vi+" ")||out===vi||/^[^\p{L}\p{N}]{1,8}\s/u.test(out)&&out.includes(vi+" "))out=out.replace(vi,en);
   return out===k?s:out;
  }
  function t(s){return lang==="en"?english(String(s)):String(s)}
