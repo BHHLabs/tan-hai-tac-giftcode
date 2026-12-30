@@ -1,0 +1,3 @@
+# BHH Giftcode Admin
+
+Triển khai `admin-worker.mjs` dưới dạng Cloudflare Worker miễn phí. Không cần đổi DNS website chính. Thêm secret `ADMIN_PASSWORD` dài tối thiểu 20 ký tự và `GITHUB_TOKEN` (fine-grained, chỉ kho BHHLabs/tan-hai-tac-giftcode, Contents Read and write). Không nhúng bí mật vào source hoặc GitHub. Truy cập qua HTTPS, tài khoản `admin`, mật khẩu do chủ kho thiết lập. Nếu thiếu mật khẩu Worker từ chối truy cập; nếu thiếu token chỉ đọc và xuất JSON. Ghi dùng SHA hiện tại, không ghi đè khi xung đột; cần xác nhận thao tác từ giao diện. Khuyên dùng phiên trình duyệt riêng tư và đóng khi xong.
