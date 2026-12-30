@@ -48,18 +48,14 @@ async function renameAt(db,actor){const r=await db.prepare("SELECT changed FROM 
 async function checkedNickname(value,validateNickname,adminName,db){const nickname=validateNickname(value);if(foldName(nickname)===foldName(await adminName(db)))throw new AccountError("Biệt danh này thuộc quản trị.");return nickname}
 function namesUpdate(db,actor,nickname,now,guard=null){const where=guard?" AND EXISTS(SELECT 1 FROM mini_account_renames WHERE actor=? AND request_id=?)":"";return db.prepare("INSERT INTO mini_names(actor,nickname,last_at) SELECT actor,?,? FROM mini_accounts WHERE actor=?"+where+" ON CONFLICT(actor) DO UPDATE SET nickname=excluded.nickname,last_at=excluded.last_at").bind(nickname,now,actor,...(guard?[actor,guard]:[]))}
 
-export async function accountState(env){const cfg=config(env),db=env.STATS_DB;if(!db)return {available:false,required:false};
- let row;try{row=await db.prepare("SELECT required FROM mini_account_settings WHERE id=1").first()}catch(e){const exists=await db.prepare("SELECT name FROM sqlite_master WHERE type='table' AND name='mini_account_settings'").first();if(exists)throw e;if(!cfg)return {available:false,required:false};await ensure(db);row=await db.prepare("SELECT required FROM mini_account_settings WHERE id=1").first()}
- if(!row&&cfg){await ensure(db);row=await db.prepare("SELECT required FROM mini_account_settings WHERE id=1").first()}
- return {available:!!cfg,required:row?.required===1,...(cfg?{config:cfg}:{})}}
+export async function accountState(env){const cfg=config(env),db=env.STATS_DB;if(!db)return {available:false,required:true};if(cfg&&!(await tableExists(db,"mini_accounts")))await ensure(db);return {available:!!cfg,required:true,...(cfg?{config:cfg}:{})}}
 async function actorFor(req,env,cfg){const a=req.headers.get("Authorization")||"";if(!a.startsWith("Bearer "))throw deny();
  const uid=await verifyFirebase(a.slice(7),cfg.projectId);if(typeof env.ADMIN_PASSWORD!=="string"||env.ADMIN_PASSWORD.length<20)throw new AccountError("Dịch vụ tài khoản chưa sẵn sàng.",503);
  const key=await crypto.subtle.importKey("raw",te.encode(env.ADMIN_PASSWORD),{name:"HMAC",hash:"SHA-256"},false,["sign"]);
  return hex(await crypto.subtle.sign("HMAC",key,te.encode("firebase-account:"+cfg.projectId+":"+uid)))
 }
 export async function verifiedAccountActor(req,env){const cfg=config(env);if(!cfg)throw new AccountError("Đăng nhập chưa sẵn sàng.",503);return actorFor(req,env,cfg)}
-export async function accountIdentity(req,env,settings){if(!settings.available){if(settings.required)throw deny();return null}
- if(!req.headers.has("Authorization")){if(settings.required)throw deny();return null}
+export async function accountIdentity(req,env,settings){if(!req.headers.has("Authorization"))throw deny();if(!settings.available)throw new AccountError("Đăng nhập chưa sẵn sàng.",503);
  const actor=await actorFor(req,env,settings.config);
  const row=await env.STATS_DB.prepare("SELECT nickname FROM mini_accounts WHERE actor=?").bind(actor).first();
  if(!row)throw new AccountError("Hãy đặt biệt danh trước khi gửi tin.",409);return {actor,nickname:row.nickname}
@@ -88,15 +84,11 @@ export async function accountPublic(req,env,validateNickname,adminName,parseBody
  return reply(req,{available:true,required:s.required,nickname:row?.nickname||null,nextNicknameChangeAt:row?await renameAt(db,actor):0})
  }catch(e){return reply(req,{error:e instanceof AccountError?e.message:typeof e.status==="number"&&e.status<500?e.message:"Dịch vụ đăng nhập chưa sẵn sàng."},e instanceof AccountError?e.status:typeof e.status==="number"&&e.status<500?e.status:503)}}
 export async function accountAdmin(req,env,parseBody){try{
- const s=await accountState(env);if(req.method==="GET")return reply(req,{available:s.available,required:s.required});
+ const s=await accountState(env);if(req.method==="GET")return reply(req,{available:s.available,required:true});
  if(req.method!=="POST"||req.headers.get("Origin")!==new URL(req.url).origin||req.headers.get("X-BHH-Admin")!=="1")throw new AccountError("Yêu cầu không hợp lệ.",403);
- const j=await parseBody(req,["required"],512);if(typeof j.required!=="boolean")throw new AccountError("Cấu hình không hợp lệ.");
- if(!s.available&&j.required)throw new AccountError("Chưa cấu hình Firebase.",503);if(!s.available&&!s.required)return reply(req,{available:false,required:false});
- if(j.required&&!(await env.STATS_DB.prepare("SELECT actor FROM mini_accounts LIMIT 1").first()))throw new AccountError("Cần thử đăng nhập và đặt biệt danh trước khi bật bắt buộc.",409);
- await env.STATS_DB.prepare("UPDATE mini_account_settings SET required=? WHERE id=1").bind(+j.required).run();
- return reply(req,{available:s.available,required:j.required})
- }catch(e){return reply(req,{error:e instanceof AccountError?e.message:"Không cập nhật được cấu hình."},e instanceof AccountError?e.status:503)}}
-
+ const j=await parseBody(req,["required"],512);if(j.required!==true)throw new AccountError("Chat chỉ dành cho tài khoản đã xác minh.",409);
+ return reply(req,{available:s.available,required:true})
+ }catch(e){return reply(req,{error:e instanceof AccountError?e.message:"Không đọc được cấu hình."},e instanceof AccountError?e.status:503)}}
 export async function accountUsersAdmin(req,env,validateNickname,adminName,parseBody){try{
  const url=new URL(req.url),db=env.STATS_DB;if(!db)throw new AccountError("D1 chưa kết nối.",503);
  if(req.method==="POST"&&(req.headers.get("Origin")!==url.origin||req.headers.get("X-BHH-Admin")!=="1"))throw new AccountError("Yêu cầu không hợp lệ.",403);
