@@ -78,6 +78,7 @@
     const avatar=(id,cls)=>{const img=n("img",cls);img.src=hero(id)?.avatar||"";img.alt="";img.width=180;img.height=248;img.loading="lazy";img.referrerPolicy="no-referrer";img.addEventListener("error",()=>img.remove(),{once:true});return img};
     const sourceByID=new Map(cards.map(c=>[c.id,c]));
     if(window.BHH_EN_DICTIONARY)Object.assign(window.BHH_EN_DICTIONARY,{
+     "Tuyến trước · 2 vị trí":"Front line · 2 slots","Tuyến sau · 4 vị trí":"Back line · 4 slots","Hủy chọn":"Cancel selection","Đã xóa đội hình.":"Lineup cleared.","Chọn tướng từ danh sách trước.":"Select a hero from the roster first.","Chọn tướng để xếp vào đội.":"Select a hero to build the lineup.","Ô trống":"Empty slot",
      "Chiến hạm & lõi tham khảo":"Suggested ship & core","Chiến hạm gợi ý theo lối chơi":"Ship suggested by playstyle","Lõi nguồn đề xuất":"Source-recommended core",
      "Gợi ý tàu theo vai trò; lõi lấy từ đội hình nguồn. Chưa phải kết quả mô phỏng hay bảo đảm thắng.":"Ship suggestion is role-based; the core is from the reference lineup. This is not a simulated result or a win guarantee.",
      "Xếp tướng để đối chiếu đội hình tham khảo gần nhất.":"Place heroes to find the closest reference lineup.","Chưa tìm được đội hình nguồn khớp tướng đã xếp.":"No reference lineup matches the placed heroes.","Đội hình tham khảo gần nhất:":"Closest reference lineup:","Khớp tướng:":"Matching heroes:",
@@ -109,33 +110,64 @@
       addFleet(box,t.id);box.append(n("p","hero-subtle","Đây là tàu và lõi của đội tham khảo, không khẳng định tối ưu cho đội tự xếp."))
     }
 
-    const setPending=(id,slot=-1)=>{pending=id;sourceSlot=slot;$("#suggest-instruction").textContent=id?"Chọn vị trí muốn đặt tướng.":"Chọn tướng để xếp vào đội.";renderBoard();renderRoster()};
+    let dragged="",placedSlot=-1;
+    const board=$("#suggest-board"),instruction=$("#suggest-instruction");
+    const positionLabel=i=>(i<2?"Trước":"Sau")+" · "+(i+1);
+    const focusSlot=i=>board.querySelector('[data-slot-button="'+i+'"]')?.focus({preventScroll:true});
+    function status(text){instruction.textContent=text}
+    function clearDrag(){dragged="";for(const node of board.querySelectorAll(".drop-target"))node.classList.remove("drop-target")}
+    function setPending(id,slot=-1,{keyboard=false}={}){
+      if(id===pending&&slot===sourceSlot){id="";slot=-1}
+      pending=id;sourceSlot=slot;
+      status(id?"Đang chọn: "+hero(id)?.name+". Chạm vị trí để đặt hoặc đổi chỗ.":"Chọn tướng để xếp vào đội.");
+      renderBoard();renderRoster();
+      if(keyboard&&id&&slot<0)focusSlot(lineup.findIndex(x=>!x)>=0?lineup.findIndex(x=>!x):0);
+    }
     function place(id,target){
-      if(!hero(id)||target<0||target>=6)return;
-      const old=lineup.indexOf(id);if(old>=0&&old!==target)lineup[old]=lineup[target]||"";
-      lineup[target]=id;pending="";sourceSlot=-1;save();$("#suggest-instruction").textContent="Đã xếp tướng vào đội.";refresh();
+      if(!ready||!hero(id)||target<0||target>=6)return;
+      const old=lineup.indexOf(id),previous=lineup[target],swapped=old>=0&&old!==target&&!!previous;
+      if(old>=0&&old!==target)lineup[old]=previous||"";
+      lineup[target]=id;pending="";sourceSlot=-1;placedSlot=target;clearDrag();save();
+      status(swapped?"Đã đổi chỗ "+hero(id)?.name+" và "+hero(previous)?.name+".":"Đã đặt "+hero(id)?.name+" vào "+positionLabel(target)+".");refresh();focusSlot(target);
     }
-    function drag(e,id){if(!ready||!hero(id))return;e.dataTransfer.setData("text/plain",id);e.dataTransfer.effectAllowed="move"}
+    function drag(e,id){if(!ready||!hero(id)||!e.dataTransfer)return;dragged=id;e.dataTransfer.setData("text/plain",id);e.dataTransfer.effectAllowed="move";status("Kéo "+hero(id)?.name+" vào vị trí muốn đặt.")}
     function renderBoard(){
-      const board=$("#suggest-board");board.replaceChildren();
-      for(let i=0;i<6;i++){
-        const id=lineup[i],wrap=n("div","suggest-slot"+(i<2?" front":" rear")+(sourceSlot===i?" selected":""));
-        const label=n("span","suggest-slot-label",(i<2?"Trước":"Sau")+" · "+(i+1)),btn=n("button","suggest-slot-button");btn.type="button";
-        btn.setAttribute("aria-label",label.textContent+" "+(hero(id)?.name||"Ô trống"));
-        if(id&&hero(id)){btn.append(avatar(id,"suggest-slot-image"),n("span","",hero(id).name));btn.draggable=true;btn.addEventListener("dragstart",e=>drag(e,id))}else btn.append(n("span","suggest-empty-slot","+"),n("span","","Ô trống"));
-        btn.addEventListener("click",()=>{if(!ready)return;if(pending){place(pending,i);return}if(id)setPending(id,i);else $("#suggest-instruction").textContent="Chọn tướng từ danh sách trước."});
-        wrap.addEventListener("dragover",e=>{if(ready){e.preventDefault();e.dataTransfer.dropEffect="move";wrap.classList.add("drop-target")}});wrap.addEventListener("dragleave",()=>wrap.classList.remove("drop-target"));wrap.addEventListener("drop",e=>{e.preventDefault();wrap.classList.remove("drop-target");place(e.dataTransfer.getData("text/plain"),i)});
-        wrap.append(label,btn);if(id){const remove=n("button","suggest-remove","×");remove.type="button";remove.setAttribute("aria-label","Gỡ tướng "+hero(id)?.name);remove.addEventListener("click",()=>{lineup[i]="";pending="";sourceSlot=-1;save();refresh()});wrap.append(remove)}board.append(wrap)
+      const focus=document.activeElement?.dataset?.slotButton,removeFocus=document.activeElement?.dataset?.removeSlot;
+      board.replaceChildren();
+      for(const [start,end,cls,title] of [[0,2,"front","Tuyến trước · 2 vị trí"],[2,6,"rear","Tuyến sau · 4 vị trí"]]){
+        const row=n("section","formation-row formation-"+cls),heading=n("h4","formation-heading",title),grid=n("div","formation-slots");row.append(heading,grid);
+        for(let i=start;i<end;i++){
+          const id=lineup[i],h=hero(id),selected=sourceSlot===i||!!id&&pending===id,wrap=n("div","suggest-slot "+cls+(h?" filled":"")+(selected?" selected":"")+(pending&&!selected?" can-place":"")+(placedSlot===i?" placed":""));wrap.dataset.slot=String(i);
+          const label=n("span","suggest-slot-label",positionLabel(i)),btn=n("button","suggest-slot-button");btn.type="button";btn.dataset.slotButton=String(i);btn.setAttribute("aria-label",positionLabel(i)+" · "+(h?h.name+" · "+(h.role||h.element):"Ô trống"));btn.setAttribute("aria-pressed",String(selected));
+          if(h){btn.append(avatar(id,"suggest-slot-image"),n("span","slot-name",h.name),n("small","slot-role",h.role||h.element));btn.draggable=true;btn.addEventListener("dragstart",e=>drag(e,id));btn.addEventListener("dragend",clearDrag)}
+          else btn.append(n("span","suggest-empty-slot","+"),n("span","slot-empty-label","Ô trống"));
+          btn.addEventListener("click",()=>{if(!ready)return;if(pending){if(sourceSlot===i)setPending("");else place(pending,i);return}if(id)setPending(id,i);else status("Chọn tướng từ danh sách trước.")});
+          wrap.addEventListener("dragover",e=>{if(ready&&dragged&&e.dataTransfer){e.preventDefault();e.dataTransfer.dropEffect="move";wrap.classList.add("drop-target")}});
+          wrap.addEventListener("dragleave",e=>{if(!wrap.contains(e.relatedTarget))wrap.classList.remove("drop-target")});
+          wrap.addEventListener("drop",e=>{e.preventDefault();wrap.classList.remove("drop-target");const incoming=e.dataTransfer?.getData("text/plain");if(dragged&&incoming===dragged)place(incoming,i);else clearDrag()});
+          wrap.append(label,btn);
+          if(h){const remove=n("button","suggest-remove","×");remove.type="button";remove.dataset.removeSlot=String(i);remove.setAttribute("aria-label","Gỡ tướng "+h.name);remove.addEventListener("click",()=>{lineup[i]="";pending="";sourceSlot=-1;save();status("Đã gỡ "+h.name+" khỏi đội.");refresh();focusSlot(i)});wrap.append(remove)}
+          grid.append(wrap)
+        }
+        board.append(row)
       }
-      $("#suggest-lineup-count").textContent=lineup.filter(Boolean).length+"/6";
+      placedSlot=-1;const total=lineup.filter(Boolean).length;$("#suggest-lineup-count").textContent=total+"/6";$("#suggest-progress").value=total;$("#suggest-cancel-pick").disabled=!pending;
+      if(focus!==undefined)focusSlot(Number(focus));else if(removeFocus!==undefined)board.querySelector('[data-remove-slot="'+removeFocus+'"]')?.focus({preventScroll:true})
     }
+    board.addEventListener("keydown",e=>{if(e.key==="Escape"&&pending){e.preventDefault();setPending("");return}const i=Number(e.target?.dataset?.slotButton);if(!Number.isInteger(i)||i<0||i>5)return;let target=i;
+      if(e.key==="ArrowLeft")target=i===0?0:i===2?2:i-1;
+      else if(e.key==="ArrowRight")target=i===1?1:i===5?5:i+1;
+      else if(e.key==="ArrowDown")target=i<2?i+3:i;
+      else if(e.key==="ArrowUp")target=i>=2?(i<4?0:1):i;
+      else if(e.key==="Home")target=0;else if(e.key==="End")target=5;else return;e.preventDefault();focusSlot(target)});
+    $("#suggest-cancel-pick").addEventListener("click",()=>setPending(""));
     function renderRoster(){
-      const list=$("#suggest-roster"),q=fold($("#suggest-search").value),only=$("#suggest-only-owned").checked;list.replaceChildren();const chosen=heroes.filter(h=>(!q||fold(h.name).includes(q))&&(!only||owned.has(h.id))&&(!element||h.element===element));
+      const list=$("#suggest-roster"),focus=document.activeElement?.dataset?.heroPick,q=fold($("#suggest-search").value),only=$("#suggest-only-owned").checked;list.replaceChildren();const chosen=heroes.filter(h=>(!q||fold(h.name).includes(q))&&(!only||owned.has(h.id))&&(!element||h.element===element));
       for(const h of chosen){
-        const wrap=n("div","suggest-hero"+(pending===h.id?" selected":"")),btn=n("button","suggest-hero-pick");btn.type="button";btn.draggable=true;btn.setAttribute("aria-label",h.name);btn.setAttribute("aria-pressed",String(pending===h.id));btn.append(avatar(h.id,"suggest-hero-image"),n("span","",h.name),n("small","suggest-hero-element",h.element));btn.addEventListener("dragstart",e=>drag(e,h.id));btn.addEventListener("click",()=>setPending(h.id));
-        const label=n("label","suggest-own-label"),box=n("input");box.type="checkbox";box.checked=owned.has(h.id);box.setAttribute("aria-label","Đã có "+h.name);box.addEventListener("change",()=>{if(box.checked)owned.add(h.id);else owned.delete(h.id);save();page=1;$("#suggest-owned-count").textContent=String(owned.size);renderMatches();if(only&&!box.checked)renderRoster()});label.append(box,n("span","","Đã có"));wrap.append(btn,label);list.append(wrap)
+        const wrap=n("div","suggest-hero"+(pending===h.id?" selected":"")),btn=n("button","suggest-hero-pick");btn.type="button";btn.dataset.heroPick=h.id;btn.draggable=true;btn.setAttribute("aria-label",h.name);btn.setAttribute("aria-pressed",String(pending===h.id));btn.append(avatar(h.id,"suggest-hero-image"),n("span","",h.name),n("small","suggest-hero-element",h.element));btn.addEventListener("dragstart",e=>drag(e,h.id));btn.addEventListener("dragend",clearDrag);btn.addEventListener("click",e=>setPending(h.id,-1,{keyboard:e.detail===0}));
+        const label=n("label","suggest-own-label"),box=n("input");box.type="checkbox";box.checked=owned.has(h.id);box.setAttribute("aria-label","Đã có "+h.name);box.addEventListener("change",()=>{if(box.checked)owned.add(h.id);else owned.delete(h.id);save();page=1;$("#suggest-owned-count").textContent=String(owned.size);renderMatches();if(only&&!box.checked)renderRoster()});label.append(box,n("span","","Đã có"));const inTeam=lineup.indexOf(h.id);wrap.append(btn);if(inTeam>=0)wrap.append(n("small","hero-in-lineup","Vị trí "+(inTeam+1)));wrap.append(label);list.append(wrap)
       }
-      if(!chosen.length)list.append(n("p","hero-subtle","Không tìm thấy tướng."));$("#suggest-owned-count").textContent=String(owned.size)
+      if(!chosen.length)list.append(n("p","hero-subtle","Không tìm thấy tướng."));$("#suggest-owned-count").textContent=String(owned.size);if(focus!==undefined)list.querySelector('[data-hero-pick="'+focus+'"]')?.focus({preventScroll:true})
     }
     function renderMatches(){
       const list=$("#suggest-results"),status=$("#suggest-status"),pages=$("#suggest-pages"),mode=$("#suggest-mode").value,complete=$("#suggest-complete").checked,custom=new Set(lineup.filter(Boolean));list.replaceChildren();pages.replaceChildren();if(!ready)return;
@@ -153,7 +185,7 @@
     }
     function refresh(){page=1;renderBoard();renderRoster();renderMatches();renderLineupFleet()}
     const elementButtons=[...$("#suggest-elements").querySelectorAll("[data-element]")];for(const b of elementButtons)b.addEventListener("click",()=>{element=b.dataset.element;for(const other of elementButtons)other.setAttribute("aria-pressed",String(other===b));renderRoster()});$("#suggest-search").addEventListener("input",renderRoster);$("#suggest-only-owned").addEventListener("change",renderRoster);for(const id of ["suggest-mode","suggest-complete"])$("#"+id).addEventListener("change",()=>{page=1;renderMatches()});
-    $("#suggest-clear-lineup").addEventListener("click",()=>{lineup.fill("");pending="";sourceSlot=-1;save();refresh()});$("#suggest-clear-owned").addEventListener("click",()=>{owned.clear();save();refresh()});
+    $("#suggest-clear-lineup").addEventListener("click",()=>{lineup.fill("");pending="";sourceSlot=-1;status("Đã xóa đội hình.");save();refresh()});$("#suggest-clear-owned").addEventListener("click",()=>{owned.clear();save();refresh()});
     Promise.all(["meta.json","team-members.json?v=2"].map(path=>fetch(new URL(path,root),{signal:controller.signal,cache:"no-cache"}).then(r=>{if(!r.ok)throw Error("HTTP");return r.json()}))).then(([meta,data])=>{
      if(!Array.isArray(meta.entries)||!Array.isArray(data.teams))throw Error("data");heroes=meta.entries.map(h=>({...h,id:idOf(h)})).filter(h=>h.id).sort((a,b)=>a.name.localeCompare(b.name));
      for(const b of elementButtons)b.querySelector("small").textContent=String(heroes.filter(h=>!b.dataset.element||h.element===b.dataset.element).length);const ids=new Set(heroes.map(h=>h.id));owned=new Set([...owned].filter(id=>ids.has(id)));const seen=new Set();lineup=lineup.map(id=>{if(!ids.has(id)||seen.has(id))return "";seen.add(id);return id});
