@@ -3,7 +3,7 @@
  const script=document.currentScript,root=new URL(".",script.src),main=document.querySelector("#item-catalogue");
  if(!main)return;
  if(!document.getElementById("catalogue-css")){
-  const style=document.createElement("link");style.id="catalogue-css";style.rel="stylesheet";style.href=new URL("vat-pham.css?v=1",root);document.head.append(style);
+  const style=document.createElement("link");style.id="catalogue-css";style.rel="stylesheet";style.href=new URL("vat-pham.css?v=2",root);document.head.append(style);
  }
  const $=s=>main.querySelector(s),query=$("#item-search"),category=$("#item-category"),type=$("#item-type"),rarity=$("#item-rarity"),grid=$("#item-grid"),status=$("#item-status"),paging=$("#item-pagination");
  let records=[],page=1;const size=24,fmt=new Intl.NumberFormat("vi-VN");
@@ -45,7 +45,7 @@
   paging.append(btn("‹ Trước",page-1,page===1),node("span","",page+"/"+pages),btn("Sau ›",page+1,page===pages));
  }
  const controller=new AbortController();window.addEventListener("bhh:route-leave",()=>controller.abort(),{once:true});
- fetch(new URL("items.json?v=1",root),{signal:controller.signal,cache:"no-cache"}).then(r=>{if(!r.ok)throw Error("HTTP");return r.json()}).then(data=>{
+ fetch(new URL("items.json?v=2",root),{signal:controller.signal,cache:"no-cache"}).then(r=>{if(!r.ok)throw Error("HTTP");return r.json()}).then(data=>{
   if(!Array.isArray(data.items))throw Error("data");
   records=data.items.filter(r=>r&&typeof r.name==="string"&&categories[r.category]&&typeof r.type==="string"&&typeof r.rarity==="string"&&expected(r.icon)&&expected(r.source));
   $("#item-count").textContent=fmt.format(records.length);
@@ -55,4 +55,19 @@
  category.addEventListener("change",()=>{page=1;type.value="";rarity.value="";setFilters();render()});
  for(const el of [query,type,rarity])el.addEventListener(el===query?"input":"change",()=>{page=1;render()});
  $("#item-reset").addEventListener("click",()=>{query.value="";category.value="";type.value="";rarity.value="";page=1;setFilters();render();query.focus()});
+})();
+
+/* Mastery uses the verified, cumulative point thresholds rendered in the table. */
+;(()=>{
+ const main=document.querySelector("#item-catalogue"),input=main?.querySelector("#mastery-points"),output=main?.querySelector("#mastery-result");if(!input||!output)return;
+ const rows=[...main.querySelectorAll("[data-master-points]")].map(el=>({rank:Number(el.dataset.masterRank),step:Number(el.dataset.masterStep),points:Number(el.dataset.masterPoints)}));
+ const fmt=new Intl.NumberFormat("vi-VN");
+ function update(){const raw=input.value.trim(),p=Number(raw);
+  if(!raw){output.textContent="Nhập điểm để đối chiếu hạng, bậc và số điểm còn thiếu.";return;}
+  if(!Number.isSafeInteger(p)||p<0){output.textContent="Điểm phải là số nguyên không âm.";return;}
+  let at={rank:1,step:0},next=null;
+  for(const row of rows){if(p>=row.points)at=row;else{next=row;break;}}
+  output.textContent="Hạng "+at.rank+" · Bậc "+at.step+(next?" · Còn "+fmt.format(next.points-p)+" điểm tới hạng "+next.rank+", bậc "+next.step+".":" · Đã đạt mốc cao nhất trong bảng.");
+ }
+ input.addEventListener("input",update);
 })();

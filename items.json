@@ -2503,5 +2503,478 @@
       "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/heropethead/69.png",
       "source": "https://guragon.com/tan-hai-tac-dai-chien/pets/pets-69"
     }
-  ]
+  ],
+  "extras": {
+    "gearSets": [
+      {
+        "name": "Black Garb Set",
+        "source": "https://guragon.com/tan-hai-tac-dai-chien/gear-sets/gear-sets-1",
+        "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/itemequipment/9.png",
+        "pieces": [
+          "Hoodlum Pants",
+          "Hoodlum Shirt",
+          "Hoodlum Shoes",
+          "Hoodlum Hat"
+        ],
+        "effects": [
+          {
+            "label": "Effect 1",
+            "value": "HP +2%"
+          },
+          {
+            "label": "Effect 2",
+            "value": "ATK +3%"
+          },
+          {
+            "label": "Effect 3",
+            "value": "HP +1%"
+          }
+        ]
+      },
+      {
+        "name": "Dark Iron Set",
+        "source": "https://guragon.com/tan-hai-tac-dai-chien/gear-sets/gear-sets-2",
+        "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/itemequipment/10.png",
+        "pieces": [
+          "Fighter Pants",
+          "Fighter Shirt",
+          "Fighter Shoes",
+          "Fighter Hat"
+        ],
+        "effects": [
+          {
+            "label": "Effect 1",
+            "value": "HP +3%"
+          },
+          {
+            "label": "Effect 2",
+            "value": "ATK +4%"
+          },
+          {
+            "label": "Effect 3",
+            "value": "HP +1%"
+          }
+        ]
+      },
+      {
+        "name": "Iron Armor Set",
+        "source": "https://guragon.com/tan-hai-tac-dai-chien/gear-sets/gear-sets-3",
+        "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/itemequipment/11.png",
+        "pieces": [
+          "Street Pants",
+          "Street Shirt",
+          "Street Clogs",
+          "Street Hat"
+        ],
+        "effects": [
+          {
+            "label": "Effect 1",
+            "value": "HP +4%"
+          },
+          {
+            "label": "Effect 2",
+            "value": "ATK +5%"
+          },
+          {
+            "label": "Effect 3",
+            "value": "HP +2%"
+          }
+        ]
+      },
+      {
+        "name": "Blood Shadow Set",
+        "source": "https://guragon.com/tan-hai-tac-dai-chien/gear-sets/gear-sets-4",
+        "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/itemequipment/12.png",
+        "pieces": [
+          "Warrior Skirt",
+          "Warrior Shirt",
+          "Warrior Shoes",
+          "Warrior Hat"
+        ],
+        "effects": [
+          {
+            "label": "Effect 1",
+            "value": "HP +5%"
+          },
+          {
+            "label": "Effect 2",
+            "value": "ATK +7%"
+          },
+          {
+            "label": "Effect 3",
+            "value": "HP +4%"
+          }
+        ]
+      },
+      {
+        "name": "Cloud Sea Set",
+        "source": "https://guragon.com/tan-hai-tac-dai-chien/gear-sets/gear-sets-5",
+        "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/itemequipment/13.png",
+        "pieces": [
+          "Officer Pants",
+          "Officer Shirt",
+          "Officer Shoes",
+          "Officer Hat"
+        ],
+        "effects": [
+          {
+            "label": "Effect 1",
+            "value": "HP +7%"
+          },
+          {
+            "label": "Effect 2",
+            "value": "ATK +9%"
+          },
+          {
+            "label": "Effect 3",
+            "value": "HP +4%"
+          }
+        ]
+      },
+      {
+        "name": "Officer Set",
+        "source": "https://guragon.com/tan-hai-tac-dai-chien/gear-sets/gear-sets-6",
+        "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/itemequipment/14.png",
+        "pieces": [
+          "Sailor Pants",
+          "Sailor Shirt",
+          "Sailor Shoes",
+          "Sailor Hat"
+        ],
+        "effects": [
+          {
+            "label": "Effect 1",
+            "value": "HP +8%"
+          },
+          {
+            "label": "Effect 2",
+            "value": "ATK +11%"
+          },
+          {
+            "label": "Effect 3",
+            "value": "HP +5%"
+          }
+        ]
+      },
+      {
+        "name": "Deputy Set",
+        "source": "https://guragon.com/tan-hai-tac-dai-chien/gear-sets/gear-sets-7",
+        "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/itemequipment/15.png",
+        "pieces": [
+          "Captain Pants",
+          "Captain Shirt",
+          "Captain Shoes",
+          "Captain Hat"
+        ],
+        "effects": [
+          {
+            "label": "Effect 1",
+            "value": "HP +10%"
+          },
+          {
+            "label": "Effect 2",
+            "value": "ATK +13%"
+          },
+          {
+            "label": "Effect 3",
+            "value": "HP +5%"
+          }
+        ]
+      },
+      {
+        "name": "Storm Cloud Set",
+        "source": "https://guragon.com/tan-hai-tac-dai-chien/gear-sets/gear-sets-8",
+        "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/itemequipment/16.png",
+        "pieces": [
+          "Pilot Pants",
+          "Pilot Shirt",
+          "Pilot Shoes",
+          "Pilot Hat"
+        ],
+        "effects": [
+          {
+            "label": "Effect 1",
+            "value": "HP +11%"
+          },
+          {
+            "label": "Effect 2",
+            "value": "ATK +15%"
+          },
+          {
+            "label": "Effect 3",
+            "value": "HP +6%"
+          }
+        ]
+      },
+      {
+        "name": "General Set",
+        "source": "https://guragon.com/tan-hai-tac-dai-chien/gear-sets/gear-sets-9",
+        "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/itemequipment/17.png",
+        "pieces": [
+          "Noble Pants",
+          "Noble Shirt",
+          "Noble Shoes",
+          "Noble Hat"
+        ],
+        "effects": [
+          {
+            "label": "Effect 1",
+            "value": "HP +12%"
+          },
+          {
+            "label": "Effect 2",
+            "value": "ATK +17%"
+          },
+          {
+            "label": "Effect 3",
+            "value": "HP +7%"
+          }
+        ]
+      },
+      {
+        "name": "Grand General Set",
+        "source": "https://guragon.com/tan-hai-tac-dai-chien/gear-sets/gear-sets-10",
+        "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/itemequipment/18.png",
+        "pieces": [
+          "Merchant Pants",
+          "Merchant Shirt",
+          "Merchant Shoes",
+          "Merchant Hat"
+        ],
+        "effects": [
+          {
+            "label": "Effect 1",
+            "value": "HP +14%"
+          },
+          {
+            "label": "Effect 2",
+            "value": "ATK +19%"
+          },
+          {
+            "label": "Effect 3",
+            "value": "HP +7%"
+          }
+        ]
+      },
+      {
+        "name": "Royal Family Set",
+        "source": "https://guragon.com/tan-hai-tac-dai-chien/gear-sets/gear-sets-11",
+        "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/itemequipment/19.png",
+        "pieces": [
+          "Blue Wolf Pants",
+          "Blue Wolf Shirt",
+          "Blue Wolf Shoes",
+          "Blue Wolf Hat"
+        ],
+        "effects": [
+          {
+            "label": "Effect 1",
+            "value": "HP +15%"
+          },
+          {
+            "label": "Effect 2",
+            "value": "ATK +20%"
+          },
+          {
+            "label": "Effect 3",
+            "value": "HP +8%"
+          }
+        ]
+      },
+      {
+        "name": "Overlord Set",
+        "source": "https://guragon.com/tan-hai-tac-dai-chien/gear-sets/gear-sets-12",
+        "icon": "https://guragon.com/assets/tan-hai-tac-dai-chien/itemequipment/20.png",
+        "pieces": [
+          "Seagull Pants",
+          "Seagull Shirt",
+          "Seagull Shoes",
+          "Seagull Hat"
+        ],
+        "effects": [
+          {
+            "label": "Effect 1",
+            "value": "HP +16%"
+          },
+          {
+            "label": "Effect 2",
+            "value": "ATK +21%"
+          },
+          {
+            "label": "Effect 3",
+            "value": "HP +8%"
+          }
+        ]
+      }
+    ],
+    "auraHistorical": [
+      {
+        "name": "6× Earth",
+        "source": "https://guragon.com/tan-hai-tac-dai-chien/aura-reference/aura-reference-1"
+      },
+      {
+        "name": "6× Fire",
+        "source": "https://guragon.com/tan-hai-tac-dai-chien/aura-reference/aura-reference-2"
+      },
+      {
+        "name": "6× Water",
+        "source": "https://guragon.com/tan-hai-tac-dai-chien/aura-reference/aura-reference-3"
+      },
+      {
+        "name": "6× Tree",
+        "source": "https://guragon.com/tan-hai-tac-dai-chien/aura-reference/aura-reference-4"
+      },
+      {
+        "name": "6× Dark",
+        "source": "https://guragon.com/tan-hai-tac-dai-chien/aura-reference/aura-reference-5"
+      },
+      {
+        "name": "6× Light",
+        "source": "https://guragon.com/tan-hai-tac-dai-chien/aura-reference/aura-reference-6"
+      },
+      {
+        "name": "2× Dark + 2× Fire + 2× Earth",
+        "source": "https://guragon.com/tan-hai-tac-dai-chien/aura-reference/aura-reference-7"
+      },
+      {
+        "name": "2× Light + 2× Tree + 2× Water",
+        "source": "https://guragon.com/tan-hai-tac-dai-chien/aura-reference/aura-reference-8"
+      },
+      {
+        "name": "1× Earth + 1× Fire + 1× Water + 1× Tree + 1× Dark + 1× Light",
+        "source": "https://guragon.com/tan-hai-tac-dai-chien/aura-reference/aura-reference-9"
+      },
+      {
+        "name": "3× Earth + 3× Fire",
+        "source": "https://guragon.com/tan-hai-tac-dai-chien/aura-reference/aura-reference-10"
+      },
+      {
+        "name": "3× Water + 3× Tree",
+        "source": "https://guragon.com/tan-hai-tac-dai-chien/aura-reference/aura-reference-11"
+      },
+      {
+        "name": "3× Dark + 3× Light",
+        "source": "https://guragon.com/tan-hai-tac-dai-chien/aura-reference/aura-reference-12"
+      },
+      {
+        "name": "3× Fire + 3× Tree",
+        "source": "https://guragon.com/tan-hai-tac-dai-chien/aura-reference/aura-reference-13"
+      },
+      {
+        "name": "3× Fire + 3× Water",
+        "source": "https://guragon.com/tan-hai-tac-dai-chien/aura-reference/aura-reference-14"
+      },
+      {
+        "name": "3× Earth + 3× Water",
+        "source": "https://guragon.com/tan-hai-tac-dai-chien/aura-reference/aura-reference-15"
+      },
+      {
+        "name": "3× Earth + 3× Tree",
+        "source": "https://guragon.com/tan-hai-tac-dai-chien/aura-reference/aura-reference-16"
+      }
+    ],
+    "heroMastery": {
+      "source": "https://guragon.com/tan-hai-tac-dai-chien/hero-mastery",
+      "ranks": [
+        {
+          "rank": 1,
+          "thresholds": [
+            300,
+            400,
+            500,
+            600,
+            700,
+            800,
+            900,
+            1000,
+            1100
+          ]
+        },
+        {
+          "rank": 2,
+          "thresholds": [
+            1300,
+            1500,
+            1700,
+            1900,
+            2100,
+            2300,
+            2500,
+            2700,
+            2900
+          ]
+        },
+        {
+          "rank": 3,
+          "thresholds": [
+            3200,
+            3500,
+            3800,
+            4100,
+            4400,
+            4700,
+            5000,
+            5300,
+            5600
+          ]
+        },
+        {
+          "rank": 4,
+          "thresholds": [
+            6000,
+            6400,
+            6800,
+            7200,
+            7600,
+            8000,
+            8400,
+            8800,
+            9200
+          ]
+        },
+        {
+          "rank": 5,
+          "thresholds": [
+            9700,
+            10200,
+            10700,
+            11200,
+            11700,
+            12200,
+            12700,
+            13200,
+            13700
+          ]
+        },
+        {
+          "rank": 6,
+          "thresholds": [
+            14300,
+            14900,
+            15500,
+            16100,
+            16700,
+            17300,
+            17900,
+            18500,
+            19100
+          ]
+        },
+        {
+          "rank": 7,
+          "thresholds": [
+            20100,
+            21100,
+            22100,
+            23100,
+            24100,
+            25100,
+            26100,
+            27100,
+            28100
+          ]
+        }
+      ]
+    }
+  }
 }

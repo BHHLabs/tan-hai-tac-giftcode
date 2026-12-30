@@ -39,3 +39,10 @@
 #item-catalogue .talent-table-wrap table{border-collapse:collapse;min-width:440px;width:100%}
 #item-catalogue .talent-table-wrap caption{text-align:left;font-size:13px;margin-bottom:5px}
 #item-catalogue .talent-table-wrap th,#item-catalogue .talent-table-wrap td{border:1px solid var(--line);padding:7px;font-size:13px;text-align:right}
+
+#item-catalogue .catalogue-jumps{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+#item-catalogue .catalogue-jumps .talent-jump{font-size:13px}
+#item-catalogue .aura-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(205px,100%),1fr));gap:8px;padding-left:20px;overflow-wrap:anywhere}
+#item-catalogue .mastery-input-label{display:flex;align-items:center;flex-wrap:wrap;gap:10px;font-weight:750}
+#item-catalogue #mastery-points{min-height:44px;border:1px solid var(--line);border-radius:8px;padding:9px 11px;width:min(220px,100%);background:var(--bg);color:var(--ink);font:inherit}
+#item-catalogue #mastery-result{font-weight:750;color:var(--muted)}
