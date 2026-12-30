@@ -21,3 +21,9 @@ Hồ sơ meta gồm 28 tướng, 4 kỹ năng được tóm tắt từ hồ sơ 
 ## PWA và thông báo
 
 Manifest + service worker cho phép cài trang vào màn hình chính. Danh sách mã tải TXT; dữ liệu JSON chỉ đọc qua mạng, không lưu bản mã hết hạn offline. Kiểm tra mã mới mỗi 60 giây khi trang/app mở, theo quyền thông báo của trình duyệt. Không phải Web Push khi đã đóng hẳn. Mỗi trình duyệt tự lưu lựa chọn và mã đã thấy.
+
+## Mã mới và thông báo
+
+Nhãn NEW hiện 48 giờ từ mốc `addedAt` (ISO UTC có mili giây, ví dụ `2026-12-30T21:13:01.000Z`). Worker quản trị tự ghi mốc lần đầu xuất bản, giữ nguyên khi chỉ sửa quà hoặc hạn. Khi thêm mã trực tiếp vào giftcodes.json qua GitHub, thêm `addedAt` theo thời điểm công bố thực tế; mã cũ thiếu mốc không tự bị coi là mới. Dọn mã hết hạn giữ nguyên các trường của mã còn lại. Nội dung thông báo cập nhật theo tên mã mới, không cần sửa mẫu mỗi lần. Thông báo hoạt động khi app/web đang mở và người dùng bật; không phải Web Push đóng app.
+
+Kiểm: `node --test tests/new-code.test.mjs` (dữ liệu giả, không gửi thông báo thật hay ghi GitHub).

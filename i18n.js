@@ -43,6 +43,15 @@
   if(m=k.match(/^Còn (.+)$/))return "Remaining "+m[1].replace(/ ngày /g,"d ").replace(/g /g,"h ").replace(/p /g,"m ");
   if(m=k.match(/^Đã sao chép: (.+) · Chúc thuyền trưởng nhận quà vui vẻ!$/))return "Copied: "+m[1]+" · Enjoy your rewards, Captain!";
   if(m=k.match(/^Bạn ơi, (.+) sắp hết hạn! Bạn đã nhập chưa\? Nếu chưa, tranh thủ nhập đi nha\.$/))return "Captain, "+m[1].replace(/ và (\d+) mã (nữa|khác)/," and $1 more codes")+" expire soon! Redeem them before they expire.";
+  if(k==="Mời mình một ly nước nhé! ☕")return "Buy me a drink! ☕";
+  if(k==="Nếu bạn yêu quý mình và thấy Sổ Tay HTDC hữu ích, bạn có thể mời mình một ly nước hoặc một gói bánh nhỏ. Đó là lời động viên để mình tiếp tục duy trì và cập nhật ứng dụng.")return "If you enjoy my work and find the HTDC Handbook useful, you can buy me a drink or a little snack. Your support encourages me to keep maintaining and updating the app.";
+  if(k==="Mọi giftcode và cẩm nang vẫn hoàn toàn miễn phí. Ủng hộ là tự nguyện, không đổi lấy quyền lợi trong game. Trang cộng đồng không yêu cầu mật khẩu, OTP, thông tin tài khoản người gửi hay xác nhận giao dịch.")return "Giftcodes and the handbook remain free. Support is voluntary and provides no in-game benefits. This community site does not ask for passwords, OTPs or senders' account information, or confirm transactions.";
+  if(k==="Cảm ơn bạn nhiều nhé! 💙")return "Thank you so much! 💙";
+  if(k==="🎁 Kho báu mới cập bến!")return "🎁 New treasure has arrived!";
+  if(k==="Mã mới")return "New code";
+  if(k.startsWith("🎁 Kho báu mới cập bến! "))return "🎁 New treasure has arrived! "+english(k.slice("🎁 Kho báu mới cập bến! ".length));
+  if(m=k.match(/^Thuyền trưởng ơi! Mã (.+) vừa xuất hiện\. Mau mở Sổ Tay HTDC để nhận quà nhé!$/))return "Captain! Code "+m[1]+" has just arrived. Open the HTDC Handbook to claim your rewards!";
+  if(m=k.match(/^Thuyền trưởng ơi! Có (\d+) mã mới: (.+)\. Mau mở Sổ Tay HTDC để nhận quà nhé!$/))return "Captain! "+m[1]+" new codes: "+m[2].replace(/ và (\d+) mã nữa/," and $1 more codes")+". Open the HTDC Handbook to claim your rewards!";
   if(m=k.match(/^🎁 Có (\d+) giftcode mới: (.+)$/))return "🎁 "+m[1]+" new giftcodes: "+m[2];
   if(m=k.match(/^Liên hệ BHH Labs qua (.+)$/))return "Contact BHH Labs via "+m[1];
   if(m=k.match(/^Chỉ số tham chiếu · (.+) \/ cấp (\d+)$/))return "Reference stats · "+m[1]+" / Lv. "+m[2];
