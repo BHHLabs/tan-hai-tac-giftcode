@@ -25,7 +25,14 @@
  window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferred=e;if(install)install.textContent="⬇ Cài ứng dụng"});
  window.addEventListener("appinstalled",()=>{deferred=null;if(install){install.disabled=true;install.textContent="✓ Đã cài ứng dụng"}say("Ứng dụng đã được cài.")});
  function validate(rows){if(!Array.isArray(rows))throw Error("data");const seen=new Set();for(const x of rows){if(!x||typeof x.code!=="string"||!x.code.trim()||seen.has(x.code)||!(x.expiresAt===null||(typeof x.expiresAt==="string"&&Number.isFinite(Date.parse(x.expiresAt)))))throw Error("data");seen.add(x.code)}return rows}
- async function readCodes(){const res=await fetch(new URL("giftcodes.json",base),{cache:"no-store"});if(!res.ok)throw Error("HTTP");return validate(await res.json())}
+ function sharedGiftRead(url){
+ const broker=window.BHHGiftData||(window.BHHGiftData={pending:null});
+ if(broker.pending)return broker.pending;
+ const ac=new AbortController(),timer=setTimeout(()=>ac.abort(),12000);
+ broker.pending=Promise.resolve().then(async()=>{try{const res=await fetch(url,{cache:"no-store",signal:ac.signal});if(!res.ok)throw Error("HTTP");const rows=await res.json();if(!Array.isArray(rows))throw Error("data");const seen=new Set();for(const x of rows){if(!x||typeof x.code!=="string"||!x.code.trim()||seen.has(x.code)||!(x.expiresAt===null||(typeof x.expiresAt==="string"&&Number.isFinite(Date.parse(x.expiresAt)))))throw Error("data");seen.add(x.code)}return rows}finally{clearTimeout(timer);broker.pending=null}});
+ return broker.pending;
+}
+async function readCodes(){return validate(await sharedGiftRead(new URL("giftcodes.json",base)))}
  function active(rows){return rows.filter(x=>x.expiresAt===null||Date.parse(x.expiresAt)>Date.now()).map(x=>x.code)}
  const noticeDefaults={automatic:{enabled:true,title:"🎁 Kho báu mới cập bến!",single:"Thuyền trưởng ơi! Mã {code} vừa xuất hiện. Mau mở Sổ Tay HTDC để nhận quà nhé!",multi:"Thuyền trưởng ơi! Có {count} mã mới: {codes}. Mau mở Sổ Tay HTDC để nhận quà nhé!"},announcement:{enabled:false,system:false,title:"",body:"",startDate:"",endDate:"",id:""}};
  let noticeSettings=noticeDefaults;
@@ -58,7 +65,17 @@
 
  const reminderKey="bhh-expiry-reminders-v1",attempted=new Set();
  async function remindSoon(rows){if(!enabled()||(!granted()&&(!soundOn()||document.hidden)))return;const now=Date.now(),used=new Set();try{const v=JSON.parse(read("bhh-gift-used-v1")||"[]");if(Array.isArray(v))v.forEach(x=>{if(typeof x==="string")used.add(x)})}catch{}const soon=rows.filter(x=>!used.has(x.code)&&x.expiresAt!==null&&Date.parse(x.expiresAt)>now&&Date.parse(x.expiresAt)-now<=86400000);let previous=[];try{const x=JSON.parse(read(reminderKey)||"[]");if(Array.isArray(x))previous=x.filter(k=>typeof k==="string"&&Date.parse(k.split("|").at(-1))>now)}catch{}const keys=soon.map(x=>x.code+"|"+x.expiresAt),known=new Set(previous),fresh=soon.filter((x,i)=>!known.has(keys[i])&&!attempted.has(keys[i]));if(!fresh.length)return;const freshKeys=fresh.map(x=>x.code+"|"+x.expiresAt);const sounded=ring("expiry");if(!granted()&&!sounded)return;freshKeys.forEach(k=>attempted.add(k));const names=fresh.slice(0,3).map(x=>x.code).join(", ")+(fresh.length>3?" và "+(fresh.length-3)+" mã nữa":"");const opts={body:"Bạn ơi, "+names+" sắp hết hạn! Bạn đã nhập chưa? Nếu chưa, tranh thủ nhập đi nha.",icon:new URL("assets/handbook-icon-192.png?v=2",base).href,tag:"bhh-giftcode-expiring",data:{url:base.href},...(sounded?{silent:true}:{})};if(window.BHHI18n)opts.body=window.BHHI18n.t(opts.body);try{if(granted()){const reg=registration&&await registration;if(reg?.showNotification)await reg.showNotification(window.BHHI18n?.t("⚠️ Giftcode sắp hết hạn")||"⚠️ Giftcode sắp hết hạn",opts);else new Notification(window.BHHI18n?.t("⚠️ Giftcode sắp hết hạn")||"⚠️ Giftcode sắp hết hạn",opts)}write(reminderKey,JSON.stringify([...new Set([...previous,...freshKeys])].slice(-500)))}catch{}}
- async function refresh(){if(busy)return;busy=true;try{await readNotices();if(!enabled()&&!document.getElementById("grid"))return;const rows=await readCodes();window.dispatchEvent(new CustomEvent("bhh:giftcodes",{detail:rows}));if(enabled()){const list=active(rows);if(navigator.locks?.request)await navigator.locks.request("bhh-giftcode-notify",()=>compare(list,rows));else await compare(list,rows);if(navigator.locks?.request)await navigator.locks.request("bhh-giftcode-expiry",()=>remindSoon(rows));else await remindSoon(rows)}}catch{if(enabled())say("Chưa kiểm tra được mã mới; sẽ thử lại khi có kết nối.")}finally{busy=false}}
+ let giftRefreshPending=null;
+function refreshGiftCodes(){
+ if(giftRefreshPending)return giftRefreshPending;
+ giftRefreshPending=Promise.resolve().then(async()=>{try{
+  const rows=await readCodes();window.dispatchEvent(new CustomEvent("bhh:giftcodes",{detail:rows}));
+  return {ok:true,rows};
+ }catch{if(enabled())say("Chưa kiểm tra được mã mới; sẽ thử lại khi có kết nối.");return {ok:false}}finally{giftRefreshPending=null}});
+ return giftRefreshPending;
+}
+window.BHHGiftRefresh=refreshGiftCodes;
+async function refresh(){if(busy)return;busy=true;try{await readNotices();if(!enabled()&&!document.getElementById("grid"))return;const result=await refreshGiftCodes();if(result.ok&&enabled()){const rows=result.rows,list=active(rows);if(navigator.locks?.request)await navigator.locks.request("bhh-giftcode-notify",()=>compare(list,rows));else await compare(list,rows);if(navigator.locks?.request)await navigator.locks.request("bhh-giftcode-expiry",()=>remindSoon(rows));else await remindSoon(rows)}}catch{if(enabled())say("Chưa kiểm tra được mã mới; sẽ thử lại khi có kết nối.")}finally{busy=false}}
  function bindControls(){refs();
  if(sound&&!bound.has(sound)){bound.add(sound);sound.addEventListener("click",async()=>{if(soundOn()){write(soundKey,"off");renderSound();say("Đã tắt chuông giftcode.");return}if(!write(soundKey,"on")){say("Không lưu được tùy chọn chuông.");return}renderSound();if(await unlockSound()){ring("new",true);say(enabled()?"Đã bật chuông cho thông báo giftcode.":"Đã bật chuông thử. Bật thông báo để nhận cảnh báo code.")}else say("Đã lưu tùy chọn chuông; thiết bị chưa cho phép phát âm thanh.")})}
  if(install&&!bound.has(install)){bound.add(install);const standalone=window.matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;if(standalone){install.disabled=true;install.textContent="✓ Đã cài ứng dụng"}install.addEventListener("click",async()=>{if(deferred){const prompt=deferred;deferred=null;try{await prompt.prompt();const choice=await prompt.userChoice;say(choice.outcome==="accepted"?"Đã chấp nhận cài ứng dụng.":"Anh có thể cài lại bất cứ lúc nào.")}catch{say("Hãy mở menu trình duyệt để cài ứng dụng.")}}else say("Chrome/Edge: mở menu ⋮ → Cài ứng dụng hoặc Thêm vào màn hình chính. Safari iPhone: nút Chia sẻ → Thêm vào MH chính.")})}

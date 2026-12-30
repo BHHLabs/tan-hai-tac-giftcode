@@ -333,3 +333,30 @@ html[data-theme=dark] .team-sources a,html[data-theme=dark] .guide-notes a:not(.
 .general-notice{display:flex;gap:11px;align-items:flex-start;padding:12px 16px;margin:12px auto 0;border:1px solid var(--line);border-radius:12px;background:var(--paper);box-shadow:var(--shadow);color:var(--ink);overflow-wrap:anywhere}
 .general-notice-icon{font-size:19px;flex-shrink:0}.general-notice>div{min-width:0}.general-notice strong{font-size:14px}.general-notice p{font-size:13px;color:var(--muted);margin:3px 0 0;line-height:1.5}
 @media(max-width:600px){.general-notice{width:calc(100% - 24px);padding:10px 12px;margin-top:9px}}
+/* Interactive controls only: subtle tactile feedback, no persistent motion. */
+:is(.btn,.copy,.theme-toggle,.sea-music-toggle,.sea-music-list-toggle,.hero-equip-action,.hero-studio-tab,.hero-exclusive-milestone,.fleet-card,.team-pick,.hero-card-button,.suggest-slot-button,.suggest-hero-pick,.suggest-remove,.filters button,.suggest-element-filters button,.site-stars button,.tabs a,.handbook-topic-group a,.catalogue-controls button,[id="item-pagination"] button){transition:transform .14s ease,background-color .14s ease,border-color .14s ease,opacity .14s ease;transform-origin:center}
+@media(hover:hover) and (pointer:fine){
+ :is(.btn,.copy,.theme-toggle,.sea-music-toggle,.sea-music-list-toggle,.hero-equip-action,.hero-studio-tab,.hero-exclusive-milestone,.fleet-card,.team-pick,.hero-card-button,.suggest-slot-button,.suggest-hero-pick,.suggest-remove,.filters button,.suggest-element-filters button,.site-stars button,.tabs a,.handbook-topic-group a,.catalogue-controls button,[id="item-pagination"] button):not(:disabled):not([aria-disabled="true"]):hover:not(:active){transform:translateY(-1px)}
+}
+:is(.btn,.copy,.theme-toggle,.sea-music-toggle,.sea-music-list-toggle,.hero-equip-action,.hero-studio-tab,.hero-exclusive-milestone,.fleet-card,.team-pick,.hero-card-button,.suggest-slot-button,.suggest-hero-pick,.suggest-remove,.filters button,.suggest-element-filters button,.site-stars button,.tabs a,.handbook-topic-group a,.catalogue-controls button,[id="item-pagination"] button):not(:disabled):not([aria-disabled="true"]):active{transform:translateY(1px) scale(.985)}
+:is(.btn,.copy,.theme-toggle,.sea-music-toggle,.sea-music-list-toggle,.hero-equip-action,.hero-studio-tab,.hero-exclusive-milestone,.fleet-card,.team-pick,.hero-card-button,.suggest-slot-button,.suggest-hero-pick,.suggest-remove,.filters button,.suggest-element-filters button,.site-stars button,.tabs a,.handbook-topic-group a,.catalogue-controls button,[id="item-pagination"] button):focus-visible{outline:2px solid #16789f;outline-offset:3px}
+html[data-theme=dark] :is(.btn,.copy,.theme-toggle,.sea-music-toggle,.sea-music-list-toggle,.hero-equip-action,.hero-studio-tab,.hero-exclusive-milestone,.fleet-card,.team-pick,.hero-card-button,.suggest-slot-button,.suggest-hero-pick,.suggest-remove,.filters button,.suggest-element-filters button,.site-stars button,.tabs a,.handbook-topic-group a,.catalogue-controls button,[id="item-pagination"] button):focus-visible{outline-color:#ffd479}
+.copy.copied{animation:bhh-copy-confirm .28s ease-out}
+@keyframes bhh-copy-confirm{0%{transform:scale(.985)}55%{transform:scale(1.025)}100%{transform:scale(1)}}
+.code-list-tools{display:flex;align-items:center;gap:8px;min-width:0}
+.code-list-tools .search-box{flex:1;min-width:0}
+.code-list-tools .search-box input{max-width:100%}
+.code-refresh{flex:none;min-height:44px;white-space:nowrap}
+.code-refresh svg{width:18px;height:18px;flex:none}
+.code-refresh[aria-busy="true"] svg{animation:bhh-refresh-turn .8s linear infinite}
+.code-refresh:disabled{cursor:wait}
+@keyframes bhh-refresh-turn{to{transform:rotate(360deg)}}
+.code-refresh-status{min-height:1.3em;margin:0 0 9px;font-size:12px;font-weight:650;color:var(--muted)}
+.code-refresh-status[data-state="error"]{color:#a83a22}
+html[data-theme=dark] .code-refresh-status[data-state="error"]{color:#ffb198}
+@media(max-width:620px){.code-list-tools{margin-top:10px}.code-list-tools .search-box input{margin-top:0;width:100%}.code-refresh{font-size:12px;padding:7px 9px}.code-refresh svg{width:16px;height:16px}}
+@media(prefers-reduced-motion:reduce){
+ :is(.btn,.copy,.theme-toggle,.sea-music-toggle,.sea-music-list-toggle,.hero-equip-action,.hero-studio-tab,.hero-exclusive-milestone,.fleet-card,.team-pick,.hero-card-button,.suggest-slot-button,.suggest-hero-pick,.suggest-remove,.filters button,.suggest-element-filters button,.site-stars button,.tabs a,.handbook-topic-group a,.catalogue-controls button,[id="item-pagination"] button){transition:none!important}
+ :is(.btn,.copy,.theme-toggle,.sea-music-toggle,.sea-music-list-toggle,.hero-equip-action,.hero-studio-tab,.hero-exclusive-milestone,.fleet-card,.team-pick,.hero-card-button,.suggest-slot-button,.suggest-hero-pick,.suggest-remove,.filters button,.suggest-element-filters button,.site-stars button,.tabs a,.handbook-topic-group a,.catalogue-controls button,[id="item-pagination"] button):is(:hover,:active){transform:none!important}
+ .copy.copied,.code-refresh[aria-busy="true"] svg{animation:none!important}
+}

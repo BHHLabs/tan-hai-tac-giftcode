@@ -30,7 +30,34 @@ let groups=[];if(filter==="all"||filter==="starter")groups.push(["Giftcode tân 
 groups=groups.filter(x=>x[2].length);const key=JSON.stringify([filter,q,groups,active.filter(x=>isNewCode(x,now)).map(x=>x.code)]);if(key!==visibleKey){visibleKey=key;grid.replaceChildren();if(!groups.length)grid.append(create("div","empty",active.length?"Không có mã phù hợp.":"Hiện chưa có giftcode."));else for(const g of groups)grid.append(group(...g,now))}
 grid.querySelectorAll(".code-used input").forEach(e=>{e.checked=used.has(e.dataset.code);e.closest(".card")?.classList.toggle("redeemed",e.checked)});
 grid.querySelectorAll(".timer").forEach(e=>{const ms=Date.parse(e.dataset.expiry)-now,soon=ms>0&&ms<=86400000;e.textContent="Còn "+countdown(ms);const card=e.closest(".card");if(card){card.classList.toggle("expiring",soon);const badge=card.querySelector(".badge");if(badge)badge.textContent=soon?"SẮP HẾT HẠN":"CÒN HẠN"}})}
-async function load(){try{const res=await fetch("giftcodes.json",{cache:"no-store",signal});if(!res.ok)throw Error("HTTP");const rows=await res.json();if(!Array.isArray(rows))throw Error("data");const seen=new Set();for(const x of rows){if(!x||typeof x.code!=="string"||!x.code.trim()||seen.has(x.code)||!(x.expiresAt===null||(typeof x.expiresAt==="string"&&Number.isFinite(Date.parse(x.expiresAt)))))throw Error("data");seen.add(x.code)}data=rows;ready=true;visibleKey="";tick()}catch{if(signal.aborted||!grid.isConnected)return;ready=false;const error=create("div","empty","Chưa tải được giftcode. ");const b=create("button","btn primary","Thử lại");b.addEventListener("click",load);error.append(b);grid.replaceChildren(error)}}
+function sharedGiftRead(url){
+ const broker=window.BHHGiftData||(window.BHHGiftData={pending:null});
+ if(broker.pending)return broker.pending;
+ const ac=new AbortController(),timer=setTimeout(()=>ac.abort(),12000);
+ broker.pending=Promise.resolve().then(async()=>{try{const res=await fetch(url,{cache:"no-store",signal:ac.signal});if(!res.ok)throw Error("HTTP");const rows=await res.json();if(!Array.isArray(rows))throw Error("data");const seen=new Set();for(const x of rows){if(!x||typeof x.code!=="string"||!x.code.trim()||seen.has(x.code)||!(x.expiresAt===null||(typeof x.expiresAt==="string"&&Number.isFinite(Date.parse(x.expiresAt)))))throw Error("data");seen.add(x.code)}return rows}finally{clearTimeout(timer);broker.pending=null}});
+ return broker.pending;
+}
+const refreshButton=document.getElementById("refresh-codes"),refreshStatus=document.getElementById("code-refresh-status");let loadPending=null;
+if(window.BHH_EN_DICTIONARY)Object.assign(window.BHH_EN_DICTIONARY,{"Làm mới code":"Refresh codes","Đang làm mới…":"Refreshing…","Danh sách được kiểm tra định kỳ khi trang mở.":"The list is checked periodically while the page is open.","Đã làm mới danh sách code.":"Giftcode list refreshed.","Không làm mới được; vẫn hiển thị dữ liệu gần nhất.":"Refresh failed; showing the last valid list.","Chưa tải được giftcode. Hãy thử lại.":"Could not load giftcodes. Try again."});
+function refreshState(busy,status,state=""){
+ if(refreshButton){refreshButton.disabled=busy;refreshButton.setAttribute("aria-busy",String(busy));const label=refreshButton.querySelector("span");if(label)label.textContent=busy?"Đang làm mới…":"Làm mới code"}
+ if(refreshStatus){refreshStatus.textContent=status;refreshStatus.dataset.state=state}
+}
+function load(manual=false){
+ if(loadPending)return loadPending;
+ refreshState(true,"Đang làm mới…");
+ loadPending=Promise.resolve().then(async()=>{try{
+  const response=manual===true&&typeof window.BHHGiftRefresh==="function"?await window.BHHGiftRefresh():{ok:true,rows:await sharedGiftRead("giftcodes.json")};
+  if(!response?.ok||!Array.isArray(response.rows))throw Error("refresh");
+  if(signal.aborted||!grid.isConnected)return;data=response.rows;ready=true;tick();refreshState(false,manual===true?"Đã làm mới danh sách code.":"Danh sách được kiểm tra định kỳ khi trang mở.","success");
+ }catch{
+  if(signal.aborted||!grid.isConnected)return;
+  if(ready){tick();refreshState(false,"Không làm mới được; vẫn hiển thị dữ liệu gần nhất.","error");return}
+  const error=create("div","empty","Chưa tải được giftcode. ");const b=create("button","btn primary","Thử lại");b.addEventListener("click",()=>load(true));error.append(b);grid.replaceChildren(error);refreshState(false,"Chưa tải được giftcode. Hãy thử lại.","error");
+ }finally{loadPending=null}});
+ return loadPending;
+}
+refreshButton?.addEventListener("click",()=>load(true),{signal});
 window.addEventListener("bhh:giftcodes",event=>{if(Array.isArray(event.detail)){data=event.detail;ready=true;tick()}},{signal});
 onlyUnused?.addEventListener("change",tick);window.addEventListener("storage",e=>{if(e.key===usedKey){loadUsed();tick()}},{signal});search.addEventListener("input",tick);filters.forEach(b=>b.addEventListener("click",()=>{filter=b.dataset.filter;filters.forEach(x=>x.setAttribute("aria-pressed",String(x===b)));tick()}));document.addEventListener("visibilitychange",tick,{signal});window.addEventListener("focus",tick,{signal});ticker=setInterval(tick,1000);load();
 })();
