@@ -6,13 +6,13 @@
     "multi": "Thuyền trưởng ơi! Có {count} mã mới: {codes}. Mau mở Sổ Tay HTDC để nhận quà nhé!"
   },
   "announcement": {
-    "enabled": true,
-    "system": true,
-    "title": "Chào Mừng đến Với Sổ Tay Tân Hải Tặc Đại Chiến!",
-    "body": "Chúc mọi người trải nghiệm ứng dụng, Web thật vui vẽ nếu lỗi báo mình nhé!",
+    "enabled": false,
+    "system": false,
+    "title": "",
+    "body": "",
     "startDate": "",
     "endDate": "",
-    "id": "48390a1b-5c7b-42b5-b5d3-2f058d74d32b"
+    "id": ""
   },
-  "updatedAt": "2026-12-30T21:41:40.579Z"
+  "updatedAt": "2026-12-30T21:46:28.239Z"
 }
