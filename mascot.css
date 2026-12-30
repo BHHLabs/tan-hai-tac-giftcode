@@ -46,3 +46,32 @@ html[data-theme=dark] .bhh-mascot-notice a{color:#9ee1f5}
 .bhh-mascot-copy{min-width:0;max-width:220px}
 .bhh-mascot-copy small{overflow-wrap:anywhere}
 @media(min-width:1780px){.bhh-mascot-copy{max-width:180px}}
+/* Optional floating mode; default remains in-flow, with no overlay on controls. */
+.bhh-mascot-float{font-size:17px!important}
+.bhh-mascot-mode{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;grid-column:1/-1}
+.bhh-mascot .bhh-mascot-mode-button{padding:5px 7px;border:1px solid var(--line);background:var(--bg);font-size:12px;font-weight:700;line-height:1.2;overflow-wrap:anywhere}
+.bhh-mascot-badge{position:absolute;right:0;top:0;min-width:18px;height:18px;border-radius:999px;background:#b91c1c;color:#fff;border:2px solid var(--paper);font-size:10px;font-weight:800;line-height:14px;text-align:center;pointer-events:none}
+.bhh-mascot[data-floating=true][data-compact=false]{position:fixed;z-index:25;max-width:none;width:max-content;padding:0;margin:0;pointer-events:none;left:auto;right:auto;top:auto;bottom:auto;align-items:stretch}
+.bhh-mascot[data-floating=true][data-compact=false][data-corner=tl]{top:max(14px,env(safe-area-inset-top));left:max(14px,env(safe-area-inset-left))}
+.bhh-mascot[data-floating=true][data-compact=false][data-corner=tr]{top:max(14px,env(safe-area-inset-top));right:max(14px,env(safe-area-inset-right))}
+.bhh-mascot[data-floating=true][data-compact=false][data-corner=bl]{bottom:max(14px,env(safe-area-inset-bottom));left:max(14px,env(safe-area-inset-left))}
+.bhh-mascot[data-floating=true][data-compact=false][data-corner=br]{bottom:max(14px,env(safe-area-inset-bottom));right:max(14px,env(safe-area-inset-right))}
+.bhh-mascot[data-floating=true][data-compact=false][data-dragging=true]{left:var(--mam-x);top:var(--mam-y);right:auto;bottom:auto}
+.bhh-mascot[data-floating=true][data-compact=false] .bhh-mascot-row{padding:2px;border-radius:50%;pointer-events:auto;background:var(--paper);box-shadow:0 5px 16px #092c3a30}
+.bhh-mascot[data-floating=true][data-compact=false] .bhh-mascot-toggle{width:66px;height:66px;min-width:66px;min-height:66px;padding:1px;justify-content:center;border-radius:50%;touch-action:none;cursor:grab;overflow:visible}
+.bhh-mascot[data-floating=true][data-compact=false][data-dragging=true] .bhh-mascot-toggle{cursor:grabbing;transform:none}
+.bhh-mascot[data-floating=true][data-compact=false] .bhh-mascot-visual{width:62px;height:62px}
+.bhh-mascot[data-floating=true][data-compact=false] .bhh-mascot-copy,
+.bhh-mascot[data-floating=true][data-compact=false] .bhh-mascot-float,
+.bhh-mascot[data-floating=true][data-compact=false] .bhh-mascot-hide{display:none!important}
+.bhh-mascot[data-floating=true][data-compact=false] .bhh-mascot-greeting{position:absolute;display:grid;grid-template-columns:minmax(0,1fr) 44px;align-items:start;width:min(290px,calc(100vw - 32px));max-height:min(410px,calc(100dvh - 110px));overflow:auto;pointer-events:auto}
+.bhh-mascot[data-floating=true][data-compact=false][data-corner^=t] .bhh-mascot-greeting{top:calc(100% + 8px)}
+.bhh-mascot[data-floating=true][data-compact=false][data-corner^=b] .bhh-mascot-greeting{bottom:calc(100% + 8px)}
+.bhh-mascot[data-floating=true][data-compact=false][data-corner$=l] .bhh-mascot-greeting{left:0}
+.bhh-mascot[data-floating=true][data-compact=false][data-corner$=r] .bhh-mascot-greeting{right:0}
+.bhh-mascot[data-floating=true][data-compact=false] .bhh-mascot-notice{grid-column:1/-1;width:100%;box-shadow:none}
+.bhh-mascot[data-floating=true][data-compact=false][data-blocked=true],
+.bhh-mascot[data-floating=true][data-compact=false][data-external-drag=true],
+body:has(dialog[open]) .bhh-mascot[data-floating=true][data-compact=false]{visibility:hidden;pointer-events:none}
+@media(max-width:620px){.bhh-mascot[data-floating=true][data-compact=false] .bhh-mascot-toggle{width:60px;height:60px;min-width:60px;min-height:60px}.bhh-mascot[data-floating=true][data-compact=false] .bhh-mascot-visual{width:56px;height:56px}}
+.bhh-mascot[data-floating=true][data-traveling=true] .bhh-mascot-row{pointer-events:none}

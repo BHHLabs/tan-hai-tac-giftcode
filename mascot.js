@@ -3,7 +3,7 @@
  const src=document.currentScript?.src;
  if(!src||document.getElementById("bhh-mascot"))return;
  const asset=new URL("assets/mam-hai-tac.webp?v=2",src).href;
- const key="bhh-mascot-compact-v1",freshWindow=48*60*60*1000;
+ const key="bhh-mascot-compact-v1",floatKey="bhh-mascot-floating-v1",freshWindow=48*60*60*1000;
  const guides={
   vi:{meta:"Chạm vào tướng để xem kỹ năng, trang bị và đội hình nhé!",suggest:"Chạm hoặc kéo tướng vào sân để xếp đội hình nhé!",teams:"Chọn một đội hình để xem cách bố trí nhé!",handbook:"Chọn chủ đề cẩm nang muốn khám phá nhé!",items:"Tìm vật phẩm hoặc lọc theo loại để tra cứu nhé!",fleet:"Chọn chiến hạm hoặc lõi để xem chi tiết nhé!",guide:"Xem các bước nhập Giftcode nhé!",download:"Chọn nơi tải game chính thức phù hợp thiết bị nhé!",donate:"Cảm ơn thuyền trưởng đã ghé thăm!"},
   en:{meta:"Tap a hero to see skills, equipment and teams!",suggest:"Tap or drag heroes onto the board to build a team!",teams:"Choose a team to see its lineup!",handbook:"Choose a handbook topic to explore!",items:"Search or filter items to learn more!",fleet:"Choose a ship or core to see details!",guide:"See how to redeem gift codes!",download:"Choose an official game download for your device!",donate:"Thank you for visiting, Captain!"}
@@ -15,11 +15,12 @@
   }catch{return ""}
  }
  const words={
-  vi:{name:"Mầm Hải Tặc",hint:"Chào thuyền trưởng!",newOne:code=>"Mã mới: "+code,newMany:n=>"Có "+n+" mã mới!",view:"Xem Giftcode",open:"Mở lời chào nhân vật",close:"Đóng lời chào nhân vật",hide:"Thu gọn nhân vật",restore:"Hiện nhân vật",hello:"Mầm chào thuyền trưởng! Chúc bạn luôn vui trên hành trình khám phá kho báu. Ghé Sổ Tay để xem mã quà, đội hình và cẩm nang nhé!"},
-  en:{name:"Pirate Mầm",hint:"Ahoy, Captain!",newOne:code=>"New code: "+code,newMany:n=>n+(n===1?" new code!":" new codes!"),view:"View gift codes",open:"Open mascot greeting",close:"Close mascot greeting",hide:"Minimize mascot",restore:"Show mascot",hello:"Mầm says ahoy, Captain! Enjoy your treasure hunt. Visit the Handbook for gift codes, teams and guides!"}
+  vi:{name:"Mầm Hải Tặc",hint:"Chào thuyền trưởng!",newOne:code=>"Mã mới: "+code,newMany:n=>"Có "+n+" mã mới!",view:"Xem Giftcode",open:"Mở lời chào nhân vật",close:"Đóng lời chào nhân vật",hide:"Thu gọn nhân vật",restore:"Hiện nhân vật",floating:"Thả nổi Mầm",dock:"Về đầu trang",corner:"Đổi góc đứng",roam:"Cho Mầm đi dạo",still:"Đứng yên",hello:"Mầm chào thuyền trưởng! Chúc bạn luôn vui trên hành trình khám phá kho báu. Ghé Sổ Tay để xem mã quà, đội hình và cẩm nang nhé!"},
+  en:{name:"Pirate Mầm",hint:"Ahoy, Captain!",newOne:code=>"New code: "+code,newMany:n=>n+(n===1?" new code!":" new codes!"),view:"View gift codes",open:"Open mascot greeting",close:"Close mascot greeting",hide:"Minimize mascot",restore:"Show mascot",floating:"Float Mầm",dock:"Return to header",corner:"Change corner",roam:"Let Mầm roam",still:"Stand still",hello:"Mầm says ahoy, Captain! Enjoy your treasure hunt. Visit the Handbook for gift codes, teams and guides!"}
  };
- let compact=false;
- try{compact=localStorage.getItem(key)==="1"}catch{}
+ let compact=false,floating=false,corner="br",roam=false;
+ const corners=["tl","tr","br","bl"];
+ try{compact=localStorage.getItem(key)==="1";const f=JSON.parse(localStorage.getItem(floatKey)||"null");if(f){floating=f.floating===true;corner=corners.includes(f.corner)?f.corner:"br";roam=f.roam===true}}catch{}
  function node(tag,cls){const el=document.createElement(tag);if(cls)el.className=cls;return el}
  function button(cls){const el=node("button",cls);el.type="button";return el}
  function init(){
@@ -53,18 +54,23 @@
   const copy=node("span","bhh-mascot-copy"),name=node("strong"),hint=node("small");copy.append(name,hint);
   toggle.append(visual,copy);toggle.setAttribute("aria-controls","bhh-mascot-greeting");toggle.setAttribute("aria-expanded","false");
   const hide=button("bhh-mascot-hide");hide.textContent="−";
+  const floatButton=button("bhh-mascot-float");floatButton.textContent="↗";
   const restore=button("bhh-mascot-restore");
   const speech=node("div","bhh-mascot-greeting");speech.id="bhh-mascot-greeting";speech.hidden=true;
-  const greet=node("p"),close=button("bhh-mascot-close");close.textContent="×";speech.append(greet,close);
+  const greet=node("p"),close=button("bhh-mascot-close");close.textContent="×";
+  const modePanel=node("div","bhh-mascot-mode"),dockButton=button("bhh-mascot-mode-button"),cornerButton=button("bhh-mascot-mode-button"),roamButton=button("bhh-mascot-mode-button"),floatHide=button("bhh-mascot-mode-button");modePanel.append(dockButton,cornerButton,roamButton,floatHide);modePanel.hidden=true;
+  speech.append(greet,close,modePanel);
   const notice=node("div","bhh-mascot-notice"),status=node("span"),link=node("a");
   notice.hidden=true;status.setAttribute("role","status");status.setAttribute("aria-live","polite");link.href=new URL("./#grid",src).href;notice.append(status,link);
-  row.append(toggle,hide);root.append(row,notice,restore,speech);main.before(root);
+  const badge=node("span","bhh-mascot-badge");badge.hidden=true;badge.setAttribute("aria-hidden","true");toggle.append(badge);
+  row.append(toggle,floatButton,hide);root.append(row,notice,restore,speech);main.before(root);
   let rows=[],fresh=[],expiryTimer;
   function lang(){return document.documentElement.lang==="en"?"en":"vi"}
   function updateLabels(){
    const t=words[lang()];root.setAttribute("aria-label",t.name);
    name.textContent=t.name;const guide=contextGuide(lang());hint.textContent=guide||t.hint;greet.textContent=guide===guides[lang()].donate?(lang()==="vi"?"Nếu thấy Sổ Tay hữu ích, thuyền trưởng có thể mời Mầm một ly nước hoặc gói bánh nhỏ nhé! 💛 Ủng hộ tự nguyện, không liên quan đến Giftcode.":"If the Handbook helps you, you can treat Mầm to a drink or little snack! 💛 Support is voluntary and unrelated to gift codes."):guide?t.hint+" "+guide:t.hello;
-   toggle.setAttribute("aria-label",speech.hidden?t.open:t.close);
+   toggle.setAttribute("aria-label",(speech.hidden?t.open:t.close)+(floating&&fresh.length?" · "+t.newMany(fresh.length):""));
+   floatButton.setAttribute("aria-label",t.floating);floatButton.title=t.floating;dockButton.textContent=t.dock;cornerButton.textContent=t.corner;roamButton.textContent=roam?t.still:t.roam;roamButton.setAttribute("aria-pressed",String(roam));floatHide.textContent=t.hide;badge.hidden=!floating||!fresh.length;badge.textContent=String(fresh.length);
    hide.setAttribute("aria-label",t.hide);hide.title=t.hide;
    const summary=fresh.length===1?t.newOne(fresh[0].code):fresh.length>1?t.newMany(fresh.length):"";
    const restoreText=t.restore+(summary?" · "+(fresh.length===1?t.newMany(1):summary):"");
@@ -74,9 +80,9 @@
    close.setAttribute("aria-label",t.close);close.title=t.close;
   }
   function showGreeting(open,focus=false){speech.hidden=!open;toggle.setAttribute("aria-expanded",String(open));updateLabels();if(focus)toggle.focus()}
-  function setCompact(value,save=false){compact=value;root.dataset.compact=String(value);row.hidden=value;restore.hidden=!value;if(value){showGreeting(false);tapMotion?.cancel();blinkMotion?.cancel();try{handMove?.endElement?.()}catch{}}else updateLabels();scheduleBlink();if(save)try{localStorage.setItem(key,value?"1":"0")}catch{}}
-  let tapMotion=null,blinkMotion=null,blinkTimer,lastWave=-Infinity;
-  function allowMotion(){return !compact&&!document.hidden&&!document.querySelector("dialog[open]")&&!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches}
+  function setCompact(value,save=false){compact=value;root.dataset.compact=String(value);row.hidden=value;restore.hidden=!value;if(value){showGreeting(false);tapMotion?.cancel();blinkMotion?.cancel();dockMotion?.cancel();try{handMove?.endElement?.()}catch{}}else{updateLabels();if(floating&&root.dataset.floating==="true"&&place(corner,false,false)===false)setFloating(false,true)}scheduleBlink();scheduleRoam();if(save)try{localStorage.setItem(key,value?"1":"0")}catch{}}
+  let tapMotion=null,blinkMotion=null,blinkTimer,lastWave=-Infinity,roamTimer,drag=null,suppressClickUntil=0,lastInteraction=Date.now(),placementRAF=0,dockMotion=null;
+  function allowMotion(){return !compact&&!document.hidden&&!drag&&!root.dataset.externalDrag&&!root.dataset.blocked&&!document.querySelector("dialog[open]")&&!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches}
   function blink(){
    if(!allowMotion()||!rigReady||!blinkReady||!blinkLayer?.animate)return;
    blinkMotion?.cancel();blinkMotion=blinkLayer.animate([{opacity:0},{opacity:1,offset:.13},{opacity:1,offset:.84},{opacity:0}],{duration:150,easing:"linear"});
@@ -88,15 +94,53 @@
   function wave(){
    if(!allowMotion()||img.hidden)return;
    const now=Date.now();if(now-lastWave<1500)return;lastWave=now;
-   tapMotion?.cancel();if(rigReady&&handMove?.beginElement)try{handMove.beginElement()}catch{}blink();scheduleBlink()
+   tapMotion?.cancel();if(rigReady&&handMove?.beginElement)try{handMove.beginElement()}catch{}blink();scheduleBlink();scheduleRoam()
    if(visual.animate)tapMotion=visual.animate([{transform:"translateY(0) rotate(0) scale(1)"},{transform:"translateY(-3px) rotate(-1deg) scale(1.018)",offset:.33},{transform:"translateY(-1px) rotate(1deg) scale(1.006)",offset:.7},{transform:"translateY(0) rotate(0) scale(1)"}],{duration:820,easing:"cubic-bezier(.25,.7,.35,1)"});
   }
-  toggle.addEventListener("click",()=>{showGreeting(speech.hidden);wave()});
+  toggle.addEventListener("click",()=>{if(Date.now()<suppressClickUntil)return;showGreeting(speech.hidden);wave()});
   const motion=window.matchMedia?.("(prefers-reduced-motion: reduce)");
-  motion?.addEventListener?.("change",e=>{if(e.matches){tapMotion?.cancel();blinkMotion?.cancel();try{handMove?.endElement?.()}catch{}}scheduleBlink()});
+  motion?.addEventListener?.("change",e=>{if(e.matches){tapMotion?.cancel();blinkMotion?.cancel();dockMotion?.cancel();try{handMove?.endElement?.()}catch{}}scheduleBlink();scheduleRoam()});
+  function saveFloat(){try{localStorage.setItem(floatKey,JSON.stringify({floating,corner,roam}))}catch{}}
+  function viewport(){return {w:window.visualViewport?.width||window.innerWidth||0,h:window.visualViewport?.height||window.innerHeight||0}}
+  function candidate(c){root.dataset.corner=c;const r=row.getBoundingClientRect();return {x:r.left,y:r.top,w:r.width,h:r.height}}
+  function safeCorner(c){if(!document.elementsFromPoint)return true;const a=candidate(c);if(!a.w||!a.h)return true;for(const [x,y] of [[a.x+a.w/2,a.y+a.h/2],[a.x+5,a.y+5],[a.x+a.w-5,a.y+5],[a.x+5,a.y+a.h-5],[a.x+a.w-5,a.y+a.h-5]]){
+   for(const el of document.elementsFromPoint(x,y)){if(root.contains(el))continue;const action=el.closest?.("button,a[href],input,select,textarea,summary,[role=button],.donate-qrbox,dialog[open],#suggest-board");if(action&&!root.contains(action))return false;}
+  }return true}
+  function pickCorner(preferred){return [preferred,...corners.filter(c=>c!==preferred)].find(safeCorner)||null}
+  function place(preferred,animate=false,save=false){
+   if(!floating||compact)return;
+   const before=animate?root.getBoundingClientRect():null;
+   root.style.removeProperty("--mam-x");root.style.removeProperty("--mam-y");delete root.dataset.dragging;
+   const chosen=pickCorner(preferred);if(!chosen){root.dataset.corner=corner;root.dataset.blocked="true";return false}
+   delete root.dataset.blocked;corner=chosen;root.dataset.corner=corner;if(save)saveFloat();
+   if(before&&allowMotion()&&root.animate){const after=root.getBoundingClientRect(),dx=before.left-after.left,dy=before.top-after.top;if(Math.abs(dx)+Math.abs(dy)>2){dockMotion?.cancel();root.dataset.traveling="true";const anim=root.animate([{transform:"translate("+dx+"px,"+dy+"px)"},{transform:"none"}],{duration:Math.min(650,Math.max(220,(Math.abs(dx)+Math.abs(dy))*.45)),easing:"cubic-bezier(.2,.7,.35,1)"});dockMotion=anim;const done=()=>{if(dockMotion===anim)delete root.dataset.traveling};if(anim.finished)anim.finished.then(done,done);else done()}}return true;
+  }
+  function setFloating(value,save=false){
+   floating=value;if(!value){dockMotion?.cancel();delete root.dataset.traveling}root.dataset.floating=String(value);root.dataset.corner=corner;modePanel.hidden=!value;showGreeting(false);
+   if(value)speech.append(notice);else{root.insertBefore(notice,restore);delete root.dataset.blocked}
+   if(value&&place(corner,false,save)===false&&save){floating=false;root.dataset.floating="false";modePanel.hidden=true;root.insertBefore(notice,restore);delete root.dataset.blocked;updateLabels()}if(save)saveFloat();scheduleRoam();
+  }
+  function scheduleRoam(){
+   clearTimeout(roamTimer);if(!floating||!roam||!allowMotion())return;
+   roamTimer=setTimeout(()=>{if(floating&&roam&&allowMotion()&&Date.now()-lastInteraction>4000&&speech.hidden){const next=corners[(corners.indexOf(corner)+1)%corners.length];place(next,true,true);wave()}scheduleRoam()},18000+Math.random()*8000);
+  }
+  function checkPlacement(){if(placementRAF||!floating||compact||drag||!speech.hidden)return;placementRAF=requestAnimationFrame(()=>{placementRAF=0;place(corner,false,false);scheduleRoam()})}
+  floatButton.addEventListener("click",()=>{setFloating(true,true);(floating?toggle:floatButton).focus()});
+  dockButton.addEventListener("click",()=>{setFloating(false,true);floatButton.focus()});
+  cornerButton.addEventListener("click",()=>{lastInteraction=Date.now();showGreeting(false);place(corners[(corners.indexOf(corner)+1)%corners.length],true,true);toggle.focus()});
+  roamButton.addEventListener("click",()=>{roam=!roam;saveFloat();updateLabels();scheduleRoam();if(!roam)dockMotion?.cancel()});
+  floatHide.addEventListener("click",()=>{setCompact(true,true);restore.focus()});
+  toggle.addEventListener("pointerdown",e=>{if(!floating||compact||e.isPrimary===false||e.button!==0)return;const rect=root.getBoundingClientRect();drag={id:e.pointerId,x:e.clientX,y:e.clientY,left:rect.left,top:rect.top,moved:false};lastInteraction=Date.now();dockMotion?.cancel();try{toggle.setPointerCapture(e.pointerId)}catch{}});
+  toggle.addEventListener("pointermove",e=>{if(!drag||drag.id!==e.pointerId)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(!drag.moved&&Math.hypot(dx,dy)<8)return;drag.moved=true;showGreeting(false);root.dataset.dragging="true";const v=viewport(),r=row.getBoundingClientRect();root.style.setProperty("--mam-x",Math.max(10,Math.min(v.w-r.width-10,drag.left+dx))+"px");root.style.setProperty("--mam-y",Math.max(10,Math.min(v.h-r.height-10,drag.top+dy))+"px")});
+  function endDrag(e){if(!drag||drag.id!==e.pointerId)return;const moved=drag.moved;drag=null;if(moved){suppressClickUntil=Date.now()+450;const r=root.getBoundingClientRect(),v=viewport(),chosen=(r.top+r.height/2<v.h/2?"t":"b")+(r.left+r.width/2<v.w/2?"l":"r");place(chosen,true,true)}try{toggle.releasePointerCapture(e.pointerId)}catch{}scheduleRoam()}
+  toggle.addEventListener("pointerup",endDrag);toggle.addEventListener("pointercancel",endDrag);toggle.addEventListener("lostpointercapture",endDrag);
+  window.addEventListener("resize",checkPlacement,{passive:true});window.visualViewport?.addEventListener("resize",checkPlacement,{passive:true});
+  document.addEventListener("scroll",()=>{lastInteraction=Date.now();checkPlacement()},{passive:true,capture:true});
+  document.addEventListener("dragstart",e=>{if(!root.contains(e.target)){lastInteraction=Date.now();root.dataset.externalDrag="true"}},{passive:true});
+  for(const type of ["dragend","drop"])document.addEventListener(type,()=>{delete root.dataset.externalDrag;lastInteraction=Date.now();checkPlacement()},{passive:true});
   // React only to meaningful click controls; do not consume any gameplay/library events.
   let pointer=null,dragged=false;
-  document.addEventListener("pointerdown",e=>{if(e.isPrimary===false||e.button!==0)return;pointer={id:e.pointerId,x:e.clientX,y:e.clientY};dragged=false},{passive:true});
+  document.addEventListener("pointerdown",e=>{lastInteraction=Date.now();if(e.isPrimary===false||e.button!==0)return;pointer={id:e.pointerId,x:e.clientX,y:e.clientY};dragged=false},{passive:true});
   document.addEventListener("pointermove",e=>{if(pointer&&pointer.id===e.pointerId&&Math.hypot(e.clientX-pointer.x,e.clientY-pointer.y)>12)dragged=true},{passive:true});
   document.addEventListener("pointercancel",()=>{pointer=null;dragged=true},{passive:true});
   document.addEventListener("dragstart",()=>{dragged=true},{passive:true});
@@ -119,12 +163,12 @@
    if(fresh.length){const next=fresh.reduce((min,x)=>Math.min(min,Date.parse(x.addedAt)+freshWindow,x.expiresAt===null?Infinity:Date.parse(x.expiresAt)),Infinity);expiryTimer=setTimeout(refreshFresh,Math.max(20,next-now+20))}
   }
   window.addEventListener("bhh:giftcodes",e=>{if(Array.isArray(e.detail)){rows=e.detail;refreshFresh()}});
-  document.addEventListener("visibilitychange",()=>{if(!document.hidden)refreshFresh();else{tapMotion?.cancel();blinkMotion?.cancel();try{handMove?.endElement?.()}catch{}}scheduleBlink()});
+  document.addEventListener("visibilitychange",()=>{if(!document.hidden){refreshFresh();checkPlacement()}else{tapMotion?.cancel();blinkMotion?.cancel();try{handMove?.endElement?.()}catch{}}scheduleBlink();scheduleRoam()});
   window.addEventListener("bhh:language",updateLabels);
-  window.addEventListener("bhh:route-leave",()=>showGreeting(false));
-  window.addEventListener("bhh:route",updateLabels);
-  window.addEventListener("storage",e=>{if(e.key===key)setCompact(e.newValue==="1")});
-  setCompact(compact);updateLabels();window.BHHGiftRefresh?.();
+  window.addEventListener("bhh:route-leave",()=>{showGreeting(false);drag=null;delete root.dataset.dragging;delete root.dataset.externalDrag;lastInteraction=Date.now();root.style.removeProperty("--mam-x");root.style.removeProperty("--mam-y")});
+  window.addEventListener("bhh:route",()=>{updateLabels();checkPlacement()});
+  window.addEventListener("storage",e=>{if(e.key===key)setCompact(e.newValue==="1");if(e.key===floatKey)try{const f=JSON.parse(e.newValue||"null");if(f){corner=corners.includes(f.corner)?f.corner:"br";roam=f.roam===true;setFloating(f.floating===true)}}catch{}});
+  setCompact(compact);setFloating(floating);updateLabels();window.BHHGiftRefresh?.();
  }
  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init,{once:true});else init();
 })();
