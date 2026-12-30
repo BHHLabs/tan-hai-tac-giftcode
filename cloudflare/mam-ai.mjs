@@ -1,3 +1,8 @@
+import metaData from "../meta.json" with {type:"json"};
+import teamData from "../team-members.json" with {type:"json"};
+import itemData from "../items.json" with {type:"json"};
+import codeData from "../giftcodes.json" with {type:"json"};
+import fleetData from "./mam-ai-fleet.json" with {type:"json"};
 // BHH Mam AI: bounded, extractive selection from public HTDC facts only.
 export const MODEL="@cf/google/gemma-4-26b-a4b-it";
 export const GLOBAL_LIMIT=100,SESSION_LIMIT=5,MAX_OUTPUT=180;
@@ -71,14 +76,10 @@ export async function readLimited(stream,limit){
  try{while(true){const {done,value}=await reader.read();if(done)break;size+=value.length;if(size>limit){await reader.cancel();throw Error("size")}parts.push(value)}}finally{reader.releaseLock()}
  const all=new Uint8Array(size);let p=0;for(const chunk of parts){all.set(chunk,p);p+=chunk.length}return dec.decode(all)
 }
-export async function getPublic(path){
- if(!PATHS.has(path))throw Error("path");
- const res=await fetch(new URL(path,ROOT),{redirect:"error",signal:AbortSignal.timeout(6500),headers:{Accept:path.endsWith(".json")?"application/json":"text/javascript"}});
- if(!res.ok||Number(res.headers.get("content-length")||0)>230000)throw Error("source");
- const text=await readLimited(res.body,230000);
- if(path==="fleet.js"){const m=text.match(/^const data=(.+?),root=document.querySelector/m);if(!m)throw Error("fleet schema");return JSON.parse(m[1])}
- return JSON.parse(text)
-}
+// Wrangler bundles the same public JSON used by the site on every main deployment.
+const PUBLIC_DATA={"meta.json":metaData,"team-members.json":teamData,"items.json":itemData,"giftcodes.json":codeData,"fleet.js":fleetData};
+export async function getPublic(path){if(!PATHS.has(path)||!Object.hasOwn(PUBLIC_DATA,path))throw Error("path");return PUBLIC_DATA[path]}
+
 function factText(x,max=240){if(typeof x!=="string")return "";const s=clean(x);if(!s||[...s].length>max||PRIVATE.test(s)||/[\`{}<>]/.test(s))return "";return s}
 const unique=(rows,name)=>{const found=rows.filter(r=>typeof r?.name==="string"&&fold(r.name)===name);return found.length===1?found[0]:null};
 const tier=n=>Number.isInteger(n)&&n>=0&&n<=5?"T"+n:"chưa rõ";

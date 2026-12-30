@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import {DatabaseSync} from "node:sqlite";
-import {MODEL,GLOBAL_LIMIT,SESSION_LIMIT,MAX_OUTPUT,parseIntent,mamAiPublic,mamAiAdmin,retrieve} from "../cloudflare/mam-ai.mjs";
+import {MODEL,GLOBAL_LIMIT,SESSION_LIMIT,MAX_OUTPUT,parseIntent,mamAiPublic,mamAiAdmin,retrieve,getPublic} from "../cloudflare/mam-ai.mjs";
 const sql=new DatabaseSync(":memory:");
 function wrap(query,args=[]){return {bind(...a){return wrap(query,a)},async run(){const r=sql.prepare(query).run(...args);return {meta:{changes:r.changes}}},async first(){return sql.prepare(query).get(...args)},async all(){return {results:sql.prepare(query).all(...args)}}}}
 const db={prepare:wrap,async batch(stmts){return Promise.all(stmts.map(s=>s.run()))}};
@@ -35,4 +35,5 @@ date=new Date(date.getTime()+86400000);assert.equal((await ask("Kuma có nên nu
 assert.equal((await ask("Kuma có nên nuôi không?",{originOverride:"https://other.example"})).status,403);
 assert.equal((await admin("POST",{action:"enabled",enabled:false})).status,200);assert.equal((await ask("Kuma có nên nuôi không?",{n:22})).mode,"local");assert.equal(calls,GLOBAL_LIMIT+1);
 const rows=sql.prepare("SELECT * FROM mam_ai_usage").all();assert.equal(rows.length,1);assert(rows.every(r=>/^[0-9a-f]{64}$/.test(r.session_key)));assert.equal(Object.keys(rows[0]).length,3);
+for(const q of ["Kuma có nên nuôi không?","Kuma hợp đội hình nào?","Kỹ năng của Aokiji","Đội hình First Freeze","Tàu Red Force","Lõi Thermal Reactor","Vật phẩm Trainee Pants","Giftcode mới"]){assert(await retrieve(parseIntent(q),getPublic),q)}
 console.log("PASS: 12 blocked/no-AI, 10 local FAQ/entities, consent, 5/session, 100/day atomic SQL, UTC rollover, auth-origin, injection output ignored, fallback, data minimization; calls were mocked only.");

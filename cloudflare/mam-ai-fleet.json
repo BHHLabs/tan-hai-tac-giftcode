@@ -1,0 +1,271 @@
+{
+  "ships": [
+    {
+      "id": 4,
+      "name": "Perfume Yuda",
+      "role": "Hồi HP và phòng thủ",
+      "levels": [
+        {
+          "level": 1,
+          "description": "Gây 1.025 sát thương lên 1 địch ngẫu nhiên. Hồi 5% HP cho 3 đồng minh ngẫu nhiên."
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "name": "Snapper Head",
+      "role": "Hồi nộ và câm lặng",
+      "levels": [
+        {
+          "level": 1,
+          "description": "Gây 1.625 sát thương lên 2 địch ngẫu nhiên. +11 nộ cho 2 đồng minh ngẫu nhiên."
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "name": "Thousand Sunny",
+      "role": "Choáng và sát thương chuẩn",
+      "levels": [
+        {
+          "level": 1,
+          "description": "Gây 1.765 sát thương lên 2 địch ngẫu nhiên. 6% xác suất gây choáng trong 2 lượt."
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "name": "Red Force",
+      "role": "Độc và sát thương duy trì",
+      "levels": [
+        {
+          "level": 1,
+          "description": "Gây 1.024 sát thương lên địch hàng trước. Gây độc (456 sát thương, 3 lượt)."
+        }
+      ]
+    }
+  ],
+  "cores": [
+    {
+      "id": 1,
+      "name": "Thermal Reactor",
+      "vi": "Lò Phản Ứng Nhiệt",
+      "verifiedVI": true,
+      "role": "Đội đốt",
+      "levels": [
+        {
+          "level": 0,
+          "description": "Đầu lượt chẵn: mỗi địch đang bị đốt bị gỡ tối đa 1 buff chỉ số và chịu sát thương xuyên khiên bằng 130% công lõi. Sau đó đốt 2 địch có công cao nhất: 55% công lõi cuối mỗi lượt trong 3 lượt."
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "name": "Cloud Brain",
+      "vi": "Não Đám Mây",
+      "verifiedVI": false,
+      "role": "Đội đốt, độc, chảy máu",
+      "levels": [
+        {
+          "level": 0,
+          "description": "Đầu lượt lẻ: khiến 2 địch ngẫu nhiên chảy máu (40% công lõi cuối lượt), đồng thời đánh dấu Trace Code toàn địch trong 2 lượt. Kiểm tra ba hiệu ứng đốt, độc, chảy máu; có 1/2/3 loại thì gây thêm sát thương xuyên khiên 25/65/120% công lõi cuối lượt."
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "name": "Stella-06 Network",
+      "vi": "Mạng Stella-06",
+      "verifiedVI": false,
+      "role": "Hồi nộ · đa dụng",
+      "levels": [
+        {
+          "level": 0,
+          "description": "Đầu lượt lẻ: toàn đội hồi 15 nộ, tăng 5% công và 6% sát thương gây ra trong 1 lượt."
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "name": "Awakening Protocol",
+      "vi": "Giao Thức Thức Tỉnh",
+      "verifiedVI": false,
+      "role": "Dồn nộ cho chủ lực",
+      "levels": [
+        {
+          "level": 0,
+          "description": "Đầu lượt chẵn: đánh 2 địch có nhiều nộ nhất, gây 110% công lõi cộng 1,25% công cho mỗi điểm nộ của mục tiêu; lấy tối đa 15 nộ từ mỗi địch và chuyển cho đồng minh công cao nhất."
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "name": "Pacifista Mark-III",
+      "vi": "Pacifista Mark-III",
+      "verifiedVI": false,
+      "role": "Vượt ải · boss",
+      "levels": [
+        {
+          "level": 0,
+          "description": "Đầu trận: chủ lực công cao nhất nhận khóa mục tiêu 15 lượt. Đầu lượt chẵn: nếu còn ít nhất 4 địch, đánh toàn địch 90% công của người mang dấu, mỗi mục tiêu có 40% xác suất giảm thời gian buff/dấu ấn 1 lượt. Nếu còn 1–3 địch, đánh địch ít HP nhất bằng 320% công, xuyên khiên."
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "name": "Sea Beast",
+      "vi": "Hải Thú",
+      "verifiedVI": false,
+      "role": "Đội hàng trước nhiều HP",
+      "levels": [
+        {
+          "level": 0,
+          "description": "Đầu trận: đồng minh hàng trước nhận dấu Hải Vương 3 lượt. Cuối lượt, mỗi người mang dấu gây sóng chia đều sát thương bằng 10% HP tối đa (tối đa 150% công) lên địch còn sống, rồi hồi 3% HP tối đa của người mang dấu cho 1 đồng minh khác ít HP nhất."
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "name": "Synthetic Green Blood",
+      "vi": "Huyết Xanh Tổng Hợp",
+      "verifiedVI": false,
+      "role": "Đấu người chơi · giảm công & câm lặng",
+      "levels": [
+        {
+          "level": 0,
+          "description": "Đầu lượt lẻ: giảm 10% công của 1 địch có công cao nhất trong 1 lượt; mỗi địch có 40% xác suất câm lặng 1 lượt, không tung được kỹ năng nộ."
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "name": "Vegaforce-01 Chamber",
+      "vi": "Buồng Vegaforce-01",
+      "verifiedVI": false,
+      "role": "Đấu người chơi · chống nộ",
+      "levels": [
+        {
+          "level": 0,
+          "description": "Đầu lượt lẻ: 2 địch nhiều nộ nhất mất 20 nộ và giảm 5% hiệu quả hồi nộ trong 1 lượt."
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "name": "Kizaru Laser",
+      "vi": "Tia Laser Kizaru",
+      "verifiedVI": true,
+      "role": "Sát thương chuẩn",
+      "levels": [
+        {
+          "level": 0,
+          "description": "Đầu trận: đặt bẫy photon lên 3 địch ngẫu nhiên trong 4 lượt. Đòn thường, kỹ năng nộ và nội tại có 15% xác suất kích sát thương chuẩn bằng 7% HP tối đa mục tiêu, tối đa 1.250% công lõi. Sau khi gây sát thương, bẫy biến mất."
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "name": "Lineage Serum",
+      "vi": "Huyết Thanh Dòng Dõi",
+      "verifiedVI": true,
+      "role": "Kết liễu mục tiêu thấp máu",
+      "levels": [
+        {
+          "level": 0,
+          "description": "Cuối lượt lẻ: đánh 2 địch ít HP nhất bằng 155% công lõi, cộng 4% HP mục tiêu đã mất. Phần cộng thêm không chí mạng, giới hạn 60% công lõi."
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "name": "Magnetic Armor",
+      "vi": "Giáp Từ Trường",
+      "verifiedVI": true,
+      "role": "Sát thương kéo dài",
+      "levels": [
+        {
+          "level": 0,
+          "description": "Đầu lượt lẻ: đồng minh công cao nhất nhận từ hóa trong 1 lượt; đánh thường, nộ và nội tại gắn ngẫu nhiên một trong ba hiệu ứng đốt, độc, chảy máu, gây 15% công người mang dấu mỗi cuối lượt trong 2 lượt."
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "name": "DOM Thruster",
+      "vi": "Phản Lực DOM",
+      "verifiedVI": true,
+      "role": "Đánh hàng trước",
+      "levels": [
+        {
+          "level": 0,
+          "description": "Đầu lượt chẵn: gây 200% công lõi lên mỗi địch hàng trước."
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "name": "Optical Arm",
+      "vi": "Cánh Tay Quang Học",
+      "verifiedVI": true,
+      "role": "Đánh hàng sau",
+      "levels": [
+        {
+          "level": 0,
+          "description": "Đầu lượt chẵn: gây 100% công lõi lên mỗi địch hàng sau."
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "name": "Egghead Analysis Goggles",
+      "vi": "Kính Phân Tích Egghead",
+      "verifiedVI": true,
+      "role": "Hỗ trợ sống sót",
+      "levels": [
+        {
+          "level": 0,
+          "description": "Trong 15 lượt đầu, khi có đồng minh dưới 50% HP tối đa, hồi 6% HP tối đa của đồng minh ít HP nhất. Tối đa 1 lần mỗi lượt, 3 lần mỗi trận."
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "name": "Reflective Bubble Gun",
+      "vi": "Súng Bong Bóng Phản Xạ",
+      "verifiedVI": true,
+      "role": "Khống chế",
+      "levels": [
+        {
+          "level": 0,
+          "description": "Đầu lượt chẵn: gắn bong bóng phong ấn lên 1 địch ngẫu nhiên trong 1 lượt; đòn thường và kỹ năng nộ của chúng có 45% xác suất thất bại. Mỗi địch tối đa nhận 2 lần trong trận."
+        }
+      ]
+    },
+    {
+      "id": 16,
+      "name": "Frontier Dome Shield",
+      "vi": "Lá Chắn Vòm Biên Giới",
+      "verifiedVI": true,
+      "role": "Chống khống chế và DoT",
+      "levels": [
+        {
+          "level": 0,
+          "description": "Đầu lượt lẻ: xóa tối đa 1 tầng sát thương duy trì khỏi mỗi đồng minh trong 2 đồng minh ngẫu nhiên. Mỗi người có 40% xác suất nhận 1 tầng bộ lọc năng lượng trong 1 lượt; chặn khống chế và DoT của kỹ năng đầu tiên có hiệu ứng tương ứng rồi mất."
+        }
+      ]
+    },
+    {
+      "id": 17,
+      "name": "Snow Island Thermal Core",
+      "vi": "Lõi Nhiệt Đảo Tuyết",
+      "verifiedVI": true,
+      "role": "Chống hồi phục",
+      "levels": [
+        {
+          "level": 0,
+          "description": "Đầu lượt chẵn: 2 địch ngẫu nhiên bị giảm 75 tốc, 20% hiệu quả hồi máu và 8% công trong 2 lượt."
+        }
+      ]
+    }
+  ]
+}
