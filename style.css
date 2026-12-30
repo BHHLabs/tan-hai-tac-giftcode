@@ -360,3 +360,7 @@ html[data-theme=dark] .code-refresh-status[data-state="error"]{color:#ffb198}
  :is(.btn,.copy,.theme-toggle,.sea-music-toggle,.sea-music-list-toggle,.hero-equip-action,.hero-studio-tab,.hero-exclusive-milestone,.fleet-card,.team-pick,.hero-card-button,.suggest-slot-button,.suggest-hero-pick,.suggest-remove,.filters button,.suggest-element-filters button,.site-stars button,.tabs a,.handbook-topic-group a,.catalogue-controls button,[id="item-pagination"] button):is(:hover,:active){transform:none!important}
  .copy.copied,.code-refresh[aria-busy="true"] svg{animation:none!important}
 }
+
+/* Fireworks and falling blossoms start only within an explicitly scheduled event. */
+html:not([data-season-effects="on"]) :is(.hero-eff,.bhh-falling-flowers){display:none!important}
+@media(prefers-reduced-motion:reduce){html :is(.hero-eff,.bhh-falling-flowers){display:none!important}}
