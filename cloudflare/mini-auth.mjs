@@ -1,6 +1,7 @@
 // Firebase bearer authentication: the Worker never accepts or stores a password or email.
 // References: firebase.google.com/docs/auth/admin/verify-id-tokens
-const CERTS="https://www.googleapis.com/robot/v1/metadata/x509/securetoken@system.gserviceaccount.com";
+const CERTS="https://www.googleapis.com/robot/v1/metadata/x509/securetoken@system.gserviceaccount.com",JWKS="https://www.googleapis.com/service_accounts/v1/jwk/securetoken@system.gserviceaccount.com",LOOKUP="https://identitytoolkit.googleapis.com/v1/accounts:lookup";
+const unavailable=()=>new AccountError("Dịch vụ xác thực Firebase tạm thời không khả dụng.",503);
 const te=new TextEncoder();
 const origin="https://giftcode.bhh.io.vn";
 const hex=b=>Array.from(new Uint8Array(b),x=>x.toString(16).padStart(2,"0")).join("");
@@ -22,18 +23,25 @@ export function certSPKI(pem){
  if(f.tag!==48||f.end>tbs.end)throw deny();return bytes.slice(f.start,f.end)
 }
 let cache={expires:0,keys:{},fetched:0};
-async function publicKeys(now){if(cache.expires>now)return cache.keys;
- const r=await fetch(CERTS,{redirect:"error"});if(!r.ok)throw new AccountError("Dịch vụ đăng nhập tạm thời không khả dụng.",503);
- const keys=await r.json();if(!keys||typeof keys!=="object"||Array.isArray(keys)||Object.keys(keys).length>20)throw deny();
- const ttl=Number((r.headers.get("Cache-Control")||"").match(/max-age=(\d+)/i)?.[1]||"60");
- cache={expires:now+Math.max(10,Math.min(86400,ttl))*1000,keys,fetched:now};return keys
+async function publicKeys(now,kid){
+ if(cache.expires>now&&(Object.hasOwn(cache.keys,kid)||now-cache.fetched<60000))return cache.keys;
+ for(const url of [CERTS,JWKS]){
+  try{const r=await fetch(url,{redirect:"error",signal:AbortSignal.timeout(3000)});if(!r.ok)continue;
+   const raw=await r.json();let keys;
+   if(url===CERTS){if(!raw||typeof raw!=="object"||Array.isArray(raw))continue;keys=Object.fromEntries(Object.entries(raw).filter(([k,v])=>/^[A-Za-z0-9_-]{1,128}$/.test(k)&&typeof v==="string"&&v.startsWith("-----BEGIN CERTIFICATE-----")))}
+   else{if(!Array.isArray(raw?.keys))continue;keys=Object.fromEntries(raw.keys.filter(k=>k?.kty==="RSA"&&k.alg==="RS256"&&k.use==="sig"&&/^[A-Za-z0-9_-]{1,128}$/.test(k.kid||"")&&/^[A-Za-z0-9_-]{250,1000}$/.test(k.n||"")&&/^[A-Za-z0-9_-]{1,10}$/.test(k.e||"")).map(k=>[k.kid,{kty:"RSA",alg:"RS256",n:k.n,e:k.e,ext:true,key_ops:["verify"]}]))}
+   if(!Object.keys(keys).length||Object.keys(keys).length>20)continue;
+   const ttl=Number((r.headers.get("Cache-Control")||"").match(/max-age=(\d+)/i)?.[1]||"60"),age=Number(r.headers.get("Age")||0);
+   cache={expires:now+Math.max(0,Math.min(86400,ttl-(Number.isFinite(age)?age:0)))*1000,keys,fetched:now};return keys;
+  }catch{}
+ }throw unavailable()
 }
 export async function verifyFirebase(token,project,now=Date.now(),keyLoader=publicKeys){
  if(typeof token!=="string"||token.length>8192)throw deny();const parts=token.split(".");if(parts.length!==3)throw deny();
  const h=decode(parts[0]),c=decode(parts[1]),t=Math.floor(now/1000);
  if(!h||h.alg!=="RS256"||typeof h.kid!=="string"||!/^[A-Za-z0-9_-]{1,128}$/.test(h.kid)||h.jku||h.x5u||h.crit||h.jwk||!c||c.aud!==project||c.iss!=="https://securetoken.google.com/"+project||typeof c.sub!=="string"||!c.sub||c.sub.length>128||!Number.isSafeInteger(c.exp)||c.exp<=t||c.exp>t+3700||!Number.isSafeInteger(c.iat)||c.iat>t+30||c.iat<t-3700||!Number.isSafeInteger(c.auth_time)||c.auth_time>t+30||c.auth_time>c.iat+30||c.firebase?.tenant||!["google.com","password"].includes(c.firebase?.sign_in_provider))throw deny();
- const keys=await keyLoader(now);if(!Object.hasOwn(keys,h.kid)||typeof keys[h.kid]!=="string")throw deny();
- const key=await crypto.subtle.importKey("spki",certSPKI(keys[h.kid]),{name:"RSASSA-PKCS1-v1_5",hash:"SHA-256"},false,["verify"]);
+ const keys=await keyLoader(now,h.kid);if(!Object.hasOwn(keys,h.kid))throw deny();
+ const publicKey=keys[h.kid];const key=await crypto.subtle.importKey(typeof publicKey==="string"?"spki":"jwk",typeof publicKey==="string"?certSPKI(publicKey):publicKey,{name:"RSASSA-PKCS1-v1_5",hash:"SHA-256"},false,["verify"]);
  if(!await crypto.subtle.verify("RSASSA-PKCS1-v1_5",key,b64(parts[2]),te.encode(parts[0]+"."+parts[1])))throw deny();
  if(c.email_verified!==true)throw new AccountError("Hãy xác minh email trước khi sử dụng phòng chat.",403);
  return c.sub; // never return email/profile or token
@@ -50,9 +58,19 @@ function namesUpdate(db,actor,nickname,now,guard=null){const where=guard?" AND E
 
 export async function accountState(env){const cfg=config(env),db=env.STATS_DB;if(!db)return {available:false,required:true};if(cfg&&!(await tableExists(db,"mini_accounts")))await ensure(db);return {available:!!cfg,required:true,...(cfg?{config:cfg}:{})}}
 async function actorFor(req,env,cfg){const a=req.headers.get("Authorization")||"";if(!a.startsWith("Bearer "))throw deny();
- const uid=await verifyFirebase(a.slice(7),cfg.projectId);if(typeof env.ADMIN_PASSWORD!=="string"||env.ADMIN_PASSWORD.length<20)throw new AccountError("Dịch vụ tài khoản chưa sẵn sàng.",503);
+ const token=a.slice(7);let uid;try{uid=await verifyFirebase(token,cfg.projectId)}catch(e){if(!(e instanceof AccountError)||e.status!==503)throw e;uid=await lookupVerified(token,cfg)}if(typeof env.ADMIN_PASSWORD!=="string"||env.ADMIN_PASSWORD.length<20)throw new AccountError("Dịch vụ tài khoản chưa sẵn sàng.",503);
  const key=await crypto.subtle.importKey("raw",te.encode(env.ADMIN_PASSWORD),{name:"HMAC",hash:"SHA-256"},false,["sign"]);
  return hex(await crypto.subtle.sign("HMAC",key,te.encode("firebase-account:"+cfg.projectId+":"+uid)))
+}
+async function lookupVerified(token,cfg){
+ // The only fallback is the same configured Firebase Auth project. No raw token/identity is logged or persisted.
+ const claims=decode(token.split(".")[1]);let r,x;
+ try{r=await fetch(LOOKUP+"?key="+encodeURIComponent(cfg.apiKey),{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({idToken:token}),redirect:"error",signal:AbortSignal.timeout(4000)});x=await r.json()}catch{throw unavailable()}
+ if(!r.ok){if(r.status===400||r.status===401){if(/^(INVALID_ID_TOKEN|TOKEN_EXPIRED|USER_DISABLED|USER_NOT_FOUND|INVALID_USER_TOKEN|CREDENTIAL_TOO_OLD_LOGIN_AGAIN)(?:\b|:)/.test(String(x?.error?.message||"")))throw deny()}throw unavailable()}
+ const u=Array.isArray(x?.users)&&x.users.length===1?x.users[0]:null;
+ if(!u||typeof u.localId!=="string"||u.localId!==claims.sub||u.disabled===true||!Array.isArray(u.providerUserInfo)||!u.providerUserInfo.some(p=>p?.providerId===claims.firebase.sign_in_provider)||Number(u.validSince||0)>claims.auth_time)throw deny();
+ if(u.emailVerified!==true||claims.email_verified!==true)throw new AccountError("Hãy xác minh email trước khi sử dụng phòng chat.",403);
+ return u.localId
 }
 export async function verifiedAccountActor(req,env){const cfg=config(env);if(!cfg)throw new AccountError("Đăng nhập chưa sẵn sàng.",503);return actorFor(req,env,cfg)}
 export async function accountIdentity(req,env,settings){if(!req.headers.has("Authorization"))throw deny();if(!settings.available)throw new AccountError("Đăng nhập chưa sẵn sàng.",503);
