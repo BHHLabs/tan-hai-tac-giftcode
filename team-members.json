@@ -28,7 +28,9 @@
           "id": "141",
           "name": "Mihawk"
         }
-      ]
+      ],
+      "pvp": "T0",
+      "pve": "T1"
     },
     {
       "id": "pvp-rear-lock",
@@ -58,7 +60,9 @@
           "id": "142",
           "name": "Crocodile"
         }
-      ]
+      ],
+      "pvp": "T2",
+      "pve": "T3"
     },
     {
       "id": "pvp-split-verdict",
@@ -88,7 +92,9 @@
           "id": "129",
           "name": "Law"
         }
-      ]
+      ],
+      "pvp": "T0",
+      "pve": "T0"
     },
     {
       "id": "pvp-three-afflictions",
@@ -118,7 +124,9 @@
           "id": "66",
           "name": "Doc Q"
         }
-      ]
+      ],
+      "pvp": "T2",
+      "pve": "T0"
     },
     {
       "id": "pvp-tidal-guard",
@@ -148,7 +156,9 @@
           "id": "150",
           "name": "Kizaru"
         }
-      ]
+      ],
+      "pvp": "T1",
+      "pve": "T0"
     },
     {
       "id": "pvp-ignition-screen",
@@ -178,7 +188,9 @@
           "id": "150",
           "name": "Kizaru"
         }
-      ]
+      ],
+      "pvp": "T0",
+      "pve": "T1"
     },
     {
       "id": "pve-rage-engine",
@@ -208,7 +220,9 @@
           "id": "402",
           "name": "Nami N.W"
         }
-      ]
+      ],
+      "pvp": "T0",
+      "pve": "T0"
     },
     {
       "id": "pve-layered-plague",
@@ -238,7 +252,9 @@
           "id": "143",
           "name": "Akainu"
         }
-      ]
+      ],
+      "pvp": "T2",
+      "pve": "T1"
     },
     {
       "id": "pve-lone-target",
@@ -268,7 +284,9 @@
           "id": "336",
           "name": "Robin N.W"
         }
-      ]
+      ],
+      "pvp": "T1",
+      "pve": "T1"
     },
     {
       "id": "pve-chain-reaction",
@@ -298,7 +316,9 @@
           "id": "402",
           "name": "Nami N.W"
         }
-      ]
+      ],
+      "pvp": "T1",
+      "pve": "T1"
     },
     {
       "id": "pve-crown-control",
@@ -328,7 +348,9 @@
           "id": "88",
           "name": "Sabo"
         }
-      ]
+      ],
+      "pvp": "T1",
+      "pve": "T1"
     },
     {
       "id": "pve-solar-hunt",
@@ -358,7 +380,9 @@
           "id": "307",
           "name": "Brook N.W"
         }
-      ]
+      ],
+      "pvp": "T2",
+      "pve": "T1"
     },
     {
       "id": "pvp-silence-trap",
@@ -388,7 +412,9 @@
           "id": "113",
           "name": "Rayleigh"
         }
-      ]
+      ],
+      "pvp": "T1",
+      "pve": "T2"
     },
     {
       "id": "pvp-split-lock",
@@ -418,7 +444,9 @@
           "id": "307",
           "name": "Brook N.W"
         }
-      ]
+      ],
+      "pvp": "T2",
+      "pve": "T2"
     },
     {
       "id": "pvp-counter-current",
@@ -448,7 +476,9 @@
           "id": "402",
           "name": "Nami N.W"
         }
-      ]
+      ],
+      "pvp": "T0",
+      "pve": "T0"
     },
     {
       "id": "pvp-thermal-crossfire",
@@ -478,7 +508,9 @@
           "id": "150",
           "name": "Kizaru"
         }
-      ]
+      ],
+      "pvp": "T1",
+      "pve": "T0"
     },
     {
       "id": "pvp-poison-screen",
@@ -508,7 +540,9 @@
           "id": "316",
           "name": "Franky N.W"
         }
-      ]
+      ],
+      "pvp": "T1",
+      "pve": "T1"
     },
     {
       "id": "pvp-shrinking-circle",
@@ -538,7 +572,9 @@
           "id": "141",
           "name": "Mihawk"
         }
-      ]
+      ],
+      "pvp": "T1",
+      "pve": "T1"
     },
     {
       "id": "pve-backline-breach",
@@ -568,7 +604,9 @@
           "id": "307",
           "name": "Brook N.W"
         }
-      ]
+      ],
+      "pvp": "T1",
+      "pve": "T1"
     },
     {
       "id": "pve-bleeding-counter",
@@ -598,7 +636,9 @@
           "id": "66",
           "name": "Doc Q"
         }
-      ]
+      ],
+      "pvp": "T2",
+      "pve": "T1"
     },
     {
       "id": "pve-twin-tsunami",
@@ -628,7 +668,9 @@
           "id": "402",
           "name": "Nami N.W"
         }
-      ]
+      ],
+      "pvp": "T1",
+      "pve": "T0"
     },
     {
       "id": "pve-stun-relay",
@@ -658,7 +700,9 @@
           "id": "141",
           "name": "Mihawk"
         }
-      ]
+      ],
+      "pvp": "T1",
+      "pve": "T0"
     },
     {
       "id": "pve-last-pulse",
@@ -688,7 +732,9 @@
           "id": "336",
           "name": "Robin N.W"
         }
-      ]
+      ],
+      "pvp": "T1",
+      "pve": "T1"
     },
     {
       "id": "pve-ember-tide",
@@ -718,7 +764,9 @@
           "id": "307",
           "name": "Brook N.W"
         }
-      ]
+      ],
+      "pvp": "T2",
+      "pve": "T0"
     }
   ]
 }
