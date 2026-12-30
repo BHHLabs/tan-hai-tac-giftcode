@@ -16,14 +16,15 @@
  function image(url,cls,w,h){const img=el("img",cls);img.alt="";img.width=w;img.height=h;img.loading="lazy";img.referrerPolicy="no-referrer";img.addEventListener("error",()=>img.remove());img.src=url;return img}
  function portrait(r){const box=el("div","portrait"),fallback=el("span","portrait-fallback",r.name.split(" ").map(w=>w[0]).join("").slice(0,2));fallback.setAttribute("aria-hidden","true");box.append(fallback);if(avatarOK(r.avatar))box.append(image(r.avatar,"portrait-image",180,248));return box}
  function tag(key){return el("span","investment "+key,advice[key])}
- function tierText(r,m){return "T"+r[m]+(r.name==="Ace"&&m==="pve"?"*":"")}
+ const shortLevels=["Hàng đầu","Rất mạnh","Dùng tốt","Theo tình huống","Hạn chế","Ưu tiên thấp"]; const modeName=m=>m==="pvp"?"Đấu người chơi":"Vượt ải / boss";
+ function tierText(r,m){return shortLevels[r[m]]+" (T"+r[m]+")"+(r.name==="Ace"&&m==="pve"?"*":"")}
  function showHero(r,button){
   lastFocus=button;detail.replaceChildren();
   const slug=sourceOK(r.source)?r.source.split("/").pop():"",opts=Array.isArray(builds[slug])?builds[slug]:[],data=progression[slug]||{};
   const storageKey="bhh-hero-studio-v1:"+slug;let saved={};try{const v=JSON.parse(localStorage.getItem(storageKey)||"{}");if(v&&typeof v==="object"&&!Array.isArray(v))saved=v}catch{}
   let state={preset:Number.isInteger(saved.preset)&&saved.preset>=0&&saved.preset<opts.length?saved.preset:0,gear:{},notes:{}};
   const shell=el("div","hero-studio"),left=el("aside","hero-studio-character"),right=el("div","hero-studio-main"),title=el("h2","",r.name);title.id="hero-detail-title";
-  const badges=el("div","hero-mode-badges");badges.append(el("span","meta-other","PvP · "+tierText(r,"pvp")),el("span","meta-other","PvE · "+tierText(r,"pve")));
+  const badges=el("div","hero-mode-badges");badges.append(el("span","meta-other",modeName("pvp")+": "+tierText(r,"pvp")),el("span","meta-other",modeName("pve")+": "+tierText(r,"pve")));
   left.append(portrait(r),title,el("p","hero-studio-sub",r.rarity+" · "+r.element+" · "+r.role),badges);
   if(!roster)left.append(tag(group(r[mode])));
   if(sourceOK(r.source)){const link=el("a","hero-studio-source","Hồ sơ nguồn ↗");link.href=r.source;link.target="_blank";link.rel="noopener noreferrer";left.append(link)}
@@ -43,8 +44,8 @@
   function itemView(item){const box=el("div","hero-equip-preview");if(!item){box.append(el("span","hero-equip-empty","◇"),el("span","hero-subtle","Chưa trang bị"));return box}if(typeof item.img==="string"&&/^https:\/\/guragon\.com\/assets\/tan-hai-tac-dai-chien\/[\w-]+\/[\w.-]+\.png$/.test(item.img))box.append(image(item.img,"hero-equip-icon",56,56));const txt=el("div","");const a=el("a","hero-equip-name",item.name);if(/^https:\/\/guragon\.com\/tan-hai-tac-dai-chien\/[a-z-]+\/[a-z0-9-]+$/.test(item.url)){a.href=item.url;a.target="_blank";a.rel="noopener noreferrer"}txt.append(a);if(item.stat)txt.append(el("small","",viStat(item.stat)));box.append(txt);return box}
   function intro(text){panel.append(el("p","hero-subtle",text))}
   function info(){
-   const review=el("div","hero-assessment");review.append(el("h3","","Có nên đầu tư?"),el("p","",r.note),el("p","hero-subtle","PvP: "+advice[group(r.pvp)]+". PvE: "+advice[group(r.pve)]+". Tùy đội hình và tài nguyên."));
-   if(r.name==="Ace")review.append(el("p","hero-subtle","* PvE: bảng tổng T1, hồ sơ chi tiết T2; chưa thống nhất."));
+   const review=el("div","hero-assessment");review.append(el("h3","","Có nên đầu tư?"),el("p","",r.note.replace(/\bPvP\b/g,"đấu người chơi").replace(/\bPvE\b/g,"vượt ải / boss")),el("p","hero-subtle","Đấu người chơi: "+advice[group(r.pvp)]+". Vượt ải / boss: "+advice[group(r.pve)]+". Tùy đội hình và tài nguyên."));
+   if(r.name==="Ace")review.append(el("p","hero-subtle","* Vượt ải / boss: bảng tổng Rất mạnh (T1), hồ sơ chi tiết Dùng tốt (T2); chưa thống nhất."));
    panel.append(review);
    const values=(data.stats||[]).filter(x=>Array.isArray(x.values)&&x.values.length===4).at(-1);
    if(values){const board=el("div","hero-stat-board");["Công","HP","Thủ","Tốc"].forEach((label,i)=>{const card=el("div","hero-stat");card.append(el("small","",label),el("strong","",values.values[i].toLocaleString("vi-VN")));board.append(card)});panel.append(el("h3","","Chỉ số tham chiếu · "+values.star+"★ / cấp "+values.level),board);intro("Chỉ số từ hồ sơ nguồn, không phải chỉ số nhân vật của bạn.")}
@@ -54,7 +55,7 @@
   function equipment(){
    intro("Chọn riêng từng món từ các phương án đã đối chiếu cho tướng này. Tên gốc giúp tra cứu; không tính lực chiến.");const library=el("div","hero-equip-actions");for(const [label,path] of [["Kho vật phẩm ↗","../vat-pham/"],["Thiên phú ↗","../vat-pham/#thien-phu"]]){const link=el("a","hero-equip-action",label);link.href=path;link.addEventListener("click",()=>{lastFocus=null;dialog.close()});library.append(link)}panel.append(library);
    if(!opts.length){intro("Chưa có gợi ý trang bị được xác minh. Xem hồ sơ nguồn; không tự suy ra theo phẩm.");return}
-   const select=el("select","hero-build-picker");select.setAttribute("aria-label","Chọn phương án build");opts.forEach((o,i)=>{const op=el("option","",i===0?"Ưu tiên chính":"Phương án "+i);op.value=String(i);select.append(op)});select.value=String(state.preset);
+   const select=el("select","hero-build-picker");select.setAttribute("aria-label","Chọn phương án phối đồ");opts.forEach((o,i)=>{const op=el("option","",i===0?"Ưu tiên chính":"Phương án "+i);op.value=String(i);select.append(op)});select.value=String(state.preset);
    const actions=el("div","hero-equip-actions"),quick=el("button","hero-equip-action primary","Trang bị nhanh"),clear=el("button","hero-equip-action","Gỡ trang bị");quick.type=clear.type="button";actions.append(quick,clear);
    const content=el("div","hero-build-content hero-equip-grid"),summary=el("div","hero-equip-summary");panel.append(select,actions,content,summary);
    function renderSummary(){summary.replaceChildren();const match=opts.find(o=>["hat","pants","shoes","shirt"].every(k=>items(o,k)[0]&&keyOf(items(o,k)[0])===state.gear[k]));if(match){const set=match.equipment?.find(x=>x.url?.includes("/gear-sets/"));if(set)summary.append(itemView(set));else if(match.gearNote)summary.append(el("p","hero-subtle","Bộ đồ khớp phương án nguồn."))}else summary.append(el("p","hero-subtle","Đồ phối riêng: chưa xác minh hiệu ứng bộ."));
@@ -96,25 +97,25 @@
  }
  function renderFeatured(){
   const container=document.getElementById("meta-highlights");container.replaceChildren();
-  const groups=[{names:["Kuma"],title:"Kuma",note:"Ứng viên đa dụng",cls:"all"},{names:["Aokiji","Boa Hancock"],title:"Aokiji · Boa",note:"Ưu tiên PvP",cls:"pvp"},{names:["Akainu","Zoro N.W"],title:"Akainu · Zoro N.W",note:"Ưu tiên PvE",cls:"pve"}];
+  const groups=[{names:["Kuma"],title:"Kuma",note:"Ứng viên đa dụng",cls:"all"},{names:["Aokiji","Boa Hancock"],title:"Aokiji · Boa",note:"Ưu tiên đấu người chơi",cls:"pvp"},{names:["Akainu","Zoro N.W"],title:"Akainu · Zoro N.W",note:"Ưu tiên vượt ải / boss",cls:"pve"}];
   for(const g of groups){const card=el("article","summary featured-card "+g.cls),avatars=el("div","featured-avatars");for(const name of g.names){const r=rows.find(x=>x.name===name);if(!r)continue;const button=el("button","featured-avatar");button.type="button";button.setAttribute("aria-label","Xem hồ sơ nổi bật "+name);button.title=name;button.append(portrait(r));button.addEventListener("click",()=>showHero(r,button));avatars.append(button)}const label=el("div","featured-text");label.append(el("strong","small-strong",g.title),el("span","",g.note));card.append(avatars,label);container.append(card)}
  }
  function render(){
   const title=document.getElementById("meta-list-title"); title.textContent=roster?"Danh sách tướng":"Bảng xếp hạng tướng";
   document.getElementById("view-rank").setAttribute("aria-current",roster?"false":"page");document.getElementById("view-roster").setAttribute("aria-current",roster?"page":"false");
-  document.getElementById("rank-controls").hidden=roster;document.getElementById("rank-priority").hidden=roster;document.getElementById("rank-legend").hidden=roster;document.getElementById("rank-explanation").textContent=roster?"Danh sách tướng đã xác minh theo phẩm chất; bấm vào từng tướng để xem kỹ năng, vai trò và tier.":"Đây là gợi ý theo chế độ đang chọn, không phải yêu cầu nạp hoặc loại bỏ tướng đang dùng.";
+  document.getElementById("rank-controls").hidden=roster;document.getElementById("rank-priority").hidden=roster;document.getElementById("rank-legend").hidden=roster;document.getElementById("rank-explanation").textContent=roster?"Danh sách tướng đã xác minh theo phẩm chất; bấm vào từng tướng để xem kỹ năng, vai trò và mức ưu tiên.":"Đây là gợi ý theo chế độ đang chọn, không phải yêu cầu nạp hoặc loại bỏ tướng đang dùng.";
   const q=normalize(search.value.trim()),other=mode==="pvp"?"pve":"pvp",filtered=rows.filter(r=>normalize(r.name).includes(q)&&(!role.value||role.value===r.role)&&(!rarity.value||rarity.value===r.rarity)&&(roster||!priority.value||priority.value===group(r[mode]))).sort((a,b)=>a[mode]-b[mode]||a.name.localeCompare(b.name));
   grid.replaceChildren();const totals=["SSS","SS","S"].map(x=>rows.filter(r=>r.rarity===x).length+" "+x).join(" · ");count.textContent=filtered.length+" / "+rows.length+" tướng · "+totals;
   if(!filtered.length){grid.append(el("p","empty","Không tìm thấy tướng phù hợp."));return}
   if(roster){for(const [i,grade] of ["SSS","SS","S"].entries()){
    const members=filtered.filter(r=>r.rarity===grade).sort((a,b)=>a.name.localeCompare(b.name));if(!members.length)continue;
    const section=el("section","tier-group tier-row t"+i+" roster-group"),heading=el("div","tier-heading");heading.append(el("span","roster-grade",grade),el("h3","","Phẩm "+grade),el("small","tier-size",members.length+" tướng"));section.append(heading);
-   const list=el("div","tier-grid");for(const r of members){const card=el("article","meta-character"),button=el("button","hero-card-button");button.type="button";button.setAttribute("aria-label","Xem kỹ năng và thông tin "+r.name);button.append(portrait(r));const name=el("div","meta-character-info");name.append(el("h4","",r.name),el("span","meta-role",r.element+" · "+r.role),el("span","meta-other","PvP · "+tierText(r,"pvp")),el("span","meta-other","PvE · "+tierText(r,"pve")),el("span","hero-card-action","Kỹ năng & build ↗"));button.append(name);button.addEventListener("click",()=>showHero(r,button));card.append(button);list.append(card)}section.append(list);grid.append(section)}return}
+   const list=el("div","tier-grid");for(const r of members){const card=el("article","meta-character"),button=el("button","hero-card-button");button.type="button";button.setAttribute("aria-label","Xem kỹ năng và thông tin "+r.name);button.append(portrait(r));const name=el("div","meta-character-info");name.append(el("h4","",r.name),el("span","meta-role",r.element+" · "+r.role),el("span","meta-other",modeName("pvp")+": "+tierText(r,"pvp")),el("span","meta-other",modeName("pve")+": "+tierText(r,"pve")),el("span","hero-card-action","Kỹ năng & phối đồ ↗"));button.append(name);button.addEventListener("click",()=>showHero(r,button));card.append(button);list.append(card)}section.append(list);grid.append(section)}return}
   for(const tier of [...new Set(filtered.map(r=>r[mode]))]){
    const section=el("section","tier-group tier-row t"+tier),heading=el("div","tier-heading");heading.append(emblem(tier),el("h3","",levels[tier]),el("small","tier-size",filtered.filter(x=>x[mode]===tier).length+" tướng"));section.append(heading);
    const list=el("div","tier-grid");for(const r of filtered.filter(x=>x[mode]===tier)){
     const card=el("article","meta-character"),button=el("button","hero-card-button");button.type="button";button.setAttribute("aria-label","Xem kỹ năng và thông tin "+r.name);button.append(portrait(r));
-    const name=el("div","meta-character-info");name.append(el("h4","",r.name),el("span","meta-role",r.rarity+" · "+r.role),tag(group(tier)),el("span","meta-other",other.toUpperCase()+" · "+tierText(r,other)),el("span","hero-card-action","Kỹ năng & build ↗"));button.append(name);button.addEventListener("click",()=>showHero(r,button));card.append(button);list.append(card);
+    const name=el("div","meta-character-info");name.append(el("h4","",r.name),el("span","meta-role",r.rarity+" · "+r.role),tag(group(tier)),el("span","meta-other",modeName(other)+": "+tierText(r,other)),el("span","hero-card-action","Kỹ năng & phối đồ ↗"));button.append(name);button.addEventListener("click",()=>showHero(r,button));card.append(button);list.append(card);
    }section.append(list);grid.append(section);
   }
  }
