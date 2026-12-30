@@ -5,7 +5,7 @@
 .bhh-mascot button{font:inherit;color:inherit;cursor:pointer;min-height:44px;min-width:44px;border:0;border-radius:10px;background:transparent}
 .bhh-mascot button:focus-visible{outline:3px solid #16799a;outline-offset:2px}
 .bhh-mascot-toggle{display:flex;align-items:center;gap:7px;padding:0 5px;text-align:left}
-.bhh-mascot-img{width:58px;height:58px;object-fit:contain;flex:none;transform-origin:center 88%;animation:bhh-mascot-hello 1.4s ease-in-out 2}
+.bhh-mascot-img{width:58px;height:58px;object-fit:contain;flex:none;transform-origin:center 88%;animation:bhh-mascot-hello 2s ease-in-out 2}
 .bhh-mascot-copy{display:grid;line-height:1.2;gap:3px;text-align:start}
 .bhh-mascot-copy strong{font-size:13px}.bhh-mascot-copy small{font-size:11px;color:var(--muted)}
 .bhh-mascot-hide,.bhh-mascot-close{font-size:21px!important}
@@ -14,9 +14,20 @@
 .bhh-mascot-greeting p{font-size:13px;line-height:1.5;margin:2px 0;min-width:0;overflow-wrap:anywhere}
 .bhh-mascot-close{flex:none}
 .bhh-mascot-noimage .bhh-mascot-toggle{padding-inline:12px}
-@keyframes bhh-mascot-hello{0%,100%{transform:translateY(0) rotate(0)}35%{transform:translateY(-3px) rotate(-3deg)}65%{transform:translateY(-1px) rotate(2deg)}}
+@keyframes bhh-mascot-hello{0%,100%{transform:translateY(0) rotate(0) scale(1)}35%{transform:translateY(-2px) rotate(-1.5deg) scale(1.014)}65%{transform:translateY(-1px) rotate(1deg) scale(1.006)}}
 @media(hover:hover) and (pointer:fine){.bhh-mascot button:hover{background:var(--bg)}.bhh-mascot-toggle:hover .bhh-mascot-img{animation:bhh-mascot-hello .65s ease-out}}
 @media(max-width:620px){.bhh-mascot{padding-inline:13px;margin-top:6px}.bhh-mascot-img{width:48px;height:48px}}
 /* Only float in the actual side gutter: content max-width 1160px, each gutter >= 310px. */
 @media(min-width:1780px){.bhh-mascot{position:fixed;right:max(14px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom));z-index:20;padding:0;margin:0;max-width:270px}.bhh-mascot-row{padding:8px;align-self:flex-end}.bhh-mascot-toggle{flex-direction:column;padding:0 5px;gap:3px}.bhh-mascot-copy{text-align:center}.bhh-mascot-img{width:100px;height:100px}.bhh-mascot-hide{align-self:flex-start}.bhh-mascot-greeting{width:270px}}
 @media(prefers-reduced-motion:reduce){.bhh-mascot,.bhh-mascot *{animation:none!important;transition:none!important}}
+.bhh-mascot-notice{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;max-width:min(100%,320px);padding:4px 8px 4px 10px;border:1px solid #d9ac45;border-radius:10px;background:var(--paper);font-size:12px;line-height:1.3;box-shadow:var(--shadow)}
+.bhh-mascot-notice span{font-weight:750;min-width:0;overflow-wrap:anywhere;color:var(--ink)}
+.bhh-mascot-notice a{display:inline-flex;align-items:center;min-height:44px;padding:2px 5px;color:var(--ocean);font-weight:800;text-decoration:underline;text-underline-offset:2px}
+html[data-theme=dark] .bhh-mascot-notice a{color:#9ee1f5}
+.bhh-mascot-notice a:focus-visible{outline:3px solid #16799a;outline-offset:2px;border-radius:5px}
+
+.bhh-mascot-toggle{position:relative;overflow:hidden;transition:transform .16s ease,background-color .16s ease}
+.bhh-mascot-toggle:active{transform:scale(.985)}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){.bhh-mascot-toggle:hover::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(112deg,transparent 38%,#ffffff26 50%,transparent 62%);transform:translateX(-105%);animation:bhh-mascot-shine .65s ease-out both}}
+@keyframes bhh-mascot-shine{to{transform:translateX(105%)}}
+@media(prefers-reduced-motion:reduce){.bhh-mascot-toggle{transform:none;transition:none}.bhh-mascot-toggle::after{animation:none;display:none}}

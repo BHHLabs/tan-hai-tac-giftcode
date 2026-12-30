@@ -1,5 +1,5 @@
 "use strict";(()=>{
-const script=document.currentScript,root=new URL(".",script.src),routes=new Map([["", "app.js?v=13"],["huong-dan/",null],["tai-game/",null],["meta/","meta.js?v=19"],["vat-pham/","vat-pham.js?v=5"],["doi-hinh/",["teams.js?v=6","meta.js?v=19"]],["chien-ham/","fleet.js?v=6"],["cam-nang/","cam-nang.js?v=7"],["ung-ho/","donate.js?v=1"]]);let current=new URL(location.href),pending=null,serial=0;
+const script=document.currentScript,root=new URL(".",script.src),routes=new Map([["", "app.js?v=14"],["huong-dan/",null],["tai-game/",null],["meta/","meta.js?v=19"],["vat-pham/","vat-pham.js?v=5"],["doi-hinh/",["teams.js?v=6","meta.js?v=19"]],["chien-ham/","fleet.js?v=6"],["cam-nang/","cam-nang.js?v=7"],["ung-ho/","donate.js?v=1"]]);let current=new URL(location.href),pending=null,serial=0;
 function route(u){if(u.origin!==root.origin||!u.pathname.startsWith(root.pathname))return null;const path=u.pathname.slice(root.pathname.length);return routes.has(path)?path:null}
 if(route(current)===null||!document.querySelector("main"))return;
 function absolute(container,url){for(const node of container.querySelectorAll("[href],[src]"))for(const attr of ["href","src"]){const val=node.getAttribute(attr);if(!val||/^(data:|blob:|javascript:)/i.test(val))continue;try{node.setAttribute(attr,new URL(val,url).href)}catch{}}}

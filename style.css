@@ -385,3 +385,10 @@ html:not([data-season-effects="on"]) :is(.hero-eff,.bhh-falling-flowers){display
 .toast-line:before{content:none;animation:none}
 @keyframes toast-appear{from{opacity:.7;transform:translateY(-4px)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){.toast-line{animation:none}}
+
+/* Success only: Mầm celebrates the real clipboard result. Error toasts stay plain. */
+.toast{display:flex;align-items:center;gap:7px}
+.toast-mascot{width:30px;height:30px;object-fit:contain;flex:none;animation:toast-mam-wave .6s ease-in-out both}
+.toast-mascot+.toast-line{text-align:start;min-width:0}
+@keyframes toast-mam-wave{0%,100%{transform:rotate(0)}35%{transform:rotate(-7deg)}70%{transform:rotate(4deg)}}
+@media(prefers-reduced-motion:reduce){.toast-mascot{animation:none}}
