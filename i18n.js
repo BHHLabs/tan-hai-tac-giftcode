@@ -46,6 +46,7 @@
   if(k==="Mời mình một ly nước nhé! ☕")return "Buy me a drink! ☕";
   if(k==="Nếu bạn yêu quý mình và thấy Sổ Tay HTDC hữu ích, bạn có thể mời mình một ly nước hoặc một gói bánh nhỏ. Đó là lời động viên để mình tiếp tục duy trì và cập nhật ứng dụng.")return "If you enjoy my work and find the HTDC Handbook useful, you can buy me a drink or a little snack. Your support encourages me to keep maintaining and updating the app.";
   if(k==="Mọi giftcode và cẩm nang vẫn hoàn toàn miễn phí. Ủng hộ là tự nguyện, không đổi lấy quyền lợi trong game. Trang cộng đồng không yêu cầu mật khẩu, OTP, thông tin tài khoản người gửi hay xác nhận giao dịch.")return "Giftcodes and the handbook remain free. Support is voluntary and provides no in-game benefits. This community site does not ask for passwords, OTPs or senders' account information, or confirm transactions.";
+  if(k==="Cảm ơn bạn nhiều nhé!")return "Thank you so much!";
   if(k==="Cảm ơn bạn nhiều nhé! 💙")return "Thank you so much! 💙";
   if(k==="🎁 Kho báu mới cập bến!")return "🎁 New treasure has arrived!";
   if(k==="Mã mới")return "New code";

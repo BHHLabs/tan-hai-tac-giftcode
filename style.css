@@ -364,3 +364,17 @@ html[data-theme=dark] .code-refresh-status[data-state="error"]{color:#ffb198}
 /* Fireworks and falling blossoms start only within an explicitly scheduled event. */
 html:not([data-season-effects="on"]) :is(.hero-eff,.bhh-falling-flowers){display:none!important}
 @media(prefers-reduced-motion:reduce){html :is(.hero-eff,.bhh-falling-flowers){display:none!important}}
+
+/* A small heartbeat only on the voluntary-support thank-you line. */
+.donate-note .donate-thanks-heart{display:inline-block;width:1.25em;height:1.25em;vertical-align:-.24em;margin-inline-start:.2em;color:#e11d48;transform-origin:center;animation:donate-heartbeat 2.1s ease-in-out infinite}
+@keyframes donate-heartbeat{0%,30%,100%{transform:scale(1)}8%{transform:scale(1.16)}17%{transform:scale(1)}23%{transform:scale(1.1)}}
+@media(prefers-reduced-motion:reduce){.donate-note .donate-thanks-heart{animation:none}}
+
+/* Donation page: decoration stays outside the bank QR and account details. */
+.donate-note{position:relative;overflow:hidden}
+.donate-note::before{content:"";position:absolute;inset:0 0 auto;height:3px;background:linear-gradient(90deg,#be123c,#f59e0b,#e11d48,#be123c);background-size:200% 100%;pointer-events:none;animation:donate-accent-wave 1.5s ease-out 2}
+@keyframes donate-accent-wave{from{background-position:100% 0}to{background-position:0 0}}
+.donate-note>h2{animation:donate-note-appear .45s ease-out both}
+@keyframes donate-note-appear{from{opacity:.65;transform:translateY(3px)}to{opacity:1;transform:none}}
+@media(hover:hover) and (pointer:fine){.donate-note{transition:border-color .16s ease}.donate-note:hover{border-color:#e11d48}}
+@media(prefers-reduced-motion:reduce){.donate-note,.donate-note::before,.donate-note>h2{animation:none;transition:none}}
