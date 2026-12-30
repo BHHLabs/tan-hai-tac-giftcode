@@ -1,0 +1,22 @@
+/* The independent, local-only mascot occupies normal flow on narrow displays. */
+.bhh-mascot{max-width:1160px;padding-inline:22px;margin:8px auto 0;display:flex;flex-direction:column;align-items:flex-end;gap:6px;position:relative;z-index:1;color:var(--ink)}
+.bhh-mascot [hidden]{display:none!important}
+.bhh-mascot-row{display:flex;align-items:center;gap:4px;padding:3px;background:var(--paper);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}
+.bhh-mascot button{font:inherit;color:inherit;cursor:pointer;min-height:44px;min-width:44px;border:0;border-radius:10px;background:transparent}
+.bhh-mascot button:focus-visible{outline:3px solid #16799a;outline-offset:2px}
+.bhh-mascot-toggle{display:flex;align-items:center;gap:7px;padding:0 5px;text-align:left}
+.bhh-mascot-img{width:58px;height:58px;object-fit:contain;flex:none;transform-origin:center 88%;animation:bhh-mascot-hello 1.4s ease-in-out 2}
+.bhh-mascot-copy{display:grid;line-height:1.2;gap:3px;text-align:start}
+.bhh-mascot-copy strong{font-size:13px}.bhh-mascot-copy small{font-size:11px;color:var(--muted)}
+.bhh-mascot-hide,.bhh-mascot-close{font-size:21px!important}
+.bhh-mascot-restore{font-size:12px!important;background:var(--paper)!important;padding:7px 12px!important;border:1px solid var(--line)!important;box-shadow:var(--shadow)}
+.bhh-mascot-greeting{display:flex;align-items:flex-start;gap:6px;width:min(100%,320px);padding:9px 7px 9px 12px;background:var(--paper);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow)}
+.bhh-mascot-greeting p{font-size:13px;line-height:1.5;margin:2px 0;min-width:0;overflow-wrap:anywhere}
+.bhh-mascot-close{flex:none}
+.bhh-mascot-noimage .bhh-mascot-toggle{padding-inline:12px}
+@keyframes bhh-mascot-hello{0%,100%{transform:translateY(0) rotate(0)}35%{transform:translateY(-3px) rotate(-3deg)}65%{transform:translateY(-1px) rotate(2deg)}}
+@media(hover:hover) and (pointer:fine){.bhh-mascot button:hover{background:var(--bg)}.bhh-mascot-toggle:hover .bhh-mascot-img{animation:bhh-mascot-hello .65s ease-out}}
+@media(max-width:620px){.bhh-mascot{padding-inline:13px;margin-top:6px}.bhh-mascot-img{width:48px;height:48px}}
+/* Only float in the actual side gutter: content max-width 1160px, each gutter >= 310px. */
+@media(min-width:1780px){.bhh-mascot{position:fixed;right:max(14px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom));z-index:20;padding:0;margin:0;max-width:270px}.bhh-mascot-row{padding:8px;align-self:flex-end}.bhh-mascot-toggle{flex-direction:column;padding:0 5px;gap:3px}.bhh-mascot-copy{text-align:center}.bhh-mascot-img{width:100px;height:100px}.bhh-mascot-hide{align-self:flex-start}.bhh-mascot-greeting{width:270px}}
+@media(prefers-reduced-motion:reduce){.bhh-mascot,.bhh-mascot *{animation:none!important;transition:none!important}}

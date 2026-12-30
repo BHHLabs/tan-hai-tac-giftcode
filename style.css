@@ -378,3 +378,10 @@ html:not([data-season-effects="on"]) :is(.hero-eff,.bhh-falling-flowers){display
 @keyframes donate-note-appear{from{opacity:.65;transform:translateY(3px)}to{opacity:1;transform:none}}
 @media(hover:hover) and (pointer:fine){.donate-note{transition:border-color .16s ease}.donate-note:hover{border-color:#e11d48}}
 @media(prefers-reduced-motion:reduce){.donate-note,.donate-note::before,.donate-note>h2{animation:none;transition:none}}
+
+/* A compact, non-blocking copy confirmation at the top, never over the next card. */
+.toast{top:max(10px,env(safe-area-inset-top));bottom:auto;width:max-content;max-width:min(420px,calc(100vw - 24px));padding:8px 12px;border-radius:10px;font-size:13px;line-height:1.4;pointer-events:none;text-align:center}
+.toast-line{animation:toast-appear .18s ease-out both;overflow-wrap:anywhere}
+.toast-line:before{content:none;animation:none}
+@keyframes toast-appear{from{opacity:.7;transform:translateY(-4px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.toast-line{animation:none}}
