@@ -1,1 +1,11 @@
-# tan-hai-tac-giftcode
+# Tân Hải Tặc Đại Chiến · Giftcode
+
+Trang tĩnh GitHub Pages. `index.html` là giao diện, `style.css` là kiểu dáng, `app.js` xử lý hiển thị và sao chép, `giftcodes.json` chứa mã.
+
+## Cập nhật mã
+
+Thêm một đối tượng vào mảng JSON, giữ đúng chữ hoa/thường. `expiresAt` là thời điểm bắt đầu hết hạn, gồm múi giờ `+07:00`. Ví dụ muốn còn hạn đến hết 02/01/2027 thì dùng `2027-01-03T00:00:00+07:00`. Nếu chưa rõ hạn thì dùng `null`. Không trùng `code`.
+
+Trang lọc mã hết hạn mỗi giây và khi tải lại. Mã chưa rõ hạn vẫn được liệt kê riêng với nhãn tương ứng. Trang không xác nhận mã có còn lượt dùng trong game hay không.
+
+Chạy thử: `python -m http.server 8000`, mở `http://localhost:8000/`.
