@@ -118,8 +118,13 @@
   },
   {
     "code": "RAKHOITHANHCONG",
-    "expiresAt": null,
-    "kind": "starter"
+    "expiresAt": "2027-01-04T00:00:00+07:00",
+    "rewards": [
+      "🍺 Cốc Bia Vàng ×20",
+      "🎒 Túi chọn tài nguyên cấp 3 ×5",
+      "🔮 Đá cường hoá ×1000",
+      "💎 Kim Cương ×500"
+    ]
   },
   {
     "code": "LUONLUONLANGNGHE",
