@@ -121,7 +121,7 @@ function readWelcome(){
  seasonPending=Promise.resolve().then(async()=>{try{const r=await fetch(new URL("welcome.json",base),{cache:"no-store",signal:ac.signal});if(!r.ok)throw Error("welcome");const x=await r.json();if(!x||typeof x!=="object"||Array.isArray(x))throw Error("welcome");return x}finally{clearTimeout(timeout);seasonPending=null}});
  return seasonPending;
 }
-function setSeasonConfig(x){seasonConfig=x;renderSeason()}
+function setSeasonConfig(x){seasonConfig=x;renderSeason();if(x&&typeof x==="object")window.BHHWelcomeConfig=x;window.dispatchEvent(new CustomEvent("bhh:welcome-config",{detail:window.BHHWelcomeConfig||null}))}
 async function refreshSeason(){try{setSeasonConfig(await readWelcome())}catch{setSeasonConfig(null)}}
 function checkSeason(){renderSeason();refreshSeason()}
 renderSeason();

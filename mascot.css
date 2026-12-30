@@ -75,3 +75,22 @@ html[data-theme=dark] .bhh-mascot-notice a{color:#9ee1f5}
 body:has(dialog[open]) .bhh-mascot[data-floating=true][data-compact=false]{visibility:hidden;pointer-events:none}
 @media(max-width:620px){.bhh-mascot[data-floating=true][data-compact=false] .bhh-mascot-toggle{width:60px;height:60px;min-width:60px;min-height:60px}.bhh-mascot[data-floating=true][data-compact=false] .bhh-mascot-visual{width:56px;height:56px}}
 .bhh-mascot[data-floating=true][data-traveling=true] .bhh-mascot-row{pointer-events:none}
+/* Floating companion keeps a separate settings control, not a second support launcher. */
+.bhh-mascot[data-floating=true][data-compact=false] .bhh-mascot-row{border-radius:38px}
+.bhh-mascot[data-floating=true][data-compact=false] .bhh-mascot-float{display:inline-flex!important;align-items:center;justify-content:center;font-size:17px!important}
+.bhh-mam-rating{display:flex;align-items:center;gap:8px;margin-top:7px;padding:6px 9px;border:1px solid var(--line);border-radius:10px;background:var(--paper);font-size:13px;font-weight:700;line-height:1.4;color:var(--ink)}
+.bhh-mam-rating-icon{width:40px;height:40px;object-fit:contain;flex:none}
+.bhh-mam-rating-happy .bhh-mam-rating-icon{animation:bhh-mascot-hello .8s ease-in-out 1}
+@media(prefers-reduced-motion:reduce){.bhh-mam-rating-icon{animation:none!important}}
+/* A small outfit-matched vignette: entirely within the mascot portrait, no page overlay. */
+.bhh-mascot{--mam-halo:#e3f1e1;--mam-accent:#a9d3a8;--mam-ground:#56834f45}
+.bhh-mascot[data-costume=pirate]{--mam-halo:#d5eff3;--mam-accent:#f6bd45;--mam-ground:#0c527940}
+.bhh-mascot[data-costume=tet]{--mam-halo:#fff1c7;--mam-accent:#f4ab63;--mam-ground:#d16b3940}
+.bhh-mascot[data-costume=summer]{--mam-halo:#d9efff;--mam-accent:#ffe49c;--mam-ground:#4c9bc845}
+.bhh-mascot[data-costume=festival]{--mam-halo:#ffe4ef;--mam-accent:#edb969;--mam-ground:#b76c8f45}
+.bhh-mascot[data-costume=night]{--mam-halo:#e7e0ff;--mam-accent:#d5c7fa;--mam-ground:#6364a84d}
+.bhh-mascot-visual{isolation:isolate}
+.bhh-mascot-visual::before{content:"";position:absolute;inset:12% 1% 3%;border-radius:50%;z-index:0;pointer-events:none;background:radial-gradient(circle at 68% 22%,var(--mam-accent) 0 5%,transparent 7%),radial-gradient(ellipse at 50% 55%,var(--mam-halo) 0 40%,transparent 74%);opacity:.9}
+.bhh-mascot-visual::after{content:"";position:absolute;inset:auto 15% 1%;height:7%;border-radius:50%;background:var(--mam-ground);z-index:0;pointer-events:none;filter:blur(1px)}
+.bhh-mascot-visual .bhh-mascot-img,.bhh-mascot-rig{z-index:1}
+.bhh-mascot[data-floating=true][data-compact=false] .bhh-mascot-visual::before{inset:15% 7% 8%;opacity:.6}
