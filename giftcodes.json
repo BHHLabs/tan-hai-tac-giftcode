@@ -1,87 +1,215 @@
 [
   {
     "code": "CAROONVIP9",
-    "expiresAt": "2027-01-03T00:00:00+07:00"
+    "expiresAt": "2027-01-03T00:00:00+07:00",
+    "rewards": [
+      "💎 Kim Cương ×100",
+      "🍺 Cốc Bia Vàng ×5",
+      "🔮 Đá Exp 8h ×3",
+      "💰 Beli 8h ×3"
+    ]
   },
   {
     "code": "CHIUROIVIP9",
-    "expiresAt": "2027-01-03T00:00:00+07:00"
+    "expiresAt": "2027-01-03T00:00:00+07:00",
+    "rewards": [
+      "💎 Kim Cương ×100",
+      "🍺 Cốc Bia Vàng ×5",
+      "🔮 Đá Exp 8h ×3",
+      "💰 Beli 8h ×3"
+    ]
   },
   {
     "code": "FARMERVIP9",
-    "expiresAt": "2027-01-03T00:00:00+07:00"
+    "expiresAt": "2027-01-03T00:00:00+07:00",
+    "rewards": [
+      "💎 Kim Cương ×100",
+      "🍺 Cốc Bia Vàng ×5",
+      "🔮 Đá Exp 8h ×3",
+      "💰 Beli 8h ×3"
+    ]
   },
   {
-    "code": "iScoppvip9",
-    "expiresAt": "2027-01-03T00:00:00+07:00"
+    "code": "ISCOPPVIP9",
+    "expiresAt": "2027-01-03T00:00:00+07:00",
+    "rewards": [
+      "💎 Kim Cương ×100",
+      "🍺 Cốc Bia Vàng ×5",
+      "🔮 Đá Exp 8h ×3",
+      "💰 Beli 8h ×3"
+    ],
+    "addedAt": "2026-12-31T13:25:48.922Z"
   },
   {
-    "code": "Keichivip9",
-    "expiresAt": "2027-01-03T00:00:00+07:00"
+    "code": "KEICHIVIP9",
+    "expiresAt": "2027-01-03T00:00:00+07:00",
+    "rewards": [
+      "💎 Kim Cương ×100",
+      "🍺 Cốc Bia Vàng ×5",
+      "🔮 Đá Exp 8h ×3",
+      "💰 Beli 8h ×3"
+    ],
+    "addedAt": "2026-12-31T13:25:48.922Z"
   },
   {
     "code": "KUDENVIP9",
-    "expiresAt": "2027-01-03T00:00:00+07:00"
+    "expiresAt": "2027-01-03T00:00:00+07:00",
+    "rewards": [
+      "💎 Kim Cương ×100",
+      "🍺 Cốc Bia Vàng ×5",
+      "🔮 Đá Exp 8h ×3",
+      "💰 Beli 8h ×3"
+    ]
   },
   {
     "code": "NGUOIGIONCHUONGTRINHV9",
-    "expiresAt": "2027-01-03T00:00:00+07:00"
+    "expiresAt": "2027-01-03T00:00:00+07:00",
+    "rewards": [
+      "💎 Kim Cương ×100",
+      "🍺 Cốc Bia Vàng ×5",
+      "🔮 Đá Exp 8h ×3",
+      "💰 Beli 8h ×3"
+    ]
   },
   {
     "code": "YTBMINZGAMINGVIP9",
-    "expiresAt": "2027-01-03T00:00:00+07:00"
+    "expiresAt": "2027-01-03T00:00:00+07:00",
+    "rewards": [
+      "💎 Kim Cương ×100",
+      "🍺 Cốc Bia Vàng ×5",
+      "🔮 Đá Exp 8h ×3",
+      "💰 Beli 8h ×3"
+    ]
   },
   {
     "code": "ZEUBUVIP9",
-    "expiresAt": "2027-01-03T00:00:00+07:00"
+    "expiresAt": "2027-01-03T00:00:00+07:00",
+    "rewards": [
+      "💎 Kim Cương ×100",
+      "🍺 Cốc Bia Vàng ×5",
+      "🔮 Đá Exp 8h ×3",
+      "💰 Beli 8h ×3"
+    ]
   },
   {
     "code": "ZZMRPVIP9",
-    "expiresAt": "2027-01-03T00:00:00+07:00"
+    "expiresAt": "2027-01-03T00:00:00+07:00",
+    "rewards": [
+      "💎 Kim Cương ×100",
+      "🍺 Cốc Bia Vàng ×5",
+      "🔮 Đá Exp 8h ×3",
+      "💰 Beli 8h ×3"
+    ]
   },
   {
     "code": "DLOW34VIP10",
-    "expiresAt": "2027-01-02T00:00:00+07:00"
+    "expiresAt": "2027-01-02T00:00:00+07:00",
+    "rewards": [
+      "💎 Kim Cương ×150",
+      "🍺 Thùng Bia Vàng ×10",
+      "🔮 Đá Exp 8h ×5",
+      "💰 Beli 8h ×5"
+    ]
   },
   {
     "code": "DOLALAVIP10",
-    "expiresAt": "2027-01-02T00:00:00+07:00"
+    "expiresAt": "2027-01-02T00:00:00+07:00",
+    "rewards": [
+      "💎 Kim Cương ×150",
+      "🍺 Thùng Bia Vàng ×10",
+      "🔮 Đá Exp 8h ×5",
+      "💰 Beli 8h ×5"
+    ]
   },
   {
     "code": "DLOW34VIP9",
-    "expiresAt": "2027-01-02T00:00:00+07:00"
+    "expiresAt": "2027-01-02T00:00:00+07:00",
+    "rewards": [
+      "💎 Kim Cương ×100",
+      "🍺 Cốc Bia Vàng ×5",
+      "🔮 Đá Exp 8h ×3",
+      "💰 Beli 8h ×3"
+    ]
   },
   {
     "code": "DOLALAVIP9",
-    "expiresAt": "2027-01-02T00:00:00+07:00"
+    "expiresAt": "2027-01-02T00:00:00+07:00",
+    "rewards": [
+      "💎 Kim Cương ×100",
+      "🍺 Cốc Bia Vàng ×5",
+      "🔮 Đá Exp 8h ×3",
+      "💰 Beli 8h ×3"
+    ]
   },
   {
     "code": "DARKGAUNHANPHAMVIP9",
-    "expiresAt": "2027-01-02T00:00:00+07:00"
+    "expiresAt": "2027-01-02T00:00:00+07:00",
+    "rewards": [
+      "💎 Kim Cương ×100",
+      "🍺 Cốc Bia Vàng ×5",
+      "🔮 Đá Exp 8h ×3",
+      "💰 Beli 8h ×3"
+    ]
   },
   {
     "code": "MIAATMVIP9",
-    "expiresAt": "2027-01-02T00:00:00+07:00"
+    "expiresAt": "2027-01-02T00:00:00+07:00",
+    "rewards": [
+      "💎 Kim Cương ×100",
+      "🍺 Cốc Bia Vàng ×5",
+      "🔮 Đá Exp 8h ×3",
+      "💰 Beli 8h ×3"
+    ]
   },
   {
     "code": "HIHIVIP9",
-    "expiresAt": "2027-01-02T00:00:00+07:00"
+    "expiresAt": "2027-01-02T00:00:00+07:00",
+    "rewards": [
+      "💎 Kim Cương ×100",
+      "🍺 Cốc Bia Vàng ×5",
+      "🔮 Đá Exp 8h ×3",
+      "💰 Beli 8h ×3"
+    ]
   },
   {
     "code": "THANHTROCTVVIP9",
-    "expiresAt": "2027-01-02T00:00:00+07:00"
+    "expiresAt": "2027-01-02T00:00:00+07:00",
+    "rewards": [
+      "💎 Kim Cương ×100",
+      "🍺 Cốc Bia Vàng ×5",
+      "🔮 Đá Exp 8h ×3",
+      "💰 Beli 8h ×3"
+    ]
   },
   {
     "code": "QUYDOCLE999VIP9",
-    "expiresAt": "2027-01-02T00:00:00+07:00"
+    "expiresAt": "2027-01-02T00:00:00+07:00",
+    "rewards": [
+      "💎 Kim Cương ×100",
+      "🍺 Cốc Bia Vàng ×5",
+      "🔮 Đá Exp 8h ×3",
+      "💰 Beli 8h ×3"
+    ]
   },
   {
     "code": "COMSUONVIP9",
-    "expiresAt": "2027-01-02T00:00:00+07:00"
+    "expiresAt": "2027-01-02T00:00:00+07:00",
+    "rewards": [
+      "💎 Kim Cương ×100",
+      "🍺 Cốc Bia Vàng ×5",
+      "🔮 Đá Exp 8h ×3",
+      "💰 Beli 8h ×3"
+    ]
   },
   {
     "code": "LENAM27VIP9",
-    "expiresAt": "2027-01-02T00:00:00+07:00"
+    "expiresAt": "2027-01-02T00:00:00+07:00",
+    "rewards": [
+      "💎 Kim Cương ×100",
+      "🍺 Cốc Bia Vàng ×5",
+      "🔮 Đá Exp 8h ×3",
+      "💰 Beli 8h ×3"
+    ]
   },
   {
     "code": "SANSANGCHIASE",
@@ -166,5 +294,60 @@
       "Túi Tài nguyên cấp 3 x2"
     ],
     "addedAt": "2026-12-31T12:48:33.992Z"
+  },
+  {
+    "code": "KEICHIVIP11",
+    "expiresAt": null,
+    "rewards": [
+      "💎 Kim Cương ×200",
+      "🍺 Cốc Bia Vàng ×15",
+      "🔮 Đá Exp 8h ×7",
+      "💰 Beli 8h ×7"
+    ],
+    "addedAt": "2026-12-31T13:25:48.922Z"
+  },
+  {
+    "code": "CHIUROIVIP10",
+    "expiresAt": null,
+    "rewards": [
+      "💎 Kim Cương ×150",
+      "🍺 Thùng Bia Vàng ×10",
+      "🔮 Đá Exp 8h ×5",
+      "💰 Beli 8h ×5"
+    ],
+    "addedAt": "2026-12-31T13:25:48.922Z"
+  },
+  {
+    "code": "KEICHIVIP10",
+    "expiresAt": null,
+    "rewards": [
+      "💎 Kim Cương ×150",
+      "🍺 Thùng Bia Vàng ×10",
+      "🔮 Đá Exp 8h ×5",
+      "💰 Beli 8h ×5"
+    ],
+    "addedAt": "2026-12-31T13:25:48.922Z"
+  },
+  {
+    "code": "CHIUROIVIP11",
+    "expiresAt": null,
+    "rewards": [
+      "💎 Kim Cương ×200",
+      "🍺 Cốc Bia Vàng ×15",
+      "🔮 Đá Exp 8h ×7",
+      "💰 Beli 8h ×7"
+    ],
+    "addedAt": "2026-12-31T13:25:48.922Z"
+  },
+  {
+    "code": "DOLALAVIP11",
+    "expiresAt": null,
+    "rewards": [
+      "💎 Kim Cương ×200",
+      "🍺 Cốc Bia Vàng ×15",
+      "🔮 Đá Exp 8h ×7",
+      "💰 Beli 8h ×7"
+    ],
+    "addedAt": "2026-12-31T13:25:48.922Z"
   }
 ]
