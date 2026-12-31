@@ -1,6 +1,6 @@
 {
   "enabled": true,
-  "selectedId": "cef74daa-c074-48dd-af88-fe15c4badc30",
+  "selectedId": "default",
   "tracks": [
     {
       "id": "default",
@@ -15,5 +15,5 @@
       "updatedAt": "2026-12-30T19:21:04.671Z"
     }
   ],
-  "updatedAt": "2026-12-31T10:43:01.284Z"
+  "updatedAt": "2026-12-31T10:43:06.353Z"
 }
