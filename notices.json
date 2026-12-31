@@ -6,13 +6,13 @@
     "multi": "Thuyền trưởng ơi! Có {count} mã mới: {codes}. Mau mở Sổ Tay HTDC để nhận quà nhé!"
   },
   "announcement": {
-    "enabled": true,
-    "system": true,
-    "title": "ĐÃ bao trì xong",
-    "body": "vào game nào",
+    "enabled": false,
+    "system": false,
+    "title": "",
+    "body": "",
     "startDate": "",
     "endDate": "",
-    "id": "bb0461cf-5200-495b-9de4-6e969c0dd4ed"
+    "id": ""
   },
-  "updatedAt": "2026-12-31T11:37:53.942Z"
+  "updatedAt": "2026-12-31T11:38:30.462Z"
 }
