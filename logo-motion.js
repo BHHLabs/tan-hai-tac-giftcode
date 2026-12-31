@@ -2,7 +2,7 @@
 "use strict";
 (()=>{
  const script=document.currentScript,brand=document.querySelector(".brand-wide-logo");if(!script?.src||!brand)return;
- const root=new URL("./",script.src),still=new URL("assets/htdc-logo-static.webp?v=1",root).href,motion=new URL("assets/htdc-logo-motion.webp?v=1",root).href,icon=new URL("assets/handbook-icon-192.png?v=3",root).href;
+ const root=new URL("./",script.src),still=new URL("assets/htdc-logo-green.webp?v=1",root).href,motion=new URL("assets/htdc-logo-green-motion.webp?v=1",root).href,icon=new URL("assets/handbook-icon-192.png?v=3",root).href;
  const reduced=window.matchMedia("(prefers-reduced-motion: reduce)"),connection=navigator.connection;
  let pending=false,ready=false,failed=false,staticFailed=false;
  function wantsMotion(){return !reduced.matches&&!connection?.saveData&&!document.hidden&&location.pathname===root.pathname}

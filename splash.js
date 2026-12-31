@@ -11,7 +11,7 @@
   window.__HTDCSplashMounted=true;
   const reduced=typeof window.matchMedia==='function'&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const script=doc.currentScript;
-  const logoUrl=new URL('assets/htdc-logo-static.webp?v=1',script?.src||new URL('/splash.js',window.location.href)).href;
+  const logoUrl=new URL('assets/htdc-logo-green.webp?v=1',script?.src||new URL('/splash.js',window.location.href)).href;
   const overlay=doc.createElement('div');
   overlay.className='htdc-launch-splash';
   overlay.setAttribute('aria-hidden','true');
