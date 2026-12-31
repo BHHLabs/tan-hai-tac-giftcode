@@ -54,7 +54,34 @@ export async function verifyFirebase(token,project,now=Date.now(),keyLoader=publ
 const schema=["CREATE TABLE IF NOT EXISTS mini_accounts(actor TEXT PRIMARY KEY,nickname TEXT NOT NULL,created INTEGER NOT NULL)","CREATE TABLE IF NOT EXISTS mini_account_settings(id INTEGER PRIMARY KEY CHECK(id=1),required INTEGER NOT NULL DEFAULT 0 CHECK(required IN(0,1)))","INSERT OR IGNORE INTO mini_account_settings(id) VALUES(1)"];
 async function ensure(db){await db.batch(schema.map(s=>db.prepare(s)))}
 const RENAME_DELAY=86400000,RENAME_SCHEMA="CREATE TABLE IF NOT EXISTS mini_account_renames(actor TEXT PRIMARY KEY,changed INTEGER NOT NULL,request_id TEXT NOT NULL)";
-const foldName=s=>String(s).normalize("NFKC").normalize("NFD").replace(/\p{M}/gu,"").replace(/đ/gi,"d").toLowerCase();
+export const nicknameKey=s=>String(s).normalize("NFKC").trim().replace(/\s+/gu," ").toLowerCase().replace(/ß/g,"ss").replace(/ς/g,"σ").normalize("NFC");
+const foldName=s=>nicknameKey(s).normalize("NFD").replace(/\p{M}/gu,"").replace(/đ/gi,"d").replace(/[^\p{L}\p{N}]/gu,"");
+const ADMIN_ACTOR="@admin",NAME_TAKEN="BHH_NICKNAME_TAKEN";
+export function nicknameTaken(e){return String(e?.message||"").includes(NAME_TAKEN)}
+const conflict=()=>new AccountError("Biệt danh đã có người sử dụng. Hãy chọn tên khác.",409);
+const registrySQL=[
+ "CREATE TABLE IF NOT EXISTS mini_account_name_keys(actor TEXT PRIMARY KEY,nickname TEXT NOT NULL,name_key TEXT NOT NULL,reserved_key TEXT NOT NULL)",
+ "CREATE INDEX IF NOT EXISTS mini_account_name_key_idx ON mini_account_name_keys(name_key)",
+ "CREATE INDEX IF NOT EXISTS mini_account_reserved_key_idx ON mini_account_name_keys(reserved_key)",
+ "CREATE TABLE IF NOT EXISTS mini_account_name_migration(id INTEGER PRIMARY KEY CHECK(id=1))"
+];
+const collisionSQL="EXISTS(SELECT 1 FROM mini_account_name_keys n WHERE n.actor<>NEW.actor AND (n.name_key=NEW.name_key OR ((n.actor='@admin' OR NEW.actor='@admin') AND n.reserved_key=NEW.reserved_key)))";
+export async function ensureAccountNameRegistry(db,adminName){
+ if(await tableExists(db,"mini_account_name_migration")&&await db.prepare("SELECT id FROM mini_account_name_migration WHERE id=1").first())return;
+ const rows=await tableExists(db,"mini_accounts")?(await db.prepare("SELECT actor,nickname FROM mini_accounts").all()).results||[]:[];
+ const admin=await adminName(db);const payload=JSON.stringify([...rows,{actor:ADMIN_ACTOR,nickname:admin}].map(x=>[x.actor,x.nickname,nicknameKey(x.nickname),foldName(x.nickname)]));
+ await db.batch([...registrySQL.map(sql=>db.prepare(sql)),db.prepare("INSERT OR IGNORE INTO mini_account_name_keys(actor,nickname,name_key,reserved_key) SELECT json_extract(value,'$[0]'),json_extract(value,'$[1]'),json_extract(value,'$[2]'),json_extract(value,'$[3]') FROM json_each(?) WHERE NOT EXISTS(SELECT 1 FROM mini_account_name_migration WHERE id=1)").bind(payload),
+ db.prepare("CREATE TRIGGER IF NOT EXISTS mini_name_unique_insert BEFORE INSERT ON mini_account_name_keys WHEN "+collisionSQL+" BEGIN SELECT RAISE(ABORT,'"+NAME_TAKEN+"'); END"),
+ db.prepare("CREATE TRIGGER IF NOT EXISTS mini_name_unique_update BEFORE UPDATE OF name_key,reserved_key ON mini_account_name_keys WHEN (OLD.name_key<>NEW.name_key OR OLD.reserved_key<>NEW.reserved_key) AND "+collisionSQL+" BEGIN SELECT RAISE(ABORT,'"+NAME_TAKEN+"'); END"),
+ db.prepare("INSERT OR IGNORE INTO mini_account_name_migration(id) VALUES(1)")]);
+}
+export function accountNameClaim(db,actor,nickname,{guard=null,create=false}={}){
+ const where=guard?" WHERE EXISTS(SELECT 1 FROM mini_account_renames WHERE actor=? AND request_id=?)":create?" WHERE NOT EXISTS(SELECT 1 FROM mini_accounts WHERE actor=?)":" WHERE 1";
+ return db.prepare("INSERT INTO mini_account_name_keys(actor,nickname,name_key,reserved_key) SELECT ?,?,?,?"+where+" ON CONFLICT(actor) DO UPDATE SET nickname=excluded.nickname,name_key=excluded.name_key,reserved_key=excluded.reserved_key").bind(actor,nickname,nicknameKey(nickname),foldName(nickname),...(guard?[actor,guard]:create?[actor]:[]))
+}
+export async function claimAdminName(db,adminName,nickname){await ensureAccountNameRegistry(db,adminName);return accountNameClaim(db,ADMIN_ACTOR,nickname)}
+export async function nicknameClaimed(db,nickname,actor){return !!(await db.prepare("SELECT actor FROM mini_account_name_keys WHERE actor<>? AND (name_key=? OR (actor='@admin' AND reserved_key=?)) LIMIT 1").bind(actor,nicknameKey(nickname),foldName(nickname)).first())}
+
 async function tableExists(db,name){return !!(await db.prepare("SELECT name FROM sqlite_master WHERE type='table' AND name=?").bind(name).first())}
 async function ensureRenames(db){if(!await tableExists(db,"mini_account_renames"))await db.prepare(RENAME_SCHEMA).run()}
 async function renameAt(db,actor){const r=await db.prepare("SELECT changed FROM mini_account_renames WHERE actor=?").bind(actor).first();return r?Number(r.changed)+RENAME_DELAY:0}
@@ -80,22 +107,22 @@ export async function accountPublic(req,env,validateNickname,adminName,parseBody
  if(req.headers.get("Origin")!==origin)throw new AccountError("Nguồn yêu cầu không hợp lệ.",403);
  if(req.method==="OPTIONS")return reply(req,{},204);
  const s=await accountState(env);if(!s.available)return reply(req,{available:false,required:s.required});
- if(req.method==="GET"&&!req.headers.has("Authorization"))return reply(req,{...s,verificationKeyExpiresAt:bundledKeys.expiresAt});
+ if(req.method==="GET"&&!req.headers.has("Authorization"))return reply(req,{...s,verificationKeyExpiresAt:bundledKeys.expiresAt,nicknamePolicy:"unique-v1"});
  const actor=await actorFor(req,env,s.config),db=env.STATS_DB;let row=await db.prepare("SELECT nickname FROM mini_accounts WHERE actor=?").bind(actor).first();await ensureRenames(db);
  if(req.method==="POST"){
-  const j=await parseBody(req,["nickname"],1024),nickname=await checkedNickname(j.nickname,validateNickname,adminName,db),now=Date.now();
-  if(!row){await db.prepare("INSERT OR IGNORE INTO mini_accounts(actor,nickname,created) VALUES(?,?,?)").bind(actor,nickname,now).run();row=await db.prepare("SELECT nickname FROM mini_accounts WHERE actor=?").bind(actor).first();if(row?.nickname!==nickname)return reply(req,{error:"Tài khoản đã có biệt danh. Hãy làm mới trước khi đổi.",nickname:row?.nickname||null,nextNicknameChangeAt:await renameAt(db,actor)},409)}
+  const j=await parseBody(req,["nickname"],1024),nickname=await checkedNickname(j.nickname,validateNickname,adminName,db),now=Date.now();await ensureAccountNameRegistry(db,adminName);
+  if(!row){await db.batch([accountNameClaim(db,actor,nickname,{create:true}),db.prepare("INSERT OR IGNORE INTO mini_accounts(actor,nickname,created) SELECT ?,?,? WHERE EXISTS(SELECT 1 FROM mini_account_name_keys WHERE actor=? AND nickname=?)").bind(actor,nickname,now,actor,nickname)]);row=await db.prepare("SELECT nickname FROM mini_accounts WHERE actor=?").bind(actor).first();if(row?.nickname!==nickname)return reply(req,{error:"Tài khoản đã có biệt danh. Hãy làm mới trước khi đổi.",nickname:row?.nickname||null,nextNicknameChangeAt:await renameAt(db,actor)},409)}
   else if(row.nickname!==nickname){
    const old=row.nickname,changeId=crypto.randomUUID(),cutoff=now-RENAME_DELAY;
    const gate=db.prepare("INSERT INTO mini_account_renames(actor,changed,request_id) SELECT ?,?,? WHERE EXISTS(SELECT 1 FROM mini_accounts WHERE actor=? AND nickname=?) ON CONFLICT(actor) DO UPDATE SET changed=excluded.changed,request_id=excluded.request_id WHERE mini_account_renames.changed<=?").bind(actor,now,changeId,actor,old,cutoff);
    const change=db.prepare("UPDATE mini_accounts SET nickname=? WHERE actor=? AND nickname=? AND EXISTS(SELECT 1 FROM mini_account_renames WHERE actor=? AND request_id=?)").bind(nickname,actor,old,actor,changeId);
-   const updateNames=await tableExists(db,"mini_names");const result=await db.batch([gate,change,...(updateNames?[namesUpdate(db,actor,nickname,now,changeId)]:[])]);
+   const updateNames=await tableExists(db,"mini_names");const result=await db.batch([gate,accountNameClaim(db,actor,nickname,{guard:changeId}),change,...(updateNames?[namesUpdate(db,actor,nickname,now,changeId)]:[])]);
    row=await db.prepare("SELECT nickname FROM mini_accounts WHERE actor=?").bind(actor).first();
-   if(!result[0].meta?.changes||!result[1].meta?.changes){const next=await renameAt(db,actor);return reply(req,{error:next>now?"Chỉ đổi biệt danh một lần mỗi 24 giờ.":"Biệt danh đã thay đổi; làm mới trước khi thử lại.",nickname:row?.nickname||null,nextNicknameChangeAt:next},next>now?429:409)}
+   if(!result[0].meta?.changes||!result[2].meta?.changes){const next=await renameAt(db,actor);return reply(req,{error:next>now?"Chỉ đổi biệt danh một lần mỗi 24 giờ.":"Biệt danh đã thay đổi; làm mới trước khi thử lại.",nickname:row?.nickname||null,nextNicknameChangeAt:next},next>now?429:409)}
   }
  }else if(req.method!=="GET")throw new AccountError("Không tìm thấy.",404);
  return reply(req,{available:true,required:s.required,nickname:row?.nickname||null,nextNicknameChangeAt:row?await renameAt(db,actor):0})
- }catch(e){return reply(req,{error:e instanceof AccountError?e.message:typeof e.status==="number"&&e.status<500?e.message:"Dịch vụ đăng nhập chưa sẵn sàng."},e instanceof AccountError?e.status:typeof e.status==="number"&&e.status<500?e.status:503)}}
+ }catch(e){if(nicknameTaken(e))e=conflict();return reply(req,{error:e instanceof AccountError?e.message:typeof e.status==="number"&&e.status<500?e.message:"Dịch vụ đăng nhập chưa sẵn sàng."},e instanceof AccountError?e.status:typeof e.status==="number"&&e.status<500?e.status:503)}}
 export async function accountAdmin(req,env,parseBody){try{
  const s=await accountState(env);if(req.method==="GET")return reply(req,{available:s.available,required:true});
  if(req.method!=="POST"||req.headers.get("Origin")!==new URL(req.url).origin||req.headers.get("X-BHH-Admin")!=="1")throw new AccountError("Yêu cầu không hợp lệ.",403);
@@ -120,8 +147,8 @@ export async function accountUsersAdmin(req,env,validateNickname,adminName,parse
  const j=await parseBody(req,["op","id","value"],1024);if(typeof j.id!=="string"||!/^[0-9a-f]{16}$/.test(j.id)||!["rename","unmute","reset-cooldown"].includes(j.op))throw new AccountError("Thao tác hoặc mã tài khoản không hợp lệ.");
  const found=(await db.prepare("SELECT actor,nickname FROM mini_accounts WHERE actor LIKE ? LIMIT 2").bind(j.id+"%").all()).results||[];if(found.length!==1)throw new AccountError("Không tìm thấy tài khoản duy nhất.",404);
  const actor=found[0].actor,now=Date.now();
- if(j.op==="rename"){const nickname=await checkedNickname(j.value,validateNickname,adminName,db);await db.batch([db.prepare("UPDATE mini_accounts SET nickname=? WHERE actor=?").bind(nickname,actor),...(hasNames?[namesUpdate(db,actor,nickname,now)]:[])]);return reply(req,{ok:true})}
+ if(j.op==="rename"){const nickname=await checkedNickname(j.value,validateNickname,adminName,db);await ensureAccountNameRegistry(db,adminName);await db.batch([accountNameClaim(db,actor,nickname),db.prepare("UPDATE mini_accounts SET nickname=? WHERE actor=?").bind(nickname,actor),...(hasNames?[namesUpdate(db,actor,nickname,now)]:[])]);return reply(req,{ok:true})}
  if(j.value!==null)throw new AccountError("Yêu cầu không hợp lệ.");
  if(j.op==="unmute"){if(hasMutes)await db.prepare("DELETE FROM mini_mutes WHERE actor=?").bind(actor).run();return reply(req,{ok:true})}
  await db.prepare("DELETE FROM mini_account_renames WHERE actor=?").bind(actor).run();return reply(req,{ok:true})
- }catch(e){return reply(req,{error:e instanceof AccountError?e.message:typeof e.status==="number"&&e.status<500?e.message:"Không xử lý được tài khoản."},e instanceof AccountError?e.status:typeof e.status==="number"&&e.status<500?e.status:503)}}
+ }catch(e){if(nicknameTaken(e))e=conflict();return reply(req,{error:e instanceof AccountError?e.message:typeof e.status==="number"&&e.status<500?e.message:"Không xử lý được tài khoản."},e instanceof AccountError?e.status:typeof e.status==="number"&&e.status<500?e.status:503)}}
