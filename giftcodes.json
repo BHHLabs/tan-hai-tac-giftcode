@@ -109,7 +109,9 @@
       "🍺 Thùng Bia Vàng ×10",
       "🔮 Đá Exp 8h ×5",
       "💰 Beli 8h ×5"
-    ]
+    ],
+    "groupId": "f9e72c8a-33b9-45e2-9ead-8a181e52630a",
+    "suppressNewNotice": true
   },
   {
     "code": "DOLALAVIP10",
@@ -119,7 +121,9 @@
       "🍺 Thùng Bia Vàng ×10",
       "🔮 Đá Exp 8h ×5",
       "💰 Beli 8h ×5"
-    ]
+    ],
+    "groupId": "f9e72c8a-33b9-45e2-9ead-8a181e52630a",
+    "suppressNewNotice": true
   },
   {
     "code": "DLOW34VIP9",
@@ -315,7 +319,9 @@
       "🔮 Đá Exp 8h ×5",
       "💰 Beli 8h ×5"
     ],
-    "addedAt": "2026-12-31T13:25:48.922Z"
+    "groupId": "f9e72c8a-33b9-45e2-9ead-8a181e52630a",
+    "addedAt": "2026-12-31T13:25:48.922Z",
+    "suppressNewNotice": true
   },
   {
     "code": "KEICHIVIP10",
@@ -326,7 +332,9 @@
       "🔮 Đá Exp 8h ×5",
       "💰 Beli 8h ×5"
     ],
-    "addedAt": "2026-12-31T13:25:48.922Z"
+    "groupId": "f9e72c8a-33b9-45e2-9ead-8a181e52630a",
+    "addedAt": "2026-12-31T13:25:48.922Z",
+    "suppressNewNotice": true
   },
   {
     "code": "CHIUROIVIP11",
@@ -359,6 +367,8 @@
       "🔮 Đá Exp 8h ×5",
       "💰 Beli 8h ×5"
     ],
-    "addedAt": "2026-12-31T13:33:58.302Z"
+    "groupId": "f9e72c8a-33b9-45e2-9ead-8a181e52630a",
+    "addedAt": "2026-12-31T13:33:58.302Z",
+    "suppressNewNotice": true
   }
 ]
