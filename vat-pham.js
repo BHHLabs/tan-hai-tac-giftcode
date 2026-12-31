@@ -10,6 +10,7 @@ if(window.BHH_EN_DICTIONARY)Object.assign(window.BHH_EN_DICTIONARY,{"Trang đầ
  let records=[],page=1,selected="",active=null,loaded=false;const size=12,fmt=new Intl.NumberFormat("vi-VN");
  const categories={equipment:"Trang bị",artifacts:"Bảo vật",stones:"Đá",pets:"Thú cưng"};
  const types={clogs:"Guốc",hat:"Mũ",pants:"Quần",sandals:"Dép",shirt:"Áo",shoes:"Giày",skirt:"Váy",artifacts:"Bảo vật",stones:"Đá",atk:"Tấn công (ATK)",hp:"Sinh lực (HP)",spd:"Tốc độ (SPD)"};
+ const gearAlias=n=>({"Overlord Set":"Bộ Hải Âu","Seagull Pants":"Quần Hải Âu","Seagull Shirt":"Áo Hải Âu","Seagull Shoes":"Giày Hải Âu","Seagull Hat":"Mũ Hải Âu"})[n]||n;
  const norm=s=>String(s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/đ/g,"d").trim();
  const colorNames={blue:"Lam",green:"Lục",yellow:"Vàng",purple:"Tím",orange:"Cam",red:"Đỏ"};
  function rarityName(s){return String(s).replace(/^(Blue|Green|Yellow|Purple|Orange|Red)/i,c=>colorNames[c.toLowerCase()]);}
@@ -47,10 +48,10 @@ if(window.BHH_EN_DICTIONARY)Object.assign(window.BHH_EN_DICTIONARY,{"Trang đầ
    main.append(modal);
   }
   trigger=button;const id=++detailSerial;
-  const top=node("div","catalogue-dialog-top"),heading=node("h2","",r.name),close=node("button","catalogue-dialog-close","×");
+  const top=node("div","catalogue-dialog-top"),heading=node("h2","",gearAlias(r.name)),close=node("button","catalogue-dialog-close","×");
   if(r.category==="stones"){const name=r.name.match(/^(Blue|Green|Yellow|Purple|Orange|Red|Golden) Stone (\d+)★$/),colors={Blue:"Lam",Green:"Lục",Yellow:"Vàng",Purple:"Tím",Orange:"Cam",Red:"Đỏ",Golden:"Hoàng kim"};if(name){heading.textContent="Đá "+colors[name[1]];heading.title=r.name;const badge=node("span","catalogue-stone-stars",name[2]+"★");badge.setAttribute("aria-label",name[2]+" sao");heading.append(badge)}}
   heading.id="item-dialog-title";close.type="button";close.setAttribute("aria-label","Đóng");close.addEventListener("click",closeItem);
-  const profile=node("div","catalogue-dialog-profile"),copy=node("div");copy.append(heading,node("p","catalogue-dialog-category",categories[r.category]+" · "+(types[r.type]||r.type)+" · "+rarityName(r.rarity)));profile.append(itemImage(r,"catalogue-thumb"),copy);top.append(profile,close);
+  const profile=node("div","catalogue-dialog-profile"),copy=node("div");copy.append(heading);if(gearAlias(r.name)!==r.name)copy.append(node("p","catalogue-detail-note",r.name));copy.append(node("p","catalogue-dialog-category",categories[r.category]+" · "+(types[r.type]||r.type)+" · "+rarityName(r.rarity)));profile.append(itemImage(r,"catalogue-thumb"),copy);top.append(profile,close);
   const content=node("div","catalogue-dialog-content"),notice=node("p","catalogue-detail-note","Đang tải chi tiết vật phẩm…");notice.setAttribute("role","status");content.append(notice);
   const footer=node("div","catalogue-dialog-footer"),source=node("a","catalogue-source","Xem nguồn tham khảo ↗");
   source.href=r.source;source.target="_blank";source.rel="noopener noreferrer";footer.append(source);
@@ -77,13 +78,13 @@ if(window.BHH_EN_DICTIONARY)Object.assign(window.BHH_EN_DICTIONARY,{"Trang đầ
  }
  function card(r){
   const a=node("button","catalogue-card"),pic=itemImage(r);
-  a.type="button";a.dataset.itemId=r.id;a.setAttribute("aria-label",r.name);a.setAttribute("aria-haspopup","dialog");a.addEventListener("click",()=>openItem(r,a));
-  const content=node("span","catalogue-content"),heading=node("strong","catalogue-item-name",r.name),meta=node("span","catalogue-tags");
+  a.type="button";a.dataset.itemId=r.id;a.setAttribute("aria-label",gearAlias(r.name));a.setAttribute("aria-haspopup","dialog");a.addEventListener("click",()=>openItem(r,a));
+  const content=node("span","catalogue-content"),heading=node("strong","catalogue-item-name",gearAlias(r.name)),meta=node("span","catalogue-tags");
   meta.append(node("span","catalogue-tag",types[r.type]||r.type),node("span","catalogue-tag rarity",rarityName(r.rarity)));
   content.append(heading,meta,node("span","catalogue-source","Xem chi tiết"));a.append(pic,content);return a;
  }
  function render(){
-  const q=norm(query.value),matched=records.filter(r=>(!selected||r.category===selected)&&(!type.value||r.type===type.value)&&(!rarity.value||r.rarity===rarity.value)&&(!q||norm([r.name,categories[r.category],types[r.type],r.type,r.rarity,rarityName(r.rarity)].join(" ")).includes(q)));
+  const q=norm(query.value),matched=records.filter(r=>(!selected||r.category===selected)&&(!type.value||r.type===type.value)&&(!rarity.value||r.rarity===rarity.value)&&(!q||norm([r.name,gearAlias(r.name),categories[r.category],types[r.type],r.type,r.rarity,rarityName(r.rarity)].join(" ")).includes(q)));
   const pages=Math.max(1,Math.ceil(matched.length/size));page=Math.max(1,Math.min(page,pages));
   grid.replaceChildren(...matched.slice((page-1)*size,page*size).map(card));
   status.textContent=matched.length?fmt.format(matched.length)+" kết quả · Trang "+page+"/"+pages:"Không tìm thấy vật phẩm phù hợp.";
