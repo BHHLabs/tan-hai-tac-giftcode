@@ -463,3 +463,14 @@ html[data-theme=dark] .thanks-rank{color:#e4f6ff;background:#4a89a456}
 .bhh-pager button[data-page-action]:disabled{opacity:.45;cursor:not-allowed}
 .bhh-pager button:focus-visible,.bhh-pager select:focus-visible{outline:2px solid #16789f;outline-offset:2px}
 html[data-theme=dark] .bhh-pager :is(button,select):focus-visible{outline-color:#ffd479}
+
+/* One-tap hero roster: desktop keeps the original ranking tab, mobile uses a real link. */
+.bhh-compact-nav>.bhh-hero-primary{display:none}
+.meta-roster-view .rank-hero .hero-actions,.meta-roster-view .meta-intro,.meta-roster-view #meta-highlights{display:none!important}
+.meta-roster-view .rank-hero{min-height:0}
+@media(max-width:700px){
+ .bhh-nav-ready>.bhh-hero-primary{display:flex;order:2}
+ .bhh-nav-ready .bhh-team-panel{display:none!important}
+ .bhh-nav-ready>.bhh-hero-primary.has-active-route{background:#116692;color:#fff;border-color:#195d7d}
+ html[data-theme=dark] .bhh-nav-ready>.bhh-hero-primary.has-active-route{background:#18638b;color:#fff}
+}

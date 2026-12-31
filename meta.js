@@ -7,7 +7,7 @@
  const script=document.currentScript;
  if(script&&!document.getElementById("hero-detail-layout-css")){const css=document.createElement("link");css.id="hero-detail-layout-css";css.rel="stylesheet";css.href=new URL("hero-detail-layout.css?v=1",script.src).href;document.head.append(css)}
  const controller=new AbortController(),signal=controller.signal;window.addEventListener("bhh:route-leave",()=>{controller.abort();if(dialog.open)dialog.close()},{once:true});
- const params=new URLSearchParams(location.search),roster=teamMode||params.get("view")==="roster";if(search&&roster&&params.get("hero"))search.value=params.get("hero").slice(0,80);
+ const params=new URLSearchParams(location.search),roster=teamMode||params.get("view")==="roster";if(roster&&!teamMode){const heading=document.getElementById("meta-page-title"),intro=document.getElementById("meta-page-intro");if(heading)heading.textContent="Danh sách tướng";if(intro)intro.textContent="Chạm tướng để xem kỹ năng, thông tin và đội hình phù hợp.";document.querySelector("main")?.classList.add("meta-roster-view");document.title="Danh sách tướng – Tân Hải Tặc Đại Chiến";}if(search&&roster&&params.get("hero"))search.value=params.get("hero").slice(0,80);
  let rows=[],builds={},progression={},teamRecords=null,mode=params.get("mode")==="pve"?"pve":"pvp",lastFocus;controls.forEach(x=>x.setAttribute("aria-pressed",String(x.dataset.mode===mode)));
  const levels=["Ưu tiên hàng đầu","Rất mạnh","Dùng tốt khi hợp đội","Theo tình huống","Hạn chế","Ưu tiên thấp"];
  const advice={high:"Nên ưu tiên",situational:"Cân nhắc theo đội",low:"Chưa nên ưu tiên"};
