@@ -28,10 +28,10 @@
   "wardrobe": {
     "default": "tet",
     "active": "tet",
-    "enabled": false,
+    "enabled": true,
     "startDate": "",
     "endDate": "",
     "dayNightEnabled": true,
-    "night": "night"
+    "night": "tet"
   }
 }
