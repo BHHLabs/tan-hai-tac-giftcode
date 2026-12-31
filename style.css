@@ -474,3 +474,37 @@ html[data-theme=dark] .bhh-pager :is(button,select):focus-visible{outline-color:
  .bhh-nav-ready>.bhh-hero-primary.has-active-route{background:#116692;color:#fff;border-color:#195d7d}
  html[data-theme=dark] .bhh-nav-ready>.bhh-hero-primary.has-active-route{background:#18638b;color:#fff}
 }
+
+/* Phone layout: only Giftcode and the actual character tier board. */
+@media(max-width:620px){
+ #codes .code-group .grid{gap:8px}
+ #codes .code-group .card{grid-template-areas:"badge copy" "code copy" "meta copy" "reward reward" "used used";grid-template-rows:auto auto auto auto auto;align-items:center;min-width:0}
+ #codes .code-group .code-used{grid-area:used;min-height:40px;margin:0;font-size:12px;gap:5px}
+ #codes .code-group .code-used input{width:20px;height:20px}
+ #codes .code-group .code{overflow-wrap:anywhere;word-break:normal}
+ #codes .code-group .copy{min-height:44px}
+ #codes .code-group .meta{overflow-wrap:anywhere}
+}
+@media(min-width:375px) and (max-width:620px){
+ #codes .code-group .grid{grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch}
+ #codes .code-group .card{grid-template-columns:minmax(0,1fr) minmax(68px,auto);grid-template-areas:"badge badge" "code code" "meta meta" "reward reward" "used copy";grid-template-rows:auto auto minmax(0,1fr) auto auto;align-items:start;gap:5px 6px;padding:9px}
+ #codes .code-group .card .code{font-size:14px;line-height:1.4}
+ #codes .code-group .meta{align-content:start;align-items:start;min-height:0;font-size:11px;line-height:1.4}
+ #codes .code-group .timer{white-space:normal}
+ #codes .code-group .code-used{font-size:11px;line-height:1.25;align-self:end;gap:4px;min-width:0;overflow-wrap:anywhere}
+ #codes .code-group .copy{font-size:11px;align-self:end;min-height:44px;padding:5px 4px;gap:3px}
+ #codes .code-group .copy svg{width:13px;height:13px}
+ #codes .code-group .code-rewards{font-size:11px;padding:5px 6px}
+ #codes .code-group .code-rewards summary{min-height:26px;display:flex;align-items:center}
+ #codes .code-group .card-top{justify-content:flex-start;gap:4px}
+ #meta-grid .tier-row:not(.roster-group){grid-template-columns:64px minmax(0,1fr);gap:6px;padding:6px;align-items:stretch}
+ #meta-grid .tier-row:not(.roster-group) .tier-heading{flex-direction:column;justify-content:flex-start;text-align:center;gap:5px;padding:7px 3px}
+ #meta-grid .tier-row:not(.roster-group) .tier-heading .rank-emblem{width:48px;height:53px;max-width:100%}
+ #meta-grid .tier-row:not(.roster-group) .tier-heading h3{font-size:11px;line-height:1.25;overflow-wrap:anywhere}
+ #meta-grid .tier-row:not(.roster-group) .tier-size{margin:0;white-space:normal;font-size:10px;line-height:1.3}
+ #meta-grid .tier-row:not(.roster-group) .tier-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+ #meta-grid .tier-row:not(.roster-group) .meta-character{padding:3px;min-width:0}
+ #meta-grid .tier-row:not(.roster-group) .meta-character h4{font-size:11px;line-height:1.3;overflow-wrap:anywhere}
+ #meta-grid .tier-row:not(.roster-group) .meta-role{font-size:10px;line-height:1.25;overflow-wrap:anywhere}
+ #meta-grid .tier-row:not(.roster-group) .investment{white-space:normal;text-align:center;overflow-wrap:anywhere;font-size:9px;line-height:1.25}
+}
