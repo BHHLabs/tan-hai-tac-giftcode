@@ -43,3 +43,22 @@
  #hero-detail .hero-studio-save{margin:6px 0;font-size:11px}
 }
 @media(max-width:360px){#hero-detail .related-team-member small{font-size:11px}}
+
+/* Equipment roll: distinct combinations and readable values, no stacked totals. */
+#hero-detail .hero-equip-slot-wide{grid-column:1/-1}
+#hero-detail .hero-equip-preview-stats{display:grid;grid-template-columns:48px minmax(0,1fr);gap:7px 9px;align-items:center}
+#hero-detail .hero-equip-preview-stats>.hero-equip-icon{grid-column:1;grid-row:1}
+#hero-detail .hero-equip-preview-stats>div:not(.hero-gear-stats){grid-column:2;min-width:0}
+#hero-detail .hero-equip-heading{display:flex;align-items:center;gap:6px;flex-wrap:wrap;min-width:0}
+#hero-detail .hero-equip-name{font-size:14px;font-weight:800;overflow-wrap:break-word}
+#hero-detail .hero-gear-stars{font-size:12px;font-weight:800;color:var(--ink);border:1px solid var(--line);background:var(--paper);border-radius:6px;padding:3px 7px;white-space:nowrap}
+#hero-detail .hero-gear-stats{grid-column:1/-1;min-width:0;background:var(--paper);border-radius:8px;padding:9px 10px}
+#hero-detail .hero-gear-roll{font-size:13px;color:var(--blue);display:block;margin-bottom:4px}
+#hero-detail .hero-gear-stat-list{margin:0}
+#hero-detail .hero-gear-stat-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:baseline;padding:5px 0;border-bottom:1px solid var(--line);line-height:1.35;font-size:14px}
+#hero-detail .hero-gear-stat-row:last-child{border:0}
+#hero-detail .hero-gear-stat-row dt{min-width:0;overflow-wrap:break-word}
+#hero-detail .hero-gear-stat-row dd{margin:0;font-weight:800;white-space:nowrap;font-variant-numeric:tabular-nums;text-align:right}
+#hero-detail .hero-gear-roll-note{font-size:12px;line-height:1.35;color:var(--muted);margin:6px 0 0}
+@media(max-width:360px){#hero-detail .hero-gear-stats{padding:8px}#hero-detail .hero-gear-stat-row{font-size:13px;gap:6px}}
+#hero-detail .hero-gear-class{font-size:12px;font-weight:750;color:var(--muted);margin:8px 0 3px;border-top:1px solid var(--line);padding-top:6px}

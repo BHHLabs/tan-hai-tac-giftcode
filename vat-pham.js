@@ -4,7 +4,7 @@ if(window.BHH_EN_DICTIONARY)Object.assign(window.BHH_EN_DICTIONARY,{"Trang đầ
  const script=document.currentScript,root=new URL(".",script.src),main=document.querySelector("#item-catalogue");
  if(!main)return;
  if(!document.getElementById("catalogue-css")){
-  const style=document.createElement("link");style.id="catalogue-css";style.rel="stylesheet";style.href=new URL("vat-pham.css?v=5",root);document.head.append(style);
+  const style=document.createElement("link");style.id="catalogue-css";style.rel="stylesheet";style.href=new URL("vat-pham.css?v=6",root);document.head.append(style);
  }
  const $=s=>main.querySelector(s),query=$("#item-search"),type=$("#item-type"),rarity=$("#item-rarity"),grid=$("#item-grid"),status=$("#item-status"),paging=$("#item-pagination");
  let records=[],page=1,selected="",active=null,loaded=false;const size=12,fmt=new Intl.NumberFormat("vi-VN");
@@ -48,6 +48,7 @@ if(window.BHH_EN_DICTIONARY)Object.assign(window.BHH_EN_DICTIONARY,{"Trang đầ
   }
   trigger=button;const id=++detailSerial;
   const top=node("div","catalogue-dialog-top"),heading=node("h2","",r.name),close=node("button","catalogue-dialog-close","×");
+  if(r.category==="stones"){const name=r.name.match(/^(Blue|Green|Yellow|Purple|Orange|Red|Golden) Stone (\d+)★$/),colors={Blue:"Lam",Green:"Lục",Yellow:"Vàng",Purple:"Tím",Orange:"Cam",Red:"Đỏ",Golden:"Hoàng kim"};if(name){heading.textContent="Đá "+colors[name[1]];heading.title=r.name;const badge=node("span","catalogue-stone-stars",name[2]+"★");badge.setAttribute("aria-label",name[2]+" sao");heading.append(badge)}}
   heading.id="item-dialog-title";close.type="button";close.setAttribute("aria-label","Đóng");close.addEventListener("click",closeItem);
   const profile=node("div","catalogue-dialog-profile"),copy=node("div");copy.append(heading,node("p","catalogue-dialog-category",categories[r.category]+" · "+(types[r.type]||r.type)+" · "+rarityName(r.rarity)));profile.append(itemImage(r,"catalogue-thumb"),copy);top.append(profile,close);
   const content=node("div","catalogue-dialog-content"),notice=node("p","catalogue-detail-note","Đang tải chi tiết vật phẩm…");notice.setAttribute("role","status");content.append(notice);
@@ -58,7 +59,17 @@ if(window.BHH_EN_DICTIONARY)Object.assign(window.BHH_EN_DICTIONARY,{"Trang đầ
    if(!modal.open||id!==detailSerial)return;
    const d=details[r.id];content.replaceChildren();
    if(!d){content.append(node("p","catalogue-detail-note","Chưa có thông tin chi tiết được xác minh."));return}
-   if(Array.isArray(d.stats)&&d.stats.length){const stats=node("dl","catalogue-detail-stats");for(const row of d.stats){if(!Array.isArray(row)||row.length!==2)continue;const cell=node("div");cell.append(node("dt","",statLabel(String(row[0]))),node("dd","",String(row[1])));stats.append(cell)}content.append(node("h3","","Chỉ số & công dụng"),stats)}
+   if(Array.isArray(d.stats)&&d.stats.length){
+    const drawStats=rows=>{const stats=node("dl","catalogue-detail-stats");for(const row of rows){if(!Array.isArray(row)||row.length!==2)continue;const cell=node("div");cell.append(node("dt","",statLabel(String(row[0]))),node("dd","",String(row[1])));stats.append(cell)}return stats};
+    if(r.category==="stones"){
+     const rolls=d.stats.filter(x=>Array.isArray(x)&&/^Possible roll \d+$/.test(x[0])),costs=d.stats.filter(x=>!Array.isArray(x)||!/^Possible roll \d+$/.test(x[0]));
+     const names={ATK:"Tấn công (ATK)",HP:"Sinh lực (HP)",DEF:"Phòng thủ (DEF)",SPD:"Tốc độ (SPD)","Healing received":"Hồi máu nhận","Control resistance":"Kháng khống chế"};
+     content.append(node("h3","","Các tổ hợp thuộc tính"),node("p","catalogue-detail-note","Mỗi tổ hợp là một kết quả có thể nhận. Không cộng dồn các tổ hợp bên dưới."));
+     const deck=node("div","catalogue-stone-rolls");
+     for(const [label,value] of rolls){const card=node("article","catalogue-stone-roll"),num=label.match(/\d+$/)[0];card.append(node("h4","","Tổ hợp #"+num));const list=node("dl","catalogue-stone-stat-list");for(const raw of String(value).split(/,\s+/)){const pair=raw.match(/^(.+?)\s+([+-]\d+(?:\.\d+)?%?)$/),line=node("div","catalogue-stone-stat-row");line.append(node("dt","",pair?(names[pair[1]]||pair[1]):raw),node("dd","",pair?pair[2]:""));list.append(line)}card.append(list);deck.append(card)}
+     content.append(deck);if(costs.length)content.append(node("h3","","Chi phí nâng cấp và chuyển đổi"),drawStats(costs));
+    }else content.append(node("h3","","Chỉ số & công dụng"),drawStats(d.stats))
+   }
    if(Array.isArray(d.skills)&&d.skills.length){const skills=node("div","catalogue-detail-skills");for(const sk of d.skills){const row=node("article","catalogue-detail-skill"),body=node("div");body.append(node("small","",String(sk.type||"").replace(/^Passive (\d+)$/,"Bị động $1")),node("strong","",sk.name||""));if(sk.effectVi)body.append(node("p","",sk.effectVi));if(sk.effect){const detail=node("details"),summary=node("summary","","Mô tả gốc");detail.append(summary,node("p","",sk.effect));if(!sk.effectVi)detail.open=true;body.append(detail)}if(expected(sk.icon))row.append(itemImage({icon:sk.icon},"catalogue-thumb"));row.append(body);skills.append(row)}content.append(node("h3","","Kỹ năng"),skills)}
    if(!content.children.length)content.append(node("p","catalogue-detail-note","Nguồn chưa có chỉ số hoặc kỹ năng cho vật phẩm này."));
    content.append(node("p","catalogue-detail-note","Dữ liệu tham khảo; đối chiếu trong game trước khi sử dụng."));

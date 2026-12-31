@@ -95,3 +95,15 @@
 @media(max-width:820px){#item-catalogue button.catalogue-card{gap:7px;padding:8px;align-items:flex-start}#item-catalogue .catalogue-item-name{font-size:13px}#item-catalogue .catalogue-dialog-top{padding:12px}#item-catalogue .catalogue-dialog-content{padding:12px}#item-catalogue .catalogue-dialog-profile h2{font-size:18px}}
 
 #item-catalogue .catalogue-card:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+
+/* One possible stone roll per card; no cross-roll totals. */
+#item-catalogue .catalogue-stone-stars{display:inline-block;margin-left:7px;padding:3px 7px;border:1px solid var(--line);border-radius:6px;font-size:12px;font-weight:800;vertical-align:middle;white-space:nowrap}
+#item-catalogue .catalogue-stone-rolls{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(250px,100%),1fr))}
+#item-catalogue .catalogue-stone-roll{padding:10px 12px;border-radius:9px;border:1px solid var(--line);background:var(--bg);min-width:0}
+#item-catalogue .catalogue-stone-roll h4{margin:0 0 5px;color:var(--blue);font-size:13px}
+#item-catalogue .catalogue-stone-stat-list{margin:0}
+#item-catalogue .catalogue-stone-stat-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:baseline;padding:4px 0;border-bottom:1px solid var(--line);font-size:14px;line-height:1.35}
+#item-catalogue .catalogue-stone-stat-row:last-child{border:0}
+#item-catalogue .catalogue-stone-stat-row dt{min-width:0;overflow-wrap:break-word}
+#item-catalogue .catalogue-stone-stat-row dd{margin:0;font-weight:800;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+@media(max-width:420px){#item-catalogue .catalogue-stone-rolls{grid-template-columns:1fr}}
