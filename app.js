@@ -13,7 +13,7 @@ if(!grid||!search)return;let toast=document.getElementById("toast");
 if(!toast){toast=document.createElement("div");toast.id="toast";toast.className="toast";toast.setAttribute("role","status");toast.setAttribute("aria-live","polite");document.body.append(toast)}
 const controller=new AbortController(),signal=controller.signal;let ticker;window.addEventListener("bhh:route-leave",()=>{controller.abort();clearInterval(ticker);clearTimeout(toastTimeout);toast.replaceChildren()},{once:true});
 const NEW_WINDOW=48*3600000;
-function isNewCode(x,now){const t=typeof x.addedAt==="string"?Date.parse(x.addedAt):NaN;return Number.isFinite(t)&&t<=now&&now-t<NEW_WINDOW}
+function isNewCode(x,now){const v=Object.hasOwn(x,"newBadgeAt")?x.newBadgeAt:x.addedAt,t=typeof v==="string"?Date.parse(v):NaN;return Number.isFinite(t)&&t<=now&&now-t<NEW_WINDOW}
 const activeAt=now=>data.filter(x=>x.expiresAt===null||Date.parse(x.expiresAt)>now);
 function kind(x){return x.kind==="starter"&&x.expiresAt===null?"starter":x.expiresAt===null?"unknown":"timed"}
 function create(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e}
