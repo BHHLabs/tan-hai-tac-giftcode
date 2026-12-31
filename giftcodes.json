@@ -142,12 +142,6 @@
     "expiresAt": "2027-01-05T00:00:00+07:00"
   },
   {
-    "code": "LORDS20VIP9",
-    "expiresAt": "2027-01-01T00:00:00+07:00",
-    "groupId": "de088c64-6f71-4b21-b074-e61ba470051d",
-    "suppressNewNotice": true
-  },
-  {
     "code": "HUYENTHOAIHAITAC",
     "expiresAt": null,
     "kind": "starter"
