@@ -302,13 +302,9 @@
   {
     "code": "KEICHIVIP11",
     "expiresAt": null,
-    "rewards": [
-      "💎 Kim Cương ×200",
-      "🍺 Cốc Bia Vàng ×15",
-      "🔮 Đá Exp 8h ×7",
-      "💰 Beli 8h ×7"
-    ],
-    "addedAt": "2026-12-31T13:25:48.922Z"
+    "groupId": "3423faef-ef50-4027-8122-dcbae492d16c",
+    "addedAt": "2026-12-31T13:25:48.922Z",
+    "suppressNewNotice": true
   },
   {
     "code": "CHIUROIVIP10",
@@ -339,24 +335,16 @@
   {
     "code": "CHIUROIVIP11",
     "expiresAt": null,
-    "rewards": [
-      "💎 Kim Cương ×200",
-      "🍺 Cốc Bia Vàng ×15",
-      "🔮 Đá Exp 8h ×7",
-      "💰 Beli 8h ×7"
-    ],
-    "addedAt": "2026-12-31T13:25:48.922Z"
+    "groupId": "3423faef-ef50-4027-8122-dcbae492d16c",
+    "addedAt": "2026-12-31T13:25:48.922Z",
+    "suppressNewNotice": true
   },
   {
     "code": "DOLALAVIP11",
     "expiresAt": null,
-    "rewards": [
-      "💎 Kim Cương ×200",
-      "🍺 Cốc Bia Vàng ×15",
-      "🔮 Đá Exp 8h ×7",
-      "💰 Beli 8h ×7"
-    ],
-    "addedAt": "2026-12-31T13:25:48.922Z"
+    "groupId": "3423faef-ef50-4027-8122-dcbae492d16c",
+    "addedAt": "2026-12-31T13:25:48.922Z",
+    "suppressNewNotice": true
   },
   {
     "code": "ZEUBUVIP10",
