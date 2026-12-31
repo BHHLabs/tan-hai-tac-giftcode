@@ -5,7 +5,7 @@
  const dialog=document.getElementById("hero-detail"),detail=document.getElementById("hero-detail-content"),close=document.getElementById("hero-close"),controls=[...document.querySelectorAll("[data-mode]")];
  if((!teamMode&&(!grid||!search))||!dialog||!detail||!close)return;
  const script=document.currentScript;
- if(script&&!document.getElementById("hero-detail-layout-css")){const css=document.createElement("link");css.id="hero-detail-layout-css";css.rel="stylesheet";css.href=new URL("hero-detail-layout.css?v=3",script.src).href;document.head.append(css)}
+ if(script&&!document.getElementById("hero-detail-layout-css")){const css=document.createElement("link");css.id="hero-detail-layout-css";css.rel="stylesheet";css.href=new URL("hero-detail-layout.css?v=4",script.src).href;document.head.append(css)}
  const controller=new AbortController(),signal=controller.signal;window.addEventListener("bhh:route-leave",()=>{controller.abort();if(dialog.open)dialog.close()},{once:true});
  const params=new URLSearchParams(location.search),roster=teamMode||params.get("view")==="roster";if(roster&&!teamMode){const heading=document.getElementById("meta-page-title"),intro=document.getElementById("meta-page-intro");if(heading)heading.textContent="Danh sách tướng";if(intro)intro.textContent="Chạm tướng để xem kỹ năng, thông tin và đội hình phù hợp.";document.querySelector("main")?.classList.add("meta-roster-view");document.title="Danh sách tướng – Tân Hải Tặc Đại Chiến";}if(search&&roster&&params.get("hero"))search.value=params.get("hero").slice(0,80);
  let rows=[],builds={},progression={},teamRecords=null,mode=params.get("mode")==="pve"?"pve":"pvp",lastFocus;controls.forEach(x=>x.setAttribute("aria-pressed",String(x.dataset.mode===mode)));
@@ -70,7 +70,7 @@
   const keyOf=x=>x.url+"|"+(x.stat||""),choices={};
   for(const k of slotOrder){choices[k]=new Map();for(const o of opts)for(const x of items(o,k))if(x&&typeof x.name==="string"&&typeof x.url==="string")choices[k].set(keyOf(x),x);const value=saved.gear?.[k];state.gear[k]=value===""?"":choices[k].has(value)?value:(items(opts[state.preset],k)[0]?keyOf(items(opts[state.preset],k)[0]):"")}
   const stoneSixChoices=new Map(choices.stone),stoneTwoChoices=new Map(stone2Catalogue.map(x=>[keyOf(x),x]));
-  state.stoneLevel=saved.stoneLevel==="2"?"2":"6";
+  let globalStoneLevel="";try{globalStoneLevel=localStorage.getItem("bhh-stone-star-pref")||""}catch{}state.stoneLevel=["2","6"].includes(globalStoneLevel)?globalStoneLevel:saved.stoneLevel==="2"?"2":"6";
   const colorOptions=["Golden","Orange","Red","Green","Purple","Yellow","Blue"];
   state.stoneColor=colorOptions.includes(saved.stoneColor)?saved.stoneColor:"Golden";
   state.stoneSix=saved.stoneSix===""||stoneSixChoices.has(saved.stoneSix)?saved.stoneSix:state.gear.stone;
@@ -101,7 +101,11 @@
    if(!opts.length){intro("Chưa có gợi ý trang bị được xác minh. Xem hồ sơ nguồn; không tự suy ra theo phẩm.");return}
    const select=el("select","hero-build-picker");select.setAttribute("aria-label","Chọn phương án phối đồ");opts.forEach((o,i)=>{const op=el("option","",i===0?"Ưu tiên chính":"Phương án "+i);op.value=String(i);select.append(op)});select.value=String(state.preset);
    const actions=el("div","hero-equip-actions"),quick=el("button","hero-equip-action primary","Trang bị nhanh"),clear=el("button","hero-equip-action","Gỡ trang bị");quick.type=clear.type="button";actions.append(quick,clear);
-   const content=el("div","hero-build-content hero-equip-grid"),summary=el("div","hero-equip-summary");panel.append(select,actions,content,summary);
+   const stoneLevelBar=el("div","hero-stone-level-bar"),stoneLevelLabel=el("strong","","Chọn cấp đá"),stoneLevelButtons=el("div","hero-stone-level-buttons");
+   stoneLevelButtons.setAttribute("role","group");stoneLevelButtons.setAttribute("aria-label","Số sao đá");
+   function updateStoneButtons(){for(const b of stoneLevelButtons.children)b.setAttribute("aria-pressed",String(b.dataset.level===state.stoneLevel))}
+   for(const n of ["2","6"]){const b=el("button","hero-equip-action",n+"★");b.type="button";b.dataset.level=n;b.addEventListener("click",()=>{state.stoneLevel=n;try{localStorage.setItem("bhh-stone-star-pref",n)}catch{}refreshStoneChoices();updateStoneButtons();renderSlots();save()});stoneLevelButtons.append(b)}updateStoneButtons();stoneLevelBar.append(stoneLevelLabel,stoneLevelButtons);
+   const content=el("div","hero-build-content hero-equip-grid"),summary=el("div","hero-equip-summary");panel.append(stoneLevelBar,select,actions,content,summary);
    function renderSummary(){summary.replaceChildren();const match=opts.find(o=>["hat","pants","shoes","shirt"].every(k=>items(o,k)[0]&&keyOf(items(o,k)[0])===state.gear[k]));if(match){const set=match.equipment?.find(x=>x.url?.includes("/gear-sets/"));if(set)summary.append(itemView(set));else if(match.gearNote)summary.append(el("p","hero-subtle","Bộ đồ khớp phương án nguồn."))}else summary.append(el("p","hero-subtle","Đồ phối riêng: chưa xác minh hiệu ứng bộ."));
     const o=opts[state.preset];if(o.talent||o.core){summary.append(el("h4","","Gợi ý của phương án đang chọn"));if(o.talent)summary.append(el("p","","Thiên phú: "+({Attack:"Tấn công",Defense:"Phòng thủ",Support:"Hỗ trợ"}[o.talent]||o.talent)));if(o.core){const line=el("p","","Lõi cho cả đội: "),value=el("span","",o.core);window.BHHCoreNames?.label(value,o.core);line.append(value);summary.append(line)}const link=el("a","text-link","Xem tàu và lõi ↗");link.href="../chien-ham/";link.addEventListener("click",()=>{lastFocus=null;dialog.close()});summary.append(link)}
    }
@@ -111,13 +115,10 @@
      const card=el("div","hero-equip-slot"+(["stone","artifact","pet"].includes(k)?" hero-equip-slot-wide":"")),label=el("label","hero-slot-label",slotLabels[k]),picker=el("select","hero-slot-select");
      picker.setAttribute("aria-label","Chọn "+slotLabels[k]);
      if(k==="stone"){
-      const filters=el("div","hero-stone-filters"),level=el("select","hero-slot-select"),levelLabel=el("label","hero-slot-label","Số sao đá"),color=el("select","hero-slot-select"),colorLabel=el("label","hero-slot-label","Màu đá");
-      level.setAttribute("aria-label","Số sao đá");color.setAttribute("aria-label","Màu đá");
-      for(const n of ["6","2"]){const op=el("option","",n+"★");op.value=n;level.append(op)}level.value=state.stoneLevel;levelLabel.append(level);filters.append(levelLabel);
+      const filters=el("div","hero-stone-filters"),color=el("select","hero-slot-select"),colorLabel=el("label","hero-slot-label","Màu đá");
+      color.setAttribute("aria-label","Màu đá");
       for(const name of colorOptions){const op=el("option","","Đá "+stoneColors[name]);op.value=name;color.append(op)}color.value=state.stoneColor;colorLabel.append(color);
       if(state.stoneLevel==="2"){filters.append(colorLabel);const ranked=stone2Rank(),best=ranked[0];if(best){const base=sixPreset();const total=stoneStatKeys(base?.stat).length;card.append(filters,el("p","hero-stone-suggestion","Gợi ý theo chỉ số, chưa kiểm chứng trong game. Tổ hợp #"+statParts(best.item.stat).number+" trùng "+best.hits+"/"+total+" loại chỉ số của phương án 6★ đang chọn; nếu bằng nhau, ưu tiên chỉ số ngoài tấn công. Có thể tự chọn tổ hợp khác."));}else card.append(filters)}
-      else card.append(filters);
-      level.addEventListener("change",()=>{state.stoneLevel=level.value;refreshStoneChoices();renderSlots();save();content.querySelector('[aria-label="Số sao đá"]')?.focus()});
       color.addEventListener("change",()=>{state.stoneColor=color.value;refreshStoneChoices(true);renderSlots();save();content.querySelector('[aria-label="Màu đá"]')?.focus()});
      }
      const blank=el("option","","Chưa trang bị");blank.value="";picker.append(blank);
