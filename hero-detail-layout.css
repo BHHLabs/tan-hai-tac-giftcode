@@ -62,3 +62,8 @@
 #hero-detail .hero-gear-roll-note{font-size:12px;line-height:1.35;color:var(--muted);margin:6px 0 0}
 @media(max-width:360px){#hero-detail .hero-gear-stats{padding:8px}#hero-detail .hero-gear-stat-row{font-size:13px;gap:6px}}
 #hero-detail .hero-gear-class{font-size:12px;font-weight:750;color:var(--muted);margin:8px 0 3px;border-top:1px solid var(--line);padding-top:6px}
+
+/* Stone star/color selection remains separate from the actual selected roll. */
+#hero-detail .hero-stone-filters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0 0 8px}
+#hero-detail .hero-stone-suggestion{font-size:12px;line-height:1.4;color:var(--muted);margin:6px 0 8px}
+@media(max-width:360px){#hero-detail .hero-stone-filters{gap:5px}}
