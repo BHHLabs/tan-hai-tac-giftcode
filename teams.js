@@ -187,13 +187,22 @@ if(window.BHH_EN_DICTIONARY)Object.assign(window.BHH_EN_DICTIONARY,{"Trang đầ
        const control=(label,target,action,description,disabled)=>{const btn=n("button","btn glass",label);btn.type="button";btn.disabled=disabled;btn.dataset.pageAction=action;btn.setAttribute("aria-label",description);btn.title=btn.getAttribute("aria-label");btn.addEventListener("click",()=>go(target,action));return btn};
        pages.append(control("«",1,"first","Trang đầu",page===1),control("‹",page-1,"prev","Trang trước",page===1),n("span","bhh-page-count",page+"/"+max),control("›",page+1,"next","Trang sau",page===max),control("»",max,"last","Trang cuối",page===max))}
     }
+    function renderAnalyzed(data){
+      const host=$("#suggest-analyzed"),list=$("#suggest-analyzed-list");if(!host||!list||!Array.isArray(data?.teams))return;list.replaceChildren();
+      for(const t of data.teams){
+        if(!t||typeof t.name!=="string"||!["PvP","PvE","Boss"].includes(t.mode)||typeof t.reason!=="string"||typeof t.weakness!=="string"||!Array.isArray(t.members)||t.members.length!==6||new Set(t.members).size!==6||!t.members.every(id=>hero(id)))continue;
+        const card=n("article","suggest-panel suggest-result-card"),top=n("div","owned-match-header");top.append(n("h4","",t.name),n("span","owned-score",t.mode));card.append(top);
+        const grid=n("div","suggest-result-heroes");for(const [index,id] of t.members.entries()){const tile=n("div","suggest-result-hero");tile.append(avatar(id,"suggest-result-image"),n("span","",hero(id).name),n("small","",positionLabel(index)));grid.append(tile)}card.append(grid,n("p","",t.reason),n("p","hero-subtle",t.weakness));
+        const use=n("button","btn glass","Dùng đội hình này");use.type="button";use.addEventListener("click",()=>{if(!ready)return;lineup=[...t.members];pending="";sourceSlot=-1;save();refresh();status("Đã xếp đội đề xuất: "+t.name);board.scrollIntoView({block:"center",behavior:"smooth"});focusSlot(0)});card.append(use);list.append(card)
+      }host.hidden=!list.children.length
+    }
     function refresh(){page=1;renderBoard();renderRoster();renderMatches();renderLineupFleet()}
     const elementButtons=[...$("#suggest-elements").querySelectorAll("[data-element]")];for(const b of elementButtons)b.addEventListener("click",()=>{element=b.dataset.element;for(const other of elementButtons)other.setAttribute("aria-pressed",String(other===b));renderRoster()});$("#suggest-search").addEventListener("input",renderRoster);$("#suggest-only-owned").addEventListener("change",renderRoster);for(const id of ["suggest-mode","suggest-complete"])$("#"+id).addEventListener("change",()=>{page=1;renderMatches()});
     $("#suggest-clear-lineup").addEventListener("click",()=>{lineup.fill("");pending="";sourceSlot=-1;status("Đã xóa đội hình.");save();refresh()});$("#suggest-clear-owned").addEventListener("click",()=>{owned.clear();save();refresh()});
     Promise.all(["meta.json","team-members.json?v=2"].map(path=>fetch(new URL(path,root),{signal:controller.signal,cache:"no-cache"}).then(r=>{if(!r.ok)throw Error("HTTP");return r.json()}))).then(([meta,data])=>{
      if(!Array.isArray(meta.entries)||!Array.isArray(data.teams))throw Error("data");heroes=meta.entries.map(h=>({...h,id:idOf(h)})).filter(h=>h.id).sort((a,b)=>a.name.localeCompare(b.name));
      for(const b of elementButtons)b.querySelector("small").textContent=String(heroes.filter(h=>!b.dataset.element||h.element===b.dataset.element).length);const ids=new Set(heroes.map(h=>h.id));owned=new Set([...owned].filter(id=>ids.has(id)));const seen=new Set();lineup=lineup.map(id=>{if(!ids.has(id)||seen.has(id))return "";seen.add(id);return id});
-     records=data.teams.filter(t=>sourceByID.has(t.id)&&typeof t.name==="string"&&Array.isArray(t.members)&&t.members.length===6&&new Set(t.members.map(m=>m.id)).size===6&&t.members.every(m=>ids.has(m.id)));ready=true;refresh()
+     records=data.teams.filter(t=>sourceByID.has(t.id)&&typeof t.name==="string"&&Array.isArray(t.members)&&t.members.length===6&&new Set(t.members.map(m=>m.id)).size===6&&t.members.every(m=>ids.has(m.id)));ready=true;refresh();fetch(new URL("team-suggestions.json",root),{signal:controller.signal,cache:"no-cache"}).then(r=>{if(!r.ok)throw Error("HTTP");return r.json()}).then(renderAnalyzed).catch(()=>{})
     }).catch(e=>{if(e.name!=="AbortError")$("#suggest-status").textContent="Không tải được dữ liệu đội hình. Hãy tải lại trang."})
   }
   window.BHHTeams={init,recommendShip,readFleet};if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();

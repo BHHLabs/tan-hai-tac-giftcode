@@ -1,3 +1,4 @@
+import {teamAdmin,TEAM_HTML,TEAM_CLIENT} from "./team-admin.mjs";
 import {accountState,accountIdentity,accountPublic,accountAdmin,accountUsersAdmin,verifiedAccountActor,AccountError,ensureAccountNameRegistry,accountNameClaim,claimAdminName,nicknameTaken,nicknameClaimed,ensureAccountBlocks,requireUnblocked} from "./mini-auth.mjs";
 import {thanksPublic,thanksAdmin,THANKS_ADMIN_HTML,THANKS_ADMIN_CLIENT} from "./donation-board.mjs";
 import {mamAiPublic,mamAiAdmin} from "./mam-ai.mjs";
@@ -617,13 +618,16 @@ if(req.method==="GET"&&path==="/manifest-admin.webmanifest")return response(JSON
 if(req.method==="GET"&&Object.hasOwn(ADMIN_ICONS,path))return response(Uint8Array.from(atob(ADMIN_ICONS[path]),c=>c.charCodeAt(0)),200,"image/png");
 if(typeof env.ADMIN_PASSWORD!=="string"||env.ADMIN_PASSWORD.length<20)return response("Admin chưa cấu hình mật khẩu máy chủ (tối thiểu 20 ký tự).",503);
 if(!await authorized(req,env))return response("Cần đăng nhập quản trị.",401,"text/plain;charset=utf-8",{"WWW-Authenticate":'Basic realm="BHH Giftcode Admin", charset="UTF-8"'});
+if(path==="/api/team-suggestions")return teamAdmin(req,env,url);
+if(req.method==="GET"&&path==="/team-admin")return response(TEAM_HTML,200,"text/html;charset=utf-8");
+if(req.method==="GET"&&path==="/team-admin.js")return response(TEAM_CLIENT,200,"text/javascript;charset=utf-8");
 if(path==="/api/donation-thanks")return thanksAdmin(req,env,url);
 if(path==="/api/mini-account-admin")return accountAdmin(req,env,miniBody);
 if(path==="/api/mini-account-users")return accountUsersAdmin(req,env,miniNickname,miniAdminName,miniBody);
 if(path==="/api/mini-admin")return miniAdmin(req,env,url);
 if(path==="/api/admin/mam-ai")return mamAiAdmin(req,env,url);
 if(req.method==="GET"&&path==="/api/site-stats")return adminStats(env);
-if(req.method==="GET"&&path==="/")return response(HTML.replace("<!--BHH_THANKS_ADMIN-->",THANKS_ADMIN_HTML),200,"text/html;charset=utf-8");
+if(req.method==="GET"&&path==="/")return response(HTML.replace("<!--BHH_THANKS_ADMIN-->",THANKS_ADMIN_HTML).replace('<div class="head-actions">','<div class="head-actions"><a href="/team-admin">Quản lý đội hình ↗</a>'),200,"text/html;charset=utf-8");
 if(req.method==="GET"&&path==="/admin.js")return response(CLIENT+"\n"+THANKS_ADMIN_CLIENT,200,"text/javascript;charset=utf-8");
 if(req.method==="GET"&&path==="/admin.css")return response(CSS,200,"text/css;charset=utf-8");
 if(path==="/api/notices")return noticeRoute(req,env,url);

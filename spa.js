@@ -1,5 +1,5 @@
 "use strict";(()=>{
-const script=document.currentScript,root=new URL(".",script.src),routes=new Map([["","app.js?v=18"],["huong-dan/",null],["tai-game/",null],["meta/","meta.js?v=28"],["vat-pham/","vat-pham.js?v=8"],["doi-hinh/",["teams.js?v=8","meta.js?v=28"]],["chien-ham/","fleet.js?v=6"],["cam-nang/","cam-nang.js?v=8"],["ung-ho/","donate.js?v=2"]]);
+const script=document.currentScript,root=new URL(".",script.src),routes=new Map([["","app.js?v=18"],["huong-dan/",null],["tai-game/",null],["meta/","meta.js?v=28"],["vat-pham/","vat-pham.js?v=8"],["doi-hinh/",["teams.js?v=9","meta.js?v=28"]],["chien-ham/","fleet.js?v=6"],["cam-nang/","cam-nang.js?v=8"],["ung-ho/","donate.js?v=2"]]);
 let current=new URL(location.href),pending=null,pendingTarget="",serial=0,warm=null,warmTimer=null;
 const shells=new Map(),TTL=90000,MAX_SHELLS=5,MAX_CHARS=250000;
 function route(u){if(u.origin!==root.origin||!u.pathname.startsWith(root.pathname))return null;const path=u.pathname.slice(root.pathname.length);return routes.has(path)?path:null}

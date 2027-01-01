@@ -1,0 +1,64 @@
+{
+  "teams": [
+    {
+      "id": "pvp-control-heal",
+      "name": "Khống chế & chống hồi máu",
+      "mode": "PvP",
+      "members": [
+        "105",
+        "148",
+        "149",
+        "113",
+        "141",
+        "402"
+      ],
+      "reason": "Garp bảo vệ đội, Kuma tăng tốc và tạo khiên. Boa giảm kháng khống chế, Rayleigh khai thác choáng, Mihawk và Nami giảm hồi phục.",
+      "weakness": "Cần tốc độ và khả năng khống chế; kém hiệu quả trước đội miễn khống chế hoặc giải hiệu ứng tốt."
+    },
+    {
+      "id": "pve-dot-long",
+      "name": "Độc – đốt giao tranh dài",
+      "mode": "PvE",
+      "members": [
+        "128",
+        "148",
+        "89",
+        "66",
+        "143",
+        "328"
+      ],
+      "reason": "Lucci chống chịu, Kuma bảo vệ và tăng nhịp. Moria làm mục tiêu dễ chịu độc/đốt hơn, Doc Q tăng sát thương duy trì và kéo dài hiệu ứng; Akainu, Sanji gây bỏng.",
+      "weakness": "Không mặc định các boss nhận độc hoặc bỏng; yếu khi bị kết liễu quá sớm."
+    },
+    {
+      "id": "boss-high-hp",
+      "name": "Boss nhiều sinh lực",
+      "mode": "Boss",
+      "members": [
+        "105",
+        "147",
+        "331",
+        "307",
+        "143",
+        "148"
+      ],
+      "reason": "Garp và Sengoku bảo hộ chủ lực; Zoro, Brook và Akainu có cơ chế gây sát thương theo điều kiện HP; Kuma hỗ trợ nhịp và khiên.",
+      "weakness": "Chỉ thử khi cơ chế boss cho phép sát thương theo HP. Chưa xác minh với Boss Tứ Hoàng."
+    },
+    {
+      "id": "budget-dot",
+      "name": "Đội ít tướng SSS",
+      "mode": "PvE",
+      "members": [
+        "125",
+        "128",
+        "93",
+        "126",
+        "130",
+        "66"
+      ],
+      "reason": "Vergo hỗ trợ tốc độ/công, Lucci chống chịu, Sogeking gây chảy máu/độc, Apoo và Izo thêm độc, Doc Q tăng sát thương theo lượt.",
+      "weakness": "Không có tướng SSS, nhưng cần đủ cấp và trang bị; hạn chế khi địch giải hiệu ứng hoặc miễn độc."
+    }
+  ]
+}
