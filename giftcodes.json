@@ -291,13 +291,14 @@
   },
   {
     "code": "HAPPYNEWYEAR2027",
-    "expiresAt": null,
+    "expiresAt": "2027-01-06T00:00:00+07:00",
     "rewards": [
       "💎 Kim Cương 2027",
       "🔮 Đá Exp 8h ×5",
       "💰 Beli 8h ×5"
     ],
-    "addedAt": "2026-12-31T14:15:35.830Z"
+    "addedAt": "2026-12-31T14:15:35.830Z",
+    "suppressNewNotice": true
   },
   {
     "code": "NAMIDONGHANH",
