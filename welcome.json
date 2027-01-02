@@ -22,6 +22,9 @@
   "autoHolidays": true,
   "petalsEnabled": true,
   "petalsType": "auto",
+  "fireworksEnabled": true,
+  "seasonTheme": "tet",
+  "seasonSchedule": "event",
   "backgroundMotion": false,
   "bannerMotion": false,
   "banner": {
@@ -31,15 +34,12 @@
     "endDate": "2027-01-03"
   },
   "wardrobe": {
-    "default": "pirate",
-    "active": "pirate",
+    "default": "tet",
+    "active": "tet",
     "enabled": true,
     "startDate": "",
     "endDate": "",
     "dayNightEnabled": true,
-    "night": "pirate"
-  },
-  "seasonTheme": "tet",
-  "seasonSchedule": "event",
-  "fireworksEnabled": true
+    "night": "tet"
+  }
 }
