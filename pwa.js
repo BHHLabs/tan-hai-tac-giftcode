@@ -121,9 +121,11 @@ function readWelcome(){
  seasonPending=Promise.resolve().then(async()=>{try{const r=await fetch(new URL("welcome.json",base),{cache:"no-store",signal:ac.signal});if(!r.ok)throw Error("welcome");const x=await r.json();if(!x||typeof x!=="object"||Array.isArray(x))throw Error("welcome");return x}finally{clearTimeout(timeout);seasonPending=null}});
  return seasonPending;
 }
-function setSeasonConfig(x){seasonConfig=x;renderSeason();if(x&&typeof x==="object")window.BHHWelcomeConfig=x;window.dispatchEvent(new CustomEvent("bhh:welcome-config",{detail:window.BHHWelcomeConfig||null}))}
+function groupLink(key,value){const domains=key==="zaloGroup"?["zalo.me"]:["facebook.com","www.facebook.com","m.facebook.com"],href=safeLink(value,domains);if(!href)return null;const u=new URL(href);return (key==="zaloGroup"?/^\/g\/[A-Za-z0-9_-]+\/?$/:/^\/(?:groups|share\/g)\/[^/]+(?:\/.*)?$/).test(u.pathname)?href:null}
+function renderCommunityGroups(contacts){if(!contacts||typeof contacts!=="object")return;for(const el of document.querySelectorAll("a[data-bhh-group]")){const key=el.dataset.bhhGroup;if(!["zaloGroup","facebookGroup"].includes(key)||!Object.hasOwn(contacts,key))continue;const href=groupLink(key,contacts[key]);el.hidden=!href;if(href)el.href=href;else el.removeAttribute("href")}}
+function setSeasonConfig(x){seasonConfig=x;renderSeason();if(x&&typeof x==="object"){window.BHHWelcomeConfig=x;renderCommunityGroups(x.contacts)}window.dispatchEvent(new CustomEvent("bhh:welcome-config",{detail:window.BHHWelcomeConfig||null}))}
 async function refreshSeason(){try{setSeasonConfig(await readWelcome())}catch{setSeasonConfig(null)}}
-function checkSeason(){renderSeason();refreshSeason()}
+function checkSeason(){renderSeason();renderCommunityGroups(window.BHHWelcomeConfig?.contacts);refreshSeason()}
 renderSeason();
 setInterval(refreshSeason,60000);
 window.addEventListener("bhh:route",checkSeason);
