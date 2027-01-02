@@ -2,10 +2,11 @@
 (() => {
  const src=document.currentScript?.src;
  if(!src||document.getElementById("bhh-mascot"))return;
- const costumes={pirate:"assets/mam-hai-tac.webp?v=3",casual:"assets/mam-casual.webp?v=2",tet:"assets/mam-tet.webp?v=1",summer:"assets/mam-summer.webp?v=1",festival:"assets/mam-festival.webp?v=1",night:"assets/mam-night.webp?v=1",autumn:"assets/mam-autumn.webp?v=1",winter:"assets/mam-winter.webp?v=1",christmas:"assets/mam-christmas.webp?v=1",halloween:"assets/mam-halloween.webp?v=1","mid-autumn":"assets/mam-mid-autumn.webp?v=1",rain:"assets/mam-rain.webp?v=1",spring:"assets/mam-spring.webp?v=1",school:"assets/mam-school.webp?v=1",gala:"assets/mam-gala.webp?v=1"};
+ const costumes={"pirate":"assets/mam-hai-tac.webp?v=3","skin-giang-sinh":"assets/mam-wardrobe/skin-giang-sinh.webp","skin-halloween":"assets/mam-wardrobe/skin-halloween.webp","skin-hoa-sen":"assets/mam-wardrobe/skin-hoa-sen.webp","skin-mua-dong":"assets/mam-wardrobe/skin-mua-dong.webp","skin-mua-he":"assets/mam-wardrobe/skin-mua-he.webp","skin-nam-moi":"assets/mam-wardrobe/skin-nam-moi.webp","skin-phuc-sinh":"assets/mam-wardrobe/skin-phuc-sinh.webp","skin-quoc-khanh":"assets/mam-wardrobe/skin-quoc-khanh.webp","skin-sinh-nhat":"assets/mam-wardrobe/skin-sinh-nhat.webp","skin-tet-nguyen-dan":"assets/mam-wardrobe/skin-tet-nguyen-dan.webp","skin-trung-thu":"assets/mam-wardrobe/skin-trung-thu.webp","skin-valentine":"assets/mam-wardrobe/skin-valentine.webp","skin-ngoc-trai":"assets/mam-wardrobe/skin-ngoc-trai.webp","skin-rong-lua":"assets/mam-wardrobe/skin-rong-lua.webp","skin-san-ho":"assets/mam-wardrobe/skin-san-ho.webp","skin-thuyen-truong-bong-dem":"assets/mam-wardrobe/skin-thuyen-truong-bong-dem.webp","skin-hoa-anh-dao":"assets/mam-wardrobe/skin-hoa-anh-dao.webp","skin-nha-phat-minh":"assets/mam-wardrobe/skin-nha-phat-minh.webp","skin-phi-hanh-gia":"assets/mam-wardrobe/skin-phi-hanh-gia.webp","skin-rung-xanh":"assets/mam-wardrobe/skin-rung-xanh.webp","skin-hung-vuong":"assets/mam-wardrobe/skin-hung-vuong.webp","skin-nha-giao":"assets/mam-wardrobe/skin-nha-giao.webp","skin-phu-nu-viet-nam":"assets/mam-wardrobe/skin-phu-nu-viet-nam.webp","skin-thieu-nhi":"assets/mam-wardrobe/skin-thieu-nhi.webp"};
+ const legacySkin={"casual":"pirate","tet":"skin-tet-nguyen-dan","summer":"skin-mua-he","festival":"skin-sinh-nhat","night":"skin-thuyen-truong-bong-dem","autumn":"pirate","winter":"skin-mua-dong","christmas":"skin-giang-sinh","halloween":"skin-halloween","mid-autumn":"skin-trung-thu","rain":"pirate","spring":"skin-hoa-anh-dao","school":"skin-nha-giao","gala":"skin-sinh-nhat"};
  const assetFor=id=>new URL(costumes[id]||costumes.pirate,src).href;
  const happyPirate=new URL("assets/mam-hai-tac-blink.webp?v=3",src).href;
- const validId=id=>typeof id==="string"&&Object.prototype.hasOwnProperty.call(costumes,id)?id:"pirate";
+ const validId=id=>typeof id==="string"?(Object.hasOwn(costumes,id)?id:Object.hasOwn(legacySkin,id)?legacySkin[id]:"pirate"):"pirate";
  function validDay(x){return typeof x==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(x)&&Number.isFinite(Date.parse(x+"T00:00:00Z"))&&new Date(x+"T00:00:00Z").toISOString().slice(0,10)===x}
  function effectiveCostume(w,now=Date.now()){
   if(!w||typeof w!=="object"||Array.isArray(w))return "pirate";
@@ -49,7 +50,7 @@
   async function mountRig(id){
    const serial=++rigSerial;rigController?.destroy();rigController=null;rigCanvas?.remove();rigCanvas=null;handMove=null;rigReady=false;visual.classList.remove("is-rigged");
    const skin=catalog.skins.find(x=>x.id===id);
-   if(id!=="pirate"&&!skin){updateLabels();return;} // Old costumes remain static unless supported by source art.
+   if(id!=="pirate"&&!skin){updateLabels();return;} // Wait for the new source catalog.
    const canvas=node("canvas","bhh-mascot-rig");canvas.setAttribute("aria-hidden","true");
    try{const {createRig}=await import(new URL("mam-rig.mjs?v=3",src).href);
     if(serial!==rigSerial)return;
@@ -88,9 +89,8 @@
    probe.addEventListener("error",()=>{if(serial!==costumeSerial)return;pendingCostume=null;failedUntil.set(id,Date.now()+300000);if(id!=="pirate")switchCostume("pirate")},{once:true});
    probe.src=assetFor(id);
   }
-  const skinAliases={tet:"skin-tet-nguyen-dan",summer:"skin-mua-he",winter:"skin-mua-dong",christmas:"skin-giang-sinh",halloween:"skin-halloween","mid-autumn":"skin-trung-thu",spring:"skin-hoa-anh-dao",school:"skin-nha-giao",gala:"skin-sinh-nhat"};
-  function automaticSkin(){const id=effectiveCostume(wardrobeConfig),mapped=skinAliases[id];return mapped&&Object.hasOwn(costumes,mapped)?mapped:id}
-  function refreshWardrobe(){switchCostume(selectedSkin&&Object.hasOwn(costumes,selectedSkin)?selectedSkin:automaticSkin())}
+  function automaticSkin(){return effectiveCostume(wardrobeConfig)}
+  function refreshWardrobe(){const id=selectedSkin?validId(selectedSkin):automaticSkin();if(id!=="pirate"&&!catalog.skins.length)return;switchCostume(id)}
   const wardrobeButton=button("bhh-mascot-mode-button");wardrobeButton.textContent="Tủ trang phục";wardrobeButton.setAttribute("aria-expanded","false");modePanel.append(wardrobeButton);
   const wardrobePanel=node("section","bhh-mam-wardrobe");wardrobePanel.hidden=true;
   const title=node("strong");title.textContent="Tủ đồ Bé Mầm";const skinSelect=node("select"),preview=node("img","bhh-mam-outfit-preview"),wardrobeStatus=node("p");preview.alt="";preview.width=100;preview.height=128;wardrobeStatus.setAttribute("role","status");
@@ -109,7 +109,7 @@
     skinSelect.replaceChildren(option("","Tự động theo sự kiện"),option("pirate","Hải tặc"));
     for(const group of [...new Set(catalog.skins.map(x=>x.group))]){const optgroup=node("optgroup");optgroup.label=group;for(const item of catalog.skins.filter(x=>x.group===group))optgroup.append(option(item.id,item.name));skinSelect.append(optgroup)}
     for(const [slot,control] of Object.entries(propSelects)){control.replaceChildren(option("","Không đeo / Không cầm"));for(const item of catalog.props.filter(x=>x.slot===slot))control.append(option(item.id,item.name))}
-    if(selectedSkin&&!Object.hasOwn(costumes,selectedSkin))selectedSkin="";for(const slot of Object.keys(propSelects))if(!catalog.props.some(x=>x.slot===slot&&x.id===selectedProps[slot]))delete selectedProps[slot];syncOutfit();refreshWardrobe();applyProps();
+    if(selectedSkin)selectedSkin=validId(selectedSkin);for(const slot of Object.keys(propSelects))if(!catalog.props.some(x=>x.slot===slot&&x.id===selectedProps[slot]))delete selectedProps[slot];syncOutfit();refreshWardrobe();applyProps();
    }catch{wardrobeStatus.textContent="Tủ đồ chưa tải được, anh mở lại trang nhé."}
   }
   async function applyProps(){
