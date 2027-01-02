@@ -59,6 +59,36 @@
       ],
       "reason": "Vergo hỗ trợ tốc độ/công, Lucci chống chịu, Sogeking gây chảy máu/độc, Apoo và Izo thêm độc, Doc Q tăng sát thương theo lượt.",
       "weakness": "Không có tướng SSS, nhưng cần đủ cấp và trang bị; hạn chế khi địch giải hiệu ứng hoặc miễn độc."
+    },
+    {
+      "id": "pve-poison-burn-guard",
+      "name": "Độc – Đốt bền bỉ (cao cấp)",
+      "mode": "PvE",
+      "members": [
+        "105",
+        "148",
+        "89",
+        "66",
+        "122",
+        "143"
+      ],
+      "reason": "Garp đứng tuyến trước chống chịu, Kuma tạo khiên và hỗ trợ tốc độ. Moria gây độc và tăng sát thương từ các hiệu ứng duy trì; Doc Q bổ sung độc, hỗ trợ kéo dài hiệu ứng. Marco gây bỏng và giảm giáp, Akainu khai thác mục tiêu đang bỏng. Ưu tiên cho Moria và Marco đặt hiệu ứng sớm, Doc Q nối hiệu ứng; thích hợp giao tranh kéo dài.",
+      "weakness": "Cần 3 tướng SSS và đủ chống chịu. Yếu trước khả năng giải hiệu ứng, miễn độc/bỏng hoặc sát thương dồn nhanh; chỉ dùng với boss có thể nhận hiệu ứng. Đây là gợi ý phân tích, chưa thử trong trận."
+    },
+    {
+      "id": "pve-poison-burn-no-sss",
+      "name": "Độc – Đốt không cần SSS",
+      "mode": "PvE",
+      "members": [
+        "128",
+        "125",
+        "89",
+        "66",
+        "122",
+        "328"
+      ],
+      "reason": "Lucci giữ tuyến trước, Vergo tăng tốc và công. Moria và Doc Q tạo độc, tăng sát thương theo lượt và duy trì hiệu ứng. Marco giảm giáp và gây bỏng, Sanji N.W bổ sung bỏng diện rộng. Ưu tiên tốc độ cho nhóm tạo hiệu ứng và chống chịu cho tuyến trước.",
+      "weakness": "Không có tướng SSS nhưng vẫn cần nâng sao và trang bị. Thiếu khả năng bảo vệ mạnh như Kuma, cần cẩn trọng khi đối thủ dồn sát thương hoặc giải hiệu ứng. Gợi ý phân tích, chưa thử trong trận."
     }
   ]
 }
