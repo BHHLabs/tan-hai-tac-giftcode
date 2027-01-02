@@ -45,6 +45,6 @@ test("Transparent mascot and user-controlled walk/run keep safe paths, no animat
  assert.match(js,/walkButton\.addEventListener\("click",\(\)=>manualTravel\(false\)\)/);
  assert.match(js,/runButton\.addEventListener\("click",\(\)=>manualTravel\(true\)\)/);
  assert.match(js,/rigController\.play\("run"\)/);
- assert.match(js,/if\(!floating\|\|!rigReady\|\|!allowMotion\(\)\)return false/);
- assert.match(js,/protectedRectClear\(\{x,y,w:Math.max/);
+ assert.match(js,/if\(!floating\|\|!rigReady\|\|!allowMotion\(\)\|\|!screenPos\|\|travel\)return false/);
+ assert.match(js,/pathClear\(state.pos,next,nav\)/);
 });

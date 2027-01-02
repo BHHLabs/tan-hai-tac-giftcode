@@ -134,7 +134,7 @@ test("Player waveform consumes analyser samples, supports seek and playlist sele
  vm.runInNewContext(publicSrc,{document:doc,window,Audio,URL,localStorage:storage,sessionStorage:storage,fetch:async()=>Response.json(data),requestAnimationFrame:f=>{lastRAF=f;return 1},cancelAnimationFrame(){lastRAF=null}});
  await new Promise(r=>setTimeout(r,20));
  const panel=created.find(e=>e.id==="sea-music-playlist"),listBtn=created.find(e=>e.attrs["aria-label"]==="Danh sách nhạc");assert.ok(panel&&listBtn);listBtn.events.click();await new Promise(r=>setTimeout(r,10));assert.equal(ctx.state,"running");
- const selects=created.filter(e=>e.tag==="select"),groups=selects.find(e=>e.attrs["aria-label"]==="Chọn playlist");assert.deepEqual(groups.children.map(e=>e.textContent),["Tất cả playlist","Biển","Lễ hội"]);groups.value="Lễ hội";groups.events.change();await new Promise(r=>setTimeout(r,10));assert.match(aud.src,/01234567/);
+ const groups=created.find(e=>e.className==="sea-playlist-chips");assert.deepEqual(groups.children.map(e=>e.textContent),["Tất cả","Biển","Lễ hội"]);groups.children[2].events.click();await new Promise(r=>setTimeout(r,10));assert.match(aud.src,/01234567/);assert.equal(created.some(e=>e.tag==="select"),false);const song=created.find(e=>e.className==="sea-song-list").children[0];assert.equal(song.attrs["aria-pressed"],"true");assert.match(song.attrs["aria-label"],/^(Phát|Tạm dừng) /);
  assert.ok(lastRAF);lastRAF(1000);assert.ok(reads>0);const wave=created.find(e=>e.className==="sea-wave");assert.ok(wave.canvasPoints.length>10);
  const seek=created.find(e=>e.type==="range");seek.value="500";seek.events.input();assert.equal(aud.currentTime,50);
 });

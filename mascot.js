@@ -28,12 +28,45 @@
   }catch{return ""}
  }
  const words={
-  vi:{name:"Mầm Hải Tặc",hint:"Chào thuyền trưởng!",newOne:code=>"Mã mới: "+code,newMany:n=>"Có "+n+" mã mới!",view:"Xem Giftcode",open:"Mở lời chào nhân vật",close:"Đóng lời chào nhân vật",hide:"Thu gọn nhân vật",restore:"Hiện nhân vật",floating:"Thả nổi Mầm",dock:"Về đầu trang",corner:"Đổi góc đứng",roam:"Cho Mầm đi dạo",still:"Đứng yên",hello:"Mầm chào thuyền trưởng! Chúc bạn luôn vui trên hành trình khám phá kho báu. Ghé Sổ Tay để xem mã quà, đội hình và cẩm nang nhé!"},
-  en:{name:"Pirate Mầm",hint:"Ahoy, Captain!",newOne:code=>"New code: "+code,newMany:n=>n+(n===1?" new code!":" new codes!"),view:"View gift codes",open:"Open mascot greeting",close:"Close mascot greeting",hide:"Minimize mascot",restore:"Show mascot",floating:"Float Mầm",dock:"Return to header",corner:"Change corner",roam:"Let Mầm roam",still:"Stand still",hello:"Mầm says ahoy, Captain! Enjoy your treasure hunt. Visit the Handbook for gift codes, teams and guides!"}
+  vi:{name:"Mầm Hải Tặc",hint:"Chào thuyền trưởng!",newOne:code=>"Mã mới: "+code,newMany:n=>"Có "+n+" mã mới!",view:"Xem Giftcode",open:"Mở lời chào nhân vật",close:"Đóng lời chào nhân vật",hide:"Thu gọn nhân vật",restore:"Hiện nhân vật",floating:"Thả nổi Mầm",dock:"Về đầu trang",corner:"Đổi vị trí",roam:"Cho Mầm đi dạo",still:"Ở đây · đứng yên",hello:"Mầm chào thuyền trưởng! Chúc bạn luôn vui trên hành trình khám phá kho báu. Ghé Sổ Tay để xem mã quà, đội hình và cẩm nang nhé!"},
+  en:{name:"Pirate Mầm",hint:"Ahoy, Captain!",newOne:code=>"New code: "+code,newMany:n=>n+(n===1?" new code!":" new codes!"),view:"View gift codes",open:"Open mascot greeting",close:"Close mascot greeting",hide:"Minimize mascot",restore:"Show mascot",floating:"Float Mầm",dock:"Return to header",corner:"Move to another spot",roam:"Let Mầm roam",still:"Stay here",hello:"Mầm says ahoy, Captain! Enjoy your treasure hunt. Visit the Handbook for gift codes, teams and guides!"}
  };
- let compact=false,floating=false,corner="br",roam=false,autoRoam=false;
+ // Top-left navigation in viewport pixels. Obstacles are expanded by the
+ // mascot footprint; ray/rectangle intersection checks the entire swept path.
+ const clamp=(n,min,max)=>Math.min(max,Math.max(min,n));
+ const dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
+ function pointClear(p,nav){return nav.maxX>=nav.minX&&nav.maxY>=nav.minY&&p.x>=nav.minX&&p.x<=nav.maxX&&p.y>=nav.minY&&p.y<=nav.maxY&&!nav.obstacles.some(r=>p.x>r.left&&p.x<r.right&&p.y>r.top&&p.y<r.bottom)}
+ function rayHits(a,b,r){let t0=0,t1=1;for(const [v,d,lo,hi] of [[a.x,b.x-a.x,r.left,r.right],[a.y,b.y-a.y,r.top,r.bottom]]){if(Math.abs(d)<1e-8){if(v<=lo||v>=hi)return false;continue}let t=(lo-v)/d,u=(hi-v)/d;if(t>u)[t,u]=[u,t];t0=Math.max(t0,t);t1=Math.min(t1,u);if(t0>=t1)return false}return true}
+ function pathClear(a,b,nav){return pointClear(a,nav)&&pointClear(b,nav)&&!nav.obstacles.some(r=>rayHits(a,b,r))}
+ function clampPoint(p,nav){return{x:clamp(p.x,nav.minX,Math.max(nav.maxX,nav.minX)),y:clamp(p.y,nav.minY,Math.max(nav.maxY,nav.minY))}}
+ function planMotion(from,nav,run=false,random=Math.random){
+  if(!pointClear(from,nav))return null;
+  // Nearby screen-space destinations, not a list of corners. Prefer a
+  // horizontal or diagonal stride; a shorter one is allowed in narrow space.
+  const heading=random()*Math.PI*2,radii=run?[240,160,100,55]:[160,104,68,35],points=[];
+  for(const radius of radii)for(let i=0;i<12;i++){const angle=heading+i*Math.PI/6,p=clampPoint({x:from.x+Math.cos(angle)*radius,y:from.y+Math.sin(angle)*radius*.72},nav);if(dist(from,p)>=25&&pointClear(p,nav)&&!points.some(q=>dist(p,q)<8))points.push(p)}
+  const direct=points.filter(p=>pathClear(from,p,nav));
+  // A short two-leg route around local controls is legal only if both sweeps
+  // are clear. Keep path turns rare and distance bounded.
+  const preferred=direct.filter(p=>dist(from,p)>=(run?85:55));
+  if(preferred.length){const pool=preferred.slice(0,Math.min(preferred.length,7));return [pool[Math.floor(random()*pool.length)]]}
+  for(const via of direct)for(const p of points){if(dist(from,p)>=(run?85:55)&&dist(via,p)<=200&&pathClear(via,p,nav)&&dist(from,via)+dist(via,p)<=340)return[via,p]}
+  return direct.length?[direct[0]]:null
+ }
+ function advanceMotion(state,dt,nav){
+  const goal=state.path[state.index];if(!goal||!pointClear(state.pos,nav))return{...state,done:true,blocked:!pointClear(state.pos,nav)};
+  dt=clamp(dt,0,.045);const distance=dist(state.pos,goal),max=state.run?142:66,accel=state.run?360:190;
+  if(distance<.25){if(!pathClear(state.pos,goal,nav))return{...state,done:true,blocked:true,speed:0};const index=state.index+1;return{...state,pos:goal,index,done:index>=state.path.length,speed:index>=state.path.length?0:state.speed*.35}}
+  const target=Math.min(max,Math.sqrt(2*accel*distance)),speed=clamp(target,state.speed-accel*dt,state.speed+accel*dt),step=Math.min(distance,Math.max(.0,speed*dt));
+  const next={x:state.pos.x+(goal.x-state.pos.x)*step/distance,y:state.pos.y+(goal.y-state.pos.y)*step/distance};
+  if(!pathClear(state.pos,next,nav))return{...state,done:true,blocked:true,speed:0};
+  const index=step>=distance-.001?state.index+1:state.index;
+  return{...state,pos:next,index,speed:index>=state.path.length?0:speed,done:index>=state.path.length,facing:Math.abs(goal.x-state.pos.x)>1?(goal.x<state.pos.x?"left":"right"):state.facing}
+ }
+ let compact=false,floating=false,corner="br",roam=false,autoRoam=false,savedSpot=null;
+ function normalizeSpot(p){return p&&Number.isFinite(p.x)&&Number.isFinite(p.y)&&p.x>=0&&p.x<=1&&p.y>=0&&p.y<=1?{x:p.x,y:p.y}:null}
  const corners=["tl","tr","br","bl"],positions=[...corners,"ml","mr"];
- try{const hiddenPref=localStorage.getItem(key),floatPref=localStorage.getItem(floatKey);compact=hiddenPref==="1";const f=JSON.parse(floatPref||"null");if(f){floating=f.floating===true;corner=positions.includes(f.corner)?f.corner:"br";roam=f.roam===true;autoRoam=f.autoRoam===true&&roam}else if(hiddenPref==null&&floatPref==null){roam=true;autoRoam=true}}catch{}
+ try{const hiddenPref=localStorage.getItem(key),floatPref=localStorage.getItem(floatKey);compact=hiddenPref==="1";const f=JSON.parse(floatPref||"null");if(f){floating=f.floating===true;corner=positions.includes(f.corner)?f.corner:"br";roam=f.roam===true;autoRoam=f.autoRoam===true&&roam;savedSpot=normalizeSpot(f.spot)}else if(hiddenPref==null&&floatPref==null){roam=true;autoRoam=true}}catch{}
  function node(tag,cls){const el=document.createElement(tag);if(cls)el.className=cls;return el}
  function button(cls){const el=node("button",cls);el.type="button";return el}
  function init(){
@@ -64,17 +97,17 @@
   mountRig("pirate");
   const copy=node("span","bhh-mascot-copy"),name=node("strong"),hint=node("small");copy.append(name,hint);
   toggle.append(visual,copy);toggle.setAttribute("aria-controls","bhh-mascot-greeting");toggle.setAttribute("aria-expanded","false");
-  const hide=button("bhh-mascot-hide");hide.textContent="−";
-  const floatButton=button("bhh-mascot-float");floatButton.textContent="↗";
+  const hide=button("bhh-mascot-hide");hide.textContent="−";hide.hidden=true;
+  const floatButton=button("bhh-mascot-float");floatButton.textContent="↗";floatButton.hidden=true;
   const restore=button("bhh-mascot-restore");
   const speech=node("div","bhh-mascot-greeting");speech.id="bhh-mascot-greeting";speech.hidden=true;
   const greet=node("p"),close=button("bhh-mascot-close");close.textContent="×";
-  const modePanel=node("div","bhh-mascot-mode"),dockButton=button("bhh-mascot-mode-button"),cornerButton=button("bhh-mascot-mode-button"),roamButton=button("bhh-mascot-mode-button"),walkButton=button("bhh-mascot-mode-button"),runButton=button("bhh-mascot-mode-button"),floatHide=button("bhh-mascot-mode-button");modePanel.append(dockButton,cornerButton,roamButton,floatHide,walkButton,runButton);modePanel.hidden=true;
+  const modePanel=node("div","bhh-mascot-mode"),dockButton=button("bhh-mascot-mode-button"),cornerButton=button("bhh-mascot-mode-button"),roamButton=button("bhh-mascot-mode-button"),walkButton=button("bhh-mascot-mode-button"),runButton=button("bhh-mascot-mode-button"),floatHide=button("bhh-mascot-mode-button");const chatButton=button("bhh-mascot-mode-button");modePanel.append(chatButton,dockButton,cornerButton,roamButton,walkButton,runButton,floatHide);modePanel.hidden=false;chatButton.addEventListener("click",()=>{showGreeting(false);window.BHHSupportOpen?.("chat")});
   speech.append(greet,close,modePanel);
   const notice=node("div","bhh-mascot-notice"),status=node("span"),link=node("a");
   notice.hidden=true;status.setAttribute("role","status");status.setAttribute("aria-live","polite");link.href=new URL("./#grid",src).href;notice.append(status,link);
 
-  row.append(toggle,floatButton,hide);root.append(row,notice,restore,speech);main.before(root);
+  row.append(toggle,floatButton,hide);root.append(row,notice,restore,speech);main.before(root);const safeArea=node("div","bhh-mascot-safearea");safeArea.setAttribute("aria-hidden","true");document.body.append(safeArea);
   let rows=[],fresh=[],expiryTimer,ratingStars=0,ratingNote=null,ratingRenderKey="",lastLauncher=null;
   function publishAppearance(){
    root.dataset.costume=activeCostume;
@@ -127,15 +160,15 @@
    ratingNote.classList.toggle("bhh-mam-rating-happy",high);ratingNote.replaceChildren(icon,text);
   }
   function announceLauncher(){
-   const available=typeof window.BHHSupportOpen==="function"&&!compact&&!(floating&&(root.dataset.blocked||root.dataset.externalDrag));
-   if(lastLauncher===available)return;lastLauncher=available;window.BHHSupportLauncherAvailable?.(available);window.dispatchEvent?.(new Event("bhh:mam-launcher"));
+   const v=viewport(),r=row.getBoundingClientRect(),inView=r.width>0&&r.height>0&&r.right>v.x&&r.left<v.x+v.w&&r.bottom>v.y&&r.top<v.y+v.h;const available=typeof window.BHHSupportOpen==="function"&&!compact&&inView&&!(floating&&(root.dataset.blocked||root.dataset.externalDrag));
+   root.dataset.launcherAvailable=String(available);if(lastLauncher===available)return;lastLauncher=available;window.BHHSupportLauncherAvailable?.(available);window.dispatchEvent?.(new Event("bhh:mam-launcher"));
   }
   function lang(){return document.documentElement.lang==="en"?"en":"vi"}
   function updateLabels(){
    const t=words[lang()];root.setAttribute("aria-label",t.name);
    name.textContent=t.name;const guide=contextGuide(lang());hint.textContent=guide||t.hint;greet.textContent=guide===guides[lang()].donate?(lang()==="vi"?"Nếu thấy Sổ Tay hữu ích, thuyền trưởng có thể mời Mầm một ly nước hoặc gói bánh nhỏ nhé! 💛 Ủng hộ tự nguyện, không liên quan đến Giftcode.":"If the Handbook helps you, you can treat Mầm to a drink or little snack! 💛 Support is voluntary and unrelated to gift codes."):guide?t.hint+" "+guide:t.hello;
-   const support=typeof window.BHHSupportOpen==="function";if(support)name.textContent=t.name+(lang()==="en"?" · Support":" · Hỗ trợ");toggle.setAttribute("aria-label",(support?(lang()==="en"?"Support with Bé Mầm":"Hỗ trợ cùng Bé Mầm"):(speech.hidden?t.open:t.close))+(floating&&fresh.length?(lang()==="vi"?" · Có Giftcode mới":" · New gift code"):""));
-   if(support){toggle.setAttribute("aria-haspopup","dialog");toggle.removeAttribute("aria-controls");toggle.removeAttribute("aria-expanded")}else{toggle.removeAttribute("aria-haspopup");toggle.setAttribute("aria-controls","bhh-mascot-greeting");toggle.setAttribute("aria-expanded",String(!speech.hidden))}
+   const support=typeof window.BHHSupportOpen==="function";if(support)name.textContent=t.name+(lang()==="en"?" · Support":" · Hỗ trợ");
+   toggle.removeAttribute("aria-haspopup");toggle.setAttribute("aria-controls","bhh-mascot-greeting");toggle.setAttribute("aria-expanded",String(!speech.hidden));toggle.setAttribute("aria-label",speech.hidden?(lang()==="vi"?"Mở menu Bé Mầm":"Open Mầm menu"):(lang()==="vi"?"Đóng menu Bé Mầm":"Close Mầm menu"));chatButton.hidden=!support;chatButton.textContent=lang()==="vi"?"Chat Bé Mầm":"Chat with Mầm";
    floatButton.textContent="⚙";
    floatButton.setAttribute("aria-label",lang()==="en"?"Mầm settings":"Cài đặt Mầm");floatButton.title=floatButton.getAttribute("aria-label");floatButton.setAttribute("aria-expanded",String(!speech.hidden));floatButton.setAttribute("aria-controls","bhh-mascot-greeting");dockButton.textContent=floating?t.dock:t.floating;cornerButton.textContent=t.corner;cornerButton.disabled=!floating;roamButton.textContent=roam?t.still:t.roam;roamButton.setAttribute("aria-pressed",String(roam));floatHide.textContent=t.hide;walkButton.textContent=lang()==="vi"?"Đi bộ ngay":"Walk now";runButton.textContent=lang()==="vi"?"Chạy ngay":"Run now";walkButton.disabled=runButton.disabled=!rigReady||motion?.matches===true;
    hide.setAttribute("aria-label",t.hide);hide.title=t.hide;
@@ -146,10 +179,10 @@
    if(status.textContent!==summary)status.textContent=summary;link.textContent=t.view;notice.hidden=compact||!summary;
    close.setAttribute("aria-label",t.close);close.title=t.close;renderRating();announceLauncher();
   }
-  function showGreeting(open,focus=false){speech.hidden=!open;toggle.setAttribute("aria-expanded",String(open));updateLabels();if(focus)toggle.focus()}
-  function setCompact(value,save=false){if(save&&value){autoRoam=false;roam=false;saveFloat()}compact=value;root.dataset.compact=String(value);row.hidden=value;restore.hidden=!value;if(value){showGreeting(false);tapMotion?.cancel();blinkMotion?.cancel();stopTravel();try{handMove?.endElement?.()}catch{}}else{updateLabels();if(floating&&root.dataset.floating==="true"&&place(corner,false,false)===false)setFloating(false,true)}scheduleBlink();scheduleRoam();if(save)try{localStorage.setItem(key,value?"1":"0")}catch{}}
-  let tapMotion=null,blinkMotion=null,blinkTimer,lastWave=-Infinity,roamTimer,drag=null,suppressClickUntil=0,lastInteraction=Date.now(),placementRAF=0,dockMotion=null,stepMotion=null,roamToward="t",touchActive=false;
-  function allowMotion(){return !compact&&!document.hidden&&!drag&&!root.dataset.externalDrag&&!root.dataset.blocked&&!document.querySelector("dialog[open]")&&!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches}
+  function showGreeting(open,focus=false){if(open)stopTravel();else{wardrobePanel.hidden=true;wardrobeButton.setAttribute("aria-expanded","false")}speech.hidden=!open;toggle.setAttribute("aria-expanded",String(open));updateLabels();if(focus)toggle.focus()}
+  function setCompact(value,save=false){if(save&&value){autoRoam=false;roam=false;saveFloat()}compact=value;root.dataset.compact=String(value);row.hidden=value;restore.hidden=!value;if(value){showGreeting(false);tapMotion?.cancel();blinkMotion?.cancel();stopTravel();try{handMove?.endElement?.()}catch{}}else{updateLabels();if(floating&&root.dataset.floating==="true")place(corner,false,false)}scheduleBlink();scheduleRoam();if(save)try{localStorage.setItem(key,value?"1":"0")}catch{}}
+  let tapMotion=null,blinkMotion=null,blinkTimer,lastWave=-Infinity,roamTimer,drag=null,suppressClickUntil=0,lastInteraction=Date.now(),placementRAF=0,travelRAF=0,travel=null,screenPos=null,touchActive=false;
+  function allowMotion(){return !window.navigator?.connection?.saveData&&!compact&&!document.hidden&&!drag&&!root.dataset.externalDrag&&!root.dataset.blocked&&!document.querySelector("dialog[open],.app-welcome,[role=dialog][aria-modal=true]:not([hidden])")&&!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches}
   function blink(){/* Eye frames are authored in the idle and wave clips. */}
   function scheduleBlink(){clearTimeout(blinkTimer);rigController?.wake()}
   function wave(){
@@ -157,75 +190,105 @@
    const now=Date.now();if(now-lastWave<1500)return;lastWave=now;
    tapMotion?.cancel();if(rigReady&&handMove?.beginElement)try{handMove.beginElement()}catch{}blink();scheduleBlink();scheduleRoam()
   }
-  toggle.addEventListener("click",()=>{if(Date.now()<suppressClickUntil)return;wave();if(typeof window.BHHSupportOpen==="function"){showGreeting(false);window.BHHSupportOpen("chat")}else showGreeting(speech.hidden)});
+  toggle.addEventListener("click",()=>{if(Date.now()<suppressClickUntil)return;const open=speech.hidden;showGreeting(open);if(open)wave()});
   const motion=window.matchMedia?.("(prefers-reduced-motion: reduce)");
   motion?.addEventListener?.("change",e=>{if(e.matches){tapMotion?.cancel();blinkMotion?.cancel();stopTravel();try{handMove?.endElement?.()}catch{}}updateLabels();scheduleBlink();scheduleRoam()});
-  function saveFloat(){try{localStorage.setItem(floatKey,JSON.stringify({floating,corner,roam,autoRoam}))}catch{}}
-  function viewport(){return {w:window.visualViewport?.width||window.innerWidth||0,h:window.visualViewport?.height||window.innerHeight||0}}
-  function candidate(c){root.dataset.corner=c;const r=row.getBoundingClientRect();return {x:r.left,y:r.top,w:r.width,h:r.height}}
+  function saveFloat(){try{localStorage.setItem(floatKey,JSON.stringify({floating,corner,roam,autoRoam,spot:savedSpot}))}catch{}}
+  function viewport(){const vv=window.visualViewport;return {x:vv?.offsetLeft||0,y:vv?.offsetTop||0,w:vv?.width||window.innerWidth||0,h:vv?.height||window.innerHeight||0}}
   const protectedSelectors="button,a[href],input,select,textarea,summary,[role=button],.donate-qrbox,dialog[open],#suggest-board,.app-welcome,.bhh-support-dialog[open]";
-  function protectedRectClear(a){if(!document.querySelectorAll)return true;for(const el of document.querySelectorAll(protectedSelectors)){if(root.contains(el)||!el.getBoundingClientRect)continue;const r=el.getBoundingClientRect();if(!r.width||!r.height)continue;if(a.x<r.left+r.width&&a.x+a.w>r.left&&a.y<r.top+r.height&&a.y+a.h>r.top)return false}return true}
-  function safeCorner(c){const a=candidate(c);if(!a.w||!a.h)return false;if(!protectedRectClear(a))return false;if(!document.elementsFromPoint)return true;for(const [x,y] of [[a.x+a.w/2,a.y+a.h/2],[a.x+5,a.y+5],[a.x+a.w-5,a.y+5],[a.x+5,a.y+a.h-5],[a.x+a.w-5,a.y+a.h-5]]){
-   for(const el of document.elementsFromPoint(x,y)){if(root.contains(el))continue;const action=el.closest?.("button,a[href],input,select,textarea,summary,[role=button],.donate-qrbox,dialog[open],#suggest-board");if(action&&!root.contains(action))return false;}
-  }return true}
-  function pickCorner(preferred){const side=preferred.slice(1),level=preferred[0],vertical=(level==="t"?"b":"t")+side;return [preferred,vertical,"m"+side,...positions.filter(c=>c!==preferred&&c!==vertical&&c!=="m"+side)].find(safeCorner)||null}
-  function stopTravel(){if(root.dataset.traveling)rigController?.play("idle");delete root.dataset.facing;delete root.dataset.gait;const dock=dockMotion,step=stepMotion;dockMotion=null;stepMotion=null;dock?.cancel();step?.cancel();delete root.dataset.traveling;delete root.dataset.arrived}
-  function place(preferred,animate=false,save=false,walk=false,run=false){
-   if(!floating||compact)return;
-   const before=animate?root.getBoundingClientRect():null;
-   root.style.removeProperty("--mam-x");root.style.removeProperty("--mam-y");delete root.dataset.dragging;
-   const chosen=walk?(safeCorner(preferred)?preferred:null):pickCorner(preferred);
-   if(walk&&chosen===corner)return false;
-   if(walk&&chosen&&before){const end=candidate(chosen),x=Math.min(before.left,end.x),y=Math.min(before.top,end.y);if(!protectedRectClear({x,y,w:Math.max(before.left+before.width,end.x+end.w)-x,h:Math.max(before.top+before.height,end.y+end.h)-y})){root.dataset.corner=corner;return false}}if(!chosen){root.dataset.corner=corner;if(walk)return false;root.dataset.blocked="true";announceLauncher();return false}
-   delete root.dataset.blocked;corner=chosen;root.dataset.corner=corner;announceLauncher();if(save)saveFloat();
-   if(before&&allowMotion()&&root.animate){const after=root.getBoundingClientRect(),dx=before.left-after.left,dy=before.top-after.top;if(Math.abs(dx)+Math.abs(dy)>2){stopTravel();root.dataset.traveling="true";const distance=Math.abs(dx)+Math.abs(dy),duration=walk?Math.min(18000,Math.max(1000,Math.hypot(dx,dy)/(run ? .085 : .044))):Math.min(650,Math.max(220,distance*.45));
-     const anim=root.animate([{transform:"translate("+dx+"px,"+dy+"px)"},{transform:"none"}],{duration,easing:walk?"cubic-bezier(.25,.1,.75,.9)":"cubic-bezier(.2,.7,.35,1)"});dockMotion=anim;
-     if(walk&&rigController){root.dataset.gait=run?"run":"walk";root.dataset.facing=dx>1?"left":dx< -1?"right":(corner.endsWith("l")?"right":"left");if(run)rigController.play("run");else rigController.play("walk");}
-     const done=arrived=>{if(dockMotion!==anim)return;dockMotion=null;stepMotion=null;delete root.dataset.traveling;delete root.dataset.facing;delete root.dataset.gait;rigController?.play("idle");if(arrived&&allowMotion()){root.dataset.arrived="true";if(walk&&rigReady&&handMove?.beginElement)try{handMove.beginElement()}catch{}if(walk)blink()}};
-     if(anim.finished)anim.finished.then(()=>done(true),()=>done(false));else done(true)}}return true;
+  function navigation(){
+   const v=viewport(),r=row.getBoundingClientRect(),safe=safeArea.getBoundingClientRect(),m=12,w=r.width,h=r.height;
+   const minX=Math.max(v.x+m,safe.left+m),minY=Math.max(v.y+m,safe.top+m),maxX=Math.min(v.x+v.w-m,safe.right-m)-w,maxY=Math.min(v.y+v.h-m,safe.bottom-m)-h,obstacles=[];
+   for(const el of document.querySelectorAll(protectedSelectors)){if(root.contains(el))continue;const a=el.getBoundingClientRect();if(!a.width||!a.height||a.right<v.x||a.bottom<v.y||a.left>v.x+v.w||a.top>v.y+v.h)continue;obstacles.push({left:a.left-w-5,right:a.right+5,top:a.top-h-5,bottom:a.bottom+5})}
+   return{minX,minY,maxX,maxY,w,h,obstacles}
+  }
+  function cornerAt(p,nav){return (p.y+nav.h/2<(nav.minY+nav.maxY+nav.h)/2?"t":"b")+(p.x+nav.w/2<(nav.minX+nav.maxX+nav.w)/2?"l":"r")}
+  function positionPoint(p,nav){screenPos={x:p.x,y:p.y};root.dataset.positioned="true";root.style.setProperty("--mam-x",p.x.toFixed(2)+"px");root.style.setProperty("--mam-y",p.y.toFixed(2)+"px");const c=cornerAt(p,nav);if(c!==corner){corner=c;root.dataset.corner=c}const v=viewport(),mw=Math.min(280,v.w-28),left=clamp(p.x+(nav.w-mw)/2,v.x+14,v.x+v.w-mw-14),room=c[0]==="t"?v.y+v.h-p.y-nav.h-22:p.y-v.y-22;root.style.setProperty("--mam-menu-x",(left-p.x).toFixed(2)+"px");root.style.setProperty("--mam-menu-max",Math.max(80,Math.min(410,room))+"px")}
+  function clearPosition(){screenPos=null;delete root.dataset.positioned;root.style.removeProperty("--mam-x");root.style.removeProperty("--mam-y");root.style.removeProperty("--mam-menu-x");root.style.removeProperty("--mam-menu-max")}
+  function rememberPosition(nav=navigation()){if(screenPos)savedSpot={x:clamp((screenPos.x-nav.minX)/Math.max(1,nav.maxX-nav.minX),0,1),y:clamp((screenPos.y-nav.minY)/Math.max(1,nav.maxY-nav.minY),0,1)};saveFloat()}
+  function markBlocked(blocked){if(blocked)root.dataset.blocked="true";else delete root.dataset.blocked;announceLauncher()}
+  function initialPosition(nav,preferred=corner){
+   const safe=p=>pointClear(p,nav)?p:null;
+   if(savedSpot){const p={x:nav.minX+savedSpot.x*(nav.maxX-nav.minX),y:nav.minY+savedSpot.y*(nav.maxY-nav.minY)};if(safe(p))return p}
+   const candidate=c=>({x:c.endsWith("l")?nav.minX:nav.maxX,y:c[0]==="t"?nav.minY:c[0]==="b"?nav.maxY:(nav.minY+nav.maxY)/2});
+   for(const c of [preferred,...positions]){const p=candidate(c);if(safe(p))return p}
+   // Find a safe patch anywhere, without moving the visible mascot.
+   for(let y=nav.minY;y<=nav.maxY;y+=42)for(let x=nav.minX;x<=nav.maxX;x+=42){if(safe({x,y}))return{x,y}}
+   return null
+  }
+  function stopTravel(){
+   if(travelRAF)cancelAnimationFrame(travelRAF);travelRAF=0;
+   const was=!!travel;travel=null;if(was||root.dataset.traveling)rigController?.play("idle");
+   delete root.dataset.gait;delete root.dataset.traveling;delete root.dataset.arrived;
+   // screenPos and CSS coordinates deliberately survive cancellation.
+   announceLauncher();
+  }
+  function place(preferred=corner,animate=false,save=false){
+   if(!floating||compact)return false;
+   const nav=navigation();
+   if(screenPos){
+    const p=clampPoint(screenPos,nav);if(pointClear(p,nav)){positionPoint(p,nav);markBlocked(false);if(save)rememberPosition(nav);return true}
+    markBlocked(true);return false
+   }
+   const p=initialPosition(nav,preferred);if(!p){markBlocked(true);return false}
+   positionPoint(p,nav);markBlocked(false);if(save)rememberPosition(nav);return true
   }
   function setFloating(value,save=false){
-   floating=value;if(!value)stopTravel();root.dataset.floating=String(value);root.dataset.corner=corner;modePanel.hidden=false;showGreeting(false);
+   const origin=value&&!floating&&!compact?visual.getBoundingClientRect():null;
+   if(!value){stopTravel();clearPosition();delete root.dataset.facing}
+   floating=value;root.dataset.floating=String(value);root.dataset.corner=corner;modePanel.hidden=false;showGreeting(false);
    if(value)speech.append(notice);else{root.insertBefore(notice,restore);delete root.dataset.blocked}
-   if(value&&place(corner,false,false)===false){floating=false;root.dataset.floating="false";root.insertBefore(notice,restore);delete root.dataset.blocked;updateLabels()}if(save)saveFloat();scheduleRoam();return floating;
+   if(origin&&!savedSpot){const nav=navigation(),p={x:origin.left,y:origin.top};if(pointClear(p,nav))positionPoint(p,nav)}
+   if(value&&!compact&&place(corner,false,false)===false&&!screenPos){floating=false;root.dataset.floating="false";root.insertBefore(notice,restore);delete root.dataset.blocked;updateLabels()}
+   if(save)saveFloat();scheduleRoam();return floating;
   }
-  function roamingEnabled(){return roam&&(floating||autoRoam)&&!compact&&!document.hidden&&!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches&&!window.navigator?.connection?.saveData}
-  function idleSafe(){return roamingEnabled()&&allowMotion()&&!root.dataset.traveling&&document.hasFocus?.()!==false&&!touchActive&&speech.hidden&&(!document.activeElement||!root.contains(document.activeElement))&&!document.activeElement?.closest?.("input,textarea,[contenteditable=true]")&&!document.querySelector(".app-welcome,dialog[open],[role=dialog][aria-modal=true]:not([hidden])")&&Date.now()-lastInteraction>=5000}
-  function stroll(run=false){
-   if(!floating||!rigReady||!allowMotion())return false;
-   const side=corner.slice(1),level=corner[0],other=side==="l"?"r":"l",toward=level==="b"?"t":level==="t"?"b":roamToward;
-   // Prefer nearby clear paths. The entire swept rect must avoid interactive controls.
-   const choices=[level+other,"m"+side,toward+side,toward+other,...positions].filter((c,i,a)=>c!==corner&&a.indexOf(c)===i);
-   for(const c of choices){if(place(c,true,false,true,run)){roamToward=toward==="t"?"b":"t";return true}}
-   return false
+  function roamingEnabled(){return roam&&(floating||autoRoam)&&!compact&&!document.hidden&&!motion?.matches&&!window.navigator?.connection?.saveData}
+  function idleSafe(){return roamingEnabled()&&allowMotion()&&!travel&&document.hasFocus?.()!==false&&!touchActive&&speech.hidden&&(!document.activeElement||!root.contains(document.activeElement))&&!document.activeElement?.closest?.("input,textarea,[contenteditable=true]")&&!document.querySelector(".app-welcome,dialog[open],[role=dialog][aria-modal=true]:not([hidden])")&&Date.now()-lastInteraction>=5000}
+  function stroll(run=false,save=false){
+   if(!floating||!rigReady||!allowMotion()||!screenPos||travel)return false;
+   let nav=navigation();const path=planMotion(screenPos,nav,run);if(!path)return false;
+   travel={pos:{...screenPos},path,index:0,speed:0,run,facing:root.dataset.facing||"right",done:false};
+   let last=null,lastNav=0;root.dataset.traveling="true";root.dataset.gait=run?"run":"walk";root.dataset.facing=travel.facing;
+   if(run)rigController.play("run");else rigController.play("walk");
+   function tick(now){
+    travelRAF=0;if(!travel)return;
+    if(!allowMotion()||touchActive||!speech.hidden||window.navigator?.connection?.saveData){stopTravel();return}
+    if(last===null){last=now;lastNav=now;travelRAF=requestAnimationFrame(tick);return}
+    if(now-lastNav>=120){nav=navigation();lastNav=now}
+    const next=advanceMotion(travel,(now-last)/1000,nav);last=now;
+    if(next.blocked){stopTravel();markBlocked(!pointClear(screenPos,navigation()));return}
+    travel=next;positionPoint(next.pos,nav);root.dataset.facing=next.facing;
+    if(next.done){stopTravel();if(save)rememberPosition(nav);if(allowMotion()&&Math.random()<.35)wave();scheduleRoam();return}
+    travelRAF=requestAnimationFrame(tick)
+   }
+   travelRAF=requestAnimationFrame(tick);return true
   }
   function manualTravel(run){
-   showGreeting(false);lastInteraction=Date.now();
-   if(!rigReady||!allowMotion())return;
-   if(!floating&&!setFloating(true,true))return;
-   stopTravel();
-   if(!stroll(run)){showGreeting(true);greet.textContent=lang()==="vi"?"Chỗ này hơi chật, anh cuộn tới khoảng trống để Mầm đi nhé!":"Not enough room here. Scroll to a clear area for Mầm."}
+   showGreeting(false);lastInteraction=Date.now();if(!rigReady||!allowMotion())return;
+   if(!floating&&!setFloating(true,true))return;stopTravel();
+   if(!stroll(run,true)){showGreeting(true);greet.textContent=lang()==="vi"?"Chỗ này hơi chật, anh cuộn tới khoảng trống để Mầm đi nhé!":"Not enough room here. Scroll to a clear area for Mầm."}
    scheduleRoam()
   }
   walkButton.addEventListener("click",()=>manualTravel(false));
   runButton.addEventListener("click",()=>manualTravel(true));
   function scheduleRoam(){
    clearTimeout(roamTimer);if(!roamingEnabled())return;
-   roamTimer=setTimeout(()=>{if(idleSafe()){const starting=!floating;if(!rigReady){scheduleRoam();return}if(starting&&autoRoam)setFloating(true,false);if(floating&&!stroll(Math.random()<.35)&&starting&&autoRoam)setFloating(false,false);}scheduleRoam()},7000+Math.random()*11000);
+   roamTimer=setTimeout(()=>{if(idleSafe()&&rigReady){const starting=!floating;if(starting&&autoRoam)setFloating(true,false);if(floating)stroll(Math.random()<.25)}scheduleRoam()},7000+Math.random()*11000)
   }
-  function checkPlacement(){if(placementRAF||!floating||compact||drag||root.dataset.traveling||!speech.hidden)return;placementRAF=requestAnimationFrame(()=>{placementRAF=0;if(autoRoam&&!safeCorner(corner)){setFloating(false,false);return}place(corner,false,false);scheduleRoam()})}
+  function checkPlacement(){if(placementRAF||!floating||compact||drag||travel||!speech.hidden||document.querySelector("dialog[open]"))return;placementRAF=requestAnimationFrame(()=>{placementRAF=0;place(corner,false,false);scheduleRoam()})}
   visual.addEventListener("animationend",e=>{if(e.animationName==="bhh-mam-arrive")delete root.dataset.arrived});
   floatButton.addEventListener("click",()=>showGreeting(speech.hidden));
-  dockButton.addEventListener("click",()=>{if(floating){autoRoam=false;roam=false;setFloating(false,true);floatButton.focus()}else{autoRoam=false;setFloating(true,true);(floating?toggle:floatButton).focus()}});
-  cornerButton.addEventListener("click",()=>{autoRoam=false;lastInteraction=Date.now();showGreeting(false);if(rigReady&&allowMotion()){stopTravel();stroll(false);saveFloat()}else place(corners[(corners.indexOf(corner)+1)%corners.length],true,true);toggle.focus()});
+  dockButton.addEventListener("click",()=>{if(floating){autoRoam=false;roam=false;setFloating(false,true);toggle.focus()}else{autoRoam=false;setFloating(true,true);toggle.focus()}});
+  cornerButton.addEventListener("click",()=>{autoRoam=false;manualTravel(false);saveFloat();toggle.focus()});
   roamButton.addEventListener("click",()=>{roam=!roam;autoRoam=roam&&!floating;saveFloat();updateLabels();if(!roam)stopTravel();scheduleRoam()});
   floatHide.addEventListener("click",()=>{setCompact(true,true);restore.focus()});
-  toggle.addEventListener("pointerdown",e=>{if(!floating||compact||e.isPrimary===false||e.button!==0)return;const rect=root.getBoundingClientRect();drag={id:e.pointerId,x:e.clientX,y:e.clientY,left:rect.left,top:rect.top,moved:false};lastInteraction=Date.now();stopTravel();try{toggle.setPointerCapture(e.pointerId)}catch{}});
-  toggle.addEventListener("pointermove",e=>{if(!drag||drag.id!==e.pointerId)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(!drag.moved&&Math.hypot(dx,dy)<8)return;drag.moved=true;showGreeting(false);root.dataset.dragging="true";const v=viewport(),r=row.getBoundingClientRect();root.style.setProperty("--mam-x",Math.max(10,Math.min(v.w-r.width-10,drag.left+dx))+"px");root.style.setProperty("--mam-y",Math.max(10,Math.min(v.h-r.height-10,drag.top+dy))+"px")});
-  function endDrag(e){if(!drag||drag.id!==e.pointerId)return;const moved=drag.moved;drag=null;if(moved){autoRoam=false;suppressClickUntil=Date.now()+450;const r=root.getBoundingClientRect(),v=viewport(),chosen=(r.top+r.height/2<v.h/2?"t":"b")+(r.left+r.width/2<v.w/2?"l":"r");place(chosen,true,true)}try{toggle.releasePointerCapture(e.pointerId)}catch{}scheduleRoam()}
+  toggle.addEventListener("pointerdown",e=>{if(!floating||compact||e.isPrimary===false||e.button!==0||!screenPos)return;stopTravel();drag={id:e.pointerId,x:e.clientX,y:e.clientY,left:screenPos.x,top:screenPos.y,moved:false};lastInteraction=Date.now();try{toggle.setPointerCapture(e.pointerId)}catch{}});
+  toggle.addEventListener("pointermove",e=>{if(!drag||drag.id!==e.pointerId)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(!drag.moved&&Math.hypot(dx,dy)<8)return;drag.moved=true;showGreeting(false);root.dataset.dragging="true";const nav=navigation(),p=clampPoint({x:drag.left+dx,y:drag.top+dy},nav);if(pathClear(screenPos,p,nav))positionPoint(p,nav)});
+  function endDrag(e){if(!drag||drag.id!==e.pointerId)return;const moved=drag.moved;drag=null;delete root.dataset.dragging;if(moved){autoRoam=false;roam=false;suppressClickUntil=Date.now()+450;const nav=navigation();rememberPosition(nav);markBlocked(!pointClear(screenPos,nav));updateLabels()}try{toggle.releasePointerCapture(e.pointerId)}catch{}scheduleRoam()}
   toggle.addEventListener("pointerup",endDrag);toggle.addEventListener("pointercancel",endDrag);toggle.addEventListener("lostpointercapture",endDrag);
-  window.addEventListener("resize",checkPlacement,{passive:true});window.visualViewport?.addEventListener("resize",checkPlacement,{passive:true});
-  document.addEventListener("scroll",()=>{lastInteraction=Date.now();stopTravel();checkPlacement()},{passive:true,capture:true});
+  const viewportChanged=()=>{stopTravel();checkPlacement();announceLauncher()};window.addEventListener("resize",viewportChanged,{passive:true});window.visualViewport?.addEventListener("resize",viewportChanged,{passive:true});window.visualViewport?.addEventListener("scroll",viewportChanged,{passive:true});
+  document.addEventListener("close",checkPlacement,true);
+  document.addEventListener("scroll",()=>{lastInteraction=Date.now();stopTravel();checkPlacement();announceLauncher()},{passive:true,capture:true});
   document.addEventListener("dragstart",e=>{if(!root.contains(e.target)){lastInteraction=Date.now();root.dataset.externalDrag="true";stopTravel();announceLauncher()}},{passive:true});
   for(const type of ["dragend","drop"])document.addEventListener(type,()=>{delete root.dataset.externalDrag;announceLauncher();lastInteraction=Date.now();checkPlacement()},{passive:true});
   // React only to meaningful click controls; do not consume any gameplay/library events.
@@ -258,12 +321,13 @@
   window.addEventListener("bhh:giftcodes",e=>{if(Array.isArray(e.detail)){rows=e.detail;refreshFresh()}});
   document.addEventListener("visibilitychange",()=>{if(!document.hidden){refreshFresh();checkPlacement();refreshWardrobe()}else{touchActive=false;tapMotion?.cancel();blinkMotion?.cancel();stopTravel();try{handMove?.endElement?.()}catch{}}scheduleBlink();scheduleRoam()});
   window.addEventListener("bhh:language",updateLabels);
-  window.addEventListener("bhh:route-leave",()=>{showGreeting(false);stopTravel();drag=null;touchActive=false;delete root.dataset.dragging;delete root.dataset.externalDrag;lastInteraction=Date.now();root.style.removeProperty("--mam-x");root.style.removeProperty("--mam-y")});
+  window.addEventListener("bhh:route-leave",()=>{showGreeting(false);stopTravel();drag=null;touchActive=false;delete root.dataset.dragging;delete root.dataset.externalDrag;lastInteraction=Date.now();});
   window.addEventListener("bhh:route",()=>{updateLabels();checkPlacement();refreshWardrobe();scheduleRoam()});
   window.addEventListener("bhh:support-ready",()=>{lastLauncher=null;updateLabels()});
   window.addEventListener("bhh:welcome-config",e=>{if(e.detail&&typeof e.detail==="object")wardrobeConfig=e.detail.wardrobe||null;refreshWardrobe()});
   window.addEventListener("bhh:rating-saved",e=>{const stars=Number(e.detail?.stars);if(!Number.isInteger(stars)||stars<1||stars>5)return;ratingStars=stars;renderRating();if(stars>=4)wave()});
-  window.addEventListener("storage",e=>{if(e.key===key)setCompact(e.newValue==="1");if(e.key===floatKey)try{const f=JSON.parse(e.newValue||"null");if(f){corner=positions.includes(f.corner)?f.corner:"br";roam=f.roam===true;autoRoam=f.autoRoam===true&&roam;setFloating(f.floating===true)}}catch{}});
+  window.addEventListener("storage",e=>{if(e.key===key)setCompact(e.newValue==="1");if(e.key===floatKey)try{const f=JSON.parse(e.newValue||"null");if(f){corner=positions.includes(f.corner)?f.corner:"br";roam=f.roam===true;autoRoam=f.autoRoam===true&&roam;savedSpot=normalizeSpot(f.spot);stopTravel();if(savedSpot&&floating&&!compact){const nav=navigation(),p={x:nav.minX+savedSpot.x*(nav.maxX-nav.minX),y:nav.minY+savedSpot.y*(nav.maxY-nav.minY)};if(pointClear(p,nav))positionPoint(p,nav)}setFloating(f.floating===true)}}catch{}});
+  window.BHHMamFocus=()=>{if(!compact&&!root.dataset.blocked)toggle.focus({preventScroll:true})};
   setCompact(compact);setFloating(floating);updateLabels();publishAppearance();refreshWardrobe();window.BHHGiftRefresh?.();
  }
  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init,{once:true});else init();

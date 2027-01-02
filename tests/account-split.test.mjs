@@ -5,7 +5,7 @@ import vm from "node:vm";
 import {randomUUID} from "node:crypto";
 const read=p=>fs.readFileSync(new URL("../"+p,import.meta.url),"utf8");
 function dom(){
- const document={hidden:false,currentScript:{src:"https://giftcode.bhh.io.vn/support.js?v=12"},activeElement:null};
+ const document={hidden:false,currentScript:{src:"https://giftcode.bhh.io.vn/support.js?v=13"},activeElement:null};
  function eventTarget(o){const events=new Map();o.addEventListener=(k,f)=>{if(!events.has(k))events.set(k,[]);events.get(k).push(f)};o.dispatchEvent=e=>{e.target??=o;return Promise.all((events.get(e.type)||[]).map(fn=>fn(e)))};return o}
  const ev=type=>({type,preventDefault(){},stopPropagation(){}});
  const element=tag=>{const o=eventTarget({tag,children:[],attrs:{},dataset:{},style:{},value:"",hidden:false,disabled:false,open:false,scrollHeight:0,clientHeight:0,scrollTop:0,parent:null});
@@ -40,7 +40,7 @@ test("Account UI mounts in a distinct dialog outside public chat, lazy-loads onc
  await find(account,x=>x.attrs["aria-label"]==="Đóng tài khoản").click();await flush();assert.equal(account.open,false);assert.equal(support.open,true);assert.equal(mounts,1);
  assert.equal(find(support,x=>x.type==="password"),null);assert.equal(find(support,x=>x.textContent==="Đang đăng nhập: Fixture")!==null,true);
  win.BHHAccountRating.open();await flush();assert.equal(account.open,true);assert.equal(support.open,false);win.dispatchEvent(ev("bhh:route-leave"));assert.equal(account.open,false);assert.equal(support.open,false);
- for(const page of ["index.html",...["cam-nang","chien-ham","doi-hinh","huong-dan","meta","tai-game","ung-ho","vat-pham"].map(x=>x+"/index.html")]){const h=read(page);assert.match(h,/support\.js\?v=12/);assert.match(h,/support\.css\?v=6/)}
+ for(const page of ["index.html",...["cam-nang","chien-ham","doi-hinh","huong-dan","meta","tai-game","ung-ho","vat-pham"].map(x=>x+"/index.html")]){const h=read(page);assert.match(h,/support\.js\?v=13/);assert.match(h,/support\.css\?v=6/)}
 });
 test("Two separate forms use different autocomplete controls, enforce matching password and preserve Firebase-only credential flow",async()=>{
  const {context,document,find,all,element}=dom(),host=element("div");document.body.append(host);
