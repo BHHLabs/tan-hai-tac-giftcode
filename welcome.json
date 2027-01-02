@@ -21,6 +21,9 @@
   },
   "autoHolidays": true,
   "petalsEnabled": true,
+  "petalsType": "auto",
+  "backgroundMotion": true,
+  "bannerMotion": true,
   "banner": {
     "enabled": true,
     "text": "CHÚC MỪNG NĂM MỚI 2027",

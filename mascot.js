@@ -43,17 +43,21 @@
   const visual=node("span","bhh-mascot-visual");visual.append(img);
   // Actual independently painted sprites and exact exported timeline. Other wardrobe options keep their existing art.
   let handMove=null,rigReady=false,rigCanvas=null,rigController=null,rigSerial=0;
+  let catalog={skins:[],props:[]},selectedSkin="",selectedProps={},propSerial=0;
+  try{const pref=JSON.parse(localStorage.getItem("bhh-mam-outfit-v1")||"{}");selectedSkin=typeof pref.skin==="string"?pref.skin:"";selectedProps=pref.props&&typeof pref.props==="object"?pref.props:{}}catch{}
   let activeCostume="pirate",pendingCostume=null,costumeSerial=0,wardrobeConfig=window.BHHWelcomeConfig?.wardrobe||null;const failedUntil=new Map();
   async function mountRig(id){
    const serial=++rigSerial;rigController?.destroy();rigController=null;rigCanvas?.remove();rigCanvas=null;handMove=null;rigReady=false;visual.classList.remove("is-rigged");
-   if(id!=="pirate"){updateLabels();return;} // No invented replacement art for other outfits.
+   const skin=catalog.skins.find(x=>x.id===id);
+   if(id!=="pirate"&&!skin){updateLabels();return;} // Old costumes remain static unless supported by source art.
    const canvas=node("canvas","bhh-mascot-rig");canvas.setAttribute("aria-hidden","true");
-   try{const {createRig}=await import(new URL("mam-rig.mjs?v=2",src).href);
+   try{const {createRig}=await import(new URL("mam-rig.mjs?v=3",src).href);
     if(serial!==rigSerial)return;
-    const controller=await createRig(canvas,{base:src,shouldAnimate:()=>allowMotion()});
+    const opts={base:src,shouldAnimate:()=>allowMotion()};
+    const controller=skin?await (await import(new URL("mam-skin.mjs?v=1",src).href)).createSkinRig(canvas,{...opts,skin}):await createRig(canvas,opts);
     if(serial!==rigSerial){controller.destroy();return}
     rigController=controller;rigCanvas=canvas;handMove={beginElement:()=>controller.play("wave"),endElement:()=>controller.play("idle")};
-    visual.append(canvas);rigReady=true;visual.classList.add("is-rigged");updateLabels();wave();scheduleBlink();
+    visual.append(canvas);rigReady=true;visual.classList.add("is-rigged");updateLabels();applyProps();wave();scheduleBlink();
    }catch{/* Static supplied character stays visible if animation assets fail. */}
   }
   mountRig("pirate");
@@ -68,7 +72,7 @@
   speech.append(greet,close,modePanel);
   const notice=node("div","bhh-mascot-notice"),status=node("span"),link=node("a");
   notice.hidden=true;status.setAttribute("role","status");status.setAttribute("aria-live","polite");link.href=new URL("./#grid",src).href;notice.append(status,link);
-  const badge=node("span","bhh-mascot-badge");badge.hidden=true;badge.setAttribute("aria-hidden","true");toggle.append(badge);
+
   row.append(toggle,floatButton,hide);root.append(row,notice,restore,speech);main.before(root);
   let rows=[],fresh=[],expiryTimer,ratingStars=0,ratingNote=null,ratingRenderKey="",lastLauncher=null;
   function publishAppearance(){
@@ -80,11 +84,40 @@
    id=validId(id);if((failedUntil.get(id)||0)>Date.now())id="pirate";
    if(id===activeCostume){if(pendingCostume){costumeSerial++;pendingCostume=null}return}
    if(pendingCostume===id)return;pendingCostume=id;const serial=++costumeSerial,probe=node("img");
-   probe.addEventListener("load",()=>{if(serial!==costumeSerial)return;pendingCostume=null;activeCostume=id;tapMotion?.cancel();blinkMotion?.cancel();try{handMove?.endElement?.()}catch{}img.hidden=false;img.src=assetFor(id);mountRig(id);publishAppearance();scheduleBlink();if(id!=="pirate")wave()},{once:true});
+   probe.addEventListener("load",()=>{if(serial!==costumeSerial)return;pendingCostume=null;stopTravel();activeCostume=id;tapMotion?.cancel();blinkMotion?.cancel();try{handMove?.endElement?.()}catch{}img.hidden=false;img.src=assetFor(id);mountRig(id);publishAppearance();scheduleBlink();if(id!=="pirate"&&!catalog.skins.some(x=>x.id===id))wave()},{once:true});
    probe.addEventListener("error",()=>{if(serial!==costumeSerial)return;pendingCostume=null;failedUntil.set(id,Date.now()+300000);if(id!=="pirate")switchCostume("pirate")},{once:true});
    probe.src=assetFor(id);
   }
-  function refreshWardrobe(){switchCostume(effectiveCostume(wardrobeConfig))}
+  const skinAliases={tet:"skin-tet-nguyen-dan",summer:"skin-mua-he",winter:"skin-mua-dong",christmas:"skin-giang-sinh",halloween:"skin-halloween","mid-autumn":"skin-trung-thu",spring:"skin-hoa-anh-dao",school:"skin-nha-giao",gala:"skin-sinh-nhat"};
+  function automaticSkin(){const id=effectiveCostume(wardrobeConfig),mapped=skinAliases[id];return mapped&&Object.hasOwn(costumes,mapped)?mapped:id}
+  function refreshWardrobe(){switchCostume(selectedSkin&&Object.hasOwn(costumes,selectedSkin)?selectedSkin:automaticSkin())}
+  const wardrobeButton=button("bhh-mascot-mode-button");wardrobeButton.textContent="Tủ trang phục";wardrobeButton.setAttribute("aria-expanded","false");modePanel.append(wardrobeButton);
+  const wardrobePanel=node("section","bhh-mam-wardrobe");wardrobePanel.hidden=true;
+  const title=node("strong");title.textContent="Tủ đồ Bé Mầm";const skinSelect=node("select"),preview=node("img","bhh-mam-outfit-preview"),wardrobeStatus=node("p");preview.alt="";preview.width=100;preview.height=128;wardrobeStatus.setAttribute("role","status");
+  function field(label,control){const el=node("label");el.append(document.createTextNode(label),control);return el}
+  function option(value,label){const el=node("option");el.value=value;el.textContent=label;return el}
+  const propSelects={};wardrobePanel.append(title,field("Trang phục",skinSelect),preview);
+  for(const [slot,label] of [["L","Cầm tay"],["hat","Cài mũ"],["back","Đeo lưng"]]){const control=node("select");propSelects[slot]=control;wardrobePanel.append(field(label,control));control.addEventListener("change",()=>{selectedProps[slot]=control.value;saveOutfit();applyProps()})}
+  const reset=button("bhh-mascot-mode-button");reset.textContent="Bỏ toàn bộ phụ kiện";reset.addEventListener("click",()=>{selectedProps={};for(const s of Object.values(propSelects))s.value="";saveOutfit();applyProps()});wardrobePanel.append(reset,wardrobeStatus);speech.append(wardrobePanel);
+  wardrobeButton.addEventListener("click",()=>{wardrobePanel.hidden=!wardrobePanel.hidden;wardrobeButton.setAttribute("aria-expanded",String(!wardrobePanel.hidden));if(!wardrobePanel.hidden)syncOutfit()});
+  function saveOutfit(){try{localStorage.setItem("bhh-mam-outfit-v1",JSON.stringify({skin:selectedSkin,props:selectedProps}))}catch{}}
+  function syncOutfit(){skinSelect.value=selectedSkin;preview.src=assetFor(selectedSkin||automaticSkin());for(const [slot,control] of Object.entries(propSelects))control.value=selectedProps[slot]||""}
+  skinSelect.addEventListener("change",()=>{selectedSkin=skinSelect.value;saveOutfit();syncOutfit();stopTravel();refreshWardrobe()});
+  async function initWardrobe(){
+   try{const res=await fetch(new URL("assets/mam-wardrobe/catalog.json?v=1",src));if(!res.ok)throw Error("Catalog");const data=await res.json();if(!Array.isArray(data.skins)||!Array.isArray(data.props))throw Error("Catalog");
+    catalog=data;for(const item of catalog.skins)if(/^skin-[a-z-]+$/.test(item.id)&&/^assets\/mam-wardrobe\/skin-[a-z-]+\.webp$/.test(item.file))costumes[item.id]=item.file;
+    skinSelect.replaceChildren(option("","Tự động theo sự kiện"),option("pirate","Hải tặc"));
+    for(const group of [...new Set(catalog.skins.map(x=>x.group))]){const optgroup=node("optgroup");optgroup.label=group;for(const item of catalog.skins.filter(x=>x.group===group))optgroup.append(option(item.id,item.name));skinSelect.append(optgroup)}
+    for(const [slot,control] of Object.entries(propSelects)){control.replaceChildren(option("","Không đeo / Không cầm"));for(const item of catalog.props.filter(x=>x.slot===slot))control.append(option(item.id,item.name))}
+    if(selectedSkin&&!Object.hasOwn(costumes,selectedSkin))selectedSkin="";for(const slot of Object.keys(propSelects))if(!catalog.props.some(x=>x.slot===slot&&x.id===selectedProps[slot]))delete selectedProps[slot];syncOutfit();refreshWardrobe();applyProps();
+   }catch{wardrobeStatus.textContent="Tủ đồ chưa tải được, anh mở lại trang nhé."}
+  }
+  async function applyProps(){
+   const serial=++propSerial,controller=rigController;if(!controller){wardrobeStatus.textContent="Trang phục này chưa có bộ chuyển động.";return}
+   const items=await Promise.all(["L","hat","back"].map(async slot=>{const item=catalog.props.find(x=>x.slot===slot&&x.id===selectedProps[slot]);if(!item)return [slot,null];try{const image=await new Promise((resolve,reject)=>{const im=new Image();im.onload=()=>resolve(im);im.onerror=reject;im.src=new URL(item.file,src).href});const size=controller.size||800,ratio=slot==="hat"?.19:slot==="back"?(item.id.startsWith("canh")?.86:.60):.24,width=size*ratio;return [slot,{image,anchor:item.anchor.map(x=>x*width),width,height:width}]}catch{return [slot,null]}}));
+   if(serial!==propSerial||controller!==rigController)return;for(const [slot,prop] of items)controller.setProp(slot,prop);wardrobeStatus.textContent="";
+  }
+  initWardrobe();
   function renderRating(){
    if(!ratingStars||compact){ratingNote?.remove();ratingNote=null;ratingRenderKey="";return}
    const panel=document.getElementById("site-rating"),status=panel?.querySelector(".site-rating-status");if(!status)return;const key=ratingStars+"|"+lang()+"|"+activeCostume;if(ratingNote&&ratingRenderKey===key)return;ratingRenderKey=key;
@@ -101,13 +134,13 @@
   function updateLabels(){
    const t=words[lang()];root.setAttribute("aria-label",t.name);
    name.textContent=t.name;const guide=contextGuide(lang());hint.textContent=guide||t.hint;greet.textContent=guide===guides[lang()].donate?(lang()==="vi"?"Nếu thấy Sổ Tay hữu ích, thuyền trưởng có thể mời Mầm một ly nước hoặc gói bánh nhỏ nhé! 💛 Ủng hộ tự nguyện, không liên quan đến Giftcode.":"If the Handbook helps you, you can treat Mầm to a drink or little snack! 💛 Support is voluntary and unrelated to gift codes."):guide?t.hint+" "+guide:t.hello;
-   const support=typeof window.BHHSupportOpen==="function";if(support)name.textContent=t.name+(lang()==="en"?" · Support":" · Hỗ trợ");toggle.setAttribute("aria-label",(support?(lang()==="en"?"Support with Bé Mầm":"Hỗ trợ cùng Bé Mầm"):(speech.hidden?t.open:t.close))+(floating&&fresh.length?" · "+t.newMany(fresh.length):""));
+   const support=typeof window.BHHSupportOpen==="function";if(support)name.textContent=t.name+(lang()==="en"?" · Support":" · Hỗ trợ");toggle.setAttribute("aria-label",(support?(lang()==="en"?"Support with Bé Mầm":"Hỗ trợ cùng Bé Mầm"):(speech.hidden?t.open:t.close))+(floating&&fresh.length?(lang()==="vi"?" · Có Giftcode mới":" · New gift code"):""));
    if(support){toggle.setAttribute("aria-haspopup","dialog");toggle.removeAttribute("aria-controls");toggle.removeAttribute("aria-expanded")}else{toggle.removeAttribute("aria-haspopup");toggle.setAttribute("aria-controls","bhh-mascot-greeting");toggle.setAttribute("aria-expanded",String(!speech.hidden))}
    floatButton.textContent="⚙";
-   floatButton.setAttribute("aria-label",lang()==="en"?"Mầm settings":"Cài đặt Mầm");floatButton.title=floatButton.getAttribute("aria-label");floatButton.setAttribute("aria-expanded",String(!speech.hidden));floatButton.setAttribute("aria-controls","bhh-mascot-greeting");dockButton.textContent=floating?t.dock:t.floating;cornerButton.textContent=t.corner;cornerButton.disabled=!floating;roamButton.textContent=roam?t.still:t.roam;roamButton.setAttribute("aria-pressed",String(roam));floatHide.textContent=t.hide;walkButton.textContent=lang()==="vi"?"Đi bộ ngay":"Walk now";runButton.textContent=lang()==="vi"?"Chạy ngay":"Run now";walkButton.disabled=runButton.disabled=!rigReady||motion?.matches===true;badge.hidden=!floating||!fresh.length;badge.textContent=String(fresh.length);
+   floatButton.setAttribute("aria-label",lang()==="en"?"Mầm settings":"Cài đặt Mầm");floatButton.title=floatButton.getAttribute("aria-label");floatButton.setAttribute("aria-expanded",String(!speech.hidden));floatButton.setAttribute("aria-controls","bhh-mascot-greeting");dockButton.textContent=floating?t.dock:t.floating;cornerButton.textContent=t.corner;cornerButton.disabled=!floating;roamButton.textContent=roam?t.still:t.roam;roamButton.setAttribute("aria-pressed",String(roam));floatHide.textContent=t.hide;walkButton.textContent=lang()==="vi"?"Đi bộ ngay":"Walk now";runButton.textContent=lang()==="vi"?"Chạy ngay":"Run now";walkButton.disabled=runButton.disabled=!rigReady||motion?.matches===true;
    hide.setAttribute("aria-label",t.hide);hide.title=t.hide;
-   const summary=fresh.length===1?t.newOne(fresh[0].code):fresh.length>1?t.newMany(fresh.length):"";
-   const restoreText=t.restore+(summary?" · "+(fresh.length===1?t.newMany(1):summary):"");
+   const summary=fresh.length===1?t.newOne(fresh[0].code):fresh.length>1?(lang()==="vi"?"Có Giftcode mới!":"New gift codes!"):"";
+   const restoreText=t.restore+(summary?(lang()==="vi"?" · Có Giftcode mới":" · New gift code"):"");
    if(restore.textContent!=="↗ "+restoreText)restore.textContent="↗ "+restoreText;
    restore.setAttribute("aria-label",restoreText);
    if(status.textContent!==summary)status.textContent=summary;link.textContent=t.view;notice.hidden=compact||!summary;
@@ -123,7 +156,6 @@
    if(!allowMotion()||img.hidden||root.dataset.traveling)return;
    const now=Date.now();if(now-lastWave<1500)return;lastWave=now;
    tapMotion?.cancel();if(rigReady&&handMove?.beginElement)try{handMove.beginElement()}catch{}blink();scheduleBlink();scheduleRoam()
-   if(!rigReady&&visual.animate)tapMotion=visual.animate([{transform:"translateY(0) rotate(0) scale(1)"},{transform:"translateY(-3px) rotate(-1deg) scale(1.018)",offset:.33},{transform:"translateY(-1px) rotate(1deg) scale(1.006)",offset:.7},{transform:"translateY(0) rotate(0) scale(1)"}],{duration:820,easing:"cubic-bezier(.25,.7,.35,1)"});
   }
   toggle.addEventListener("click",()=>{if(Date.now()<suppressClickUntil)return;wave();if(typeof window.BHHSupportOpen==="function"){showGreeting(false);window.BHHSupportOpen("chat")}else showGreeting(speech.hidden)});
   const motion=window.matchMedia?.("(prefers-reduced-motion: reduce)");
@@ -146,9 +178,9 @@
    if(walk&&chosen===corner)return false;
    if(walk&&chosen&&before){const end=candidate(chosen),x=Math.min(before.left,end.x),y=Math.min(before.top,end.y);if(!protectedRectClear({x,y,w:Math.max(before.left+before.width,end.x+end.w)-x,h:Math.max(before.top+before.height,end.y+end.h)-y})){root.dataset.corner=corner;return false}}if(!chosen){root.dataset.corner=corner;if(walk)return false;root.dataset.blocked="true";announceLauncher();return false}
    delete root.dataset.blocked;corner=chosen;root.dataset.corner=corner;announceLauncher();if(save)saveFloat();
-   if(before&&allowMotion()&&root.animate){const after=root.getBoundingClientRect(),dx=before.left-after.left,dy=before.top-after.top;if(Math.abs(dx)+Math.abs(dy)>2){stopTravel();root.dataset.traveling="true";const distance=Math.abs(dx)+Math.abs(dy),duration=walk?Math.min(6500,Math.max(750,distance/(run ? .34 : .15))):Math.min(650,Math.max(220,distance*.45));
-     const anim=root.animate([{transform:"translate("+dx+"px,"+dy+"px)"},{transform:"none"}],{duration,easing:walk?"linear":"cubic-bezier(.2,.7,.35,1)"});dockMotion=anim;
-     if(walk&&rigController){root.dataset.gait=run?"run":"walk";root.dataset.facing=dx>1?"left":dx< -1?"right":(corner.endsWith("l")?"right":"left");if(run)rigController.play("run");else rigController.play("walk");}else if(walk&&visual.animate){const steps=Math.max(4,Math.round(duration/190)),frames=[];for(let i=0;i<=steps;i++){const end=i===0||i===steps;frames.push({offset:i/steps,transform:end?"translateY(0) rotate(0)":i%2?"translateX(-1px) rotate(-1.5deg)":"translateX(1px) rotate(1.5deg)"})}stepMotion=visual.animate(frames,{duration,easing:"ease-in-out"})}
+   if(before&&allowMotion()&&root.animate){const after=root.getBoundingClientRect(),dx=before.left-after.left,dy=before.top-after.top;if(Math.abs(dx)+Math.abs(dy)>2){stopTravel();root.dataset.traveling="true";const distance=Math.abs(dx)+Math.abs(dy),duration=walk?Math.min(18000,Math.max(1000,Math.hypot(dx,dy)/(run ? .085 : .044))):Math.min(650,Math.max(220,distance*.45));
+     const anim=root.animate([{transform:"translate("+dx+"px,"+dy+"px)"},{transform:"none"}],{duration,easing:walk?"cubic-bezier(.25,.1,.75,.9)":"cubic-bezier(.2,.7,.35,1)"});dockMotion=anim;
+     if(walk&&rigController){root.dataset.gait=run?"run":"walk";root.dataset.facing=dx>1?"left":dx< -1?"right":(corner.endsWith("l")?"right":"left");if(run)rigController.play("run");else rigController.play("walk");}
      const done=arrived=>{if(dockMotion!==anim)return;dockMotion=null;stepMotion=null;delete root.dataset.traveling;delete root.dataset.facing;delete root.dataset.gait;rigController?.play("idle");if(arrived&&allowMotion()){root.dataset.arrived="true";if(walk&&rigReady&&handMove?.beginElement)try{handMove.beginElement()}catch{}if(walk)blink()}};
      if(anim.finished)anim.finished.then(()=>done(true),()=>done(false));else done(true)}}return true;
   }
@@ -158,7 +190,7 @@
    if(value&&place(corner,false,false)===false){floating=false;root.dataset.floating="false";root.insertBefore(notice,restore);delete root.dataset.blocked;updateLabels()}if(save)saveFloat();scheduleRoam();return floating;
   }
   function roamingEnabled(){return roam&&(floating||autoRoam)&&!compact&&!document.hidden&&!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches&&!window.navigator?.connection?.saveData}
-  function idleSafe(){return roamingEnabled()&&allowMotion()&&document.hasFocus?.()!==false&&!touchActive&&speech.hidden&&(!document.activeElement||!root.contains(document.activeElement))&&!document.activeElement?.closest?.("input,textarea,[contenteditable=true]")&&!document.querySelector(".app-welcome,dialog[open],[role=dialog][aria-modal=true]:not([hidden])")&&Date.now()-lastInteraction>=5000}
+  function idleSafe(){return roamingEnabled()&&allowMotion()&&!root.dataset.traveling&&document.hasFocus?.()!==false&&!touchActive&&speech.hidden&&(!document.activeElement||!root.contains(document.activeElement))&&!document.activeElement?.closest?.("input,textarea,[contenteditable=true]")&&!document.querySelector(".app-welcome,dialog[open],[role=dialog][aria-modal=true]:not([hidden])")&&Date.now()-lastInteraction>=5000}
   function stroll(run=false){
    if(!floating||!rigReady||!allowMotion())return false;
    const side=corner.slice(1),level=corner[0],other=side==="l"?"r":"l",toward=level==="b"?"t":level==="t"?"b":roamToward;
@@ -179,7 +211,7 @@
   runButton.addEventListener("click",()=>manualTravel(true));
   function scheduleRoam(){
    clearTimeout(roamTimer);if(!roamingEnabled())return;
-   roamTimer=setTimeout(()=>{if(idleSafe()){const starting=!floating;if(starting&&autoRoam)setFloating(true,false);if(floating&&!stroll(Math.random()<.35)&&starting&&autoRoam)setFloating(false,false);if(!floating&&autoRoam&&allowMotion()&&!rigReady&&visual.animate){tapMotion?.cancel();tapMotion=visual.animate([{transform:"translateX(0) rotate(0)"},{transform:"translateX(-4px) rotate(-1deg)",offset:.22},{transform:"translateX(3px) rotate(1deg)",offset:.5},{transform:"translateX(-2px) rotate(-.5deg)",offset:.75},{transform:"translateX(0) rotate(0)"}],{duration:1200,easing:"ease-in-out"})}}scheduleRoam()},7000+Math.random()*11000);
+   roamTimer=setTimeout(()=>{if(idleSafe()){const starting=!floating;if(!rigReady){scheduleRoam();return}if(starting&&autoRoam)setFloating(true,false);if(floating&&!stroll(Math.random()<.35)&&starting&&autoRoam)setFloating(false,false);}scheduleRoam()},7000+Math.random()*11000);
   }
   function checkPlacement(){if(placementRAF||!floating||compact||drag||root.dataset.traveling||!speech.hidden)return;placementRAF=requestAnimationFrame(()=>{placementRAF=0;if(autoRoam&&!safeCorner(corner)){setFloating(false,false);return}place(corner,false,false);scheduleRoam()})}
   visual.addEventListener("animationend",e=>{if(e.animationName==="bhh-mam-arrive")delete root.dataset.arrived});

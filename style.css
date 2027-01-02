@@ -526,6 +526,11 @@ html[data-theme=dark][data-event-theme=mid-autumn]{--paper:#2c2544;--bg:#19192b;
 html[data-theme=dark][data-event-theme=halloween]{--paper:#31243e;--bg:#20182b;--line:#63456b;--blue:#795096}
 
 .bhh-falling-flowers[data-effect=snow] svg{filter:drop-shadow(0 0 1px #3a7899) drop-shadow(0 1px 2px #315c7d70)}
+/* Decorative event particles use the same GPU-friendly layer; visibility never blocks interaction. */
+.bhh-falling-flowers:not([data-effect=snow]) svg{filter:drop-shadow(0 1px 1px #15354c45)}
+.bhh-falling-flower[data-particle=flag]{transform-origin:center center}
+.bhh-falling-flower[data-particle=heart],.bhh-falling-flower[data-particle=petal],.bhh-falling-flower[data-particle=leaf]{opacity:.72}
+@media(max-width:620px){.bhh-falling-flower{opacity:.65}}
 
 /* Original illustrated event backgrounds; shared across every route. */
 html[data-event-theme=new-year]{--ocean:#30527e;--gold:#d9a644;--gold2:#f3e9c0;--line:#c7d7ec;--paper:#f6faff;--bg:#eaf2fc;--blue:#426aa1;--event-art:url("assets/events/new-year.webp");--event-veil:#1a2b50}
@@ -578,6 +583,50 @@ html:is([data-event-theme=tet],[data-event-theme=christmas],[data-event-theme=mi
  html:is([data-event-theme=tet],[data-event-theme=christmas],[data-event-theme=mid-autumn],[data-event-theme=halloween],[data-event-theme=new-year],[data-event-theme=valentine],[data-event-theme=women-day],[data-event-theme=reunification],[data-event-theme=labor-day],[data-event-theme=children-day],[data-event-theme=national-day],[data-event-theme=vn-women-day],[data-event-theme=teachers-day],[data-event-theme=hung-kings],[data-event-theme=doan-ngo],[data-event-theme=vu-lan]) body{background-position:65% top;background-size:auto 100dvh;background-repeat:repeat-y}
  html:is([data-event-theme=tet],[data-event-theme=christmas],[data-event-theme=mid-autumn],[data-event-theme=halloween],[data-event-theme=new-year],[data-event-theme=valentine],[data-event-theme=women-day],[data-event-theme=reunification],[data-event-theme=labor-day],[data-event-theme=children-day],[data-event-theme=national-day],[data-event-theme=vn-women-day],[data-event-theme=teachers-day],[data-event-theme=hung-kings],[data-event-theme=doan-ngo],[data-event-theme=vu-lan]) .hero{background-position:65% center}
  html:is([data-event-theme=tet],[data-event-theme=christmas],[data-event-theme=mid-autumn],[data-event-theme=halloween],[data-event-theme=new-year],[data-event-theme=valentine],[data-event-theme=women-day],[data-event-theme=reunification],[data-event-theme=labor-day],[data-event-theme=children-day],[data-event-theme=national-day],[data-event-theme=vn-women-day],[data-event-theme=teachers-day],[data-event-theme=hung-kings],[data-event-theme=doan-ngo],[data-event-theme=vu-lan]) .hero:before{background:linear-gradient(90deg,var(--event-veil),color-mix(in srgb,var(--event-veil) 60%,transparent) 63%,#0000001a)}
+}
+
+
+/* Optional ambience over the existing still paintings. No movement of the
+   painted objects, no extra images/downloads, and no animation on text. */
+html[data-event-theme=tet]{--event-glow:#ffe1a0;--event-mist:#f6a25d;--event-drift:24s}
+html[data-event-theme=christmas]{--event-glow:#d9f9ff;--event-mist:#92e7cc;--event-drift:30s}
+html[data-event-theme=mid-autumn]{--event-glow:#ffe9b5;--event-mist:#d4a9f8;--event-drift:28s}
+html[data-event-theme=halloween]{--event-glow:#ffc281;--event-mist:#bf9af0;--event-drift:33s}
+html[data-event-theme=new-year]{--event-glow:#ffeab0;--event-mist:#a2d6fb;--event-drift:24s}
+html[data-event-theme=valentine]{--event-glow:#ffe2ed;--event-mist:#f4a8bb;--event-drift:29s}
+html[data-event-theme=women-day]{--event-glow:#ffe2c0;--event-mist:#f3b7d3;--event-drift:31s}
+html[data-event-theme=reunification]{--event-glow:#ffe4a8;--event-mist:#ffb994;--event-drift:25s}
+html[data-event-theme=labor-day]{--event-glow:#ffe7b1;--event-mist:#caa485;--event-drift:31s}
+html[data-event-theme=children-day]{--event-glow:#fff1b0;--event-mist:#a7e9ff;--event-drift:23s}
+html[data-event-theme=national-day]{--event-glow:#ffe9a4;--event-mist:#f6b08a;--event-drift:27s}
+html[data-event-theme=vn-women-day]{--event-glow:#ffe4ec;--event-mist:#f0b4d6;--event-drift:30s}
+html[data-event-theme=teachers-day]{--event-glow:#fff1c7;--event-mist:#cbe8b5;--event-drift:32s}
+html[data-event-theme=hung-kings]{--event-glow:#ffeac1;--event-mist:#c4dac1;--event-drift:35s}
+html[data-event-theme=doan-ngo]{--event-glow:#fff0ab;--event-mist:#c6f0ad;--event-drift:30s}
+html[data-event-theme=vu-lan]{--event-glow:#ffe1b2;--event-mist:#d9c1fa;--event-drift:36s}
+html[data-event-background-motion=on] body{isolation:isolate}
+html[data-event-background-motion=on] body::before{
+ content:"";position:fixed;inset:-6%;z-index:-1;pointer-events:none;
+ background:radial-gradient(ellipse at 78% 17%,color-mix(in srgb,var(--event-glow,#ffeab0) 30%,transparent),transparent 51%),radial-gradient(ellipse at 21% 82%,color-mix(in srgb,var(--event-mist,#a2d6fb) 22%,transparent),transparent 60%);
+ opacity:.35;animation:bhh-event-ambient var(--event-drift,28s) ease-in-out infinite alternate;
+ will-change:transform,opacity
+}
+html[data-event-banner-motion=on] :is(.hero,#item-catalogue .catalogue-hero){isolation:isolate}
+html[data-event-banner-motion=on] :is(.hero,#item-catalogue .catalogue-hero)::after{
+ content:"";position:absolute;inset:-12% -9% -12% 28%;z-index:-1;pointer-events:none;
+ background:radial-gradient(ellipse at 82% 20%,color-mix(in srgb,var(--event-glow,#ffeab0) 44%,transparent),transparent 58%),radial-gradient(ellipse at 76% 85%,color-mix(in srgb,var(--event-mist,#a2d6fb) 30%,transparent),transparent 64%);
+ opacity:.28;animation:bhh-event-banner-breath calc(var(--event-drift,28s) * .72) ease-in-out infinite alternate;
+ will-change:transform,opacity
+}
+@keyframes bhh-event-ambient{0%{transform:translate3d(-2%,0,0);opacity:.26}50%{opacity:.62}100%{transform:translate3d(3%,2%,0);opacity:.44}}
+@keyframes bhh-event-banner-breath{0%{transform:translate3d(2%,-2%,0) scale(1);opacity:.24}60%{opacity:.53}100%{transform:translate3d(-3%,3%,0) scale(1.04);opacity:.32}}
+@media(max-width:620px){
+ html[data-event-background-motion=on] body::before{background:radial-gradient(ellipse at 80% 22%,color-mix(in srgb,var(--event-glow,#ffeab0) 20%,transparent),transparent 66%);animation-duration:34s}
+ html[data-event-banner-motion=on] :is(.hero,#item-catalogue .catalogue-hero)::after{inset:-6% -6% -6% 43%;animation-duration:30s}
+}
+@media(prefers-reduced-motion:reduce),(prefers-contrast:more),(forced-colors:active){
+ html[data-event-background-motion=on] body::before,
+ html[data-event-banner-motion=on] :is(.hero,#item-catalogue .catalogue-hero)::after{display:none!important;animation:none!important}
 }
 
 /* Community ratings, distinct from source rankings. */

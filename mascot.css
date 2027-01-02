@@ -126,3 +126,12 @@ body:has(dialog[open]) .bhh-mascot[data-floating=true][data-compact=false]{visib
 .bhh-mascot .bhh-mascot-toggle::after,.bhh-mascot .bhh-mascot-visual::before,.bhh-mascot .bhh-mascot-visual::after{display:none!important}
 .bhh-mascot[data-facing=left] .bhh-mascot-rig{transform:scaleX(-1)}
 .bhh-mascot[data-floating=true][data-traveling=true] .bhh-mascot-row{pointer-events:auto}
+/* Wardrobe stays inside the existing settings panel, no badge or counter. */
+.bhh-mascot-badge{display:none!important}
+.bhh-mam-wardrobe{grid-column:1/-1;display:grid;gap:8px;padding:10px;border:1px solid var(--line);border-radius:12px}
+.bhh-mam-wardrobe>strong{font-size:15px}
+.bhh-mam-wardrobe label{display:grid;gap:3px;font-size:12px;font-weight:700}
+.bhh-mam-wardrobe select{font:inherit;width:100%;min-height:36px;border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:8px;padding:5px}
+.bhh-mam-outfit-preview{display:block;width:100px;height:128px;object-fit:contain;justify-self:center}
+.bhh-mascot[data-floating=true][data-compact=false] .bhh-mascot-visual{width:74px;height:86px}
+.bhh-mascot[data-floating=true][data-compact=false] .bhh-mascot-toggle{width:78px;height:88px;min-width:78px;min-height:88px}

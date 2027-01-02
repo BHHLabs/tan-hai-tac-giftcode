@@ -21,7 +21,7 @@ test("Global background and hero artwork apply to all nine routes, including ite
  assert.match(css,/\.hero\{\s*background-image:var\(--event-art\)/);
  assert.match(css,/#item-catalogue \.catalogue-hero\{[\s\S]*?var\(--event-art\)/);
  for(const page of ["index.html","cam-nang/index.html","chien-ham/index.html","doi-hinh/index.html","huong-dan/index.html","meta/index.html","tai-game/index.html","ung-ho/index.html","vat-pham/index.html"]){
-  const h=read(page).toString();assert.match(h,/style\.css\?v=59/);assert.match(h,/pwa\.js\?v=24/);
+  const h=read(page).toString();assert.match(h,/style\.css\?v=61/);assert.match(h,/pwa\.js\?v=26/);
  }
 });
 test("Authenticated Admin preview is present and maps only fixed local artwork",async()=>{

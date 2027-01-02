@@ -21,13 +21,16 @@ export function getSocket(rig,clip,index,side){
 export function drawRigFrame(ctx,rig,assets,clip,index,props={}){
  const frame=rig.clips[clip].frames[index],s=ctx.canvas.width/rig.logicalSize[0],sy=ctx.canvas.height/rig.logicalSize[1];
  ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,ctx.canvas.width,ctx.canvas.height);
+ function drawAttached(slot,layer,x,y){const p=props[slot];if(!p||!layer)return;const [a,b,c,d,e,f]=layer.matrix;ctx.setTransform(s,0,0,sy,0,0);ctx.save();ctx.translate(a*x+c*y+e,b*x+d*y+f);ctx.rotate(Math.atan2(b,a));ctx.drawImage(p.image,-p.anchor[0],-p.anchor[1],p.width,p.height);ctx.restore()}
+ drawAttached("back",frame.layers.find(l=>l.name==="body"),196,115);
  for(const l of frame.layers){
   const side=l.name==="hand_R"?"R":l.name==="hand_L"||l.name==="wave_L"?"L":null;
   // Optional attached item follows the real palm/wrist pose, immediately behind hand.
   if(side&&props[side]){const p=props[side],h=getSocket(rig,clip,index,side);
-   ctx.setTransform(s,0,0,sy,0,0);ctx.save();ctx.translate(...h.palm);ctx.rotate(h.angle+(p.rotation||0));ctx.drawImage(p.image,-p.anchor[0],-p.anchor[1],p.width,p.height);ctx.restore()}
+   ctx.setTransform(s,0,0,sy,0,0);ctx.save();ctx.translate(...h.palm);ctx.rotate(h.angle*.16+(p.rotation||0));ctx.drawImage(p.image,-p.anchor[0],-p.anchor[1],p.width,p.height);ctx.restore()}
   const [a,b,c,d,e,f]=l.matrix,[w,h]=rig.parts[l.name];ctx.setTransform(a*s,b*sy,c*s,d*sy,e*s,f*sy);ctx.drawImage(assets[l.name],0,0,w,h)
  }
+ drawAttached("hat",frame.layers.find(l=>l.name==="hat"),340,136);
  ctx.setTransform(1,0,0,1,0,0);
 }
 // Faster gait derived from the supplied articulated walk, with a brief airborne
@@ -60,7 +63,7 @@ export async function createRig(canvas,{base,shouldAnimate=()=>true}){
  function play(clip){if(disposed||!Object.hasOwn(rig.clips,clip))return;mode=clip;start=null;index=0;last=0;drawRigFrame(ctx,rig,assets,mode,index,props);schedule()}
  function wake(){cancel();schedule()}
  drawRigFrame(ctx,rig,assets,"idle",0,props);schedule();
- return {play,wake,destroy(){disposed=true;cancel()},getSocket(side){return getSocket(rig,mode,index,side)},setProp(side,p){
-  if(!["L","R"].includes(side))throw Error("Hand");if(p===null)delete props[side];else if(!p.image||!point(p.anchor)||!validNumber(p.width)||!validNumber(p.height)||p.width<=0||p.height<=0||(p.rotation!==undefined&&!validNumber(p.rotation)))throw Error("Item sprite");else props[side]=p;drawRigFrame(ctx,rig,assets,mode,index,props)
+ return {size:800,play,wake,destroy(){disposed=true;cancel()},getSocket(side){return getSocket(rig,mode,index,side)},setProp(side,p){
+  if(!["L","R","hat","back"].includes(side))throw Error("Socket");if(p===null)delete props[side];else if(!p.image||!point(p.anchor)||!validNumber(p.width)||!validNumber(p.height)||p.width<=0||p.height<=0||(p.rotation!==undefined&&!validNumber(p.rotation)))throw Error("Item sprite");else props[side]=p;drawRigFrame(ctx,rig,assets,mode,index,props)
  }}
 }

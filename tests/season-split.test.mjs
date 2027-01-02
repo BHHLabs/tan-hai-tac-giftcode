@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import worker from "../cloudflare/admin-worker.mjs";
-const keys=["petalsEnabled","petalsType","fireworksEnabled","seasonTheme","seasonSchedule"];
+const keys=["petalsEnabled","petalsType","fireworksEnabled","seasonTheme","seasonSchedule","backgroundMotion","bannerMotion"];
 test("Season and welcome saves are independent, authenticated, reject wrong scope and stale SHA",async t=>{
  const origin="https://local.test",env={ADMIN_PASSWORD:"test-password-only-long",GITHUB_TOKEN:"fixture-only"};
  const headers={Origin:origin,Authorization:"Basic "+Buffer.from("admin:"+env.ADMIN_PASSWORD).toString("base64"),"X-BHH-Admin":"1","Content-Type":"application/json"};
