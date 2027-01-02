@@ -35,5 +35,7 @@
     "endDate": "",
     "dayNightEnabled": true,
     "night": "tet"
-  }
+  },
+  "seasonTheme": "tet",
+  "seasonSchedule": "event"
 }
