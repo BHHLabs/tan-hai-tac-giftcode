@@ -28,13 +28,13 @@
     "endDate": "2027-01-03"
   },
   "wardrobe": {
-    "default": "tet",
-    "active": "tet",
+    "default": "pirate",
+    "active": "pirate",
     "enabled": true,
     "startDate": "",
     "endDate": "",
     "dayNightEnabled": true,
-    "night": "tet"
+    "night": "pirate"
   },
   "seasonTheme": "tet",
   "seasonSchedule": "event"
