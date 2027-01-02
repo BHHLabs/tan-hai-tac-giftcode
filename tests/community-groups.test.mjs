@@ -20,7 +20,7 @@ test("Community links accept only group URLs; hide/remove href on blank and pres
 test("Welcome Admin reads old config and saves separate validated community groups; guards auth, origin and stale SHA",async()=>{
  const env={ADMIN_PASSWORD:"dummy-password-for-tests-only",GITHUB_TOKEN:"fixture-only"};
  const headers={Authorization:"Basic "+Buffer.from("admin:"+env.ADMIN_PASSWORD).toString("base64"),Origin:"https://local.test","X-BHH-Admin":"1","Content-Type":"application/json"};
- const sha="a".repeat(40);let current=JSON.parse(fs.readFileSync(new URL("../welcome.json",import.meta.url),"utf8")),writes=0;const personal=current.contacts.zalo;
+ const sha="a".repeat(40);let current=JSON.parse(fs.readFileSync(new URL("../welcome.json",import.meta.url),"utf8")),writes=0;const personal=current.contacts.zalo;delete current.contacts.zaloGroup;delete current.contacts.facebookGroup;
  const orig=globalThis.fetch;globalThis.fetch=async(url,opts={})=>{
   assert.match(String(url),/\/contents\/welcome\.json/);
   if(opts.method==="PUT"){writes++;current=JSON.parse(Buffer.from(JSON.parse(opts.body).content,"base64"));return Response.json({content:{sha:"b".repeat(40)},commit:{sha:"c".repeat(40)}})}
