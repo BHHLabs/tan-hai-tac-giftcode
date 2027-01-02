@@ -631,3 +631,15 @@ html[data-event-banner-motion=on] :is(.hero,#item-catalogue .catalogue-hero)::af
 
 /* Community ratings, distinct from source rankings. */
 .team-community-rating{border-top:1px solid var(--line);padding-top:10px;margin-top:12px;display:grid;gap:6px;min-width:0}.team-rating-summary{font-size:.85rem;font-weight:700;line-height:1.4}.team-rating-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.team-rating-stars{display:flex;gap:2px;flex-wrap:wrap}.team-rating-stars button{font-size:24px;line-height:1;color:var(--blue);background:var(--paper);border:1px solid var(--line);border-radius:8px;min-width:36px;min-height:36px;padding:4px;cursor:pointer}.team-rating-stars button.selected{color:#b56a00;background:#fff2cf;border-color:#d7a449}.team-rating-stars button:focus-visible,.team-rating-submit:focus-visible{outline:2px solid var(--blue);outline-offset:2px}.team-rating-stars button:disabled,.team-rating-submit:disabled{opacity:.65;cursor:default}.team-rating-submit{border:1px solid var(--line);background:var(--paper);color:var(--blue);font:inherit;font-size:.8rem;font-weight:700;border-radius:8px;min-height:36px;padding:6px 10px;cursor:pointer}.team-rating-note{font-size:.75rem;line-height:1.4}.team-community-rating .team-rating-stars button.selected:disabled{opacity:1}
+/* Compact music player: actual time-domain audio samples, no simulated equalizer. */
+.sea-music-playlist{width:min(320px,calc(100vw - 24px));max-height:calc(100dvh - 100px);overflow:auto}
+.sea-music-playlist .sea-wave{width:100%;height:42px;display:block;border-radius:8px;background:color-mix(in srgb,var(--paper) 88%,var(--gold));border:1px solid var(--line)}
+.sea-wave-compact{width:28px;height:16px;flex:none}
+.sea-wave-compact[hidden]{display:none!important}
+.sea-music-playlist input[type=range]{width:100%;accent-color:#bb9342;min-height:24px;cursor:pointer}
+.sea-track-time{display:block;color:var(--muted);font-variant-numeric:tabular-nums;text-align:right}
+.sea-playlist-actions{display:flex;gap:5px;flex-wrap:wrap}
+.sea-playlist-actions button{flex:1;min-width:65px}
+.sea-playlist-actions button[aria-pressed=true]{background:#ffdfa0;color:#5b3e10;border-color:#e9b84b}
+@media(max-width:620px){.sea-music-toggle .sea-wave-compact{position:absolute;bottom:2px;right:5px;width:24px;height:10px}.sea-music-toggle[aria-pressed=true] svg{transform:translateY(-3px)}}
+.sea-music-toggle{position:relative}.sea-wave-status{display:block;font-size:11px;color:var(--muted)}

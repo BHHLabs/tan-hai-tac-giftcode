@@ -100,3 +100,41 @@ test("Admin list renders per-track controls, sends toggle request and updates st
  assert.ok(row.children[1].children.some(n=>n.textContent==="Bật bài"));
  assert.ok(row.children[1].children.find(n=>n.textContent==="Chọn mặc định").disabled);
 });
+
+test("Playlist grouping is metadata-only, validates names and preserves disabled tracks",async()=>{
+ const env={ADMIN_PASSWORD:"dummy-password-for-tests-only",GITHUB_TOKEN:"fixture-only"};
+ const headers={Authorization:"Basic "+Buffer.from("admin:"+env.ADMIN_PASSWORD).toString("base64"),Origin:"https://local.test","X-BHH-Admin":"1","Content-Type":"application/json"};
+ let config=clone(initial),sha="a".repeat(40),head="b".repeat(40),pending,writes=0;config.tracks[1].enabled=false;
+ const original=globalThis.fetch;
+ globalThis.fetch=async(url,opts={})=>{const p=new URL(url).pathname.replace("/repos/BHHLabs/tan-hai-tac-giftcode","");
+  if(p==="/git/ref/heads/main")return Response.json({object:{sha:head}});
+  if(p==="/contents/music.json")return Response.json({encoding:"base64",content:Buffer.from(JSON.stringify(config)).toString("base64"),sha});
+  if(p==="/git/commits/"+head)return Response.json({tree:{sha:"c".repeat(40)}});
+  if(p==="/git/blobs"){pending=JSON.parse(Buffer.from(JSON.parse(opts.body).content,"base64").toString("utf8"));return Response.json({sha:"d".repeat(40)})}
+  if(p==="/git/trees"){assert.deepEqual(JSON.parse(opts.body).tree.map(t=>t.path),["music.json"]);return Response.json({sha:"e".repeat(40)})}
+  if(p==="/git/commits")return Response.json({sha:"f".repeat(40)});
+  if(p==="/git/refs/heads/main"){config=pending;head="f".repeat(40);sha="d".repeat(40);writes++;return Response.json({object:{sha:head}})}throw Error(p)};
+ const put=(id,playlist,s=sha)=>worker.fetch(new Request("https://local.test/api/music/playlist",{method:"PUT",headers,body:JSON.stringify({sha:s,id,playlist})}),env);
+ try{
+  assert.equal((await put(ids[0],"a".repeat(49))).status,400);
+  const res=await put(ids[1],"  Nhạc lễ  ");assert.equal(res.status,200);let data=await res.json();assert.equal(data.config.tracks[1].playlist,"Nhạc lễ");assert.equal(data.config.tracks[1].enabled,false);assert.equal(data.config.tracks[1].src,initial.tracks[1].src);assert.equal(writes,1);
+  assert.equal((await put(ids[1],"", "a".repeat(40))).status,409);
+  data=await(await put(ids[1],"")).json();assert.equal("playlist" in data.config.tracks[1],false);assert.equal(writes,2);
+ }finally{globalThis.fetch=original}
+});
+test("Player waveform consumes analyser samples, supports seek and playlist selection",async()=>{
+ class El{constructor(tag){this.tag=tag;this.children=[];this.events={};this.attrs={};this.hidden=false;this.value="";this.disabled=false;this.textContent="";this.canvasPoints=[]}
+  setAttribute(k,v){this.attrs[k]=v}append(...n){this.children.push(...n)}replaceChildren(){this.children=[]}addEventListener(k,f){this.events[k]=f}querySelector(){return this.label||(this.label=new El("span"))}contains(){return false}focus(){}getContext(){const self=this;return {clearRect(){self.canvasPoints=[]},beginPath(){},moveTo(x,y){self.canvasPoints.push([x,y])},lineTo(x,y){self.canvasPoints.push([x,y])},stroke(){}}}}
+ const header=new El("header"),body=new El("body"),created=[];const doc={currentScript:{src:"https://local.test/sea-music.js"},querySelector:()=>header,createElement(tag){const e=new El(tag);created.push(e);return e},addEventListener(){},hidden:false};
+ let aud,reads=0,lastRAF,ctx;
+ class Audio{constructor(){aud=this;this.events={};this.paused=true;this.ended=false;this.currentTime=0;this.duration=100}addEventListener(k,f){this.events[k]=f}pause(){this.paused=true;this.events.pause?.()}async play(){this.paused=false;this.events.playing?.()} }
+ class AC{constructor(){ctx=this;this.state="suspended";this.destination={}}async resume(){this.state="running"}createMediaElementSource(){return {connect(){}}}createAnalyser(){return {fftSize:256,connect(){},getByteTimeDomainData(a){reads++;for(let i=0;i<a.length;i++)a[i]=i%2?180:75}}}}
+ const data=clone(initial);data.tracks[0].playlist="Biển";data.tracks[1].playlist="Lễ hội";
+ const storage={getItem(){return null},setItem(){},removeItem(){}},window={AudioContext:AC,addEventListener(){},matchMedia(){return{matches:false}}};
+ vm.runInNewContext(publicSrc,{document:doc,window,Audio,URL,localStorage:storage,sessionStorage:storage,fetch:async()=>Response.json(data),requestAnimationFrame:f=>{lastRAF=f;return 1},cancelAnimationFrame(){lastRAF=null}});
+ await new Promise(r=>setTimeout(r,20));
+ const panel=created.find(e=>e.id==="sea-music-playlist"),listBtn=created.find(e=>e.attrs["aria-label"]==="Danh sách nhạc");assert.ok(panel&&listBtn);listBtn.events.click();await new Promise(r=>setTimeout(r,10));assert.equal(ctx.state,"running");
+ const selects=created.filter(e=>e.tag==="select"),groups=selects.find(e=>e.attrs["aria-label"]==="Chọn playlist");assert.deepEqual(groups.children.map(e=>e.textContent),["Tất cả playlist","Biển","Lễ hội"]);groups.value="Lễ hội";groups.events.change();await new Promise(r=>setTimeout(r,10));assert.match(aud.src,/01234567/);
+ assert.ok(lastRAF);lastRAF(1000);assert.ok(reads>0);const wave=created.find(e=>e.className==="sea-wave");assert.ok(wave.canvasPoints.length>10);
+ const seek=created.find(e=>e.type==="range");seek.value="500";seek.events.input();assert.equal(aud.currentTime,50);
+});
