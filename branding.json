@@ -1,0 +1,17 @@
+{
+  "version": "addfcdb232cc7fa306adfaa2d02b416c9d6788b52916a5862d53c3975f658771",
+  "logos": {
+    "tet": {
+      "motion": "assets/brand/logo-motion-32a3acb70f1dcc580a7f61c6d9b756443213307c3af524a71570715f70d0c02c.webp",
+      "still": "assets/brand/logo-still-ff1de4ea0a3efe4793476523d0d85d119d737f9748796bca9e2e1ceb4aae6555.png",
+      "width": 360,
+      "height": 180
+    }
+  },
+  "icon": {
+    "small": "assets/brand/icon-32-c3fcdd551344c0a51ad827e2b8683512ca50e506e655ee90a027e78937fe89a2.png",
+    "apple": "assets/brand/icon-192-cfffd58b610f1cc36ffd2138d011867583205ec1c4f152e8b577336f3af7f58b.png",
+    "large": "assets/brand/icon-512-44a38c9135b250f91bbd8a9b1ee73713a90c775bae190391e37ab991fba37289.png",
+    "maskable": "assets/brand/icon-maskable-091dfe7d3b13480117e531c28b3d456f59ca9d331b1f27f7bd829b377194211a.png"
+  }
+}

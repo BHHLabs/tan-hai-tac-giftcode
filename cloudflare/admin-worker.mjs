@@ -1,3 +1,4 @@
+import {brandingAdmin,BRAND_HTML,BRAND_CLIENT,BRAND_CSS,BRAND_CSP} from "./branding-admin.mjs";
 import {teamRatings} from "./team-ratings.mjs";
 import {metaUpdateAdmin,META_UPDATE_HTML,META_UPDATE_CLIENT} from "./meta-update-admin.mjs";
 import {teamAdmin,TEAM_HTML,TEAM_CLIENT} from "./team-admin.mjs";
@@ -620,7 +621,11 @@ if(path==="/api/donation-thanks-public")return thanksPublic(req,env);
 if(req.method==="GET"&&path==="/manifest-admin.webmanifest")return response(JSON.stringify(ADMIN_MANIFEST),200,"application/manifest+json;charset=utf-8");
 if(req.method==="GET"&&Object.hasOwn(ADMIN_ICONS,path))return response(Uint8Array.from(atob(ADMIN_ICONS[path]),c=>c.charCodeAt(0)),200,"image/png");
 if(typeof env.ADMIN_PASSWORD!=="string"||env.ADMIN_PASSWORD.length<20)return response("Admin chưa cấu hình mật khẩu máy chủ (tối thiểu 20 ký tự).",503);
-if(!await authorized(req,env))return response("Cần đăng nhập quản trị.",401,"text/plain;charset=utf-8",{"WWW-Authenticate":'Basic realm="BHH Giftcode Admin", charset="UTF-8"',"X-BHH-Community-Groups":"v1","X-BHH-Meta-Update":"v1","X-BHH-Season-Theme":"v1","X-BHH-Event-Art":"v1","X-BHH-Season-Save":"v1"});
+if(!await authorized(req,env))return response("Cần đăng nhập quản trị.",401,"text/plain;charset=utf-8",{"WWW-Authenticate":'Basic realm="BHH Giftcode Admin", charset="UTF-8"',"X-BHH-Community-Groups":"v1","X-BHH-Meta-Update":"v1","X-BHH-Season-Theme":"v1","X-BHH-Event-Art":"v1","X-BHH-Season-Save":"v1","X-BHH-Branding":"v1"});
+if(path==="/api/branding")return brandingAdmin(req,env,url);
+if(req.method==="GET"&&path==="/branding-admin")return response(BRAND_HTML,200,"text/html;charset=utf-8",{"Content-Security-Policy":BRAND_CSP});
+if(req.method==="GET"&&path==="/branding-admin.css")return response(BRAND_CSS,200,"text/css;charset=utf-8");
+if(req.method==="GET"&&path==="/branding-admin.js")return response(BRAND_CLIENT,200,"text/javascript;charset=utf-8");
 if(path==="/api/meta-update")return metaUpdateAdmin(req,env,url);
 if(req.method==="GET"&&path==="/meta-update")return response(META_UPDATE_HTML,200,"text/html;charset=utf-8");
 if(req.method==="GET"&&path==="/meta-update.js")return response(META_UPDATE_CLIENT,200,"text/javascript;charset=utf-8");
@@ -633,7 +638,7 @@ if(path==="/api/mini-account-users")return accountUsersAdmin(req,env,miniNicknam
 if(path==="/api/mini-admin")return miniAdmin(req,env,url);
 if(path==="/api/admin/mam-ai")return mamAiAdmin(req,env,url);
 if(req.method==="GET"&&path==="/api/site-stats")return adminStats(env);
-if(req.method==="GET"&&path==="/")return response(HTML.replace("<!--BHH_THANKS_ADMIN-->",THANKS_ADMIN_HTML).replace('<div class="head-actions">','<div class="head-actions"><a href="/team-admin">Quản lý đội hình ↗</a><a href="/meta-update">Kiểm tra cập nhật ↗</a>'),200,"text/html;charset=utf-8");
+if(req.method==="GET"&&path==="/")return response(HTML.replace("<!--BHH_THANKS_ADMIN-->",THANKS_ADMIN_HTML).replace('<div class="head-actions">','<div class="head-actions"><a href="/team-admin">Quản lý đội hình ↗</a><a href="/meta-update">Kiểm tra cập nhật ↗</a><a href="/branding-admin">Logo &amp; Icon ↗</a>'),200,"text/html;charset=utf-8");
 if(req.method==="GET"&&path==="/admin.js")return response(CLIENT+"\n"+THANKS_ADMIN_CLIENT,200,"text/javascript;charset=utf-8");
 if(req.method==="GET"&&path==="/admin.css")return response(CSS,200,"text/css;charset=utf-8");
 if(path==="/api/notices")return noticeRoute(req,env,url);
