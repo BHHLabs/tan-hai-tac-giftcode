@@ -35,5 +35,5 @@ date=new Date(date.getTime()+86400000);assert.equal((await ask("Kuma có nên nu
 assert.equal((await ask("Kuma có nên nuôi không?",{originOverride:"https://other.example"})).status,403);
 assert.equal((await admin("POST",{action:"enabled",enabled:false})).status,200);assert.equal((await ask("Kuma có nên nuôi không?",{n:22})).mode,"local");assert.equal(calls,GLOBAL_LIMIT+1);
 const rows=sql.prepare("SELECT * FROM mam_ai_usage").all();assert.equal(rows.length,1);assert(rows.every(r=>/^[0-9a-f]{64}$/.test(r.session_key)));assert.equal(Object.keys(rows[0]).length,3);
-for(const q of ["Kuma có nên nuôi không?","Kuma hợp đội hình nào?","Kỹ năng của Aokiji","Đội hình First Freeze","Tàu Red Force","Lõi Thermal Reactor","Vật phẩm Trainee Pants","Giftcode mới"]){assert(await retrieve(parseIntent(q),getPublic),q)}
+for(const q of ["Kuma có nên nuôi không?","Kuma hợp đội hình nào?","Kỹ năng của Aokiji","Đội hình First Freeze","Tàu Red Force","Lõi Thermal Reactor","Vật phẩm Trainee Pants","Giftcode mới"]){assert(await retrieve(parseIntent(q),q==="Giftcode mới"?read:getPublic),q)}
 console.log("PASS: 12 blocked/no-AI, 10 local FAQ/entities, consent, 5/session, 100/day atomic SQL, UTC rollover, auth-origin, injection output ignored, fallback, data minimization; calls were mocked only.");

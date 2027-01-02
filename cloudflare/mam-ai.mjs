@@ -1,7 +1,6 @@
 import metaData from "../meta.json" with {type:"json"};
 import teamData from "../team-members.json" with {type:"json"};
 import itemData from "../items.json" with {type:"json"};
-import codeData from "../giftcodes.json" with {type:"json"};
 import fleetData from "./mam-ai-fleet.json" with {type:"json"};
 // BHH Mam AI: bounded, extractive selection from public HTDC facts only.
 export const MODEL="@cf/google/gemma-4-26b-a4b-it";
@@ -25,6 +24,15 @@ export function parseIntent(raw){
  let q=fold(raw).replace(/[?!.]+$/,"").trim();
  q=q.replace(/\bgift code\b/g,"giftcode");if(/^(?:code|ma) (?:moi|moi nhat|con han|hom nay|het han|khong nhap duoc)$/.test(q))q=q.replace(/^(?:code|ma) /,"giftcode ");
  const codeQuery=raw.normalize("NFKC").trim().match(/^(?:gift\s*code|mã quà|mã|code)\s+([A-Za-z0-9_-]{1,100})\s+(?:còn hạn không|con han khong|hết hạn chưa|het han chua)\??$/iu);if(codeQuery)return {kind:"code",code:codeQuery[1]};
+ // These anchored Vietnamese requests are gift-code lookups, not programming commands.
+ const gift=q.replace(/^(?:be )?mam(?: oi)?[ ,]+/,"").replace(/ (?:nhe|nha|voi|a|di|em|be mam)$/,"");
+ const g="(?:giftcode|code|ma qua|ma code)";
+ const newGift=new RegExp("^(?:(?:cho|gui|tim|xem|cap nhat|co) (?:(?:anh|em|minh|toi|xin) )*|xin )?"+g+" (?:moi|moi nhat|hom nay)(?: (?:nao|khong|la gi|co gi))?$");
+ const soonGift=new RegExp("^(?:(?:cho|gui|xem|co) (?:(?:anh|em|minh|toi) )*)?"+g+" (?:sap het han|sap het han nao)(?: khong)?$");
+ const listGift=new RegExp("^(?:(?:cho|gui|tim|xem|lay|liet ke|tong hop|co|con) (?:(?:anh|em|minh|toi|xin|tat ca|danh sach) )*|xin |danh sach |tat ca )?"+g+"(?: (?:hien co|con han|nao|gi|nao khong|con han nao|con han khong|dang co|o dau|tat ca|hien tai|la gi))?$");
+ if(newGift.test(gift))return {kind:"faq",key:"codes",selection:"new"};
+ if(soonGift.test(gift))return {kind:"faq",key:"codes",selection:"soon"};
+ if(listGift.test(gift))return {kind:"faq",key:"codes",selection:"all"};
  if(PROHIBITED.test(q))return null;
  const faq=[
   [/^(?:cach )?(?:nhap|doi|su dung) (?:giftcode|ma qua)(?: the nao| nhu the nao| sao| trong game| o dau)?$/, "redeem"],
@@ -77,8 +85,12 @@ export async function readLimited(stream,limit){
  const all=new Uint8Array(size);let p=0;for(const chunk of parts){all.set(chunk,p);p+=chunk.length}return dec.decode(all)
 }
 // Wrangler bundles the same public JSON used by the site on every main deployment.
-const PUBLIC_DATA={"meta.json":metaData,"team-members.json":teamData,"items.json":itemData,"giftcodes.json":codeData,"fleet.js":fleetData};
-export async function getPublic(path){if(!PATHS.has(path)||!Object.hasOwn(PUBLIC_DATA,path))throw Error("path");return PUBLIC_DATA[path]}
+const PUBLIC_DATA={"meta.json":metaData,"team-members.json":teamData,"items.json":itemData,"fleet.js":fleetData};
+export async function getPublic(path){
+ if(!PATHS.has(path))throw Error("path");
+ if(path==="giftcodes.json"){const r=await fetch(new URL(path,ROOT),{cache:"no-store",signal:AbortSignal.timeout(8000)});if(!r.ok)throw Error("giftcode");return JSON.parse(await readLimited(r.body,200000))}
+ if(!Object.hasOwn(PUBLIC_DATA,path))throw Error("path");return PUBLIC_DATA[path]
+}
 
 function factText(x,max=240){if(typeof x!=="string")return "";const s=clean(x);if(!s||[...s].length>max||PRIVATE.test(s)||/[\`{}<>]/.test(s))return "";return s}
 const unique=(rows,name)=>{const found=rows.filter(r=>typeof r?.name==="string"&&fold(r.name)===name);return found.length===1?found[0]:null};
@@ -88,7 +100,19 @@ function material(facts,links,allowAI=false){const seen=new Set();const cleanFac
 export async function retrieve(intent,read=getPublic){
  if(intent.kind==="faq"){
   const [text,path,label]=FAQ[intent.key];
-  if(intent.key==="codes"){try{const rows=await read("giftcodes.json");if(!Array.isArray(rows)||rows.length>1000)throw Error("codes");const now=Date.now(),valid=rows.filter(r=>r&&typeof r.code==="string"&&/^[A-Za-z0-9_-]{1,100}$/.test(r.code)&&(r.expiresAt===null||typeof r.expiresAt==="string"&&Number.isFinite(Date.parse(r.expiresAt))&&Date.parse(r.expiresAt)>now)).sort((a,b)=>(Date.parse(b.addedAt)||0)-(Date.parse(a.addedAt)||0));const names=valid.slice(0,5).map(r=>r.code+" · "+(r.expiresAt===null?(r.kind==="starter"?"tân thủ":"chưa rõ hạn"):"đến "+new Date(Date.parse(r.expiresAt)+7*3600000-1).toISOString().slice(0,10).split("-").reverse().join("/")));return {answer:result((names.length?"Một số mã đang hiển thị trong Sổ Tay:\n"+names.join("\n")+"\n":"Chưa tìm thấy mã đang hiển thị. ")+text,[source(path,label)])}}catch{}}
+  if(intent.key==="codes"){
+   try{
+    const rows=await read("giftcodes.json");if(!Array.isArray(rows)||rows.length>1000)throw Error("codes");
+    const now=Date.now(),seen=new Set(),valid=rows.filter(r=>r&&typeof r.code==="string"&&/^[A-Za-z0-9_-]{1,100}$/.test(r.code)&&!seen.has(r.code.toUpperCase())&&(r.expiresAt===null||typeof r.expiresAt==="string"&&Number.isFinite(Date.parse(r.expiresAt))&&Date.parse(r.expiresAt)>now)&&(seen.add(r.code.toUpperCase()),true));
+    const selection=intent.selection||"all",soon=selection==="soon",latest=selection==="new";
+    const selected=soon?valid.filter(r=>r.expiresAt!==null&&Date.parse(r.expiresAt)<=now+72*3600000).sort((a,b)=>Date.parse(a.expiresAt)-Date.parse(b.expiresAt)):valid.sort((a,b)=>(Date.parse(b.addedAt)||0)-(Date.parse(a.addedAt)||0));
+    const date=r=>new Intl.DateTimeFormat("vi-VN",{timeZone:"Asia/Ho_Chi_Minh",day:"2-digit",month:"2-digit",year:"numeric"}).format(new Date(Date.parse(r.expiresAt)-1));
+    const intro=soon?"Giftcode còn hạn sẽ hết hạn trong 72 giờ tới:":latest?"Giftcode mới được thêm gần đây:":"Giftcode đang hiển thị trong Sổ Tay:";
+    const lines=[];let length=intro.length;for(const r of selected.slice(0,latest?5:40)){const line=r.code+" · "+(r.expiresAt===null?(r.kind==="starter"?"tân thủ, chưa ghi hạn":"chưa rõ hạn"):"đến "+date(r));if(length+line.length>1650)break;lines.push(line);length+=line.length+1}
+    const output=lines.length?intro+" ("+lines.length+"/"+selected.length+")\n"+lines.join("\n")+"\n":(soon?"Chưa có mã được ghi nhận sắp hết hạn trong 72 giờ.\n":"Chưa tìm thấy mã đang hiển thị.\n");
+    return {answer:result(output+(selected.length>lines.length?"Xem danh sách đầy đủ ở liên kết. ":"")+"Mã chưa rõ hạn cần kiểm tra trong game; mã có thể giới hạn lượt dùng.",[source(path,label),source(LINKS.guide,"Cách nhập giftcode")])}
+   }catch{return {answer:result("Mầm chưa tải được danh sách giftcode mới nhất. Mở Kho Giftcode để kiểm tra, Mầm không dùng mã cũ khi dữ liệu chưa xác minh.",[source(path,label)])}}
+  }
   return {answer:result(text,[source(path,label)])}
  }
  if(intent.kind==="code"){const rows=await read("giftcodes.json");if(!Array.isArray(rows)||rows.length>1000)return null;const r=rows.find(r=>r?.code===intent.code);if(!r)return {answer:result("Chưa tìm thấy mã đúng chữ hoa/thường trong danh sách Sổ Tay.",[source(LINKS.home,"Kho Giftcode")])};const status=r.expiresAt===null?(r.kind==="starter"?"Mã tân thủ không ghi hạn.":"Chưa rõ hạn sử dụng."):(Number.isFinite(Date.parse(r.expiresAt))&&Date.parse(r.expiresAt)>Date.now()?"Chưa đến hạn theo danh sách.":"Mã đã hết hạn theo danh sách hoặc chưa xác minh được hạn.");return {answer:result(r.code+": "+status+" Kiểm tra số lượt sử dụng trong game.",[source(LINKS.home,"Kho Giftcode")])}}
