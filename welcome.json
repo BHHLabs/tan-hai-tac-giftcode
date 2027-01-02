@@ -22,8 +22,8 @@
   "autoHolidays": true,
   "petalsEnabled": true,
   "petalsType": "auto",
-  "backgroundMotion": true,
-  "bannerMotion": true,
+  "backgroundMotion": false,
+  "bannerMotion": false,
   "banner": {
     "enabled": true,
     "text": "CHÚC MỪNG NĂM MỚI 2027",
@@ -40,5 +40,6 @@
     "night": "pirate"
   },
   "seasonTheme": "tet",
-  "seasonSchedule": "event"
+  "seasonSchedule": "event",
+  "fireworksEnabled": true
 }

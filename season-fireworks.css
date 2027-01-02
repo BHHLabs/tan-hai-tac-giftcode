@@ -1,0 +1,11 @@
+/* Silent, independent particles. The original artwork never moves. */
+#bhh-tet-fireworks{position:fixed;inset:0 0 auto;height:min(53vh,420px);overflow:hidden;pointer-events:none;z-index:3;contain:strict;opacity:.93}
+.bhh-tet-blast{position:absolute;left:var(--x);top:var(--y);width:0;height:0}
+.bhh-tet-rocket,.bhh-tet-spark{display:block;position:absolute;inset:0 auto auto 0;border-radius:999px;opacity:0;pointer-events:none}
+.bhh-tet-rocket{width:3px;height:17px;background:linear-gradient(#fffbe5,#f9ae47,transparent);box-shadow:0 0 5px #ffc365;animation:bhh-tet-launch 9s linear var(--delay) infinite}
+.bhh-tet-spark{width:3px;height:3px;background:var(--spark);box-shadow:0 0 4px var(--spark);animation:bhh-tet-burst 9s cubic-bezier(.13,.55,.25,1) var(--delay) infinite}
+@keyframes bhh-tet-launch{0%{opacity:0;transform:translate3d(0,160px,0)}4%{opacity:.86}17%{opacity:1;transform:translate3d(0,0,0)}19%,100%{opacity:0;transform:translate3d(0,0,0)}}
+@keyframes bhh-tet-burst{0%,17%{opacity:0;transform:translate3d(0,0,0)}19%{opacity:1;transform:translate3d(0,0,0)}29%{opacity:.94;transform:translate3d(var(--dx),var(--dy),0)}40%{opacity:0;transform:translate3d(var(--dx),calc(var(--dy) + 16px),0)}100%{opacity:0}}
+html[data-event-fireworks=on] .hero-eff .burst{display:none}
+@media(prefers-reduced-motion:reduce),(prefers-contrast:more),(forced-colors:active){#bhh-tet-fireworks{display:none!important}}
+@media(max-width:620px){#bhh-tet-fireworks{height:min(49vh,300px)}.bhh-tet-spark{width:2.5px;height:2.5px}}
