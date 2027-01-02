@@ -46,14 +46,14 @@
   let activeCostume="pirate",pendingCostume=null,costumeSerial=0,wardrobeConfig=window.BHHWelcomeConfig?.wardrobe||null;const failedUntil=new Map();
   async function mountRig(id){
    const serial=++rigSerial;rigController?.destroy();rigController=null;rigCanvas?.remove();rigCanvas=null;handMove=null;rigReady=false;visual.classList.remove("is-rigged");
-   if(id!=="pirate")return; // No invented replacement art for other outfits.
+   if(id!=="pirate"){updateLabels();return;} // No invented replacement art for other outfits.
    const canvas=node("canvas","bhh-mascot-rig");canvas.setAttribute("aria-hidden","true");
-   try{const {createRig}=await import(new URL("mam-rig.mjs?v=1",src).href);
+   try{const {createRig}=await import(new URL("mam-rig.mjs?v=2",src).href);
     if(serial!==rigSerial)return;
     const controller=await createRig(canvas,{base:src,shouldAnimate:()=>allowMotion()});
     if(serial!==rigSerial){controller.destroy();return}
     rigController=controller;rigCanvas=canvas;handMove={beginElement:()=>controller.play("wave"),endElement:()=>controller.play("idle")};
-    visual.append(canvas);rigReady=true;visual.classList.add("is-rigged");wave();scheduleBlink();
+    visual.append(canvas);rigReady=true;visual.classList.add("is-rigged");updateLabels();wave();scheduleBlink();
    }catch{/* Static supplied character stays visible if animation assets fail. */}
   }
   mountRig("pirate");
@@ -64,7 +64,7 @@
   const restore=button("bhh-mascot-restore");
   const speech=node("div","bhh-mascot-greeting");speech.id="bhh-mascot-greeting";speech.hidden=true;
   const greet=node("p"),close=button("bhh-mascot-close");close.textContent="×";
-  const modePanel=node("div","bhh-mascot-mode"),dockButton=button("bhh-mascot-mode-button"),cornerButton=button("bhh-mascot-mode-button"),roamButton=button("bhh-mascot-mode-button"),floatHide=button("bhh-mascot-mode-button");modePanel.append(dockButton,cornerButton,roamButton,floatHide);modePanel.hidden=true;
+  const modePanel=node("div","bhh-mascot-mode"),dockButton=button("bhh-mascot-mode-button"),cornerButton=button("bhh-mascot-mode-button"),roamButton=button("bhh-mascot-mode-button"),walkButton=button("bhh-mascot-mode-button"),runButton=button("bhh-mascot-mode-button"),floatHide=button("bhh-mascot-mode-button");modePanel.append(dockButton,cornerButton,roamButton,floatHide,walkButton,runButton);modePanel.hidden=true;
   speech.append(greet,close,modePanel);
   const notice=node("div","bhh-mascot-notice"),status=node("span"),link=node("a");
   notice.hidden=true;status.setAttribute("role","status");status.setAttribute("aria-live","polite");link.href=new URL("./#grid",src).href;notice.append(status,link);
@@ -104,7 +104,7 @@
    const support=typeof window.BHHSupportOpen==="function";if(support)name.textContent=t.name+(lang()==="en"?" · Support":" · Hỗ trợ");toggle.setAttribute("aria-label",(support?(lang()==="en"?"Support with Bé Mầm":"Hỗ trợ cùng Bé Mầm"):(speech.hidden?t.open:t.close))+(floating&&fresh.length?" · "+t.newMany(fresh.length):""));
    if(support){toggle.setAttribute("aria-haspopup","dialog");toggle.removeAttribute("aria-controls");toggle.removeAttribute("aria-expanded")}else{toggle.removeAttribute("aria-haspopup");toggle.setAttribute("aria-controls","bhh-mascot-greeting");toggle.setAttribute("aria-expanded",String(!speech.hidden))}
    floatButton.textContent="⚙";
-   floatButton.setAttribute("aria-label",lang()==="en"?"Mầm settings":"Cài đặt Mầm");floatButton.title=floatButton.getAttribute("aria-label");floatButton.setAttribute("aria-expanded",String(!speech.hidden));floatButton.setAttribute("aria-controls","bhh-mascot-greeting");dockButton.textContent=floating?t.dock:t.floating;cornerButton.textContent=t.corner;cornerButton.disabled=!floating;roamButton.textContent=roam?t.still:t.roam;roamButton.setAttribute("aria-pressed",String(roam));floatHide.textContent=t.hide;badge.hidden=!floating||!fresh.length;badge.textContent=String(fresh.length);
+   floatButton.setAttribute("aria-label",lang()==="en"?"Mầm settings":"Cài đặt Mầm");floatButton.title=floatButton.getAttribute("aria-label");floatButton.setAttribute("aria-expanded",String(!speech.hidden));floatButton.setAttribute("aria-controls","bhh-mascot-greeting");dockButton.textContent=floating?t.dock:t.floating;cornerButton.textContent=t.corner;cornerButton.disabled=!floating;roamButton.textContent=roam?t.still:t.roam;roamButton.setAttribute("aria-pressed",String(roam));floatHide.textContent=t.hide;walkButton.textContent=lang()==="vi"?"Đi bộ ngay":"Walk now";runButton.textContent=lang()==="vi"?"Chạy ngay":"Run now";walkButton.disabled=runButton.disabled=!rigReady||motion?.matches===true;badge.hidden=!floating||!fresh.length;badge.textContent=String(fresh.length);
    hide.setAttribute("aria-label",t.hide);hide.title=t.hide;
    const summary=fresh.length===1?t.newOne(fresh[0].code):fresh.length>1?t.newMany(fresh.length):"";
    const restoreText=t.restore+(summary?" · "+(fresh.length===1?t.newMany(1):summary):"");
@@ -127,7 +127,7 @@
   }
   toggle.addEventListener("click",()=>{if(Date.now()<suppressClickUntil)return;wave();if(typeof window.BHHSupportOpen==="function"){showGreeting(false);window.BHHSupportOpen("chat")}else showGreeting(speech.hidden)});
   const motion=window.matchMedia?.("(prefers-reduced-motion: reduce)");
-  motion?.addEventListener?.("change",e=>{if(e.matches){tapMotion?.cancel();blinkMotion?.cancel();stopTravel();try{handMove?.endElement?.()}catch{}}scheduleBlink();scheduleRoam()});
+  motion?.addEventListener?.("change",e=>{if(e.matches){tapMotion?.cancel();blinkMotion?.cancel();stopTravel();try{handMove?.endElement?.()}catch{}}updateLabels();scheduleBlink();scheduleRoam()});
   function saveFloat(){try{localStorage.setItem(floatKey,JSON.stringify({floating,corner,roam,autoRoam}))}catch{}}
   function viewport(){return {w:window.visualViewport?.width||window.innerWidth||0,h:window.visualViewport?.height||window.innerHeight||0}}
   function candidate(c){root.dataset.corner=c;const r=row.getBoundingClientRect();return {x:r.left,y:r.top,w:r.width,h:r.height}}
@@ -137,18 +137,19 @@
    for(const el of document.elementsFromPoint(x,y)){if(root.contains(el))continue;const action=el.closest?.("button,a[href],input,select,textarea,summary,[role=button],.donate-qrbox,dialog[open],#suggest-board");if(action&&!root.contains(action))return false;}
   }return true}
   function pickCorner(preferred){const side=preferred.slice(1),level=preferred[0],vertical=(level==="t"?"b":"t")+side;return [preferred,vertical,"m"+side,...positions.filter(c=>c!==preferred&&c!==vertical&&c!=="m"+side)].find(safeCorner)||null}
-  function stopTravel(){rigController?.play("idle");const dock=dockMotion,step=stepMotion;dockMotion=null;stepMotion=null;dock?.cancel();step?.cancel();delete root.dataset.traveling;delete root.dataset.arrived}
-  function place(preferred,animate=false,save=false,walk=false){
+  function stopTravel(){if(root.dataset.traveling)rigController?.play("idle");delete root.dataset.facing;delete root.dataset.gait;const dock=dockMotion,step=stepMotion;dockMotion=null;stepMotion=null;dock?.cancel();step?.cancel();delete root.dataset.traveling;delete root.dataset.arrived}
+  function place(preferred,animate=false,save=false,walk=false,run=false){
    if(!floating||compact)return;
    const before=animate?root.getBoundingClientRect():null;
    root.style.removeProperty("--mam-x");root.style.removeProperty("--mam-y");delete root.dataset.dragging;
    const chosen=walk?(safeCorner(preferred)?preferred:null):pickCorner(preferred);
+   if(walk&&chosen===corner)return false;
    if(walk&&chosen&&before){const end=candidate(chosen),x=Math.min(before.left,end.x),y=Math.min(before.top,end.y);if(!protectedRectClear({x,y,w:Math.max(before.left+before.width,end.x+end.w)-x,h:Math.max(before.top+before.height,end.y+end.h)-y})){root.dataset.corner=corner;return false}}if(!chosen){root.dataset.corner=corner;if(walk)return false;root.dataset.blocked="true";announceLauncher();return false}
    delete root.dataset.blocked;corner=chosen;root.dataset.corner=corner;announceLauncher();if(save)saveFloat();
-   if(before&&allowMotion()&&root.animate){const after=root.getBoundingClientRect(),dx=before.left-after.left,dy=before.top-after.top;if(Math.abs(dx)+Math.abs(dy)>2){stopTravel();root.dataset.traveling="true";const distance=Math.abs(dx)+Math.abs(dy),duration=walk?Math.min(2600,Math.max(1000,distance*2.7)):Math.min(650,Math.max(220,distance*.45));
-     const anim=root.animate([{transform:"translate("+dx+"px,"+dy+"px)"},{transform:"none"}],{duration,easing:walk?"cubic-bezier(.35,.05,.3,1)":"cubic-bezier(.2,.7,.35,1)"});dockMotion=anim;
-     if(walk&&rigController)rigController.play("walk");else if(walk&&visual.animate){const steps=Math.max(4,Math.round(duration/190)),frames=[];for(let i=0;i<=steps;i++){const end=i===0||i===steps;frames.push({offset:i/steps,transform:end?"translateY(0) rotate(0)":i%2?"translateX(-1px) rotate(-1.5deg)":"translateX(1px) rotate(1.5deg)"})}stepMotion=visual.animate(frames,{duration,easing:"ease-in-out"})}
-     const done=arrived=>{if(dockMotion!==anim)return;dockMotion=null;stepMotion=null;delete root.dataset.traveling;rigController?.play("idle");if(arrived&&allowMotion()){root.dataset.arrived="true";if(walk&&rigReady&&handMove?.beginElement)try{handMove.beginElement()}catch{}if(walk)blink()}};
+   if(before&&allowMotion()&&root.animate){const after=root.getBoundingClientRect(),dx=before.left-after.left,dy=before.top-after.top;if(Math.abs(dx)+Math.abs(dy)>2){stopTravel();root.dataset.traveling="true";const distance=Math.abs(dx)+Math.abs(dy),duration=walk?Math.min(6500,Math.max(750,distance/(run ? .34 : .15))):Math.min(650,Math.max(220,distance*.45));
+     const anim=root.animate([{transform:"translate("+dx+"px,"+dy+"px)"},{transform:"none"}],{duration,easing:walk?"linear":"cubic-bezier(.2,.7,.35,1)"});dockMotion=anim;
+     if(walk&&rigController){root.dataset.gait=run?"run":"walk";root.dataset.facing=dx>1?"left":dx< -1?"right":(corner.endsWith("l")?"right":"left");if(run)rigController.play("run");else rigController.play("walk");}else if(walk&&visual.animate){const steps=Math.max(4,Math.round(duration/190)),frames=[];for(let i=0;i<=steps;i++){const end=i===0||i===steps;frames.push({offset:i/steps,transform:end?"translateY(0) rotate(0)":i%2?"translateX(-1px) rotate(-1.5deg)":"translateX(1px) rotate(1.5deg)"})}stepMotion=visual.animate(frames,{duration,easing:"ease-in-out"})}
+     const done=arrived=>{if(dockMotion!==anim)return;dockMotion=null;stepMotion=null;delete root.dataset.traveling;delete root.dataset.facing;delete root.dataset.gait;rigController?.play("idle");if(arrived&&allowMotion()){root.dataset.arrived="true";if(walk&&rigReady&&handMove?.beginElement)try{handMove.beginElement()}catch{}if(walk)blink()}};
      if(anim.finished)anim.finished.then(()=>done(true),()=>done(false));else done(true)}}return true;
   }
   function setFloating(value,save=false){
@@ -158,21 +159,33 @@
   }
   function roamingEnabled(){return roam&&(floating||autoRoam)&&!compact&&!document.hidden&&!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches&&!window.navigator?.connection?.saveData}
   function idleSafe(){return roamingEnabled()&&allowMotion()&&document.hasFocus?.()!==false&&!touchActive&&speech.hidden&&(!document.activeElement||!root.contains(document.activeElement))&&!document.activeElement?.closest?.("input,textarea,[contenteditable=true]")&&!document.querySelector(".app-welcome,dialog[open],[role=dialog][aria-modal=true]:not([hidden])")&&Date.now()-lastInteraction>=5000}
-  function stroll(){const side=corner.slice(1),level=corner[0],toward=level==="b"?"t":level==="t"?"b":roamToward;
-   if(place(toward+side,true,false,true)){roamToward=toward==="t"?"b":"t";return true}
-   if(level!=="m"&&place("m"+side,true,false,true)){roamToward=toward;return true}
-   if(level==="m"&&place((toward==="t"?"b":"t")+side,true,false,true)){roamToward=toward;return true}
+  function stroll(run=false){
+   if(!floating||!rigReady||!allowMotion())return false;
+   const side=corner.slice(1),level=corner[0],other=side==="l"?"r":"l",toward=level==="b"?"t":level==="t"?"b":roamToward;
+   // Prefer nearby clear paths. The entire swept rect must avoid interactive controls.
+   const choices=[level+other,"m"+side,toward+side,toward+other,...positions].filter((c,i,a)=>c!==corner&&a.indexOf(c)===i);
+   for(const c of choices){if(place(c,true,false,true,run)){roamToward=toward==="t"?"b":"t";return true}}
    return false
   }
+  function manualTravel(run){
+   showGreeting(false);lastInteraction=Date.now();
+   if(!rigReady||!allowMotion())return;
+   if(!floating&&!setFloating(true,true))return;
+   stopTravel();
+   if(!stroll(run)){showGreeting(true);greet.textContent=lang()==="vi"?"Chỗ này hơi chật, anh cuộn tới khoảng trống để Mầm đi nhé!":"Not enough room here. Scroll to a clear area for Mầm."}
+   scheduleRoam()
+  }
+  walkButton.addEventListener("click",()=>manualTravel(false));
+  runButton.addEventListener("click",()=>manualTravel(true));
   function scheduleRoam(){
    clearTimeout(roamTimer);if(!roamingEnabled())return;
-   roamTimer=setTimeout(()=>{if(idleSafe()){const starting=!floating;if(starting&&autoRoam)setFloating(true,false);if(floating&&!stroll()&&starting&&autoRoam)setFloating(false,false);if(!floating&&autoRoam&&allowMotion()&&visual.animate){tapMotion?.cancel();tapMotion=visual.animate([{transform:"translateX(0) rotate(0)"},{transform:"translateX(-4px) rotate(-1deg)",offset:.22},{transform:"translateX(3px) rotate(1deg)",offset:.5},{transform:"translateX(-2px) rotate(-.5deg)",offset:.75},{transform:"translateX(0) rotate(0)"}],{duration:1200,easing:"ease-in-out"})}}scheduleRoam()},20000+Math.random()*40000);
+   roamTimer=setTimeout(()=>{if(idleSafe()){const starting=!floating;if(starting&&autoRoam)setFloating(true,false);if(floating&&!stroll(Math.random()<.35)&&starting&&autoRoam)setFloating(false,false);if(!floating&&autoRoam&&allowMotion()&&!rigReady&&visual.animate){tapMotion?.cancel();tapMotion=visual.animate([{transform:"translateX(0) rotate(0)"},{transform:"translateX(-4px) rotate(-1deg)",offset:.22},{transform:"translateX(3px) rotate(1deg)",offset:.5},{transform:"translateX(-2px) rotate(-.5deg)",offset:.75},{transform:"translateX(0) rotate(0)"}],{duration:1200,easing:"ease-in-out"})}}scheduleRoam()},7000+Math.random()*11000);
   }
-  function checkPlacement(){if(placementRAF||!floating||compact||drag||!speech.hidden)return;placementRAF=requestAnimationFrame(()=>{placementRAF=0;if(autoRoam&&!safeCorner(corner)){setFloating(false,false);return}place(corner,false,false);scheduleRoam()})}
+  function checkPlacement(){if(placementRAF||!floating||compact||drag||root.dataset.traveling||!speech.hidden)return;placementRAF=requestAnimationFrame(()=>{placementRAF=0;if(autoRoam&&!safeCorner(corner)){setFloating(false,false);return}place(corner,false,false);scheduleRoam()})}
   visual.addEventListener("animationend",e=>{if(e.animationName==="bhh-mam-arrive")delete root.dataset.arrived});
   floatButton.addEventListener("click",()=>showGreeting(speech.hidden));
   dockButton.addEventListener("click",()=>{if(floating){autoRoam=false;roam=false;setFloating(false,true);floatButton.focus()}else{autoRoam=false;setFloating(true,true);(floating?toggle:floatButton).focus()}});
-  cornerButton.addEventListener("click",()=>{autoRoam=false;lastInteraction=Date.now();showGreeting(false);place(corners[(corners.indexOf(corner)+1)%corners.length],true,true);toggle.focus()});
+  cornerButton.addEventListener("click",()=>{autoRoam=false;lastInteraction=Date.now();showGreeting(false);if(rigReady&&allowMotion()){stopTravel();stroll(false);saveFloat()}else place(corners[(corners.indexOf(corner)+1)%corners.length],true,true);toggle.focus()});
   roamButton.addEventListener("click",()=>{roam=!roam;autoRoam=roam&&!floating;saveFloat();updateLabels();if(!roam)stopTravel();scheduleRoam()});
   floatHide.addEventListener("click",()=>{setCompact(true,true);restore.focus()});
   toggle.addEventListener("pointerdown",e=>{if(!floating||compact||e.isPrimary===false||e.button!==0)return;const rect=root.getBoundingClientRect();drag={id:e.pointerId,x:e.clientX,y:e.clientY,left:rect.left,top:rect.top,moved:false};lastInteraction=Date.now();stopTravel();try{toggle.setPointerCapture(e.pointerId)}catch{}});

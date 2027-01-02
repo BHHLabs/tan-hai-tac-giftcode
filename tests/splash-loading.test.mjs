@@ -26,5 +26,5 @@ test("Real readiness hides instantly with reduced motion, otherwise short fade a
 test("All nine pages load the illustrated splash, no external media, no pointer blocking",()=>{
  assert.match(css,/pointer-events:none/);assert.match(css,/prefers-reduced-motion:reduce/);assert.match(css,/assets\/loading-ocean\.webp/);
  const art=fs.readFileSync(new URL("../assets/loading-ocean.webp",import.meta.url));assert.ok(art.length<180000);assert.equal(art.toString("ascii",8,12),"WEBP");
- for(const p of ["index.html","cam-nang/index.html","chien-ham/index.html","doi-hinh/index.html","huong-dan/index.html","meta/index.html","tai-game/index.html","ung-ho/index.html","vat-pham/index.html"]){const html=read(p);assert.match(html,/splash\.js\?v=4/);assert.match(html,/splash\.css\?v=3/);assert.match(html,/mascot\.js\?v=10/);assert.match(html,/mascot\.css\?v=9/)}
+ for(const p of ["index.html","cam-nang/index.html","chien-ham/index.html","doi-hinh/index.html","huong-dan/index.html","meta/index.html","tai-game/index.html","ung-ho/index.html","vat-pham/index.html"]){const html=read(p);assert.match(html,/splash\.js\?v=4/);assert.match(html,/splash\.css\?v=3/);assert.match(html,/mascot\.js\?v=11/);assert.match(html,/mascot\.css\?v=10/)}
 });

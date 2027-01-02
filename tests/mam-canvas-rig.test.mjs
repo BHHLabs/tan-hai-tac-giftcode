@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
-import {PARTS,validateRig,getSocket,drawRigFrame} from "../mam-rig.mjs";
+import {PARTS,validateRig,getSocket,drawRigFrame,makeRunClip} from "../mam-rig.mjs";
 const read=p=>fs.readFileSync(new URL("../"+p,import.meta.url));
 const config=JSON.parse(read("assets/mam-rig/animation.json"));
 test("Supplied 17 independent parts, all 104 authored affine frames and two sockets",()=>{
@@ -26,4 +26,25 @@ test("Optional prop is aligned at live hand socket and drawn just before hand; n
  const item=ctx.calls.indexOf("item");assert.ok(item>=0);assert.ok(["wave_L","hand_L"].includes(ctx.calls[item+1]));assert.deepEqual(ctx.point,getSocket(rig,"wave",12,"L").palm);
  ctx.calls=[];drawRigFrame(ctx,rig,assets,"wave",12);assert.ok(!ctx.calls.includes("item"));
  const js=read("mascot.js").toString();assert.match(js,/rigController\.play\("walk"\)/);assert.match(js,/controller\.play\("wave"\)/);assert.match(js,/id!=="pirate"/);assert.match(js,/prefers-reduced-motion/);
+});
+
+test("Run is a faster articulated gait; every part stays inside the canvas and sockets transform with hands",()=>{
+ const rig=validateRig(config),walk=rig.clips.walk,run=makeRunClip(walk);
+ assert.equal(run.fps,36);assert.equal(run.frames.length,walk.frames.length);
+ assert.notDeepEqual(run.frames[6],walk.frames[6]);assert.notEqual(run.frames[0].layers[0].matrix[0],walk.frames[0].layers[0].matrix[0]);
+ for(const [i,f] of run.frames.entries()){
+  for(const l of f.layers){const [a,b,c,d,e,g]=l.matrix,[w,h]=rig.parts[l.name];for(const [x,y] of [[0,0],[w,0],[0,h],[w,h]]){const X=a*x+c*y+e,Y=b*x+d*y+g;assert.ok(X>=0&&X<=800&&Y>=0&&Y<=1024)}}
+  for(const side of ["L","R"]){const h=f.hands[side],old=walk.frames[i].hands[side];for(const k of ["palm","wrist"]){const [x,y]=old[k];assert.equal(h[k][0],x+.035*(900-y));assert.ok(h[k][1]<=y&&h[k][1]>=y-10)}}
+ }
+ assert.equal(walk.fps,24);assert.equal(config.clips.run,undefined);
+});
+test("Transparent mascot and user-controlled walk/run keep safe paths, no animation for static costumes",()=>{
+ const css=read("mascot.css").toString(),js=read("mascot.js").toString();
+ assert.match(css,/\.bhh-mascot-row\{background:transparent;border-color:transparent;box-shadow:none\}/);
+ assert.match(css,/\.bhh-mascot-visual::after\{display:none!important\}/);
+ assert.match(js,/walkButton\.addEventListener\("click",\(\)=>manualTravel\(false\)\)/);
+ assert.match(js,/runButton\.addEventListener\("click",\(\)=>manualTravel\(true\)\)/);
+ assert.match(js,/rigController\.play\("run"\)/);
+ assert.match(js,/if\(!floating\|\|!rigReady\|\|!allowMotion\(\)\)return false/);
+ assert.match(js,/protectedRectClear\(\{x,y,w:Math.max/);
 });

@@ -30,24 +30,34 @@ export function drawRigFrame(ctx,rig,assets,clip,index,props={}){
  }
  ctx.setTransform(1,0,0,1,0,0);
 }
+// Faster gait derived from the supplied articulated walk, with a brief airborne
+// phase and forward lean. Every sprite and hand socket receives the same transform.
+export function makeRunClip(walk){
+ const frames=walk.frames.map((frame,i)=>{
+  const phase=i/walk.frames.length, lift=10*Math.abs(Math.sin(phase*2*Math.PI)),lean=.035;
+  const map=([x,y])=>[x+lean*(900-y),y-lift];
+  return {layers:frame.layers.map(l=>{const [a,b,c,d,e,f]=l.matrix;return {...l,matrix:[a-lean*b,b,c-lean*d,d,...map([e,f])]}}),hands:Object.fromEntries(["L","R"].map(side=>[side,{palm:map(frame.hands[side].palm),wrist:map(frame.hands[side].wrist)}]))}
+ });
+ return {fps:36,frames}
+}
 function loadImage(url){return new Promise((resolve,reject)=>{const im=new Image();im.onload=()=>resolve(im);im.onerror=()=>reject(Error("Rig image"));im.src=url})}
 export async function createRig(canvas,{base,shouldAnimate=()=>true}){
  const ctx=canvas.getContext("2d",{alpha:true});if(!ctx)throw Error("Canvas");
  const url=new URL(DIR+"animation.json?v=1",base),res=await fetch(url,{cache:"force-cache"});if(!res.ok)throw Error("Rig config");
  const text=await res.text();if(text.length>200000)throw Error("Rig size");
- const rig=validateRig(JSON.parse(text));const assets=Object.fromEntries(await Promise.all(PARTS.map(async p=>[p,await loadImage(new URL(DIR+"parts/"+p+".webp?v=1",base))])));
+ const rig=validateRig(JSON.parse(text));rig.clips.run=makeRunClip(rig.clips.walk);const assets=Object.fromEntries(await Promise.all(PARTS.map(async p=>[p,await loadImage(new URL(DIR+"parts/"+p+".webp?v=1",base))])));
  canvas.width=250;canvas.height=320;let mode="idle",start=null,last=-1,raf=0,timer=0,disposed=false,paused=false,index=0;const props={};
  function cancel(){if(raf)cancelAnimationFrame(raf);if(timer)clearTimeout(timer);raf=timer=0}
  function schedule(){if(!disposed&&!raf&&!timer){if(shouldAnimate())raf=requestAnimationFrame(tick);else timer=setTimeout(()=>{timer=0;schedule()},300)}}
  function tick(now){raf=0;if(disposed)return;
   if(!shouldAnimate()){paused=true;schedule();return}
-  if(start===null||paused){start=now-index*1000/24;paused=false}
-  let clip=rig.clips[mode],step=Math.floor((now-start)*24/1000);
+  if(start===null||paused){start=now-index*1000/rig.clips[mode].fps;paused=false}
+  let clip=rig.clips[mode],step=Math.floor((now-start)*clip.fps/1000);
   if(mode==="wave"&&step>=clip.frames.length){mode="idle";start=now;step=0;clip=rig.clips.idle;last=-1}
   index=Math.max(0,step)%clip.frames.length;if(index!==last){drawRigFrame(ctx,rig,assets,mode,index,props);last=index}
   schedule()
  }
- function play(clip){if(disposed||!Object.hasOwn(COUNTS,clip))return;mode=clip;start=null;index=0;last=0;drawRigFrame(ctx,rig,assets,mode,index,props);schedule()}
+ function play(clip){if(disposed||!Object.hasOwn(rig.clips,clip))return;mode=clip;start=null;index=0;last=0;drawRigFrame(ctx,rig,assets,mode,index,props);schedule()}
  function wake(){cancel();schedule()}
  drawRigFrame(ctx,rig,assets,"idle",0,props);schedule();
  return {play,wake,destroy(){disposed=true;cancel()},getSocket(side){return getSocket(rig,mode,index,side)},setProp(side,p){

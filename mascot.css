@@ -119,3 +119,10 @@ body:has(dialog[open]) .bhh-mascot[data-floating=true][data-compact=false]{visib
 .bhh-mascot .bhh-mascot-mode-button:disabled{opacity:.55;cursor:not-allowed}
 
 .bhh-mascot-visual.is-rigged{animation:none!important}
+
+/* Transparent companion: preserve the clickable image and controls, never a portrait card. */
+.bhh-mascot .bhh-mascot-row,.bhh-mascot[data-floating=true][data-compact=false] .bhh-mascot-row{background:transparent;border-color:transparent;box-shadow:none}
+.bhh-mascot .bhh-mascot-toggle,.bhh-mascot .bhh-mascot-toggle:hover{background:transparent;box-shadow:none}
+.bhh-mascot .bhh-mascot-toggle::after,.bhh-mascot .bhh-mascot-visual::before,.bhh-mascot .bhh-mascot-visual::after{display:none!important}
+.bhh-mascot[data-facing=left] .bhh-mascot-rig{transform:scaleX(-1)}
+.bhh-mascot[data-floating=true][data-traveling=true] .bhh-mascot-row{pointer-events:auto}
