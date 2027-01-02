@@ -134,6 +134,36 @@
       ],
       "reason": "Lucci tự hồi, giảm xuyên giáp và tỷ lệ chí mạng của địch đánh mình; Enel tích chống chịu khi bị đánh, Nami N.W duy trì hồi máu. Zoro N.W đánh dấu địch nhiều HP, Brook N.W khai thác mục tiêu có nhiều HP hơn; Sabo tích Ignition khi đồng đội dùng nộ rồi phát huy sát thương kỹ năng. Ưu tiên sống sót và nhịp sử dụng chiêu nộ, không ưu tiên chí mạng cho Sabo.",
       "weakness": "Sát thương theo HP phụ thuộc đúng điều kiện và giới hạn kỹ năng của boss; khiêu khích có thể không có tác dụng. Không mặc định mọi boss nhận dấu hoặc hiệu ứng. Chưa thử trực tiếp trong trận."
+    },
+    {
+      "id": "law-pvp-finisher",
+      "name": "Law – Kết liễu & bảo hộ",
+      "mode": "PvP",
+      "members": [
+        "105",
+        "148",
+        "336",
+        "402",
+        "331",
+        "129"
+      ],
+      "reason": "Garp giảm sát thương đơn mục tiêu cho đội, Kuma tạo khiên và hỗ trợ tốc độ/nộ. Robin N.W làm chậm nhịp nộ và giảm khả năng giảm sát thương của nhóm địch công cao; Nami N.W hồi máu và hạn chế địch hồi phục. Zoro N.W gây áp lực lên nhiều mục tiêu, Law kết liễu địch ít HP. Ưu tiên Law công và sát thương chí mạng thay vì tỷ lệ chí mạng; thử chỉnh nhịp để Zoro gây sát thương trước Law.",
+      "weakness": "Law có kháng chí mạng thấp, cần được bảo hộ; không cố ý để Law xuống HP thấp. Yếu khi địch có khiên, chống kết liễu hoặc hồi phục mạnh. Chưa thử trong game."
+    },
+    {
+      "id": "law-pve-one-sss",
+      "name": "Law – Vượt ải chỉ 1 SSS",
+      "mode": "PvE",
+      "members": [
+        "128",
+        "319",
+        "402",
+        "88",
+        "331",
+        "129"
+      ],
+      "reason": "Lucci và Luffy N.W đứng trước tự hồi và chống chịu. Nami N.W giữ máu cho đội, Sabo tích Ignition theo các đợt nộ của đồng đội, Zoro N.W phân tán sát thương và đánh dấu địch nhiều HP. Law ưu tiên kết liễu mục tiêu thấp HP khi đồng đội đã làm yếu chúng, giúp thu hẹp số địch còn sống. Ưu tiên công và sát thương chí mạng cho Law; Sabo ưu tiên công, không cần chí mạng.",
+      "weakness": "Chỉ Law là SSS. Cần đầu tư tuyến trước; không mặc định mạnh hơn đội boss đơn mục tiêu. Nếu địch có khiên hoặc hồi máu liên tục, Law khó kết liễu; chưa thử trong trận."
     }
   ]
 }
