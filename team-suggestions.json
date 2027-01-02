@@ -89,6 +89,51 @@
       ],
       "reason": "Lucci giữ tuyến trước, Vergo tăng tốc và công. Moria và Doc Q tạo độc, tăng sát thương theo lượt và duy trì hiệu ứng. Marco giảm giáp và gây bỏng, Sanji N.W bổ sung bỏng diện rộng. Ưu tiên tốc độ cho nhóm tạo hiệu ứng và chống chịu cho tuyến trước.",
       "weakness": "Không có tướng SSS nhưng vẫn cần nâng sao và trang bị. Thiếu khả năng bảo vệ mạnh như Kuma, cần cẩn trọng khi đối thủ dồn sát thương hoặc giải hiệu ứng. Gợi ý phân tích, chưa thử trong trận."
+    },
+    {
+      "id": "ss-pvp-lock-recovery",
+      "name": "SS – Khống chế & hồi phục",
+      "mode": "PvP",
+      "members": [
+        "319",
+        "74",
+        "402",
+        "336",
+        "131",
+        "316"
+      ],
+      "reason": "Luffy N.W tự hồi phục và phản kích; Enel có cơ hội khiêu khích, chịu đòn để tích sức mạnh. Nami N.W hồi máu, giảm hồi phục địch; Robin N.W giảm nộ nhóm địch công cao, Franky N.W có cơ hội câm lặng, Doflamingo tạo choáng và đánh thêm khi có chiêu nộ. Ưu tiên tốc độ cho Robin, Nami và Franky để làm chậm nhịp tấn công đối thủ.",
+      "weakness": "Kém trước miễn khống chế hoặc giải hiệu ứng mạnh; tuyến trước cần đủ sao và chống chịu. Choáng/câm lặng không bảo đảm kích hoạt; chưa thử trực tiếp trong game."
+    },
+    {
+      "id": "ss-pve-poison-burn",
+      "name": "SS – Độc & Thiêu đốt diện rộng",
+      "mode": "PvE",
+      "members": [
+        "128",
+        "319",
+        "89",
+        "66",
+        "122",
+        "328"
+      ],
+      "reason": "Lucci và Luffy N.W giữ tuyến trước bằng HP và tự hồi. Moria gây độc, tăng sát thương hiệu ứng; Doc Q gây thêm độc, hỗ trợ kéo dài bỏng/độc và tạo khiên. Marco giảm giáp và gây bỏng; Sanji N.W gây bỏng nhiều mục tiêu. Đội phù hợp vượt ải kéo dài, dùng kỹ năng theo lượt và giữ tuyến trước sống lâu.",
+      "weakness": "Không khắc chế tự động boss miễn hiệu ứng, dễ hụt sức trước sát thương dồn nhanh. Cần đủ cấp kỹ năng và trang bị; chưa đánh thử trong game."
+    },
+    {
+      "id": "ss-boss-high-hp",
+      "name": "SS – Săn boss nhiều HP",
+      "mode": "Boss",
+      "members": [
+        "128",
+        "74",
+        "402",
+        "331",
+        "307",
+        "88"
+      ],
+      "reason": "Lucci tự hồi, giảm xuyên giáp và tỷ lệ chí mạng của địch đánh mình; Enel tích chống chịu khi bị đánh, Nami N.W duy trì hồi máu. Zoro N.W đánh dấu địch nhiều HP, Brook N.W khai thác mục tiêu có nhiều HP hơn; Sabo tích Ignition khi đồng đội dùng nộ rồi phát huy sát thương kỹ năng. Ưu tiên sống sót và nhịp sử dụng chiêu nộ, không ưu tiên chí mạng cho Sabo.",
+      "weakness": "Sát thương theo HP phụ thuộc đúng điều kiện và giới hạn kỹ năng của boss; khiêu khích có thể không có tác dụng. Không mặc định mọi boss nhận dấu hoặc hiệu ứng. Chưa thử trực tiếp trong trận."
     }
   ]
 }
