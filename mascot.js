@@ -63,6 +63,30 @@
   const index=step>=distance-.001?state.index+1:state.index;
   return{...state,pos:next,index,speed:index>=state.path.length?0:speed,done:index>=state.path.length,facing:Math.abs(goal.x-state.pos.x)>1?(goal.x<state.pos.x?"left":"right"):state.facing}
  }
+ // A short game-style hop uses the existing pose, not a fabricated new
+ // animation asset. The full mascot rectangle follows a checked parabolic arc.
+ function jumpPoint(plan,t){t=clamp(t,0,1);return{x:plan.from.x+(plan.to.x-plan.from.x)*t,y:plan.from.y-4*plan.height*t*(1-t)}}
+ function planJump(from,nav,random=Math.random){
+  if(!pointClear(from,nav))return null;
+  const height=Math.min(36,from.y-nav.minY);if(height<18)return null;
+  const direction=random()<.5?-1:1;
+  for(const dx of [direction*54,-direction*54,direction*32,-direction*32,0]){
+   const to={x:from.x+dx,y:from.y},plan={from:{...from},to,height,duration:.72};
+   if(!pointClear(to,nav))continue;
+   let at=from,ok=true;
+   // Preflight the body sweep through the entire arc; each live frame
+   // also checks the current navigation bounds and newly appearing controls.
+   for(let i=1;i<=32;i++){const next=jumpPoint(plan,i/32);if(!pathClear(at,next,nav)){ok=false;break}at=next}
+   if(ok)return plan
+  }
+  return null
+ }
+ function advanceJump(state,dt,nav){
+  const elapsed=Math.min(state.jump.duration,state.elapsed+clamp(dt,0,.045)),point=jumpPoint(state.jump,elapsed/state.jump.duration);
+  if(!pathClear(state.pos,point,nav))return{...state,done:true,blocked:true};
+  return{...state,pos:point,elapsed,done:elapsed>=state.jump.duration}
+ }
+ function autoAction(random=Math.random){const r=random();return r<.53?"walk":r<.82?"run":"jump"}
  let compact=false,floating=false,corner="br",roam=false,autoRoam=false,savedSpot=null;
  function normalizeSpot(p){return p&&Number.isFinite(p.x)&&Number.isFinite(p.y)&&p.x>=0&&p.x<=1&&p.y>=0&&p.y<=1?{x:p.x,y:p.y}:null}
  const corners=["tl","tr","br","bl"],positions=[...corners,"ml","mr"];
@@ -170,7 +194,7 @@
    const support=typeof window.BHHSupportOpen==="function";if(support)name.textContent=t.name+(lang()==="en"?" · Support":" · Hỗ trợ");
    toggle.removeAttribute("aria-haspopup");toggle.setAttribute("aria-controls","bhh-mascot-greeting");toggle.setAttribute("aria-expanded",String(!speech.hidden));toggle.setAttribute("aria-label",speech.hidden?(lang()==="vi"?"Mở menu Bé Mầm":"Open Mầm menu"):(lang()==="vi"?"Đóng menu Bé Mầm":"Close Mầm menu"));chatButton.hidden=!support;chatButton.textContent=lang()==="vi"?"Chat Bé Mầm":"Chat with Mầm";
    floatButton.textContent="⚙";
-   floatButton.setAttribute("aria-label",lang()==="en"?"Mầm settings":"Cài đặt Mầm");floatButton.title=floatButton.getAttribute("aria-label");floatButton.setAttribute("aria-expanded",String(!speech.hidden));floatButton.setAttribute("aria-controls","bhh-mascot-greeting");dockButton.textContent=floating?t.dock:t.floating;cornerButton.textContent=t.corner;cornerButton.disabled=!floating;roamButton.textContent=roam?t.still:t.roam;roamButton.setAttribute("aria-pressed",String(roam));floatHide.textContent=t.hide;walkButton.textContent=lang()==="vi"?"Đi bộ ngay":"Walk now";runButton.textContent=lang()==="vi"?"Chạy ngay":"Run now";walkButton.disabled=runButton.disabled=!rigReady||motion?.matches===true;
+   floatButton.setAttribute("aria-label",lang()==="en"?"Mầm settings":"Cài đặt Mầm");floatButton.title=floatButton.getAttribute("aria-label");floatButton.setAttribute("aria-expanded",String(!speech.hidden));floatButton.setAttribute("aria-controls","bhh-mascot-greeting");dockButton.textContent=floating?t.dock:t.floating;cornerButton.textContent=t.corner;cornerButton.disabled=!floating;roamButton.textContent=lang()==="vi"?(roam?"Tự động: Bật":"Tự động: Tắt · ở đây"):(roam?"Auto: On":"Auto: Off · stay here");roamButton.title=lang()==="vi"?"Tự đi bộ, chạy và nhảy khi có khoảng trống; tắt để đứng yên tại chỗ.":"Walk, run and hop when safe; turn off to stay here.";roamButton.setAttribute("aria-pressed",String(roam));floatHide.textContent=t.hide;walkButton.textContent=lang()==="vi"?"Đi bộ ngay":"Walk now";runButton.textContent=lang()==="vi"?"Chạy ngay":"Run now";walkButton.disabled=runButton.disabled=!rigReady||motion?.matches===true;
    hide.setAttribute("aria-label",t.hide);hide.title=t.hide;
    const summary=fresh.length===1?t.newOne(fresh[0].code):fresh.length>1?(lang()==="vi"?"Có Giftcode mới!":"New gift codes!"):"";
    const restoreText=t.restore+(summary?(lang()==="vi"?" · Có Giftcode mới":" · New gift code"):"");
@@ -181,7 +205,7 @@
   }
   function showGreeting(open,focus=false){if(open)stopTravel();else{wardrobePanel.hidden=true;wardrobeButton.setAttribute("aria-expanded","false")}speech.hidden=!open;toggle.setAttribute("aria-expanded",String(open));updateLabels();if(focus)toggle.focus()}
   function setCompact(value,save=false){if(save&&value){autoRoam=false;roam=false;saveFloat()}compact=value;root.dataset.compact=String(value);row.hidden=value;restore.hidden=!value;if(value){showGreeting(false);tapMotion?.cancel();blinkMotion?.cancel();stopTravel();try{handMove?.endElement?.()}catch{}}else{updateLabels();if(floating&&root.dataset.floating==="true")place(corner,false,false)}scheduleBlink();scheduleRoam();if(save)try{localStorage.setItem(key,value?"1":"0")}catch{}}
-  let tapMotion=null,blinkMotion=null,blinkTimer,lastWave=-Infinity,roamTimer,drag=null,suppressClickUntil=0,lastInteraction=Date.now(),placementRAF=0,travelRAF=0,travel=null,screenPos=null,touchActive=false;
+  let tapMotion=null,blinkMotion=null,blinkTimer,lastWave=-Infinity,roamTimer,drag=null,suppressClickUntil=0,lastInteraction=Date.now(),placementRAF=0,travelRAF=0,travel=null,screenPos=null,landingTimer=0,touchActive=false;
   function allowMotion(){return !window.navigator?.connection?.saveData&&!compact&&!document.hidden&&!drag&&!root.dataset.externalDrag&&!root.dataset.blocked&&!document.querySelector("dialog[open],.app-welcome,[role=dialog][aria-modal=true]:not([hidden])")&&!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches}
   function blink(){/* Eye frames are authored in the idle and wave clips. */}
   function scheduleBlink(){clearTimeout(blinkTimer);rigController?.wake()}
@@ -219,7 +243,7 @@
   function stopTravel(){
    if(travelRAF)cancelAnimationFrame(travelRAF);travelRAF=0;
    const was=!!travel;travel=null;if(was||root.dataset.traveling)rigController?.play("idle");
-   delete root.dataset.gait;delete root.dataset.traveling;delete root.dataset.arrived;
+   clearTimeout(landingTimer);landingTimer=0;delete root.dataset.landing;delete root.dataset.gait;delete root.dataset.traveling;delete root.dataset.arrived;
    // screenPos and CSS coordinates deliberately survive cancellation.
    announceLauncher();
   }
@@ -244,21 +268,23 @@
   }
   function roamingEnabled(){return roam&&(floating||autoRoam)&&!compact&&!document.hidden&&!motion?.matches&&!window.navigator?.connection?.saveData}
   function idleSafe(){return roamingEnabled()&&allowMotion()&&!travel&&document.hasFocus?.()!==false&&!touchActive&&speech.hidden&&(!document.activeElement||!root.contains(document.activeElement))&&!document.activeElement?.closest?.("input,textarea,[contenteditable=true]")&&!document.querySelector(".app-welcome,dialog[open],[role=dialog][aria-modal=true]:not([hidden])")&&Date.now()-lastInteraction>=5000}
-  function stroll(run=false,save=false){
+  function stroll(run=false,save=false,jump=false){
    if(!floating||!rigReady||!allowMotion()||!screenPos||travel)return false;
-   let nav=navigation();const path=planMotion(screenPos,nav,run);if(!path)return false;
-   travel={pos:{...screenPos},path,index:0,speed:0,run,facing:root.dataset.facing||"right",done:false};
-   let last=null,lastNav=0;root.dataset.traveling="true";root.dataset.gait=run?"run":"walk";root.dataset.facing=travel.facing;
-   if(run)rigController.play("run");else rigController.play("walk");
+   let nav=navigation();const hop=jump?planJump(screenPos,nav):null,path=jump?null:planMotion(screenPos,nav,run);if(jump?!hop:!path)return false;
+   clearTimeout(landingTimer);landingTimer=0;delete root.dataset.landing;
+   const face=hop&&Math.abs(hop.to.x-hop.from.x)>1?(hop.to.x<hop.from.x?"left":"right"):(root.dataset.facing||"right");
+   travel={pos:{...screenPos},path,index:0,speed:0,run,jump:hop,elapsed:0,facing:face,done:false};
+   let last=null,lastNav=0;root.dataset.traveling="true";root.dataset.gait=jump?"jump":run?"run":"walk";root.dataset.facing=travel.facing;
+   if(run||jump)rigController.play("run");else rigController.play("walk");
    function tick(now){
     travelRAF=0;if(!travel)return;
     if(!allowMotion()||touchActive||!speech.hidden||window.navigator?.connection?.saveData){stopTravel();return}
     if(last===null){last=now;lastNav=now;travelRAF=requestAnimationFrame(tick);return}
     if(now-lastNav>=120){nav=navigation();lastNav=now}
-    const next=advanceMotion(travel,(now-last)/1000,nav);last=now;
+    const next=jump?advanceJump(travel,(now-last)/1000,nav):advanceMotion(travel,(now-last)/1000,nav);last=now;
     if(next.blocked){stopTravel();markBlocked(!pointClear(screenPos,navigation()));return}
     travel=next;positionPoint(next.pos,nav);root.dataset.facing=next.facing;
-    if(next.done){stopTravel();if(save)rememberPosition(nav);if(allowMotion()&&Math.random()<.35)wave();scheduleRoam();return}
+    if(next.done){stopTravel();if(save)rememberPosition(nav);if(allowMotion()){if(jump){root.dataset.landing="true";landingTimer=setTimeout(()=>{landingTimer=0;delete root.dataset.landing},220)}else if(Math.random()<.35)wave()}scheduleRoam();return}
     travelRAF=requestAnimationFrame(tick)
    }
    travelRAF=requestAnimationFrame(tick);return true
@@ -271,16 +297,16 @@
   }
   walkButton.addEventListener("click",()=>manualTravel(false));
   runButton.addEventListener("click",()=>manualTravel(true));
-  function scheduleRoam(){
+  function scheduleRoam(delay=7000+Math.random()*11000){
    clearTimeout(roamTimer);if(!roamingEnabled())return;
-   roamTimer=setTimeout(()=>{if(idleSafe()&&rigReady){const starting=!floating;if(starting&&autoRoam)setFloating(true,false);if(floating)stroll(Math.random()<.25)}scheduleRoam()},7000+Math.random()*11000)
+   roamTimer=setTimeout(()=>{if(idleSafe()&&rigReady){const starting=!floating;if(starting&&autoRoam)setFloating(true,false);if(floating){const action=autoAction();if(action==="jump"){if(!stroll(false,false,true))stroll(false)}else if(!stroll(action==="run")&&action==="run")stroll(false)}}scheduleRoam()},delay)
   }
   function checkPlacement(){if(placementRAF||!floating||compact||drag||travel||!speech.hidden||document.querySelector("dialog[open]"))return;placementRAF=requestAnimationFrame(()=>{placementRAF=0;place(corner,false,false);scheduleRoam()})}
   visual.addEventListener("animationend",e=>{if(e.animationName==="bhh-mam-arrive")delete root.dataset.arrived});
   floatButton.addEventListener("click",()=>showGreeting(speech.hidden));
   dockButton.addEventListener("click",()=>{if(floating){autoRoam=false;roam=false;setFloating(false,true);toggle.focus()}else{autoRoam=false;setFloating(true,true);toggle.focus()}});
   cornerButton.addEventListener("click",()=>{autoRoam=false;manualTravel(false);saveFloat();toggle.focus()});
-  roamButton.addEventListener("click",()=>{roam=!roam;autoRoam=roam&&!floating;saveFloat();updateLabels();if(!roam)stopTravel();scheduleRoam()});
+  roamButton.addEventListener("click",e=>{roam=!roam;autoRoam=roam&&!floating;if(!roam){stopTravel();if(screenPos)rememberPosition();else saveFloat();updateLabels();scheduleRoam();return}saveFloat();showGreeting(false);if(e.detail>0&&root.contains(document.activeElement))document.activeElement.blur?.();else toggle.focus();lastInteraction=Date.now()-5000;scheduleRoam(1400)});
   floatHide.addEventListener("click",()=>{setCompact(true,true);restore.focus()});
   toggle.addEventListener("pointerdown",e=>{if(!floating||compact||e.isPrimary===false||e.button!==0||!screenPos)return;stopTravel();drag={id:e.pointerId,x:e.clientX,y:e.clientY,left:screenPos.x,top:screenPos.y,moved:false};lastInteraction=Date.now();try{toggle.setPointerCapture(e.pointerId)}catch{}});
   toggle.addEventListener("pointermove",e=>{if(!drag||drag.id!==e.pointerId)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(!drag.moved&&Math.hypot(dx,dy)<8)return;drag.moved=true;showGreeting(false);root.dataset.dragging="true";const nav=navigation(),p=clampPoint({x:drag.left+dx,y:drag.top+dy},nav);if(pathClear(screenPos,p,nav))positionPoint(p,nav)});

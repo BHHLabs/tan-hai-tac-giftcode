@@ -148,3 +148,13 @@ body:has(dialog[open]) .bhh-mascot[data-floating=true][data-compact=false]{visib
 .bhh-mascot[data-traveling=true] .bhh-mascot-toggle{cursor:grab}
 
 .bhh-mascot[data-floating=true][data-compact=false][data-positioned=true] .bhh-mascot-greeting{left:var(--mam-menu-x,0px);right:auto;max-height:var(--mam-menu-max,min(410px,calc(100dvh - 110px)))}
+
+
+/* A small landing squash on the existing rig, not a change to screen
+   coordinates or a newly drawn jump pose. Horizontal width expands <5px. */
+.bhh-mascot[data-landing=true] .bhh-mascot-visual.is-rigged{
+ transform-origin:50% 100%;animation:bhh-mam-land .20s ease-out both!important
+}
+@keyframes bhh-mam-land{0%{transform:scale(1)}35%{transform:scale(1.045,.94)}100%{transform:scale(1)}}
+.bhh-mascot-mode-button[aria-pressed=true]{border-color:var(--blue,#287b9c);color:var(--blue,#287b9c);font-weight:800}
+@media(prefers-reduced-motion:reduce){.bhh-mascot[data-landing=true] .bhh-mascot-visual.is-rigged{animation:none!important;transform:none!important}}
