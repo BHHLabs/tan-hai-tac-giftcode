@@ -28,6 +28,7 @@ test("Welcome API new controls: schema, auth, CSRF, SHA and legacy writes preser
  const env={ADMIN_PASSWORD:"dummy-password-for-tests-only",GITHUB_TOKEN:"fixture-only"};
  const headers={Authorization:"Basic "+Buffer.from("admin:"+env.ADMIN_PASSWORD).toString("base64"),Origin:"https://local.test","X-BHH-Admin":"1","Content-Type":"application/json"};
  const sha="a".repeat(40);let current=JSON.parse(fs.readFileSync(new URL("../welcome.json",import.meta.url),"utf8")),writes=0;
+ for(const k of ["petalsType","fireworksEnabled","seasonTheme","seasonSchedule"])delete current[k];
  const original=current.contacts.zaloGroup,origFetch=globalThis.fetch;
  globalThis.fetch=async(url,opts={})=>{assert.match(String(url),/\/contents\/welcome\.json/);if(opts.method==="PUT"){writes++;current=JSON.parse(Buffer.from(JSON.parse(opts.body).content,"base64"));return Response.json({content:{sha:"b".repeat(40)},commit:{sha:"c".repeat(40)}})}return Response.json({encoding:"base64",content:Buffer.from(JSON.stringify(current)).toString("base64"),sha})};
  const put=(config,h=headers,s=sha)=>worker.fetch(new Request("https://local.test/api/welcome",{method:"PUT",headers:h,body:JSON.stringify({config,sha:s})}),env);

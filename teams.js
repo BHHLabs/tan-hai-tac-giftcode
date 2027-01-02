@@ -44,11 +44,44 @@ if(window.BHH_EN_DICTIONARY)Object.assign(window.BHH_EN_DICTIONARY,{"Trang đầ
     const shipId=recommendShip(card.dataset.teamTags,coreId),ship=shipChoices[shipId]?{id:shipId,...shipChoices[shipId]}:null;
     return {ship,core};
   }
+  function ratingControls(){
+    const endpoint="https://bhh-giftcode-admin.buihuuhung.workers.dev/api/team-ratings",key="bhh-team-rating-browser-v1";
+    const idRE=/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
+    let id;for(const scope of ["localStorage","sessionStorage"]){try{const storage=window[scope];id=storage.getItem(key);if(!idRE.test(id||"")){id=crypto.randomUUID();storage.setItem(key,id)}break}catch{id=null}}
+    if(!id)id=crypto.randomUUID();
+    let results={},ready=false,error=false;const busy=new Set();
+    const subscribers=new WeakMap();
+    const en=()=>document.documentElement.lang==="en";
+    const tx=(vi,eng)=>en()?eng:vi;
+    const make=(tag,cls,t)=>{const el=document.createElement(tag);if(cls)el.className=cls;if(t!==undefined)el.textContent=t;return el};
+    const updateAll=team=>document.querySelectorAll(".team-community-rating").forEach(el=>{if(!team||el.dataset.ratingTeam===team)subscribers.get(el)?.()});
+    async function request(body){const r=await fetch(endpoint,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({id,...body}),cache:"no-store"}),d=await r.json();if(!r.ok)throw Error(d.error||"HTTP");return d.ratings||{}}
+    request({action:"list"}).then(d=>{results=d;ready=true;updateAll()}).catch(()=>{error=true;updateAll()});
+    return function attach(card,team,name){
+      if(!/^(source|bhh):[a-z0-9-]{1,80}$/.test(team)||card.querySelector(".team-community-rating"))return;
+      const panel=make("div","team-community-rating");panel.dataset.ratingTeam=team;panel.dataset.noI18n="";
+      const summary=make("div","team-rating-summary"),row=make("div","team-rating-row"),stars=make("div","team-rating-stars");stars.setAttribute("role","group");stars.setAttribute("aria-label",tx("Đánh giá đội "+name,"Rate "+name));
+      const submit=make("button","team-rating-submit",tx("Gửi","Submit"));submit.type="button";
+      const note=make("small","team-rating-note");note.setAttribute("role","status");
+      const buttons=[];let choice=null;
+      function paint(){
+        const d=results[team]||{count:0,average:null,mine:null},value=choice??d.mine??0;
+        summary.textContent=tx("Đánh giá cộng đồng: ","Community rating: ")+(error?tx("Chưa tải được","Unavailable"):!ready?tx("Đang tải…","Loading…"):d.count?("★ "+Number(d.average).toFixed(1)+"/5 · "+d.count+tx(" lượt"," votes")):tx("Chưa có đánh giá","No votes yet"));
+        for(let i=0;i<5;i++){const b=buttons[i];b.classList.toggle("selected",i<value);b.setAttribute("aria-pressed",String(i+1===value));b.disabled=!ready||busy.has(team)}
+        submit.disabled=!ready||busy.has(team)||choice===null||choice===d.mine;
+        note.textContent=error?tx("Tải lại trang để thử lại.","Reload to retry."):d.mine?tx("Bạn đã chấm ","Your rating: ")+d.mine+tx("/5 sao · Có thể sửa","/5 · Editable"):tx("Không cần đăng nhập.","No login required.");
+      }
+      for(let i=1;i<=5;i++){const b=make("button","","★");b.type="button";b.setAttribute("aria-label",i+tx(" sao"," stars"));b.addEventListener("click",()=>{choice=i;paint()});buttons.push(b);stars.append(b)}
+      submit.addEventListener("click",async()=>{if(submit.disabled)return;const selected=choice;busy.add(team);updateAll(team);try{const d=await request({action:"rate",team,stars:selected});Object.assign(results,d);choice=null;busy.delete(team);updateAll(team);if(panel.isConnected)note.textContent=tx("Đã lưu đánh giá của bạn.","Your rating was saved.")}catch(e){busy.delete(team);updateAll(team);if(panel.isConnected)note.textContent=e.message||tx("Không lưu được. Thử lại.","Could not save. Try again.")}});
+      row.append(stars,submit);panel.append(summary,row,note);subscribers.set(panel,paint);card.append(panel);paint();
+    };
+  }
   function init(){
     const form=document.querySelector("#team-filters"), grid=document.querySelector("#team-grid");
     if(!form||!grid||form.dataset.ready)return;
     form.dataset.ready="1";
-    const cards=[...grid.querySelectorAll("[data-team-focus]")];
+    const cards=[...grid.querySelectorAll("[data-team-focus]")],rate=ratingControls();
+    for(const card of cards)rate(card,"source:"+card.id,card.querySelector("h3")?.textContent||card.id);
     const search=form.querySelector("#team-search"), mode=form.querySelector("#team-mode"), tier=form.querySelector("#team-tier"), focus=form.querySelector("#team-focus");
     const playstyle=form.querySelector("#team-playstyle");
     const count=document.querySelector("#team-count"), empty=document.querySelector("#team-empty");
@@ -62,9 +95,9 @@ if(window.BHH_EN_DICTIONARY)Object.assign(window.BHH_EN_DICTIONARY,{"Trang đầ
     }
     form.addEventListener("input",update);form.addEventListener("change",update);
     form.addEventListener("submit",e=>e.preventDefault());form.addEventListener("reset",()=>setTimeout(update,0));update();
-    if(new URLSearchParams(location.search).get("view")==="suggest")initSuggest(cards);
+    if(new URLSearchParams(location.search).get("view")==="suggest")initSuggest(cards,rate);
   }
-  function initSuggest(cards){
+  function initSuggest(cards,rate){
     const $=s=>document.querySelector(s),main=$("#team-suggest");if(!main)return;
     main.hidden=false;for(const id of ["team-rank-intro","doi-hinh","team-rank-sources"])$("#"+id).hidden=true;
     $("#team-view-rank").removeAttribute("aria-current");$("#team-view-suggest").setAttribute("aria-current","page");
@@ -180,7 +213,7 @@ if(window.BHH_EN_DICTIONARY)Object.assign(window.BHH_EN_DICTIONARY,{"Trang đầ
         const card=n("article","suggest-panel suggest-result-card"),top=n("div","owned-match-header"),link=n("a","text-link",x.t.name);link.href="./?team="+encodeURIComponent(x.t.id)+"#"+encodeURIComponent(x.t.id);top.append(link,n("strong","owned-score",x.tier||"—"));card.append(top);const ranks=n("div","team-ranks"),rankNames=["Hàng đầu","Rất mạnh","Dùng tốt","Theo tình huống"];for(const m of ["pvp","pve"]){const val=sourceByID.get(x.t.id)?.dataset[m==="pvp"?"teamPvp":"teamPve"];if(/^T[0-3]$/.test(val))ranks.append(n("span","team-rank-badge team-rank-t"+val.slice(1),(m==="pvp"?"Đấu người chơi":"Vượt ải / boss")+": "+rankNames[+val.slice(1)]+" ("+val+")"))}card.append(ranks);
         const scores=n("div","suggest-score-row");scores.append(n("span","owned-score","Sở hữu: "+x.have+"/6"),n("span","owned-score","Khớp đội: "+x.fit+"/6"));card.append(scores);
         const grid=n("div","suggest-result-heroes");for(const m of x.t.members){const tile=n("div","suggest-result-hero"+(owned.has(m.id)?" has":" lacks"));tile.append(avatar(m.id,"suggest-result-image"),n("span","",m.name),n("small","",owned.has(m.id)?"Đã có":"Còn thiếu"));grid.append(tile)}card.append(grid);
-        card.append(n("p","owned-missing",x.missing.length?"Tướng còn thiếu: "+x.missing.map(m=>m.name).join(" · "):"Đủ 6 tướng"));addFleet(card,x.t.id);const detail=n("a","btn glass","Xem đội hình ↗");detail.href=link.href;card.append(detail);list.append(card)
+        card.append(n("p","owned-missing",x.missing.length?"Tướng còn thiếu: "+x.missing.map(m=>m.name).join(" · "):"Đủ 6 tướng"));addFleet(card,x.t.id);const detail=n("a","btn glass","Xem đội hình ↗");detail.href=link.href;card.append(detail);rate(card,"source:"+x.t.id,x.t.name);list.append(card)
       }
       if(max>1){pages.classList.add("bhh-pager");
        const go=(target,action)=>{page=Math.max(1,Math.min(target,max));renderMatches();status.scrollIntoView({block:"nearest"});(pages.querySelector('[data-page-action="'+action+'"]:not(:disabled)')||pages.querySelector("button:not(:disabled)"))?.focus({preventScroll:true})};
@@ -193,7 +226,7 @@ if(window.BHH_EN_DICTIONARY)Object.assign(window.BHH_EN_DICTIONARY,{"Trang đầ
         if(!t||typeof t.name!=="string"||!["PvP","PvE","Boss"].includes(t.mode)||typeof t.reason!=="string"||typeof t.weakness!=="string"||!Array.isArray(t.members)||t.members.length!==6||new Set(t.members).size!==6||!t.members.every(id=>hero(id)))continue;
         const card=n("article","suggest-panel suggest-result-card"),top=n("div","owned-match-header");top.append(n("h4","",t.name),n("span","owned-score",t.mode));card.append(top);
         const grid=n("div","suggest-result-heroes");for(const [index,id] of t.members.entries()){const tile=n("div","suggest-result-hero");tile.append(avatar(id,"suggest-result-image"),n("span","",hero(id).name),n("small","",positionLabel(index)));grid.append(tile)}card.append(grid,n("p","",t.reason),n("p","hero-subtle",t.weakness));
-        const use=n("button","btn glass","Dùng đội hình này");use.type="button";use.addEventListener("click",()=>{if(!ready)return;lineup=[...t.members];pending="";sourceSlot=-1;save();refresh();status("Đã xếp đội đề xuất: "+t.name);board.scrollIntoView({block:"center",behavior:"smooth"});focusSlot(0)});card.append(use);list.append(card)
+        const use=n("button","btn glass","Dùng đội hình này");use.type="button";use.addEventListener("click",()=>{if(!ready)return;lineup=[...t.members];pending="";sourceSlot=-1;save();refresh();status("Đã xếp đội đề xuất: "+t.name);board.scrollIntoView({block:"center",behavior:"smooth"});focusSlot(0)});card.append(use);rate(card,"bhh:"+t.id,t.name);list.append(card)
       }host.hidden=!list.children.length
     }
     function refresh(){page=1;renderBoard();renderRoster();renderMatches();renderLineupFleet()}

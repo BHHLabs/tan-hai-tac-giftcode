@@ -1,3 +1,4 @@
+import {teamRatings} from "./team-ratings.mjs";
 import {metaUpdateAdmin,META_UPDATE_HTML,META_UPDATE_CLIENT} from "./meta-update-admin.mjs";
 import {teamAdmin,TEAM_HTML,TEAM_CLIENT} from "./team-admin.mjs";
 import {accountState,accountIdentity,accountPublic,accountAdmin,accountUsersAdmin,verifiedAccountActor,AccountError,ensureAccountNameRegistry,accountNameClaim,claimAdminName,nicknameTaken,nicknameClaimed,ensureAccountBlocks,requireUnblocked} from "./mini-auth.mjs";
@@ -614,6 +615,7 @@ if(path==="/api/mini-account")return accountPublic(req,env,miniNickname,miniAdmi
 if(["/api/mini-chat","/api/mini-report","/api/mini-feedback"].includes(path))return miniPublic(req,env,path);
 if(path==="/api/mam-ai")return mamAiPublic(req,env);
 if(path==="/api/public-stats")return publicStats(req,env);
+if(path==="/api/team-ratings")return teamRatings(req,env,musicLimited);
 if(path==="/api/donation-thanks-public")return thanksPublic(req,env);
 if(req.method==="GET"&&path==="/manifest-admin.webmanifest")return response(JSON.stringify(ADMIN_MANIFEST),200,"application/manifest+json;charset=utf-8");
 if(req.method==="GET"&&Object.hasOwn(ADMIN_ICONS,path))return response(Uint8Array.from(atob(ADMIN_ICONS[path]),c=>c.charCodeAt(0)),200,"image/png");

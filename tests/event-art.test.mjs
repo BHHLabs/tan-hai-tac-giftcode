@@ -15,12 +15,13 @@ test("All four illustrated backgrounds are small valid distinct WebP assets",()=
 });
 test("Global background and hero artwork apply to all nine routes, including item catalogue",()=>{
  const css=read("style.css").toString();
+ assert.doesNotMatch(css,/html\[data-event-theme\]:not\(\[data-event-theme=default\]\) body\{background:/);
  for(const theme of themes)assert.ok(css.includes('assets/events/'+theme+'.webp'));
  assert.match(css,/body\{\s*background-color:var\(--bg\);\s*background-image:[\s\S]*?var\(--event-art\)/);
  assert.match(css,/\.hero\{\s*background-image:var\(--event-art\)/);
  assert.match(css,/#item-catalogue \.catalogue-hero\{[\s\S]*?var\(--event-art\)/);
  for(const page of ["index.html","cam-nang/index.html","chien-ham/index.html","doi-hinh/index.html","huong-dan/index.html","meta/index.html","tai-game/index.html","ung-ho/index.html","vat-pham/index.html"]){
-  const h=read(page).toString();assert.match(h,/style\.css\?v=57/);assert.match(h,/pwa\.js\?v=23/);
+  const h=read(page).toString();assert.match(h,/style\.css\?v=58/);assert.match(h,/pwa\.js\?v=23/);
  }
 });
 test("Authenticated Admin preview is present and maps only fixed local artwork",async()=>{
