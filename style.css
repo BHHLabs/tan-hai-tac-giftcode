@@ -527,3 +527,32 @@ html[data-theme=dark][data-event-theme=mid-autumn]{--paper:#2c2544;--bg:#19192b;
 html[data-theme=dark][data-event-theme=halloween]{--paper:#31243e;--bg:#20182b;--line:#63456b;--blue:#795096}
 
 .bhh-falling-flowers[data-effect=snow] svg{filter:drop-shadow(0 0 1px #3a7899) drop-shadow(0 1px 2px #315c7d70)}
+
+/* Original illustrated event backgrounds; shared across every route. */
+html[data-event-theme=tet]{--event-art:url("assets/events/tet.webp");--event-veil:#501a23}
+html[data-event-theme=christmas]{--event-art:url("assets/events/christmas.webp");--event-veil:#0b2c27}
+html[data-event-theme=mid-autumn]{--event-art:url("assets/events/mid-autumn.webp");--event-veil:#211b47}
+html[data-event-theme=halloween]{--event-art:url("assets/events/halloween.webp");--event-veil:#2d183e}
+html:is([data-event-theme=tet],[data-event-theme=christmas],[data-event-theme=mid-autumn],[data-event-theme=halloween]) body{
+ background-color:var(--bg);
+ background-image:linear-gradient(90deg,#fff8f0bc,#fff9eea3 48%,#fff8f0b8),var(--event-art);
+ background-size:cover;background-position:center center;background-repeat:no-repeat;background-attachment:fixed
+}
+html[data-theme=dark]:is([data-event-theme=tet],[data-event-theme=christmas],[data-event-theme=mid-autumn],[data-event-theme=halloween]) body{
+ background-image:linear-gradient(90deg,#101922bb,#1117239e 48%,#101922b8),var(--event-art)
+}
+html:is([data-event-theme=tet],[data-event-theme=christmas],[data-event-theme=mid-autumn],[data-event-theme=halloween]) .hero{
+ background-image:var(--event-art);background-size:cover;background-position:center 49%;background-repeat:no-repeat
+}
+html:is([data-event-theme=tet],[data-event-theme=christmas],[data-event-theme=mid-autumn],[data-event-theme=halloween]) .hero:before{
+ background:linear-gradient(90deg,var(--event-veil) 0%,color-mix(in srgb,var(--event-veil) 76%,transparent) 36%,color-mix(in srgb,var(--event-veil) 32%,transparent) 66%,transparent 100%)
+}
+html:is([data-event-theme=tet],[data-event-theme=christmas],[data-event-theme=mid-autumn],[data-event-theme=halloween]) #item-catalogue .catalogue-hero{
+ background:linear-gradient(90deg,var(--event-veil) 0%,color-mix(in srgb,var(--event-veil) 72%,transparent) 38%,transparent 100%),var(--event-art) center 49%/cover no-repeat;
+ color:#fff8e4
+}
+@media(max-width:620px){
+ html:is([data-event-theme=tet],[data-event-theme=christmas],[data-event-theme=mid-autumn],[data-event-theme=halloween]) body{background-position:65% top;background-size:auto 100dvh;background-repeat:repeat-y}
+ html:is([data-event-theme=tet],[data-event-theme=christmas],[data-event-theme=mid-autumn],[data-event-theme=halloween]) .hero{background-position:65% center}
+ html:is([data-event-theme=tet],[data-event-theme=christmas],[data-event-theme=mid-autumn],[data-event-theme=halloween]) .hero:before{background:linear-gradient(90deg,var(--event-veil),color-mix(in srgb,var(--event-veil) 60%,transparent) 63%,#0000001a)}
+}
