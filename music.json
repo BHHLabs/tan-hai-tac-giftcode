@@ -1,13 +1,6 @@
 {
-  "enabled": true,
-  "selectedId": "default",
-  "tracks": [
-    {
-      "id": "default",
-      "title": "Binks Sake",
-      "src": "assets/sea-music.mp3",
-      "updatedAt": "2026-12-30T17:39:43.462Z"
-    }
-  ],
-  "updatedAt": "2027-01-02T19:14:13.685Z"
+  "enabled": false,
+  "selectedId": null,
+  "tracks": [],
+  "updatedAt": "2027-01-02T19:14:20.565Z"
 }
