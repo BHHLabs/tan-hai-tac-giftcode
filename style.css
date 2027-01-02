@@ -508,3 +508,22 @@ html[data-theme=dark] .bhh-pager :is(button,select):focus-visible{outline-color:
  #meta-grid .tier-row:not(.roster-group) .meta-role{font-size:10px;line-height:1.25;overflow-wrap:anywhere}
  #meta-grid .tier-row:not(.roster-group) .investment{white-space:normal;text-align:center;overflow-wrap:anywhere;font-size:9px;line-height:1.25}
 }
+
+/* Seasonal palette, independent of each visitor's light/dark preference. */
+html[data-event-theme=tet]{--ocean:#a32c2c;--gold:#efbd51;--gold2:#ffd27a;--rust:#ad362f;--line:#e8c9a1;--paper:#fff9ee;--bg:#fff3e2;--blue:#a54637}
+html[data-event-theme=christmas]{--ocean:#176344;--gold:#edbf67;--gold2:#ffe6a8;--line:#bcdcc7;--paper:#f6fff8;--bg:#e5f7eb;--blue:#286a50}
+html[data-event-theme=mid-autumn]{--ocean:#5e447e;--gold:#edb947;--gold2:#ffe192;--line:#d8c8e7;--paper:#fff8ff;--bg:#f3eafa;--blue:#6f4a96}
+html[data-event-theme=halloween]{--ocean:#663d7c;--gold:#ee963b;--gold2:#ffb464;--line:#dcc3df;--paper:#fff7f0;--bg:#f6eaf8;--blue:#764c91}
+html[data-event-theme]:not([data-event-theme=default]) body{background:linear-gradient(var(--bg),var(--paper) 430px,var(--bg))}
+html[data-event-theme]:not([data-event-theme=default]) .header{background:var(--paper);border-color:var(--line)}
+html[data-event-theme]:not([data-event-theme=default]) .tabs a[aria-current=page],html[data-event-theme]:not([data-event-theme=default]) .btn.primary{background:linear-gradient(140deg,var(--blue),var(--ocean));border-color:var(--ocean);box-shadow:0 3px 0 #10203050;color:white}
+html[data-event-theme=tet] .hero:before{background:linear-gradient(90deg,#7d1d1eea,#8c252e89 50%,#b66d1826)}
+html[data-event-theme=christmas] .hero:before{background:linear-gradient(90deg,#12503de8,#15513c89 50%,#287c3f26)}
+html[data-event-theme=mid-autumn] .hero:before{background:linear-gradient(90deg,#362456e8,#67428389 50%,#b47e3026)}
+html[data-event-theme=halloween] .hero:before{background:linear-gradient(90deg,#39224de8,#693d7489 50%,#ce752426)}
+html[data-theme=dark][data-event-theme=tet]{--paper:#322429;--bg:#1c171d;--line:#664044;--blue:#a74444}
+html[data-theme=dark][data-event-theme=christmas]{--paper:#18352d;--bg:#10251e;--line:#345445;--blue:#276b50}
+html[data-theme=dark][data-event-theme=mid-autumn]{--paper:#2c2544;--bg:#19192b;--line:#504363;--blue:#68518c}
+html[data-theme=dark][data-event-theme=halloween]{--paper:#31243e;--bg:#20182b;--line:#63456b;--blue:#795096}
+
+.bhh-falling-flowers[data-effect=snow] svg{filter:drop-shadow(0 0 1px #3a7899) drop-shadow(0 1px 2px #315c7d70)}
