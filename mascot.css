@@ -34,7 +34,7 @@ html[data-theme=dark] .bhh-mascot-notice a{color:#9ee1f5}
 /* Articulated presentation: the approved image stays unchanged; only the wrist clip rotates. */
 .bhh-mascot-visual{position:relative;display:block;width:58px;height:58px;flex:none;transform-origin:center 88%;animation:bhh-mascot-hello 2s ease-in-out 2}
 .bhh-mascot-visual .bhh-mascot-img{position:absolute;inset:0;width:100%;height:100%;animation:none}
-.bhh-mascot-rig{position:absolute;inset:0;width:100%;height:100%;opacity:0;pointer-events:none}
+.bhh-mascot-rig{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;pointer-events:none}
 .bhh-mascot-visual.is-rigged .bhh-mascot-rig{opacity:1}
 .bhh-mascot-visual.is-rigged .bhh-mascot-img{visibility:hidden}
 @media(max-width:620px){.bhh-mascot-visual{width:48px;height:48px}}
@@ -117,3 +117,5 @@ body:has(dialog[open]) .bhh-mascot[data-floating=true][data-compact=false]{visib
 /* Mầm's settings remain reachable before the first automatic stroll. */
 .bhh-mascot:not([data-floating=true]) .bhh-mascot-greeting:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr) 44px;align-items:start}
 .bhh-mascot .bhh-mascot-mode-button:disabled{opacity:.55;cursor:not-allowed}
+
+.bhh-mascot-visual.is-rigged{animation:none!important}

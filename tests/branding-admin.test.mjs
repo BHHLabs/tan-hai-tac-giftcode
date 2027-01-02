@@ -16,6 +16,7 @@ test("GIF/PNG validation detects magic, truncated blocks, tampering; original ic
  const crc=Buffer.from(still);crc[29]^=0xff;assert.throws(()=>pngInfo(crc));assert.throws(()=>pngInfo(gif));assert.throws(()=>pngInfo(still.subarray(0,still.length-1)));
  for(const [k,n] of [["small",32],["apple",192],["large",512],["maskable",512]])assert.deepEqual(pngInfo(iconFiles[k]),{width:n,height:n});
  assert.deepEqual(validateBrand(blank),blank);assert.throws(()=>validateBrand({...blank,logos:{"x":{}}}));
+ for(const theme of ["new-year","valentine","women-day","reunification","labor-day","children-day","national-day","vn-women-day","teachers-day","hung-kings","doan-ngo","vu-lan"]){const logo={motion:"assets/brand/logo-motion-"+"a".repeat(64)+".webp",still:"assets/brand/logo-still-"+"a".repeat(64)+".png",width:64,height:32};assert.deepEqual(validateBrand({...blank,logos:{...blank.logos,[theme]:logo}}).logos[theme],logo)}
  assert.doesNotThrow(()=>new vm.Script(BRAND_CLIENT));
 });
 test("Branding Admin routes authenticated; CSRF and stale head guarded; immutable asset+manifest atomic publish and reset preserve other scopes",async()=>{
@@ -58,7 +59,7 @@ test("Front branding selection uses event scope, validates immutable local paths
  const js=read("logo-motion.js").toString();let muted=false,changed,callbacks={},imgProbes=[];
  const href="https://giftcode.bhh.io.vn/",asset=(kind,ext="png")=>"assets/brand/"+kind+"-"+"a".repeat(64)+"."+ext;
  const defaultLogo={motion:asset("logo-motion","gif"),still:asset("logo-still")},event={motion:asset("logo-motion","webp").replace("a".repeat(64),"b".repeat(64)),still:asset("logo-still").replace("a".repeat(64),"b".repeat(64))};
- const config={version:"a".repeat(64),logos:{default:defaultLogo,tet:event,christmas:{motion:"https://evil.invalid/logo.gif",still:"https://evil.invalid/poster.png"}},icon:{small:asset("icon-32"),apple:asset("icon-192"),large:asset("icon-512"),maskable:asset("icon-maskable")}};
+ const config={version:"a".repeat(64),logos:{default:defaultLogo,tet:event,"national-day":event,christmas:{motion:"https://evil.invalid/logo.gif",still:"https://evil.invalid/poster.png"}},icon:{small:asset("icon-32"),apple:asset("icon-192"),large:asset("icon-512"),maskable:asset("icon-maskable")}};
  const link={icon:{},apple:{},manifest:{}},brand={src:"",classList:{toggle(){}},addEventListener(k,f){callbacks[k]=f}},root={dataset:{eventTheme:"tet"}};
  const reduced={get matches(){return muted},addEventListener(_,f){callbacks.reduce=f}};
  const doc={hidden:false,currentScript:{src:href+"logo-motion.js"},documentElement:root,querySelector:()=>brand,querySelectorAll:s=>[s.includes("apple-touch")?link.apple:s.includes("manifest")?link.manifest:link.icon],addEventListener(k,f){callbacks[k]=f}};
@@ -71,7 +72,8 @@ test("Front branding selection uses event scope, validates immutable local paths
  imgProbes.at(-1).onload();assert.equal(brand.src,href+event.motion);
  muted=true;callbacks.reduce();assert.equal(brand.src,href+event.still);
  assert.equal(link.icon.href,href+config.icon.small);assert.equal(link.apple.href,href+config.icon.apple);assert.equal(win.BHHBrandIcon,href+config.icon.apple);
- assert.equal(link.manifest.href,href+"manifest.webmanifest?v="+config.version);
+ assert.equal(link.manifest.href,href+"manifest.webmanifest?v=4");
+ root.dataset.eventTheme="national-day";changed();assert.equal(brand.src,href+event.still);
  root.dataset.eventTheme="christmas";changed();assert.equal(brand.src,href+defaultLogo.still);
  root.dataset.eventTheme="default";changed();assert.equal(brand.src,href+defaultLogo.still);
 });

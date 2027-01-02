@@ -10,5 +10,5 @@ test("Every configured branding asset is valid, bounded and content-addressed; m
  if(b.icon){for(const [k,p] of Object.entries(b.icon)){const size=k==="small"?32:k==="apple"?192:512;assert.deepEqual(pngInfo(read(p)),{width:size,height:size});paths.push(p)}assert.equal(m.icons[0].src,b.icon.apple);assert.equal(m.icons[1].src,b.icon.large);assert.equal(m.icons[2].src,b.icon.maskable)}
  for(const p of paths)assert.ok(p.includes(crypto.createHash("sha256").update(read(p)).digest("hex")));
  assert.equal(m.id,"./");assert.equal(m.start_url,"./");assert.equal(m.icons[2].purpose,"maskable");
- for(const p of ["index.html","cam-nang/index.html","chien-ham/index.html","doi-hinh/index.html","huong-dan/index.html","meta/index.html","tai-game/index.html","ung-ho/index.html","vat-pham/index.html"]){const h=read(p).toString();assert.match(h,/logo-motion\.js\?v=4/);assert.match(h,/manifest\.webmanifest\?v=/)}
+ for(const p of ["index.html","cam-nang/index.html","chien-ham/index.html","doi-hinh/index.html","huong-dan/index.html","meta/index.html","tai-game/index.html","ung-ho/index.html","vat-pham/index.html"]){const h=read(p).toString();assert.match(h,/logo-motion\.js\?v=5/);assert.match(h,/manifest\.webmanifest\?v=/)}
 });

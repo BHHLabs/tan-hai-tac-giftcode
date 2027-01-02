@@ -8,7 +8,7 @@
  function safe(p,kind){return typeof p==="string"&&new RegExp("^assets/brand/"+kind+"-[a-f0-9]{64}\\.(gif|webp|png)$").test(p)&&(kind==="logo-motion"?(/\.(gif|webp)$/.test(p)):p.endsWith(".png"))}
  function checked(x){
   if(!x||typeof x!=="object"||!x.logos||typeof x.logos!=="object"||!(/^[a-f0-9]{64}$/.test(x.version)||x.version==="default"))return null;
-  const logos={};for(const id of ["default","tet","christmas","mid-autumn","halloween"]){const a=x.logos[id];if(a&&safe(a.still,"logo-still")&&safe(a.motion,"logo-motion"))logos[id]=a}
+  const logos={};for(const id of ["default","tet","christmas","mid-autumn","halloween","new-year","valentine","women-day","reunification","labor-day","children-day","national-day","vn-women-day","teachers-day","hung-kings","doan-ngo","vu-lan"]){const a=x.logos[id];if(a&&safe(a.still,"logo-still")&&safe(a.motion,"logo-motion"))logos[id]=a}
   const i=x.icon,icon=i&&safe(i.small,"icon-32")&&safe(i.apple,"icon-192")&&safe(i.large,"icon-512")&&safe(i.maskable,"icon-maskable")?i:null;
   return {version:x.version,logos,icon};
  }
@@ -33,7 +33,7 @@
   const i=config?.icon||originalIcon;window.BHHBrandIcon=new URL(i.apple,root).href;const signature=JSON.stringify([config?.version||"default",i.small,i.apple]);if(iconSignature===signature)return;iconSignature=signature;
   for(const link of document.querySelectorAll('link[rel="icon"]')){link.href=new URL(i.small,root).href;link.type="image/png"}
   for(const link of document.querySelectorAll('link[rel="apple-touch-icon"]'))link.href=new URL(i.apple,root).href;
-  for(const link of document.querySelectorAll('link[rel="manifest"]'))link.href=new URL("manifest.webmanifest?v="+(config?.version==="default"?"4":config?.version||"4"),root).href;
+  for(const link of document.querySelectorAll('link[rel="manifest"]'))link.href=new URL("manifest.webmanifest?v=4",root).href;
  }
  async function readBrand(){if(refreshing)return;refreshing=true;try{const r=await fetch(new URL("branding.json",root),{cache:"no-store"});if(!r.ok)throw Error("brand");const x=checked(await r.json());if(x){config=x;patchIcon();refreshSelection()}}catch{/* Keep last verified custom branding or original. */}finally{refreshing=false}}
  brand.addEventListener("error",()=>{if(!current)return;if(brand.src===current.motion){failed=true;change(staticFailed?current.icon:current.still)}else if(brand.src===current.still){staticFailed=true;change(current.icon)}else if(brand.src===current.icon&&current.icon!==new URL(originalIcon.apple,root).href){brand.src=new URL(originalIcon.apple,root).href}});

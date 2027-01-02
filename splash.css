@@ -1,69 +1,19 @@
-/* Local art only; splash exists solely when the standalone launch script inserts it. */
-.htdc-launch-splash {
-  position: fixed;
-  inset: 0;
-  z-index: 2147483000;
-  display: grid;
-  place-items: center;
-  overflow: hidden;
-  pointer-events: none;
-  color: #fff4d9;
-  text-align: center;
-  isolation: isolate;
-  background:
-    radial-gradient(ellipse at 50% 60%, #c99950 0%, #785d44 11%, transparent 29%),
-    linear-gradient(180deg,#061425 0%,#123353 48%,#8f734c 59%,#153b50 61%,#081d30 100%);
-  opacity: 1;
-  transition: opacity 150ms ease-out;
-}
-.htdc-launch-splash::before {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  inset: 0 0 42%;
-  background-image:
-    radial-gradient(circle at 12% 18%,#fff9e7 0 1px,transparent 1.7px),
-    radial-gradient(circle at 35% 13%,#fff9e7 0 1px,transparent 1.7px),
-    radial-gradient(circle at 70% 24%,#d4e5f5 0 1px,transparent 1.7px),
-    radial-gradient(circle at 84% 16%,#fff9e7 0 1px,transparent 1.7px),
-    radial-gradient(circle at 57% 9%,#d4e5f5 0 1px,transparent 1.7px),
-    radial-gradient(circle at 28% 34%,#d4e5f5 0 1px,transparent 1.7px);
-  opacity: .75;
-}
-.htdc-launch-splash::after {
-  content: "";
-  position: absolute;
-  inset: 60% 0 0;
-  z-index: -1;
-  background:
-    linear-gradient(180deg,transparent,#061425 92%),
-    radial-gradient(ellipse at 50% 0%,#f5c77766,transparent 48%),
-    repeating-linear-gradient(177deg,transparent 0 13px,#afcbe311 14px 15px,transparent 16px 25px);
-  transform: perspective(220px) rotateX(12deg);
-  transform-origin: center top;
-}
-.htdc-launch-mark {
-  display: grid;
-  justify-items: center;
-  gap: 6px;
-  padding: 24px;
-  text-shadow: 0 2px 20px #061425,0 1px 4px #061425;
-}
-.htdc-launch-logo {
-  display: block;
-  width: clamp(185px,72vw,420px);
-  height: auto;
-  aspect-ratio: 760 / 293;
-  object-fit: contain;
-  margin-bottom: 6px;
-  border-radius: 0;
-  filter: drop-shadow(0 8px 18px #0008);
-}
-.htdc-launch-mark strong {font: 800 clamp(28px,8vw,46px)/1.1 system-ui,sans-serif;letter-spacing:.12em}
-.htdc-launch-mark span {font: 600 14px/1.3 system-ui,sans-serif;letter-spacing:.21em;color:#f6d58d}
-.htdc-launch-splash.htdc-launch-leave {opacity:0}
-@media (prefers-reduced-motion:reduce) {
-  .htdc-launch-splash {transition:none}
-}
-
-.htdc-launch-art-ready strong,.htdc-launch-art-ready span{display:none}
+/* Real painted coastal artwork for the entrance. No forced delay or pointer blocking. */
+.htdc-launch-splash{position:fixed;inset:0;z-index:2147483000;display:grid;place-items:center;overflow:hidden;pointer-events:none;color:#fff3d5;text-align:center;isolation:isolate;background:#20556a url("assets/loading-ocean.webp") center 45%/cover no-repeat;opacity:1;transition:opacity 170ms ease-out}
+.htdc-launch-splash::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,#0b21331a,transparent 28%,#07314626 49%,#071e32b3 78%,#071b2ed9);pointer-events:none}
+.htdc-launch-mark{display:grid;justify-items:center;gap:9px;padding:16px;width:min(94vw,480px);margin-top:4vh;text-shadow:0 2px 12px #06192cc0}
+.htdc-launch-eyebrow{color:#fff3d0;letter-spacing:.2em;font:800 11px/1.3 system-ui,sans-serif;background:#103a4d91;border:1px solid #ffeab585;border-radius:99px;padding:6px 14px}
+.htdc-launch-crest{width:clamp(150px,48vw,250px);aspect-ratio:1;position:relative;display:grid;place-items:center;margin:5px 0 0;filter:drop-shadow(0 8px 24px #0a274e66)}
+.htdc-launch-ring{position:absolute;inset:12%;border-radius:50%;background:radial-gradient(circle,#fff5bf8c,transparent 68%);filter:blur(11px)}
+.htdc-launch-mascot{position:relative;display:block;width:100%;height:auto;aspect-ratio:351/384;object-fit:contain;filter:drop-shadow(0 10px 11px #082a446c);animation:htdc-launch-mascot 2.4s ease-in-out infinite}
+.htdc-launch-title{font:900 clamp(30px,8vw,48px)/1.1 Georgia,serif;letter-spacing:.005em;color:#ffdf91;text-shadow:0 2px 0 #603c18,0 3px 0 #3f2714,0 5px 20px #102936;text-transform:uppercase}
+.htdc-launch-subtitle{font:600 clamp(14px,3.6vw,18px)/1.3 system-ui,sans-serif;margin:0;color:#fff6df}
+.htdc-launch-progress{margin-top:10px;width:min(62vw,235px);height:6px;border-radius:10px;background:#0a2e4878;box-shadow:0 0 0 1px #fff2c685;overflow:hidden}
+.htdc-launch-progress i{display:block;width:38%;height:100%;border-radius:10px;background:linear-gradient(90deg,#eaa249,#fff1ad);box-shadow:0 0 12px #ffdd92;animation:htdc-launch-progress 1.1s ease-in-out infinite}
+.htdc-launch-label{font:600 12px/1.3 system-ui,sans-serif;color:#fff0ca}
+.htdc-launch-splash.htdc-launch-leave{opacity:0}
+@keyframes htdc-launch-progress{from{transform:translateX(-110%)}to{transform:translateX(360%)}}
+@keyframes htdc-launch-mascot{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px) rotate(-1deg)}}
+@media(min-width:800px) and (min-aspect-ratio:3/2){.htdc-launch-splash{background-position:center 33%}.htdc-launch-crest{width:205px}.htdc-launch-mark{margin:0}}
+@media(max-height:440px){.htdc-launch-mark{gap:5px;margin:0}.htdc-launch-crest{width:98px;margin:1px}.htdc-launch-title{font-size:25px}.htdc-launch-progress{margin-top:3px}}
+@media(prefers-reduced-motion:reduce){.htdc-launch-splash{transition:none}.htdc-launch-mascot,.htdc-launch-progress i{animation:none}.htdc-launch-progress i{transform:translateX(80%)}}

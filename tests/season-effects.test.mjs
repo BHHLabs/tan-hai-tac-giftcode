@@ -22,6 +22,7 @@ test("seasonal controls: legacy mixed, independent theme, schedule, render chang
  motion=false;daily="2027-01-04";h.render({...config,seasonTheme:"halloween"});assert.equal(nodes.length,0);assert.equal(hero.hidden,true);assert.equal(root.dataset.eventTheme,"default");
  h.render({...config,seasonSchedule:"always",seasonTheme:"halloween",petalsType:"mai"});assert.equal(nodes.length,1);assert.equal(root.dataset.eventTheme,"halloween");assert.equal(hero.hidden,false);
  h.render({seasonSchedule:"always",seasonTheme:"tet",petalsEnabled:false});assert.equal(nodes.length,0);assert.equal(root.dataset.eventTheme,"tet");
+ for(const theme of ["new-year","valentine","women-day","reunification","labor-day","children-day","national-day","vn-women-day","teachers-day","hung-kings","doan-ngo","vu-lan"]) {h.render({seasonSchedule:"always",seasonTheme:theme,petalsEnabled:false});assert.equal(root.dataset.eventTheme,theme);assert.equal(nodes.length,0);h.render({...config,seasonTheme:theme});assert.equal(root.dataset.eventTheme,"default");}
  h.render({seasonSchedule:"event",seasonTheme:"tet",petalsEnabled:true});assert.equal(nodes.length,0);assert.equal(root.dataset.eventTheme,"default");
 });
 test("Welcome API new controls: schema, auth, CSRF, SHA and legacy writes preserve new fields",async()=>{
@@ -44,5 +45,6 @@ test("Welcome API new controls: schema, auth, CSRF, SHA and legacy writes preser
   assert.equal(writes,0);assert.equal((await put(cfg)).status,200);assert.equal(current.contacts.zaloGroup,original);assert.equal(current.petalsType,"dao");
   const old={...current};for(const k of ["petalsType","fireworksEnabled","seasonTheme","seasonSchedule"])delete old[k];assert.equal((await put(old)).status,200);
   assert.equal(current.seasonTheme,"tet");assert.equal(current.fireworksEnabled,false);assert.equal(current.petalsType,"dao");assert.equal(current.seasonSchedule,"always");
+  for(const theme of ["new-year","valentine","women-day","reunification","labor-day","children-day","national-day","vn-women-day","teachers-day","hung-kings","doan-ngo","vu-lan"]){assert.equal((await put({...current,seasonTheme:theme})).status,200);assert.equal(current.seasonTheme,theme);assert.equal(current.contacts.zaloGroup,original)}
  }finally{globalThis.fetch=origFetch}
 });

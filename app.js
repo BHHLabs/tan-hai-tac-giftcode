@@ -1,7 +1,7 @@
 "use strict";
 (()=>{
 let data=[],ready=false,filter="all",visibleKey="",toastTimeout,codeGroups=[],groupPending=null;
-const appBase=new URL("./",document.currentScript.src),mascotToastAsset=new URL("assets/mam-hai-tac-blink.webp?v=1",appBase).href,giftcodeURL=new URL("giftcodes.json",appBase);
+const appBase=new URL("./",document.currentScript.src),mascotToastAsset=new URL("assets/mam-hai-tac-blink.webp?v=3",appBase).href,giftcodeURL=new URL("giftcodes.json",appBase);
 const usedKey="bhh-gift-used-v1";let used=new Set();
 function loadUsed(){try{const v=JSON.parse(localStorage.getItem(usedKey)||"[]");if(Array.isArray(v))used=new Set(v.filter(x=>typeof x==="string").slice(-500))}catch{}}
 loadUsed();

@@ -528,32 +528,56 @@ html[data-theme=dark][data-event-theme=halloween]{--paper:#31243e;--bg:#20182b;-
 .bhh-falling-flowers[data-effect=snow] svg{filter:drop-shadow(0 0 1px #3a7899) drop-shadow(0 1px 2px #315c7d70)}
 
 /* Original illustrated event backgrounds; shared across every route. */
+html[data-event-theme=new-year]{--ocean:#30527e;--gold:#d9a644;--gold2:#f3e9c0;--line:#c7d7ec;--paper:#f6faff;--bg:#eaf2fc;--blue:#426aa1;--event-art:url("assets/events/new-year.webp");--event-veil:#1a2b50}
+html[data-theme=dark][data-event-theme=new-year]{--paper:#1f2c41;--bg:#111a2b;--line:#40546d;--blue:#426aa1}
+html[data-event-theme=valentine]{--ocean:#853758;--gold:#d88f70;--gold2:#ffd2c2;--line:#e8cad9;--paper:#fff7fa;--bg:#fceaf3;--blue:#b4547d;--event-art:url("assets/events/valentine.webp");--event-veil:#4a1d36}
+html[data-theme=dark][data-event-theme=valentine]{--paper:#352538;--bg:#231826;--line:#63455a;--blue:#b4547d}
+html[data-event-theme=women-day]{--ocean:#81456b;--gold:#ce9d4e;--gold2:#ffe2a6;--line:#eed1df;--paper:#fff7fc;--bg:#faedf6;--blue:#a45e82;--event-art:url("assets/events/women-day.webp");--event-veil:#482237}
+html[data-theme=dark][data-event-theme=women-day]{--paper:#392a3c;--bg:#211927;--line:#665166;--blue:#a45e82}
+html[data-event-theme=reunification]{--ocean:#96362e;--gold:#d8a848;--gold2:#ffe6a5;--line:#eed4b4;--paper:#fffbf0;--bg:#f8efe1;--blue:#b4533d;--event-art:url("assets/events/reunification.webp");--event-veil:#492322}
+html[data-theme=dark][data-event-theme=reunification]{--paper:#392a28;--bg:#251c1e;--line:#6a4b3f;--blue:#b4533d}
+html[data-event-theme=labor-day]{--ocean:#594f3c;--gold:#cc963b;--gold2:#f9d699;--line:#ded0b6;--paper:#fffaf0;--bg:#f5ead7;--blue:#8a6545;--event-art:url("assets/events/labor-day.webp");--event-veil:#322b29}
+html[data-theme=dark][data-event-theme=labor-day]{--paper:#342b26;--bg:#211c19;--line:#635344;--blue:#8a6545}
+html[data-event-theme=children-day]{--ocean:#225d91;--gold:#e3a63b;--gold2:#ffe3a1;--line:#b8d9e4;--paper:#f4fdff;--bg:#e1f4fc;--blue:#2e7eac;--event-art:url("assets/events/children-day.webp");--event-veil:#173e58}
+html[data-theme=dark][data-event-theme=children-day]{--paper:#203744;--bg:#14252f;--line:#365668;--blue:#2e7eac}
+html[data-event-theme=national-day]{--ocean:#962e37;--gold:#ddaa43;--gold2:#ffe5a2;--line:#e7c8b3;--paper:#fff8ec;--bg:#fbeadc;--blue:#b3423b;--event-art:url("assets/events/national-day.webp");--event-veil:#541e29}
+html[data-theme=dark][data-event-theme=national-day]{--paper:#35242a;--bg:#24181d;--line:#684149;--blue:#b3423b}
+html[data-event-theme=vn-women-day]{--ocean:#764261;--gold:#d6a16f;--gold2:#ffe0c1;--line:#e6c7db;--paper:#fff6fb;--bg:#fae9f1;--blue:#a05280;--event-art:url("assets/events/vn-women-day.webp");--event-veil:#402039}
+html[data-theme=dark][data-event-theme=vn-women-day]{--paper:#36283c;--bg:#241929;--line:#624664;--blue:#a05280}
+html[data-event-theme=teachers-day]{--ocean:#566a46;--gold:#dba85d;--gold2:#ffe1a6;--line:#c7d3bc;--paper:#fafcf3;--bg:#eef2e3;--blue:#64805d;--event-art:url("assets/events/teachers-day.webp");--event-veil:#283e34}
+html[data-theme=dark][data-event-theme=teachers-day]{--paper:#28382e;--bg:#18241f;--line:#43594a;--blue:#64805d}
+html[data-event-theme=hung-kings]{--ocean:#48674d;--gold:#d4ae61;--gold2:#ffe2ad;--line:#c9d4b3;--paper:#f9fbee;--bg:#e8eddb;--blue:#557a5b;--event-art:url("assets/events/hung-kings.webp");--event-veil:#20392f}
+html[data-theme=dark][data-event-theme=hung-kings]{--paper:#27392e;--bg:#17261e;--line:#415b49;--blue:#557a5b}
+html[data-event-theme=doan-ngo]{--ocean:#47704c;--gold:#dbaa4f;--gold2:#ffe3a3;--line:#c8dfb7;--paper:#f7fcf1;--bg:#e8f4dc;--blue:#538852;--event-art:url("assets/events/doan-ngo.webp");--event-veil:#254631}
+html[data-theme=dark][data-event-theme=doan-ngo]{--paper:#263e2c;--bg:#172b1e;--line:#426149;--blue:#538852}
+html[data-event-theme=vu-lan]{--ocean:#65517f;--gold:#c9a353;--gold2:#ffe5b9;--line:#d5cbe3;--paper:#faf6ff;--bg:#efe8f8;--blue:#7c619a;--event-art:url("assets/events/vu-lan.webp");--event-veil:#302443}
+html[data-theme=dark][data-event-theme=vu-lan]{--paper:#322a43;--bg:#20192d;--line:#514565;--blue:#7c619a}
 html[data-event-theme=tet]{--event-art:url("assets/events/tet.webp");--event-veil:#501a23}
 html[data-event-theme=christmas]{--event-art:url("assets/events/christmas.webp");--event-veil:#0b2c27}
 html[data-event-theme=mid-autumn]{--event-art:url("assets/events/mid-autumn.webp");--event-veil:#211b47}
 html[data-event-theme=halloween]{--event-art:url("assets/events/halloween.webp");--event-veil:#2d183e}
-html:is([data-event-theme=tet],[data-event-theme=christmas],[data-event-theme=mid-autumn],[data-event-theme=halloween]) body{
+html:is([data-event-theme=tet],[data-event-theme=christmas],[data-event-theme=mid-autumn],[data-event-theme=halloween],[data-event-theme=new-year],[data-event-theme=valentine],[data-event-theme=women-day],[data-event-theme=reunification],[data-event-theme=labor-day],[data-event-theme=children-day],[data-event-theme=national-day],[data-event-theme=vn-women-day],[data-event-theme=teachers-day],[data-event-theme=hung-kings],[data-event-theme=doan-ngo],[data-event-theme=vu-lan]) body{
  background-color:var(--bg);
  background-image:linear-gradient(90deg,#fff8f0bc,#fff9eea3 48%,#fff8f0b8),var(--event-art);
  background-size:cover;background-position:center center;background-repeat:no-repeat;background-attachment:fixed
 }
-html[data-theme=dark]:is([data-event-theme=tet],[data-event-theme=christmas],[data-event-theme=mid-autumn],[data-event-theme=halloween]) body{
+html[data-theme=dark]:is([data-event-theme=tet],[data-event-theme=christmas],[data-event-theme=mid-autumn],[data-event-theme=halloween],[data-event-theme=new-year],[data-event-theme=valentine],[data-event-theme=women-day],[data-event-theme=reunification],[data-event-theme=labor-day],[data-event-theme=children-day],[data-event-theme=national-day],[data-event-theme=vn-women-day],[data-event-theme=teachers-day],[data-event-theme=hung-kings],[data-event-theme=doan-ngo],[data-event-theme=vu-lan]) body{
  background-image:linear-gradient(90deg,#101922bb,#1117239e 48%,#101922b8),var(--event-art)
 }
-html:is([data-event-theme=tet],[data-event-theme=christmas],[data-event-theme=mid-autumn],[data-event-theme=halloween]) .hero{
+html:is([data-event-theme=tet],[data-event-theme=christmas],[data-event-theme=mid-autumn],[data-event-theme=halloween],[data-event-theme=new-year],[data-event-theme=valentine],[data-event-theme=women-day],[data-event-theme=reunification],[data-event-theme=labor-day],[data-event-theme=children-day],[data-event-theme=national-day],[data-event-theme=vn-women-day],[data-event-theme=teachers-day],[data-event-theme=hung-kings],[data-event-theme=doan-ngo],[data-event-theme=vu-lan]) .hero{
  background-image:var(--event-art);background-size:cover;background-position:center 49%;background-repeat:no-repeat
 }
-html:is([data-event-theme=tet],[data-event-theme=christmas],[data-event-theme=mid-autumn],[data-event-theme=halloween]) .hero:before{
+html:is([data-event-theme=tet],[data-event-theme=christmas],[data-event-theme=mid-autumn],[data-event-theme=halloween],[data-event-theme=new-year],[data-event-theme=valentine],[data-event-theme=women-day],[data-event-theme=reunification],[data-event-theme=labor-day],[data-event-theme=children-day],[data-event-theme=national-day],[data-event-theme=vn-women-day],[data-event-theme=teachers-day],[data-event-theme=hung-kings],[data-event-theme=doan-ngo],[data-event-theme=vu-lan]) .hero:before{
  background:linear-gradient(90deg,var(--event-veil) 0%,color-mix(in srgb,var(--event-veil) 76%,transparent) 36%,color-mix(in srgb,var(--event-veil) 32%,transparent) 66%,transparent 100%)
 }
-html:is([data-event-theme=tet],[data-event-theme=christmas],[data-event-theme=mid-autumn],[data-event-theme=halloween]) #item-catalogue .catalogue-hero{
+html:is([data-event-theme=tet],[data-event-theme=christmas],[data-event-theme=mid-autumn],[data-event-theme=halloween],[data-event-theme=new-year],[data-event-theme=valentine],[data-event-theme=women-day],[data-event-theme=reunification],[data-event-theme=labor-day],[data-event-theme=children-day],[data-event-theme=national-day],[data-event-theme=vn-women-day],[data-event-theme=teachers-day],[data-event-theme=hung-kings],[data-event-theme=doan-ngo],[data-event-theme=vu-lan]) #item-catalogue .catalogue-hero{
  background:linear-gradient(90deg,var(--event-veil) 0%,color-mix(in srgb,var(--event-veil) 72%,transparent) 38%,transparent 100%),var(--event-art) center 49%/cover no-repeat;
  color:#fff8e4
 }
 @media(max-width:620px){
- html:is([data-event-theme=tet],[data-event-theme=christmas],[data-event-theme=mid-autumn],[data-event-theme=halloween]) body{background-position:65% top;background-size:auto 100dvh;background-repeat:repeat-y}
- html:is([data-event-theme=tet],[data-event-theme=christmas],[data-event-theme=mid-autumn],[data-event-theme=halloween]) .hero{background-position:65% center}
- html:is([data-event-theme=tet],[data-event-theme=christmas],[data-event-theme=mid-autumn],[data-event-theme=halloween]) .hero:before{background:linear-gradient(90deg,var(--event-veil),color-mix(in srgb,var(--event-veil) 60%,transparent) 63%,#0000001a)}
+ html:is([data-event-theme=tet],[data-event-theme=christmas],[data-event-theme=mid-autumn],[data-event-theme=halloween],[data-event-theme=new-year],[data-event-theme=valentine],[data-event-theme=women-day],[data-event-theme=reunification],[data-event-theme=labor-day],[data-event-theme=children-day],[data-event-theme=national-day],[data-event-theme=vn-women-day],[data-event-theme=teachers-day],[data-event-theme=hung-kings],[data-event-theme=doan-ngo],[data-event-theme=vu-lan]) body{background-position:65% top;background-size:auto 100dvh;background-repeat:repeat-y}
+ html:is([data-event-theme=tet],[data-event-theme=christmas],[data-event-theme=mid-autumn],[data-event-theme=halloween],[data-event-theme=new-year],[data-event-theme=valentine],[data-event-theme=women-day],[data-event-theme=reunification],[data-event-theme=labor-day],[data-event-theme=children-day],[data-event-theme=national-day],[data-event-theme=vn-women-day],[data-event-theme=teachers-day],[data-event-theme=hung-kings],[data-event-theme=doan-ngo],[data-event-theme=vu-lan]) .hero{background-position:65% center}
+ html:is([data-event-theme=tet],[data-event-theme=christmas],[data-event-theme=mid-autumn],[data-event-theme=halloween],[data-event-theme=new-year],[data-event-theme=valentine],[data-event-theme=women-day],[data-event-theme=reunification],[data-event-theme=labor-day],[data-event-theme=children-day],[data-event-theme=national-day],[data-event-theme=vn-women-day],[data-event-theme=teachers-day],[data-event-theme=hung-kings],[data-event-theme=doan-ngo],[data-event-theme=vu-lan]) .hero:before{background:linear-gradient(90deg,var(--event-veil),color-mix(in srgb,var(--event-veil) 60%,transparent) 63%,#0000001a)}
 }
 
 /* Community ratings, distinct from source rankings. */

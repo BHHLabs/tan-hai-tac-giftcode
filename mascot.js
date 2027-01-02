@@ -2,10 +2,9 @@
 (() => {
  const src=document.currentScript?.src;
  if(!src||document.getElementById("bhh-mascot"))return;
- const costumes={pirate:"assets/mam-hai-tac.webp?v=2",casual:"assets/mam-casual.webp?v=2",tet:"assets/mam-tet.webp?v=1",summer:"assets/mam-summer.webp?v=1",festival:"assets/mam-festival.webp?v=1",night:"assets/mam-night.webp?v=1",autumn:"assets/mam-autumn.webp?v=1",winter:"assets/mam-winter.webp?v=1",christmas:"assets/mam-christmas.webp?v=1",halloween:"assets/mam-halloween.webp?v=1","mid-autumn":"assets/mam-mid-autumn.webp?v=1",rain:"assets/mam-rain.webp?v=1",spring:"assets/mam-spring.webp?v=1",school:"assets/mam-school.webp?v=1",gala:"assets/mam-gala.webp?v=1"};
- const rigAmplitude={pirate:5,casual:3,tet:3,festival:3,autumn:3,christmas:3,rain:3,spring:3,school:3,halloween:3};const blinkOnly=new Set(["mid-autumn","gala"]);
+ const costumes={pirate:"assets/mam-hai-tac.webp?v=3",casual:"assets/mam-casual.webp?v=2",tet:"assets/mam-tet.webp?v=1",summer:"assets/mam-summer.webp?v=1",festival:"assets/mam-festival.webp?v=1",night:"assets/mam-night.webp?v=1",autumn:"assets/mam-autumn.webp?v=1",winter:"assets/mam-winter.webp?v=1",christmas:"assets/mam-christmas.webp?v=1",halloween:"assets/mam-halloween.webp?v=1","mid-autumn":"assets/mam-mid-autumn.webp?v=1",rain:"assets/mam-rain.webp?v=1",spring:"assets/mam-spring.webp?v=1",school:"assets/mam-school.webp?v=1",gala:"assets/mam-gala.webp?v=1"};
  const assetFor=id=>new URL(costumes[id]||costumes.pirate,src).href;
- const happyPirate=new URL("assets/mam-hai-tac-blink.webp?v=1",src).href;
+ const happyPirate=new URL("assets/mam-hai-tac-blink.webp?v=3",src).href;
  const validId=id=>typeof id==="string"&&Object.prototype.hasOwnProperty.call(costumes,id)?id:"pirate";
  function validDay(x){return typeof x==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(x)&&Number.isFinite(Date.parse(x+"T00:00:00Z"))&&new Date(x+"T00:00:00Z").toISOString().slice(0,10)===x}
  function effectiveCostume(w,now=Date.now()){
@@ -42,31 +41,20 @@
   const row=node("div","bhh-mascot-row"),toggle=button("bhh-mascot-toggle"),img=node("img","bhh-mascot-img");
   img.src=assetFor("pirate");img.alt="";img.width=112;img.height=112;img.decoding="async";
   const visual=node("span","bhh-mascot-visual");visual.append(img);
-  // Two clipped presentations of the same approved PNG/WebP: wrist pivot is exact.
-  // The full image remains visible until both SVG layers load successfully.
-  let handMove=null,blinkLayer=null,blinkReady=false,rigReady=false,rigSvg=null,rigSerial=0;
+  // Actual independently painted sprites and exact exported timeline. Other wardrobe options keep their existing art.
+  let handMove=null,rigReady=false,rigCanvas=null,rigController=null,rigSerial=0;
   let activeCostume="pirate",pendingCostume=null,costumeSerial=0,wardrobeConfig=window.BHHWelcomeConfig?.wardrobe||null;const failedUntil=new Map();
-  function mountRig(id){
-   const serial=++rigSerial;rigSvg?.remove();rigSvg=null;handMove=null;blinkLayer=null;blinkReady=false;rigReady=false;visual.classList.remove("is-rigged");
-   const amplitude=rigAmplitude[id]||0;if((!amplitude&&!blinkOnly.has(id))||!document.createElementNS)return;
-   const asset=assetFor(id);
-   const ns="http://www.w3.org/2000/svg",svgNode=(tag,attrs={})=>{const n=document.createElementNS(ns,tag);for(const [k,v] of Object.entries(attrs))n.setAttribute(k,v);return n};
-   const outline="M 800 640 Q 806 622 813 617 Q 815 589 826 589 Q 836 587 845 601 Q 846 579 855 563 Q 862 550 874 552 Q 888 554 888 572 L 879 589 Q 897 568 910 569 Q 927 571 925 586 L 916 597 Q 931 590 941 600 Q 948 610 934 621 Q 949 620 951 632 Q 948 648 927 657 L 908 665 L 878 692 L 855 713 L 836 711 L 821 701 L 808 684 Z";
-   const svg=svgNode("svg",{class:"bhh-mascot-rig",viewBox:"0 0 1199 1312","aria-hidden":"true",focusable:"false"});rigSvg=svg;
-   const defs=svgNode("defs"),baseClip=svgNode("clipPath",{id:"bhh-mam-base"}),handClip=svgNode("clipPath",{id:"bhh-mam-hand"}),eyeClip=svgNode("clipPath",{id:"bhh-mam-eyes"});
-   baseClip.append(svgNode("path",{"clip-rule":"evenodd",d:"M0 0H1199V1312H0Z "+outline}));
-   handClip.append(svgNode("path",{d:outline}));
-   eyeClip.append(svgNode("path",{d:"M426 441 Q455 421 492 423 L570 448 Q590 481 592 522 Q590 576 573 599 L463 604 Q421 585 418 549 Q416 485 426 441Z M662 418 Q696 398 743 410 Q787 427 798 455 L792 544 Q785 575 749 581 L668 572 Q646 555 645 513 Q645 454 662 418Z"}));
-   defs.append(baseClip,handClip,eyeClip);
-   const hand=svgNode("g"),layer=(clip)=>svgNode("image",{href:asset,width:1199,height:1312,"clip-path":"url(#"+clip+")"});
-   const moving=amplitude?layer("bhh-mam-hand"):null,fixed=amplitude?layer("bhh-mam-base"):svgNode("image",{href:asset,width:1199,height:1312});
-   if(amplitude)handMove=svgNode("animateTransform",{attributeName:"transform",type:"rotate",begin:"indefinite",dur:"1.05s",values:"0 848 696;"+(-amplitude)+" 848 696;"+amplitude+" 848 696;"+(-Math.max(2,amplitude-1))+" 848 696;0 848 696",keyTimes:"0;.22;.5;.78;1",calcMode:"spline",keySplines:".35 .1 .4 1;.42 0 .58 1;.42 0 .58 1;.35 .1 .4 1"});
-   if(amplitude)hand.append(moving,handMove);
-   blinkLayer=svgNode("image",{href:happyPirate,width:1199,height:1312,opacity:"0","clip-path":"url(#bhh-mam-eyes)"});
-   blinkLayer.addEventListener("load",()=>{if(serial!==rigSerial)return;blinkReady=true;scheduleBlink()},{once:true});
-   if(amplitude)svg.append(defs,hand,fixed,blinkLayer);else svg.append(defs,fixed,blinkLayer);visual.append(svg);
-   let loaded=0,failed=false;const layerReady=()=>{if(serial!==rigSerial||failed||++loaded!==(amplitude?2:1))return;rigReady=true;visual.classList.add("is-rigged");wave();scheduleBlink()};
-   for(const layerImg of amplitude?[moving,fixed]:[fixed]){layerImg.addEventListener("load",layerReady,{once:true});layerImg.addEventListener("error",()=>{if(serial!==rigSerial)return;failed=true;rigReady=false;visual.classList.remove("is-rigged")},{once:true})}
+  async function mountRig(id){
+   const serial=++rigSerial;rigController?.destroy();rigController=null;rigCanvas?.remove();rigCanvas=null;handMove=null;rigReady=false;visual.classList.remove("is-rigged");
+   if(id!=="pirate")return; // No invented replacement art for other outfits.
+   const canvas=node("canvas","bhh-mascot-rig");canvas.setAttribute("aria-hidden","true");
+   try{const {createRig}=await import(new URL("mam-rig.mjs?v=1",src).href);
+    if(serial!==rigSerial)return;
+    const controller=await createRig(canvas,{base:src,shouldAnimate:()=>allowMotion()});
+    if(serial!==rigSerial){controller.destroy();return}
+    rigController=controller;rigCanvas=canvas;handMove={beginElement:()=>controller.play("wave"),endElement:()=>controller.play("idle")};
+    visual.append(canvas);rigReady=true;visual.classList.add("is-rigged");wave();scheduleBlink();
+   }catch{/* Static supplied character stays visible if animation assets fail. */}
   }
   mountRig("pirate");
   const copy=node("span","bhh-mascot-copy"),name=node("strong"),hint=node("small");copy.append(name,hint);
@@ -92,7 +80,7 @@
    id=validId(id);if((failedUntil.get(id)||0)>Date.now())id="pirate";
    if(id===activeCostume){if(pendingCostume){costumeSerial++;pendingCostume=null}return}
    if(pendingCostume===id)return;pendingCostume=id;const serial=++costumeSerial,probe=node("img");
-   probe.addEventListener("load",()=>{if(serial!==costumeSerial)return;pendingCostume=null;activeCostume=id;tapMotion?.cancel();blinkMotion?.cancel();try{handMove?.endElement?.()}catch{}img.hidden=false;img.src=assetFor(id);mountRig(id);publishAppearance();scheduleBlink();if(!rigAmplitude[id])wave()},{once:true});
+   probe.addEventListener("load",()=>{if(serial!==costumeSerial)return;pendingCostume=null;activeCostume=id;tapMotion?.cancel();blinkMotion?.cancel();try{handMove?.endElement?.()}catch{}img.hidden=false;img.src=assetFor(id);mountRig(id);publishAppearance();scheduleBlink();if(id!=="pirate")wave()},{once:true});
    probe.addEventListener("error",()=>{if(serial!==costumeSerial)return;pendingCostume=null;failedUntil.set(id,Date.now()+300000);if(id!=="pirate")switchCostume("pirate")},{once:true});
    probe.src=assetFor(id);
   }
@@ -129,19 +117,13 @@
   function setCompact(value,save=false){if(save&&value){autoRoam=false;roam=false;saveFloat()}compact=value;root.dataset.compact=String(value);row.hidden=value;restore.hidden=!value;if(value){showGreeting(false);tapMotion?.cancel();blinkMotion?.cancel();stopTravel();try{handMove?.endElement?.()}catch{}}else{updateLabels();if(floating&&root.dataset.floating==="true"&&place(corner,false,false)===false)setFloating(false,true)}scheduleBlink();scheduleRoam();if(save)try{localStorage.setItem(key,value?"1":"0")}catch{}}
   let tapMotion=null,blinkMotion=null,blinkTimer,lastWave=-Infinity,roamTimer,drag=null,suppressClickUntil=0,lastInteraction=Date.now(),placementRAF=0,dockMotion=null,stepMotion=null,roamToward="t",touchActive=false;
   function allowMotion(){return !compact&&!document.hidden&&!drag&&!root.dataset.externalDrag&&!root.dataset.blocked&&!document.querySelector("dialog[open]")&&!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches}
-  function blink(){
-   if(!allowMotion()||!rigReady||!blinkReady||!blinkLayer?.animate)return;
-   blinkMotion?.cancel();blinkMotion=blinkLayer.animate([{opacity:0},{opacity:1,offset:.13},{opacity:1,offset:.84},{opacity:0}],{duration:150,easing:"linear"});
-  }
-  function scheduleBlink(){
-   clearTimeout(blinkTimer);if(!allowMotion()||!rigReady||!blinkReady)return;
-   blinkTimer=setTimeout(()=>{blink();scheduleBlink()},5000+Math.random()*4000);
-  }
+  function blink(){/* Eye frames are authored in the idle and wave clips. */}
+  function scheduleBlink(){clearTimeout(blinkTimer);rigController?.wake()}
   function wave(){
    if(!allowMotion()||img.hidden||root.dataset.traveling)return;
    const now=Date.now();if(now-lastWave<1500)return;lastWave=now;
    tapMotion?.cancel();if(rigReady&&handMove?.beginElement)try{handMove.beginElement()}catch{}blink();scheduleBlink();scheduleRoam()
-   if(visual.animate)tapMotion=visual.animate([{transform:"translateY(0) rotate(0) scale(1)"},{transform:"translateY(-3px) rotate(-1deg) scale(1.018)",offset:.33},{transform:"translateY(-1px) rotate(1deg) scale(1.006)",offset:.7},{transform:"translateY(0) rotate(0) scale(1)"}],{duration:820,easing:"cubic-bezier(.25,.7,.35,1)"});
+   if(!rigReady&&visual.animate)tapMotion=visual.animate([{transform:"translateY(0) rotate(0) scale(1)"},{transform:"translateY(-3px) rotate(-1deg) scale(1.018)",offset:.33},{transform:"translateY(-1px) rotate(1deg) scale(1.006)",offset:.7},{transform:"translateY(0) rotate(0) scale(1)"}],{duration:820,easing:"cubic-bezier(.25,.7,.35,1)"});
   }
   toggle.addEventListener("click",()=>{if(Date.now()<suppressClickUntil)return;wave();if(typeof window.BHHSupportOpen==="function"){showGreeting(false);window.BHHSupportOpen("chat")}else showGreeting(speech.hidden)});
   const motion=window.matchMedia?.("(prefers-reduced-motion: reduce)");
@@ -155,7 +137,7 @@
    for(const el of document.elementsFromPoint(x,y)){if(root.contains(el))continue;const action=el.closest?.("button,a[href],input,select,textarea,summary,[role=button],.donate-qrbox,dialog[open],#suggest-board");if(action&&!root.contains(action))return false;}
   }return true}
   function pickCorner(preferred){const side=preferred.slice(1),level=preferred[0],vertical=(level==="t"?"b":"t")+side;return [preferred,vertical,"m"+side,...positions.filter(c=>c!==preferred&&c!==vertical&&c!=="m"+side)].find(safeCorner)||null}
-  function stopTravel(){const dock=dockMotion,step=stepMotion;dockMotion=null;stepMotion=null;dock?.cancel();step?.cancel();delete root.dataset.traveling;delete root.dataset.arrived}
+  function stopTravel(){rigController?.play("idle");const dock=dockMotion,step=stepMotion;dockMotion=null;stepMotion=null;dock?.cancel();step?.cancel();delete root.dataset.traveling;delete root.dataset.arrived}
   function place(preferred,animate=false,save=false,walk=false){
    if(!floating||compact)return;
    const before=animate?root.getBoundingClientRect():null;
@@ -165,8 +147,8 @@
    delete root.dataset.blocked;corner=chosen;root.dataset.corner=corner;announceLauncher();if(save)saveFloat();
    if(before&&allowMotion()&&root.animate){const after=root.getBoundingClientRect(),dx=before.left-after.left,dy=before.top-after.top;if(Math.abs(dx)+Math.abs(dy)>2){stopTravel();root.dataset.traveling="true";const distance=Math.abs(dx)+Math.abs(dy),duration=walk?Math.min(2600,Math.max(1000,distance*2.7)):Math.min(650,Math.max(220,distance*.45));
      const anim=root.animate([{transform:"translate("+dx+"px,"+dy+"px)"},{transform:"none"}],{duration,easing:walk?"cubic-bezier(.35,.05,.3,1)":"cubic-bezier(.2,.7,.35,1)"});dockMotion=anim;
-     if(walk&&visual.animate){const steps=Math.max(4,Math.round(duration/190)),frames=[];for(let i=0;i<=steps;i++){const end=i===0||i===steps;frames.push({offset:i/steps,transform:end?"translateY(0) rotate(0)":i%2?"translateX(-1px) rotate(-1.5deg)":"translateX(1px) rotate(1.5deg)"})}stepMotion=visual.animate(frames,{duration,easing:"ease-in-out"})}
-     const done=arrived=>{if(dockMotion!==anim)return;dockMotion=null;stepMotion=null;delete root.dataset.traveling;if(arrived&&allowMotion()){root.dataset.arrived="true";if(walk&&rigReady&&handMove?.beginElement)try{handMove.beginElement()}catch{}if(walk)blink()}};
+     if(walk&&rigController)rigController.play("walk");else if(walk&&visual.animate){const steps=Math.max(4,Math.round(duration/190)),frames=[];for(let i=0;i<=steps;i++){const end=i===0||i===steps;frames.push({offset:i/steps,transform:end?"translateY(0) rotate(0)":i%2?"translateX(-1px) rotate(-1.5deg)":"translateX(1px) rotate(1.5deg)"})}stepMotion=visual.animate(frames,{duration,easing:"ease-in-out"})}
+     const done=arrived=>{if(dockMotion!==anim)return;dockMotion=null;stepMotion=null;delete root.dataset.traveling;rigController?.play("idle");if(arrived&&allowMotion()){root.dataset.arrived="true";if(walk&&rigReady&&handMove?.beginElement)try{handMove.beginElement()}catch{}if(walk)blink()}};
      if(anim.finished)anim.finished.then(()=>done(true),()=>done(false));else done(true)}}return true;
   }
   function setFloating(value,save=false){
