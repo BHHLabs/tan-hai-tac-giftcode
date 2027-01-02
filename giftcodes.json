@@ -246,5 +246,16 @@
     "expiresAt": "2027-01-06T00:00:00+07:00",
     "groupId": "de088c64-6f71-4b21-b074-e61ba470051d",
     "addedAt": "2027-01-01T11:28:31.448Z"
+  },
+  {
+    "code": "BOSSCHETNHANHZ",
+    "expiresAt": "2027-01-05T00:00:00+07:00",
+    "rewards": [
+      "⭐ Thuyền viên SS 5 sao x1",
+      "🍺 Cốc bia vàng x20",
+      "🔮 Đá EXP 12h x3",
+      "💰 Beli 12h x3"
+    ],
+    "addedAt": "2027-01-02T05:03:31.266Z"
   }
 ]
